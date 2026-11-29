@@ -1,0 +1,98 @@
+/* ============================================================================
+   Grain: the redesign's primary action and selected state (stage 1).
+   The one primary button and every selected option are filled with a soft
+   multicolour grain in dark ink, never a coloured line. The fields drift
+   very slowly; reduced motion holds them still. Reference: /demo.
+   ========================================================================= */
+:root{
+ /* the Home palette; ink is 7.1:1 or better on every field, in both themes */
+ --g-1:#8fe0b5;
+ --g-2:#7cc4f2;
+ --g-3:#f7b98a;
+ --g-ink:#0b2e21;
+ --grain-url:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.6 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* the two colour fields move by animating these; registered so they interpolate */
+@property --gx1{syntax:'<percentage>';inherits:false;initial-value:0%}
+@property --gy1{syntax:'<percentage>';inherits:false;initial-value:0%}
+@property --gx2{syntax:'<percentage>';inherits:false;initial-value:100%}
+@property --gy2{syntax:'<percentage>';inherits:false;initial-value:100%}
+@keyframes grain-drift{
+ 0%  {--gx1:0%;  --gy1:0%;  --gx2:100%;--gy2:100%}
+ 33% {--gx1:70%; --gy1:10%; --gx2:25%; --gy2:95%}
+ 66% {--gx1:100%;--gy1:90%; --gx2:0%;  --gy2:40%}
+ 100%{--gx1:30%; --gy1:100%;--gx2:80%; --gy2:0%}
+}
+
+/* Everything that is "the one action" or "the chosen option". :root:root lifts these
+   above the module stylesheets that load later, so one rule wins everywhere. */
+:root:root :is(
+ .primary,
+ .extension-workspace button.primary,
+ .sidebar nav button.active,
+ .sidebar .extension-nav.active,
+ .seg button.active,
+ .pop-item.active,
+ .palette-item.active,
+ .select-option[aria-selected="true"],
+ .icon-button.active,
+ .theme-toggle button.active,
+ .project-tabs button.active,
+ .assessment-subjects button.selected,
+ .extension-workspace .weekday-picker button.on,
+ .extension-workspace .hc-chips button.on,
+ .pm-plates button.on.on,
+ .bt-btn.bt-quick-chip.on
+),
+:root:root :is(
+ .primary,
+ .extension-workspace button.primary,
+ .sidebar nav button.active,
+ .sidebar .extension-nav.active,
+ .seg button.active,
+ .pop-item.active,
+ .palette-item.active,
+ .select-option[aria-selected="true"],
+ .icon-button.active,
+ .theme-toggle button.active,
+ .project-tabs button.active,
+ .assessment-subjects button.selected,
+ .extension-workspace .weekday-picker button.on,
+ .extension-workspace .hc-chips button.on,
+ .pm-plates button.on.on,
+ .bt-btn.bt-quick-chip.on
+):is(:hover,:focus-visible){
+ background-color:var(--g-2);
+ background-image:var(--grain-url),
+  radial-gradient(110% 150% at var(--gx1) var(--gy1),var(--g-1) 0%,transparent 70%),
+  radial-gradient(110% 150% at var(--gx2) var(--gy2),var(--g-3) 0%,transparent 70%);
+ background-size:220px 220px,100% 100%,100% 100%;
+ background-blend-mode:soft-light,normal,normal;
+ border-color:transparent;
+ box-shadow:none;
+ color:var(--g-ink);
+ animation:grain-drift 22s ease-in-out infinite alternate;
+ transition:filter .12s ease-out;
+}
+/* the primary action drifts a little quicker than the selections around it */
+:root:root:root :is(.primary,.extension-workspace button.primary){animation-duration:16s}
+:root:root:root :is(.primary,.extension-workspace button.primary):hover:not(:disabled){filter:brightness(1.05)}
+:root:root:root :is(.primary,.extension-workspace button.primary):active:not(:disabled){filter:brightness(.97)}
+
+/* underline tabs become filled pills: a selection is never a coloured line */
+:root:root .project-tabs button.active{border-bottom-color:transparent;border-radius:var(--r-2)}
+
+/* icons and labels inside a selected item take the ink, not the old accent */
+:root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active) .sec-chip{background:transparent;color:var(--g-ink)}
+:root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active) :is(.nav-count,.nav-tick,small){color:var(--g-ink)}
+
+/* reduced motion: the grain holds still; nothing else in the app is touched */
+@media (prefers-reduced-motion:reduce){
+ :root:root :is(
+  .primary,.extension-workspace button.primary,.sidebar nav button.active,.sidebar .extension-nav.active,
+  .seg button.active,.pop-item.active,.palette-item.active,.select-option[aria-selected="true"],
+  .icon-button.active,.theme-toggle button.active,.project-tabs button.active,.assessment-subjects button.selected,
+  .extension-workspace .weekday-picker button.on,.extension-workspace .hc-chips button.on,.pm-plates button.on.on,.bt-btn.bt-quick-chip.on
+ ){animation:none;transition:none}
+}
