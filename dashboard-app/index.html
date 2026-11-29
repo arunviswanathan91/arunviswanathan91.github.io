@@ -31,10 +31,10 @@ try{
 <style>
 /* Shown until the app's JavaScript renders; React replaces it on first render. */
 .boot{min-height:100dvh;display:grid;place-items:center;margin:0;background:#f5f6f5;font-family:"DM Sans",system-ui,sans-serif}
-.boot-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;background:#1f6b4f;color:#fff;font-weight:700;animation:boot-pulse 1.2s ease-in-out infinite}
+.boot-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;background:radial-gradient(110% 150% at 0 0,#8fe0b5 0%,transparent 70%),radial-gradient(110% 150% at 100% 100%,#f7b98a 0%,transparent 70%),#7cc4f2;color:#0b2e21;font-weight:700;animation:boot-pulse 1.2s ease-in-out infinite}
 @keyframes boot-pulse{50%{opacity:.55;transform:scale(.94)}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .boot{background:#0e1211}:root:not([data-theme="light"]) .boot-mark{background:#48b98a;color:#0e1211}}
-:root[data-theme="dark"] .boot{background:#0e1211}:root[data-theme="dark"] .boot-mark{background:#48b98a;color:#0e1211}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .boot{background:#0e1211}}
+:root[data-theme="dark"] .boot{background:#0e1211}
 @media (prefers-reduced-motion:reduce){.boot-mark{animation:none}}
 body{margin:0}
 </style>
