@@ -1,8 +1,10 @@
-import { useState, type ReactNode } from "react";
-import { AlertTriangle, CalendarClock, CheckSquare, CreditCard, HandCoins, Play, Repeat, Timer, Users, Wallet } from "lucide-react";
+import { type ReactNode } from "react";
+import { AlertTriangle, CalendarClock, CheckSquare, CreditCard, HandCoins, Pause, Play, Repeat, Timer, Users, Wallet } from "lucide-react";
 import { list, useLoad } from "../../lib/db.ts";
-import { pomodoroSet } from "../bench/timers/logic.ts";
-import { addTimer, loadSet } from "../bench/timers/store.ts";
+import { addTimer } from "../bench/timers/store.ts";
+import { PHASE_LABEL, togglePomo } from "../focus/pomodoro.ts";
+import { changePomo, usePomodoro } from "../focus/pomoStore.ts";
+import { unlockMixerAudio } from "../focus/mixer.ts";
 import { addDays, fmtDateTime, relDay, startOfMonth, today } from "../../lib/dates.ts";
 import { href } from "../../lib/route.ts";
 import { SECTIONS, toneStyle, type SectionId } from "../../lib/sections.ts";
@@ -36,27 +38,21 @@ function Card({ title, section, link, linkLabel = "View all", children }: { titl
   );
 }
 
-/** One-tap personal timers on Home. Each starts from the click so the alarm can sound later;
- *  TimerHost (mounted app-wide) then runs the countdown and raises the alert on any page. */
+/** One-tap Focus on Home: the Pomodoro and the personal timers. Each starts from the click
+ *  so the alarm can sound later; the app-wide hosts then run them on any page. */
 function QuickTimers() {
-  const [cycles, setCycles] = useState(4);
+  const { pomo, settings } = usePomodoro();
+  const running = pomo.status === "running";
   return (
-    <div className="card pad home-card home-timers" style={toneStyle("tasks")}>
+    <div className="card pad home-card home-timers" style={toneStyle("focus")}>
       <div className="section-head">
-        <h2 className="section-title"><span className="sec-chip sm" aria-hidden><Timer size={13} /></span> Timers</h2>
-        <a href={href("bench/timers")}>Open timers →</a>
+        <h2 className="section-title"><span className="sec-chip sm" aria-hidden><Timer size={13} /></span> Focus</h2>
+        <a href={href("focus")}>Open Focus →</a>
       </div>
       <div className="home-timer-rows">
-        <div className="home-timer-row">
-          <button className="home-timer-btn" onClick={() => loadSet("Pomodoro", pomodoroSet(cycles), { replace: false, start: true })}>
-            <Play size={15} aria-hidden /> Pomodoro
-          </button>
-          <span className="home-timer-cycles">
-            <button type="button" aria-label="Fewer cycles" onClick={() => setCycles((c) => Math.max(1, c - 1))}>−</button>
-            <span>{cycles} cycle{cycles === 1 ? "" : "s"}</span>
-            <button type="button" aria-label="More cycles" onClick={() => setCycles((c) => Math.min(12, c + 1))}>+</button>
-          </span>
-        </div>
+        <button className="home-timer-btn wide" onClick={() => { unlockMixerAudio(); changePomo((p, _s, now) => togglePomo(p, now)); }}>
+          {running ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />} {running ? "Pause" : pomo.status === "paused" ? "Resume" : "Start"} {PHASE_LABEL[pomo.phase].toLowerCase()} · {settings.focusMin}/{settings.shortMin} min
+        </button>
         <button className="home-timer-btn wide" onClick={() => addTimer("Sacral belt", 3600, "violet", true, true)}>
           <Play size={15} aria-hidden /> Sacral belt · 1 h, repeats
         </button>
@@ -64,7 +60,7 @@ function QuickTimers() {
           <Play size={15} aria-hidden /> Disc-bulge move · 20 min
         </button>
       </div>
-      <p className="muted small">Pomodoro runs 20-min work blocks with 5-min breaks. Timers keep running in the app and ring here; with Telegram linked they also reach your phone.</p>
+      <p className="muted small">Pomodoro, background sound and your timers now live under Focus and Soundscapes. With Telegram linked, they also reach your phone.</p>
     </div>
   );
 }

@@ -76,7 +76,7 @@ export function TimerHost({ userId }: { userId: string }) {
     return () => navigator.serviceWorker.removeEventListener("message", on);
   }, []);
 
-  const onTimersPage = route.path[0] === "bench" && route.path[1] === "timers";
+  const onTimersPage = (route.path[0] === "bench" && route.path[1] === "timers") || route.path[0] === "focus";
   const others = timers.filter((t) => t.status === "running").length - 1;
   return (
     <>
