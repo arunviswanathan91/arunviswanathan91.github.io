@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "foundation": {
+    "strategy": "preserve",
+    "existingAssets": [
+      "demo/app.css (tokens: dark default ground #151917, surface #111412, text #ffffff, muted #8d928f, accent #48b98a; light theme ground #f5f6f5, text #141815, accent #1f6b4f; radius-control 999px; hit 44px)",
+      "demo/demo.css lines 47-52 (.utabs underline row and its base .ind) and 704-716 (the grain pill .ind: 30px tall, box-sizing content-box, padding 0 var(--pill-x) where --pill-x is 12px, margin-left -12px, radius 999px, transform and width glide over 420ms var(--ease-settle); the .scene .utabs .ind grain fill from --chip-1..3 with the feTurbulence grain)",
+      "demo/demo.js placeInd() at lines 497-506 (moves the pill to the selected label by transform and width) and renderSounds at line 1488 (when SND.mood is empty it only sets the pill's width to 0)",
+      "demo/fonts/DMSans-wght.ttf (DM Sans variable, SIL OFL 1.1)",
+      "demo/icons (AV grain mark set)",
+      "user-reference-1 (screenshot: Soundscapes after Clear, 'Nothing playing', with a small grain blob left at the start of 'Forest desk' in the mood tabs)"
+    ],
+    "assetActions": [
+      {
+        "asset": "Mood tabs indicator (.moods .ind in demo/demo.js and demo/demo.css)",
+        "action": "evolve",
+        "reason": "The blob is the pill's own 12px + 12px padding left behind when only its width is set to 0: a 24x30px grain capsule stuck at the last mood. With no selection, the pill must fade out to opacity 0 in place, without shrinking. On the next selection it must appear at that tab's full size and position, with no glide from the old spot or from a collapsed width."
+      },
+      {
+        "asset": "placeInd() (demo/demo.js)",
+        "action": "preserve",
+        "reason": "The glide between two selected tabs stays as shipped; only the no-selection and return-from-none cases change."
+      },
+      {
+        "asset": "Grain chip and pill system (demo/app.css, demo/demo.css)",
+        "action": "protect",
+        "reason": "The approved selection design: a filled grain pill in dark ink, never a coloured line."
+      },
+      {
+        "asset": "Soundscapes header, Play, volume, Clear and sound tiles",
+        "action": "protect",
+        "reason": "Shipped and approved; only the tabs' empty state is in scope."
+      },
+      {
+        "asset": "demo/fonts/DMSans-wght.ttf",
+        "action": "protect",
+        "reason": "The single interface typeface already loaded by the demo."
+      }
+    ],
+    "lockedDecisions": [
+      "The existing Arun's Workspace demo brand outranks the dealt Achromatic ledger sheet and the Icon rail shell: grain chips, area and scene palettes, DM Sans, the dark default theme and the shipped rail shell stay as they are.",
+      "DM Sans is the only family; Geist and Geist Mono are not introduced.",
+      "Selection is shown only by a full grain pill behind the label with the label in dark ink. With no selection there is no pill, no remnant and no coloured line.",
+      "The pill keeps its shipped size (label width plus 12px each side, 30px tall), its radius, its grain fill and its 420ms var(--ease-settle) glide between selected tabs.",
+      "After Clear no mood tab is aria-selected; Play still starts the remembered last mood and then shows it as selected.",
+      "Only demo/ changes; dashboard-app/src and dashboard-app/public are untouched; no commit or deploy without an explicit request."
+    ],
+    "assumptions": [
+      "The same empty-state rule applies to any .utabs pill that can lose its selection; Soundscapes' mood tabs are the only known case.",
+      "The fade-out reuses the selected-state opacity timing already used by the other grain fills (about 200ms ease-out), and reduced motion makes it immediate.",
+      "The prompt 'Press Play for Forest desk' stays as shipped, because it names the remembered mood without showing it as selected."
+    ]
+  },
+  "creativeDirection": {
+    "summary": "Face: the approved AV grain brand, where every selected state is a softly drifting grain pill in dark ink on a calm DM Sans interface over the drifting scene. This run makes that selection honest: the pill is either whole behind the chosen mood or gone, never a crumb left at the last one.",
+    "traits": [
+      {
+        "quality": "Truthful state",
+        "boundary": "not decorative: no leftover mark once nothing is chosen"
+      },
+      {
+        "quality": "Calm motion",
+        "boundary": "not springy: a quiet fade out, a quiet arrival at full size"
+      },
+      {
+        "quality": "Tactile grain",
+        "boundary": "not glossy: no glow or outline added to the pill"
+      }
+    ],
+    "productiveTension": "A living grain pill that glides between moods, held to a strict rule: whole when something is chosen, gone when nothing is.",
+    "signatureDevice": {
+      "description": "The grain selection pill: a 30px capsule filled with the scene's three colours under a fine film grain, sitting behind the selected mood's label in dark ink and gliding to the next mood when the choice changes.",
+      "status": "existing",
+      "invariants": [
+        "Present only when a tab is selected; otherwise opacity 0, with no width-only collapse that leaves padding showing",
+        "Size: the label's width plus 12px on each side, 30px tall, centred on the label, radius 999px",
+        "Fill: --chip-2 base with --chip-1 and --chip-3 radial fields and grain at soft-light; label in --chip-ink or scene ink at 4.5:1 or better",
+        "Motion: a 420ms var(--ease-settle) glide only between two selected tabs; appearing from none places it at once and fades it in; all of it immediate under reduced motion"
+      ]
+    },
+    "restraint": "Change only how the mood pill leaves and returns. No new colour, size, label or control.",
+    "avoid": [
+      "A shrunken capsule, dot or blob as an empty state",
+      "Animating the pill's width down to 0",
+      "A glide in from the last mood or from the tab row's left edge when reselecting after Clear",
+      "A coloured underline in place of the pill",
+      "Showing a mood as selected after Clear"
+    ]
+  },
+  "colorPalette": [
+    {
+      "name": "ground",
+      "value": "#151917",
+      "usage": "Page ground in the default dark theme (light: #f5f6f5). The existing brand value replaces the sheet's #f8f8f8."
+    },
+    {
+      "name": "surface",
+      "value": "#111412",
+      "usage": "Cards and panels (light: #ffffff)."
+    },
+    {
+      "name": "raised",
+      "value": "#1f2421",
+      "usage": "Raised rows and hover step (light: #f0f2f0)."
+    },
+    {
+      "name": "active",
+      "value": "#1f2421",
+      "usage": "Neutral active state where grain is not used (light: #e9ece9)."
+    },
+    {
+      "name": "border",
+      "value": "#232826",
+      "usage": "1px card edges and the tabs' underline rule outside scenes (light: #e0e4e0)."
+    },
+    {
+      "name": "rule",
+      "value": "#1c201e",
+      "usage": "Row rules (light: #eef0ee)."
+    },
+    {
+      "name": "control",
+      "value": "#3a3f3c",
+      "usage": "Control borders (light: #c9cfca)."
+    },
+    {
+      "name": "text",
+      "value": "#ffffff",
+      "usage": "Primary text (light: #141815)."
+    },
+    {
+      "name": "muted",
+      "value": "#8d928f",
+      "usage": "Secondary text and unselected tab labels outside scenes, 4.5:1 or better on the ground (light: #5d625e)."
+    },
+    {
+      "name": "accent",
+      "value": "#48b98a",
+      "usage": "Brand green for data and status (light: #1f6b4f). Selection uses the grain pill instead."
+    },
+    {
+      "name": "positive",
+      "value": "#48b98a",
+      "usage": "Good change; equals the accent, so there is one green (light: #1f6b4f)."
+    },
+    {
+      "name": "negative",
+      "value": "#e5566f",
+      "usage": "Bad change and destructive state (light: #c4242a)."
+    },
+    {
+      "name": "warning",
+      "value": "#d9a441",
+      "usage": "Notice text (light: #92400e)."
+    },
+    {
+      "name": "chart-1",
+      "value": "#48b98a",
+      "usage": "Main data series, taken from the accent."
+    },
+    {
+      "name": "chart-2",
+      "value": "#e5566f",
+      "usage": "Second series or the over-limit marker (light: #c4242a)."
+    },
+    {
+      "name": "chart-3",
+      "value": "#f2f2f3",
+      "usage": "Ink series on dark (light: #141815)."
+    },
+    {
+      "name": "pill-positive-bg",
+      "value": "#17291f",
+      "usage": "Positive pill fill (light: #dcfae5)."
+    },
+    {
+      "name": "pill-positive-ink",
+      "value": "#5fc79b",
+      "usage": "Positive pill text (light: #04250e)."
+    },
+    {
+      "name": "pill-negative-bg",
+      "value": "#2c1a20",
+      "usage": "Negative pill fill (light: #ffedea)."
+    },
+    {
+      "name": "pill-negative-ink",
+      "value": "#e5566f",
+      "usage": "Negative pill text (light: #831c1e)."
+    },
+    {
+      "name": "pill-warning-bg",
+      "value": "#2a2416",
+      "usage": "Warning pill fill (light: #fffbeb)."
+    },
+    {
+      "name": "pill-warning-ink",
+      "value": "#d9a441",
+      "usage": "Warning pill text (light: #92400e)."
+    },
+    {
+      "name": "pill-neutral-bg",
+      "value": "#1f2421",
+      "usage": "Neutral pill fill (light: #eeeeee)."
+    },
+    {
+      "name": "pill-neutral-ink",
+      "value": "#bdc1be",
+      "usage": "Neutral pill text (light: #3d3d3d)."
+    },
+    {
+      "name": "chip-1",
+      "value": "#f5ad85",
+      "usage": "Grain field 1 for the Personal area (Soundscapes); scenes may map their own mood palette onto --chip-1..3."
+    },
+    {
+      "name": "chip-2",
+      "value": "#a5c3f2",
+      "usage": "Grain base for the Personal area; the mood pill's base colour."
+    },
+    {
+      "name": "chip-3",
+      "value": "#bfe39a",
+      "usage": "Grain field 3 for the Personal area."
+    },
+    {
+      "name": "chip-ink",
+      "value": "#24160c",
+      "usage": "Ink on Personal grain at 7.13:1 or better; in scenes the selected label uses the scene ink."
+    }
+  ],
+  "typefaces": [
+    {
+      "family": "DM Sans",
+      "source": "Google Fonts",
+      "roles": [
+        "interface",
+        "figures",
+        "tab labels"
+      ],
+      "weights": [
+        300,
+        400,
+        500,
+        600,
+        700
+      ]
+    }
+  ],
+  "interfaceDirection": "Unchanged shell: a 56px icon rail (or a labelled 232px sidebar) on the ground, a fluid canvas with a 32px pad and 24px gap, 34px controls, 44px hit areas and 42px rows, labels in 12px sentence-case grey. In Soundscapes, the scene header holds the title ('Nothing playing' or the mix name), one sentence, the Play grain chip, Volume with its slider and percentage, and Clear as a secondary ring button (disabled when nothing is on). Under them sit the mood tabs on a 1px scene rule, 24px apart, each with a 44px hit area. Tab states: unselected labels in scene ink 2; hover raises the label to scene ink; the selected label sits on the full grain pill in dark ink; focus-visible shows the shipped ring; with no selection, every label is unselected and the pill is invisible. Status pills use the pale or dark-tint pairs.",
+  "designTokens": {
+    "typeScale": {
+      "display": "26px",
+      "h1": "26px",
+      "h2": "20px",
+      "h3": "20px",
+      "body": "13px",
+      "small": "12px",
+      "label": "12px"
+    },
+    "radius": {
+      "scale": [
+        "4px",
+        "6px"
+      ],
+      "pill": "999px"
+    },
+    "spacing": {
+      "section": "32px",
+      "gutter": "24px",
+      "stack": "24px"
+    },
+    "buttons": {
+      "primary": "The grain chip: a 34px pill (999px) filled with the area's drifting grain gradient and set in --chip-ink at 500; one per view (Play in Soundscapes).",
+      "secondary": "A 34px pill on the surface or scene with a 1px grain or scene-line ring and text in --text or scene ink (Clear)."
+    },
+    "surfaces": "Dark ground #151917 with surface #111412 cards separated by 1px #232826 borders and no shadow at rest. The Soundscapes header is a drifting grain scene with a translucent tab rule. Only floating menus, popovers and the timer dock cast a faint shadow."
+  },
+  "imageDirection": {
+    "summary": "No imagery in this fix. The product's own visuals are the grain scenes, the grain chips and pills, and the AV mark.",
+    "subjects": [
+      "Soundscapes grain scene",
+      "Grain selection pill behind the chosen mood"
+    ],
+    "treatment": "Procedural SVG grain and CSS gradients only, in the area or scene palette.",
+    "avoid": [
+      "Stock photography",
+      "Illustration",
+      "Decorative icons in tinted squares",
+      "Any leftover mark standing in for an empty selection"
+    ]
+  },
+  "motionDirection": {
+    "summary": "Motion is feedback, plus the brand's ever-so-slow grain drift. The pill glides between moods, fades away when nothing is chosen, and arrives in place when a choice returns.",
+    "principles": [
+      "Change of mood; a mood tab or keyboard arrow selects another mood; the pill glides from the old label to the new one, changing transform and width together; 420ms; the shipped var(--ease-settle), a soft ease-out",
+      "Clear; Clear stops every sound; the pill fades to opacity 0 where it stands, with no width or position change; about 200ms; ease-out",
+      "Return from none; a mood is picked, or Play starts the remembered mood; the pill is placed at once at the new label's full size and fades in, with no glide; about 200ms; ease-out",
+      "Reduced motion; any of the above; the final state applies at once with no glide or fade; immediate"
+    ],
+    "avoid": [
+      "Animating width to 0",
+      "A glide in from the last mood after Clear",
+      "Bounce or overshoot",
+      "Entrance animation on load"
+    ]
+  },
+  "voice": {
+    "summary": "Short, calm words of the workspace: 'Nothing playing', 'Press Play for Forest desk, pick a mix below, or switch sounds on one by one.', 'Clear', 'Sounds 0 on', and mood names such as Monsoon study and Deep focus.",
+    "avoid": [
+      "Generic nouns such as 'Item' or 'Option'",
+      "Exclamation marks",
+      "Tracked capitals",
+      "Copy that calls a mood selected when nothing is playing"
+    ]
+  }
+}

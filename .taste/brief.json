@@ -1,0 +1,34 @@
+{
+  "originalRequest": "when press celar the button croshed into wierd little thingy like blig and hang in there in the sound scpaes",
+  "subject": "Arun's Workspace redesign demo (demo/), Soundscapes view: the mood tabs (Monsoon study, Deep focus, Café desk, Forest desk, Dawn chorus, Night forest) and their sliding grain selection pill.",
+  "pageType": "dashboard",
+  "scope": "A focused bug fix. After Clear, no mood is selected, but the tabs' grain indicator collapses into a small blob that stays stuck over 'Forest desk' (between Café desk and Forest desk in the user's screenshot). When nothing is selected, the indicator must disappear cleanly; when a mood is selected again, it must reappear at that tab's full size. Nothing else changes.",
+  "primaryGoal": "After Clear, the mood tabs show no selected state at all: no leftover blob or partial pill. Choosing a mood or pressing Play restores the full grain pill behind that tab.",
+  "audience": "The workspace owner using Soundscapes on desktop and phone.",
+  "offer": "Calm sound mixes by mood, with selection states that always tell the truth.",
+  "primaryAction": "Pick a mood or press Play; Clear stops everything and resets the selection.",
+  "creativeControl": "Fix only; follow the existing approved design exactly.",
+  "requiredContent": [
+    "Soundscapes header: 'Nothing playing' after Clear, with Play, the volume slider and percentage, and Clear (disabled when nothing is on).",
+    "Mood tabs: Monsoon study, Deep focus, Café desk, Forest desk, Dawn chorus, Night forest on their underline rule. The selected tab shows the full grain pill behind its label in dark ink. With no selection, the pill fades out completely (opacity 0, no shrunken remnant) and hides from assistive technology, and no tab is aria-selected.",
+    "Reselection: choosing a mood, or Play starting the last mood, brings the pill back at that tab's full width and position with the shipped glide; there is no animation from a collapsed size.",
+    "Sounds list: '0 on' after Clear, with every sound tile off, as shipped."
+  ],
+  "constraints": [
+    "Edit only demo/ (demo/demo.js and/or demo/demo.css); dashboard-app/src and dashboard-app/public stay untouched.",
+    "Keep the approved grain selection design (filled grain pill and dark ink, no coloured lines) and the slow motion. Respect prefers-reduced-motion.",
+    "Keep 44px targets, keyboard operation of the tabs, and the Play and Clear behaviour shipped earlier.",
+    "No commit or deploy without an explicit request."
+  ],
+  "brandInputs": [
+    "Existing demo brand (demo/app.css, demo/demo.css): DM Sans; per-area grain palettes mapped to --chip-1..3 with --chip-ink; the utabs .ind is a 30px grain pill that glides between tabs.",
+    "User screenshot: the Soundscapes scene in its green 'Nothing playing' state, with a small grain blob left over 'Forest desk' after Clear."
+  ],
+  "assumptions": [
+    "The blob is the utabs .ind indicator. With no active tab, its width collapses toward 0 (or it keeps a min size or padding) while its left position stays on the last mood, so it shows as a small rounded remnant. The fix hides the indicator with opacity 0 whenever no tab is selected and does not animate its width to 0.",
+    "The demo's last selected mood (Forest desk) is still remembered for Play, but it is not shown as selected after Clear.",
+    "The fix applies to every utabs instance that can have no selection, not only Soundscapes."
+  ],
+  "unresolved": [],
+  "explicitAnswers": []
+}
