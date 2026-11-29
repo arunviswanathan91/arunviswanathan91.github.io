@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
+import { fileURLToPath } from "node:url";
 
 // Lists the build's files for the service worker (public/sw.js), which keeps them for offline use.
 const precacheList = (): Plugin => ({
@@ -11,9 +12,16 @@ const precacheList = (): Plugin => ({
   },
 });
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react(), precacheList()],
   base: "/dashboard/",
   // Saved pages (extended/lib/pageCache.ts) are tied to the build that wrote them.
   define: { __BUILD_ID__: JSON.stringify(String(Date.now())) },
-});
+  // Preview mode (npm run preview-mode) swaps in sample data. Only this dev mode points the
+  // "preview-mode" import at the real code; every other build gets the empty stand-in, so
+  // PGlite and its 14 MB of WebAssembly never enter the bundle or the offline cache.
+  resolve: { alias: { "preview-mode": fileURLToPath(new URL(mode === "sample" ? "./src/preview/entry.ts" : "./src/preview/off.ts", import.meta.url)) } },
+  // The sample database reads the migrations in ../supabase and runs PGlite, whose
+  // WebAssembly must not be pre-bundled.
+  ...(mode === "sample" ? { server: { fs: { allow: [".."] } }, optimizeDeps: { exclude: ["@electric-sql/pglite"] } } : {}),
+}));

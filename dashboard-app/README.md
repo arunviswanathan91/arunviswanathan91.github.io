@@ -51,6 +51,16 @@ npm run dev
 
 Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the local environment. The anon key is browser-safe only when the included Row Level Security policies are applied.
 
+### Preview mode
+
+```bash
+npm run preview-mode
+```
+
+Opens the dashboard at `/dashboard/` with no sign-in and made-up sample data, so every screen can be seen and tested without the Supabase project or real records. It builds the real database in the browser (PGlite) from the migrations in `supabase/`, in the order of `supabase/README.md`, adds the sample data in `src/preview/seed.ts`, and signs in as a sample user under the same row-level security. Changes made there last until the page reloads; email search, alerts and file storage are stubbed out. A corner label marks the page as preview mode.
+
+Preview mode exists only on this local dev server: other builds resolve the `preview-mode` import to `src/preview/off.ts`, so none of it reaches production. When adding a migration, add its name to `src/preview/schema.ts`; `test/preview-mode.test.ts` checks that every migration and the sample data still load.
+
 ## Supabase setup
 
 1. Paste the full `supabase/schema.sql` into the Supabase SQL editor and run it **before deploying a
