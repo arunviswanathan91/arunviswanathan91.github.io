@@ -87,10 +87,37 @@
 :root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active) .sec-chip{background:transparent;color:var(--g-ink)}
 :root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active) :is(.nav-count,.nav-tick,small){color:var(--g-ink)}
 
+/* ============================================================================
+   Stage 2: the shell. The AV mark, quiet group headings, plain section icons,
+   the sidebar on the page ground, and grain-ink checkboxes and sliders.
+   ========================================================================= */
+/* the AV mark in the sidebar and on the sign-in card is the grain tile, as on the app icon */
+:root:root :is(.avatar,.auth-mark){
+ background-color:var(--g-2);
+ background-image:var(--grain-url),
+  radial-gradient(110% 150% at var(--gx1) var(--gy1),var(--g-1) 0%,transparent 70%),
+  radial-gradient(110% 150% at var(--gx2) var(--gy2),var(--g-3) 0%,transparent 70%);
+ background-size:220px 220px,100% 100%,100% 100%;
+ background-blend-mode:soft-light,normal,normal;
+ color:var(--g-ink);
+ animation:grain-drift 22s ease-in-out infinite alternate;
+}
+/* group headings read as quiet labels: sentence case as written, no tracking */
+:root:root :is(.nav-label,.sidebar nav button.nav-fold){text-transform:none;letter-spacing:0;font-size:var(--f-xs);font-weight:600}
+/* section icons are plain icons in the label's colour, not icons in tinted squares */
+:root:root .sidebar .sec-chip{background:transparent;color:inherit}
+/* the sidebar sits on the page ground, set off by its one hairline */
+:root:root .sidebar{background:var(--bg)}
+/* native checkboxes, radios and sliders take the grain ink (mint on dark, where ink would vanish) */
+:root{--g-tick:var(--g-ink)}
+:root[data-theme="dark"]{--g-tick:var(--g-1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g-tick:var(--g-1)}}
+:root:root :is(input[type="checkbox"],input[type="radio"],input[type="range"]){accent-color:var(--g-tick)}
+
 /* reduced motion: the grain holds still; nothing else in the app is touched */
 @media (prefers-reduced-motion:reduce){
  :root:root :is(
-  .primary,.extension-workspace button.primary,.sidebar nav button.active,.sidebar .extension-nav.active,
+  .avatar,.auth-mark,.primary,.extension-workspace button.primary,.sidebar nav button.active,.sidebar .extension-nav.active,
   .seg button.active,.pop-item.active,.palette-item.active,.select-option[aria-selected="true"],
   .icon-button.active,.theme-toggle button.active,.project-tabs button.active,.assessment-subjects button.selected,
   .extension-workspace .weekday-picker button.on,.extension-workspace .hc-chips button.on,.pm-plates button.on.on,.bt-btn.bt-quick-chip.on
