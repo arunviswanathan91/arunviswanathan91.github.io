@@ -14,6 +14,7 @@ import { TasksHeader } from "../extended/modules/tasks/TasksView";
 import { SECTIONS, toneStyle } from "../extended/lib/sections";
 import { useRoute } from "../extended/lib/route";
 import { TimerHost } from "../extended/modules/bench/timers/TimerHost";
+import { FocusHost } from "../extended/modules/focus/FocusHost";
 import { Sidebar } from "./Sidebar";
 import { HomeView } from "./HomeView";
 import { SettingsView } from "./SettingsView";
@@ -154,5 +155,5 @@ function Shell(){
 export function Workspace({userId}:{userId:string}){
  // Restore this account's saved pages before any page renders, so they draw at once.
  useMemo(()=>hydrateLoadCache(userId),[userId]);
- return <StoreProvider userId={userId}><Shell/><TimerHost userId={userId}/></StoreProvider>;
+ return <StoreProvider userId={userId}><Shell/><TimerHost userId={userId}/><FocusHost/></StoreProvider>;
 }

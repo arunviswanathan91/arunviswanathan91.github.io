@@ -53,8 +53,9 @@
 
 /* ── Controls ─────────────────────────────────────────────────────────── */
 .extension-workspace button, .extension-workspace input, .extension-workspace select, .extension-workspace textarea { font: inherit; color: inherit; }
-.extension-workspace button { cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface); border-radius: var(--r-2); padding: 7px 12px; font-size: var(--f-xs); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: background 0.15s, border-color 0.15s, transform 0.1s; }
-.extension-workspace button:hover:not(:disabled) { background: var(--surface-2); border-color: var(--border-strong); }
+/* Focus and Soundscapes (.fx-page) style their own controls. */
+.extension-workspace button:where(:not(.fx-page *)) { cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface); border-radius: var(--r-2); padding: 7px 12px; font-size: var(--f-xs); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: background 0.15s, border-color 0.15s, transform 0.1s; }
+.extension-workspace button:hover:not(:disabled):where(:not(.fx-page *)) { background: var(--surface-2); border-color: var(--border-strong); }
 .extension-workspace button:active:not(:disabled) { transform: scale(0.98); }
 .extension-workspace button:disabled { opacity: 0.55; cursor: default; }
 .extension-workspace button.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; font-weight: 600; }
@@ -67,11 +68,11 @@
 .extension-workspace button.icon.danger:hover { color: var(--neg); background: var(--danger-soft); }
 .extension-workspace button.icon.on { color: var(--accent); }
 .extension-workspace button.small { font-size: var(--f-2xs); padding: 4px 9px; }
-.extension-workspace input, .extension-workspace select, .extension-workspace textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--r-2); background: var(--surface); font-size: var(--f-sm); transition: border-color 0.15s, box-shadow 0.15s; }
+.extension-workspace input:where(:not(.fx-page *)), .extension-workspace select:where(:not(.fx-page *)), .extension-workspace textarea:where(:not(.fx-page *)) { width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--r-2); background: var(--surface); font-size: var(--f-sm); transition: border-color 0.15s, box-shadow 0.15s; }
 .extension-workspace input:hover, .extension-workspace select:hover, .extension-workspace textarea:hover { border-color: var(--border-strong); }
 .extension-workspace textarea { resize: vertical; line-height: 1.55; }
 .extension-workspace input[type="checkbox"] { width: auto; }
-.extension-workspace input:focus, .extension-workspace select:focus, .extension-workspace textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.extension-workspace input:focus:where(:not(.fx-page *)), .extension-workspace select:focus:where(:not(.fx-page *)), .extension-workspace textarea:focus:where(:not(.fx-page *)) { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .extension-workspace button:focus-visible, .extension-workspace a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .extension-workspace input.check { appearance: none; width: 19px; height: 19px; margin: 1px 0 0; border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--surface); cursor: pointer; flex-shrink: 0; display: grid; place-items: center; transition: background 0.15s, border-color 0.15s; padding: 0; }
 .extension-workspace input.check:hover { border-color: var(--tone, var(--accent)); }

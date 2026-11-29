@@ -40,6 +40,10 @@ const loadProjectsView = () => import("./modules/projects/ProjectsView.tsx");
 const loadResumeEditor = () => import("./modules/resumes/ResumeEditor.tsx");
 const loadResumesView = () => import("./modules/resumes/ResumesView.tsx");
 const loadWebsiteView = () => import("./modules/website/WebsiteView.tsx");
+const loadFocusView = () => import("./modules/focus/FocusView.tsx");
+const loadSoundsView = () => import("./modules/focus/SoundsView.tsx");
+const FocusView = lazy(() => loadFocusView().then((m) => ({ default: m.FocusView })));
+const SoundsView = lazy(() => loadSoundsView().then((m) => ({ default: m.SoundsView })));
 const WebsiteView = lazy(() => loadWebsiteView().then((m) => ({ default: m.WebsiteView })));
 const AgendaView = lazy(() => loadAgendaView().then((m) => ({ default: m.AgendaView })));
 const BudgetView = lazy(() => loadBudgetView().then((m) => ({ default: m.BudgetView })));
@@ -70,7 +74,7 @@ const ReviewView = lazy(() => loadReviewView().then((m) => ({ default: m.ReviewV
 const ProjectsView = lazy(() => loadProjectsView().then((m) => ({ default: m.ProjectsView })));
 const ResumeEditor = lazy(() => loadResumeEditor().then((m) => ({ default: m.ResumeEditor })));
 const ResumesView = lazy(() => loadResumesView().then((m) => ({ default: m.ResumesView })));
-const PAGE_LOADERS = [loadAgendaView, loadBudgetView, loadDeadlinePage, loadDeadlinesView, loadHomeView, loadLoansView, loadNetWorthView, loadMeetingPage, loadExperimentsView, loadThesisView, loadGoalsView, loadTripsView, loadTripPage, loadFundingView, loadExperimentPage, loadLibraryView, loadLibraryPage, loadBenchView, loadMeetingsView, loadNotePage, loadPaperPage, loadPapersView, loadPrintViews, loadReviewView, loadProjectsView, loadResumeEditor, loadResumesView, loadWebsiteView];
+const PAGE_LOADERS = [loadAgendaView, loadBudgetView, loadDeadlinePage, loadDeadlinesView, loadHomeView, loadLoansView, loadNetWorthView, loadMeetingPage, loadExperimentsView, loadThesisView, loadGoalsView, loadTripsView, loadTripPage, loadFundingView, loadExperimentPage, loadLibraryView, loadLibraryPage, loadBenchView, loadMeetingsView, loadNotePage, loadPaperPage, loadPapersView, loadPrintViews, loadReviewView, loadProjectsView, loadResumeEditor, loadResumesView, loadWebsiteView, loadFocusView, loadSoundsView];
 let prefetched = false;
 function prefetchPages() {
   if (prefetched) return;
@@ -106,6 +110,8 @@ function Page({ route }: { route: Route }) {
     case "loans": return <LoansView />;
     case "networth": return <NetWorthView />;
     case "habits": return <HabitsView />;
+    case "focus": return <FocusView />;
+    case "sounds": return <SoundsView />;
     case "resumes": return id ? <ResumeEditor id={id} /> : <ResumesView />;
     case "website": return <WebsiteView />;
     case "search": return <SearchView route={route} />;

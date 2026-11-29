@@ -1,11 +1,11 @@
 // Each section's name, icon and colour, used by the menu, page headers, badges, cards and search.
 // Colours are CSS variables (see styles.css: --sec-<id>, --sec-<id>-soft, --sec-<id>-ink).
 import {
-  Calculator, CalendarClock, CalendarDays, CheckSquare, ClipboardCheck, ClipboardList, CodeXml, FileText, FileUser, FlaskConical, Globe, GraduationCap, Landmark, Plane, Target, Folder, HandCoins, Home, NotebookPen, Repeat, Search, Settings, TrendingUp, Users, Wallet, type LucideIcon,
+  Calculator, CalendarClock, CalendarDays, CheckSquare, ClipboardCheck, ClipboardList, CodeXml, FileText, Headphones, Hourglass, FileUser, FlaskConical, Globe, GraduationCap, Landmark, Plane, Target, Folder, HandCoins, Home, NotebookPen, Repeat, Search, Settings, TrendingUp, Users, Wallet, type LucideIcon,
 } from "lucide-react";
 
 export type SectionId =
-  | "home" | "agenda" | "review" | "projects" | "tasks" | "papers" | "notes" | "experiments" | "protocols" | "code" | "bench" | "thesis" | "trips" | "funding" | "goals" | "meetings" | "deadlines" | "budget" | "loans" | "networth" | "habits" | "resumes" | "website" | "search" | "settings";
+  | "home" | "agenda" | "review" | "projects" | "tasks" | "papers" | "notes" | "experiments" | "protocols" | "code" | "bench" | "thesis" | "trips" | "funding" | "goals" | "meetings" | "deadlines" | "budget" | "loans" | "networth" | "habits" | "focus" | "sounds" | "resumes" | "website" | "search" | "settings";
 
 export interface Section {
   id: SectionId;
@@ -37,6 +37,8 @@ export const SECTIONS: Record<SectionId, Section> = {
   loans: { id: "loans", label: "Loans & cards", icon: HandCoins, tone: "money" },
   networth: { id: "networth", label: "Net worth", icon: TrendingUp, tone: "money" },
   habits: { id: "habits", label: "Habits", icon: Repeat, tone: "habits" },
+  focus: { id: "focus", label: "Focus", icon: Hourglass, tone: "deadlines" },
+  sounds: { id: "sounds", label: "Soundscapes", icon: Headphones, tone: "notes" },
   resumes: { id: "resumes", label: "Resumes", icon: FileUser, tone: "papers" },
   website: { id: "website", label: "Website", icon: Globe, tone: "projects" },
   search: { id: "search", label: "Search", icon: Search, tone: "home" },
