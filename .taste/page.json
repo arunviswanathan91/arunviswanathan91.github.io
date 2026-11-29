@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "page": {
+    "title": "Soundscapes",
+    "route": "/soundscapes",
+    "description": "Arun's Workspace demo, Soundscapes view (hash route #/soundscapes). In this run only the mood tabs' grain pill changes: it disappears cleanly after Clear and comes back whole when a mood is chosen. Everything else stays as shipped."
+  },
+  "architecture": {
+    "contract": "This screen answers: what is playing right now, and which mix do I want next? Face: the approved AV grain brand, with the grain pill as the selected state over the drifting scene. Signature element: the grain selection pill behind the chosen mood. Finding for this run: after Clear, a 24x30px grain remnant of the pill stays at the start of 'Forest desk', so the tabs claim a selection that no longer exists.",
+    "mode": "operate_monitor",
+    "novelty": "low",
+    "grid": "Unchanged shipped grid. The shell is a 56px rail (or a 232px labelled sidebar), then a fluid canvas with a 32px pad and a 24px gap. The scene header spans the full canvas width. The mood tabs run in one row on the scene's 1px rule, 24px apart, inside a 12px pill inset on each side (padding-inline 12px, margin-inline -12px), so the first label lines up with the header text. The pill is the selected label's width + 2 x 12px wide and 30px tall, centred on the 44px tab row. The sound tiles sit below in two equal columns: (canvas - 24) / 2 each, so 2 x col + 24 = canvas.",
+    "signatureRule": "The style's move comes from the approved brand, not the dealt ledger sheet: one filled grain chip per view (Play), grain rings on secondary buttons (Clear), and selected states filled with a full grain pill in dark ink. Nothing is shown as selected unless it is; there is no coloured line and no remnant.",
+    "rhythm": "Unchanged density: 13px body, 12px labels, 34px controls, 44px hit areas, 42px rows, 32px pad and 24px gap. Tabs: a 44px row with 30px pills."
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "target": "#/home"
+    },
+    {
+      "label": "Today",
+      "target": "#/today"
+    },
+    {
+      "label": "Tasks",
+      "target": "#/tasks"
+    },
+    {
+      "label": "Agenda",
+      "target": "#/agenda"
+    },
+    {
+      "label": "Deadlines",
+      "target": "#/deadlines"
+    },
+    {
+      "label": "Focus",
+      "target": "#/focus"
+    },
+    {
+      "label": "Soundscapes",
+      "target": "#/soundscapes"
+    },
+    {
+      "label": "Habits",
+      "target": "#/habits"
+    },
+    {
+      "label": "Budget",
+      "target": "#/budget"
+    },
+    {
+      "label": "Clippings",
+      "target": "#/clippings"
+    },
+    {
+      "label": "Trash",
+      "target": "#/trash"
+    },
+    {
+      "label": "Settings",
+      "target": "#/settings"
+    }
+  ],
+  "navigationDesign": {
+    "layoutCase": "app-shell",
+    "layout": "Unchanged shipped shell: a 56px icon rail with the AV grain mark at the top (or a labelled 232px sidebar in labels mode), groups for Planning, Research, Bench, Money, Personal and Workflows, and search, theme, Trash and Settings at the bottom. The active item is filled with grain behind its icon or label; Soundscapes sits under Personal.",
+    "behavior": [
+      "Every item opens its real hash route and renders only that view, with one h1.",
+      "Nothing in navigation changes in this run."
+    ],
+    "transformation": {
+      "compact": "Under 640px: a 48px top bar with the view name, and a bottom bar of sections with a grain pill behind the active icon.",
+      "medium": "641-1100px: the top bar and rail as shipped.",
+      "expanded": "Over 1100px: the rail or labelled sidebar."
+    }
+  },
+  "sections": [
+    {
+      "id": "shell",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "Name the product and reach every workspace area; unchanged in this run.",
+      "userQuestion": "Where am I in Arun's Workspace, and how do I reach Soundscapes?",
+      "stage": "orient",
+      "dependencies": [],
+      "evidence": [
+        "demo/index.html rail markup",
+        "demo/demo.js GROUPS and VIEWS"
+      ],
+      "copy": {
+        "heading": "Arun's Workspace",
+        "body": [
+          "The AV grain mark, then Planning, Research, Bench, Money, Personal and Workflows, with Search, Theme, Trash and Settings at the foot."
+        ],
+        "callsToAction": [
+          {
+            "label": "Soundscapes",
+            "target": "#/soundscapes"
+          }
+        ]
+      },
+      "layout": "Shipped rail or labelled sidebar on the page ground with no shadow; the active item filled with grain. No change.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "The grain pill moves to the new active item on route change, as shipped.",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "reducedMotion": "The pill appears on the new item at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Folds into the 48px top bar and the bottom bar.",
+        "medium": "Top bar with the rail as shipped.",
+        "expanded": "Rail or labelled sidebar."
+      }
+    },
+    {
+      "id": "sound-scene",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "The Soundscapes header: what is playing, the one primary action and the master controls; unchanged in this run.",
+      "userQuestion": "What is playing right now, and how do I start, adjust or stop it?",
+      "stage": "act",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "demo/demo.js renderSounds and sndPlayPause",
+        "user-reference-1 header state after Clear"
+      ],
+      "copy": {
+        "heading": "Nothing playing",
+        "body": [
+          "Sample data: after Clear the header reads 'Nothing playing' with 'Press Play for Forest desk, pick a mix below, or switch sounds on one by one.', and the volume sits at 70%. While a mix plays, the title becomes the mix name, for example 'Forest desk', with its count of sounds on."
+        ],
+        "callsToAction": [
+          {
+            "label": "Play",
+            "target": "sndPlayPause"
+          },
+          {
+            "label": "Clear",
+            "target": "sndClear"
+          }
+        ]
+      },
+      "layout": "The full-width drifting grain scene: the title as the view's h1, one sentence, then one control row with the Play grain chip (primary), Volume and its slider, the percentage in tabular figures, and Clear as a secondary ring button (disabled while nothing is on). Play and Pause swap labels at a fixed width, as shipped. No change.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "press",
+        "behavior": "Play and Pause roll their labels in place; the scene palette blends to the chosen mood over the shipped timing.",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "reducedMotion": "Labels and scene change at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Title at 22px; the control row wraps with Play and Clear on one line and the volume slider full width below.",
+        "medium": "One control row across the scene.",
+        "expanded": "As shipped."
+      }
+    },
+    {
+      "id": "mood-tabs",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "referenceDirectionId": "user-reference-1",
+      "purpose": "The one change in this run: the grain pill shows only behind a selected mood, and is fully gone after Clear.",
+      "userQuestion": "Which mix is chosen, if any, and how do I switch to another?",
+      "stage": "act",
+      "dependencies": [
+        "sound-scene"
+      ],
+      "evidence": [
+        "user-reference-1: a small grain capsule left at the start of 'Forest desk' after Clear",
+        "demo/demo.js line 1488: with no mood, only the pill's width is set to 0",
+        "demo/demo.css lines 706-709: the pill is content-box with 12px padding on each side, so width 0 still paints a 24x30px capsule"
+      ],
+      "copy": {
+        "heading": "Mixes",
+        "body": [
+          "Six mixes by mood: Monsoon study, Deep focus, Café desk, Forest desk, Dawn chorus and Night forest. One is chosen at a time; after Clear none is."
+        ],
+        "callsToAction": [
+          {
+            "label": "Monsoon study",
+            "target": "mood:monsoon"
+          },
+          {
+            "label": "Deep focus",
+            "target": "mood:deep"
+          },
+          {
+            "label": "Café desk",
+            "target": "mood:cafe"
+          },
+          {
+            "label": "Forest desk",
+            "target": "mood:forest"
+          },
+          {
+            "label": "Dawn chorus",
+            "target": "mood:dawn"
+          },
+          {
+            "label": "Night forest",
+            "target": "mood:night"
+          }
+        ]
+      },
+      "layout": "Underline tab row on the scene rule, labels 24px apart, each tab a 44px hit area, with one absolutely positioned grain pill behind the selected label. Selected: full pill (label width + 24px, 30px tall) with the label in dark ink, and aria-selected true on that tab only. None selected (after Clear, or before any choice): the pill is at opacity 0 with its width and position left where they were (never shrunk), it is aria-hidden, no tab is aria-selected, and all labels are in scene ink 2. Hover lifts the label to scene ink. Focus-visible shows the shipped ring. Disabled does not occur. The row scrolls sideways inside itself on narrow screens, never the page. There is no loading, empty or error data state; the six mixes are static.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "Between two selected moods the pill glides over the shipped 420ms var(--ease-settle), moving transform and width together. On Clear the pill fades to opacity 0 in place. From none to a mood, the pill is placed at once at the new label's full size and position, then fades in; it never glides from the old mood or grows from 0.",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "reducedMotion": "No glide or fade: the pill appears at full size or disappears at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "At 390px the row scrolls sideways inside itself; the same rules hold, and the selected tab scrolls into view.",
+        "medium": "One row, all six mixes visible.",
+        "expanded": "One row under the control row, as shipped."
+      }
+    },
+    {
+      "id": "sounds-list",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "The individual sounds with their on state and volume; unchanged in this run.",
+      "userQuestion": "Which sounds are on, and how loud is each?",
+      "stage": "evaluate",
+      "dependencies": [
+        "mood-tabs"
+      ],
+      "evidence": [
+        "demo/demo.js sound tiles",
+        "user-reference-1 'Sounds 0 on'"
+      ],
+      "copy": {
+        "heading": "Sounds",
+        "body": [
+          "Sample data: after Clear the count reads '0 on' and every tile shows Off. With Forest desk playing, its sounds are on at their own volumes and the count shows how many are on."
+        ],
+        "callsToAction": [
+          {
+            "label": "Switch a sound on",
+            "target": "sound toggle"
+          }
+        ]
+      },
+      "layout": "Two equal columns of sound tiles under a 'Sounds' header with the on count in grey. Each tile has its name, an Off or Playing state on a grain fill when on, and a volume slider. No change.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "press",
+        "behavior": "A tile's state fades between Off and Playing, as shipped.",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "reducedMotion": "The state changes at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "One column of tiles.",
+        "medium": "Two columns.",
+        "expanded": "Two columns."
+      }
+    }
+  ],
+  "responsive": [
+    "The mood pill rule holds at 390, 768 and 1440px wide, in dark and light themes and in every mood palette.",
+    "At 390px the mood row scrolls inside itself; the page never scrolls sideways.",
+    "Tabs keep 44px hit areas at every width."
+  ],
+  "interactions": [
+    "Choose a mood: the pill glides to it if another mood was selected, or appears at full size in place if none was; that mix starts; only that tab is aria-selected.",
+    "Clear: all sounds stop; the header reads 'Nothing playing'; Sounds reads '0 on'; the pill fades out where it is; no tab is aria-selected; Clear becomes disabled.",
+    "Play after Clear: the remembered last mood starts, and its pill appears at full size behind it with no glide.",
+    "Rapid input (choose, Clear, choose another, Clear, Play) never leaves a partial pill or a remnant, and never animates the pill from a collapsed width.",
+    "Keyboard: Tab reaches the tabs; Enter or Space selects; arrow keys move between tabs as shipped; focus-visible shows the ring.",
+    "Window resize with nothing selected keeps the pill hidden; with a selection, it re-measures to the label.",
+    "prefers-reduced-motion: every change is immediate, with the same rules."
+  ],
+  "acceptanceCriteria": [
+    "Measured in a real browser after Clear: the pill's computed opacity is 0, it has aria-hidden, no element in the mood row has aria-selected=\"true\", and no grain pixels remain anywhere in the tab row (compare a crop of the row against the expected labels-only state).",
+    "After choosing a mood from none, the pill's box equals the selected label's box plus 12px on each side (within 1px) and is 30px tall, and its opacity reaches 1; no frame shows it narrower than the label.",
+    "Between two selected moods, the 420ms glide is unchanged.",
+    "The same checks pass at 1440x900 and 390x844, in dark and light themes, and under reduced motion.",
+    "Sample data unchanged: 6 moods (Monsoon study, Deep focus, Café desk, Forest desk, Dawn chorus, Night forest); volume 70%; after Clear 'Sounds 0 on'; Play starts the remembered mood (Forest desk in the reference).",
+    "The full run.mjs suite still shows one h1 per view, no target under 44px, no sideways scroll, nothing under 11px, data.js assertions passing and 0 console errors; views.mjs still shows Play working and logs [].",
+    "Only demo/demo.js and/or demo/demo.css change; dashboard-app/src and dashboard-app/public are untouched; no commit or deploy."
+  ]
+}

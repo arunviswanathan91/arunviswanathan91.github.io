@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "font-dm-sans",
+      "kind": "font",
+      "status": "ready",
+      "purpose": "The single interface typeface of the Arun's Workspace demo, used for the shell, the Soundscapes header, the mood tab labels and the sound tiles. It is reused unchanged; this fix adds no new type.",
+      "requirements": [
+        "Variable TrueType with a wght axis covering the brand's weights 300-700, loaded by the existing @font-face rule from fonts/DMSans-wght.ttf and preloaded in demo/index.html.",
+        "Verified locally in the previous run: magic bytes 00 01 00 00 (TrueType), 240,164 bytes.",
+        "Licence file at demo/fonts/OFL.txt: SIL Open Font License 1.1, Copyright 2014 The DM Sans Project Authors.",
+        "Build confirms document.fonts.ready and document.fonts.check('400 13px \"DM Sans\"')."
+      ],
+      "role": "font",
+      "sectionIds": [
+        "shell",
+        "sound-scene",
+        "mood-tabs",
+        "sounds-list"
+      ],
+      "source": {
+        "kind": "project",
+        "reference": "demo/fonts/DMSans-wght.ttf",
+        "license": "SIL Open Font License 1.1, Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts); licence text at demo/fonts/OFL.txt",
+        "contentType": "font/ttf"
+      },
+      "destination": "demo/fonts/DMSans-wght.ttf"
+    }
+  ]
+}
