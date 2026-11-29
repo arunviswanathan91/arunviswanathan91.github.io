@@ -116,10 +116,10 @@ export function startTimers(fn: (timers: Timer[], now: number) => Timer[]) {
   changeTimers(fn);
 }
 
-export function addTimer(name: string, seconds: number, color: string | undefined, startNow: boolean) {
+export function addTimer(name: string, seconds: number, color: string | undefined, startNow: boolean, repeat = false) {
   if (startNow) unlockAudio();
   changeTimers((timers, now) => {
-    const t = createTimer(newId(), name, seconds, color);
+    const t = createTimer(newId(), name, seconds, color, repeat);
     return [...timers, startNow ? start(t, now) : t];
   });
 }

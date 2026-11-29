@@ -1259,3 +1259,14 @@
 .extension-workspace .cl-card-mut { margin: 0; overflow-wrap: anywhere; }
 .extension-workspace .cl-card-actions { display: flex; gap: 12px; margin-top: 2px; }
 .extension-workspace .cl-card-actions button.small { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Home quick-timers widget. */
+.extension-workspace .home-timers { margin-bottom: 14px; }
+.extension-workspace .home-timer-rows { display: grid; gap: 8px; }
+.extension-workspace .home-timer-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.extension-workspace .home-timer-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: var(--r-2, 10px); border: 1px solid var(--border-strong); background: var(--surface); font-weight: 600; }
+.extension-workspace .home-timer-btn.wide { width: 100%; justify-content: flex-start; }
+.extension-workspace .home-timer-btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.extension-workspace .home-timer-cycles { display: inline-flex; align-items: center; gap: 8px; font-size: var(--f-sm); color: var(--text-2); }
+.extension-workspace .home-timer-cycles button { width: 30px; height: 30px; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; font-size: 1.1rem; line-height: 1; }
+.extension-workspace .home-timer-cycles > span { min-width: 72px; text-align: center; }

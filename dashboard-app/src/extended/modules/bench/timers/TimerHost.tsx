@@ -129,8 +129,8 @@ function AlertOverlay({ alerts, now }: { alerts: Timer[]; now: number }) {
             </li>
           ))}
         </ul>
-        {alerts.length > 1 && <button type="button" className="bt-btn bt-stop-all" onClick={() => changeTimers((timers) => timers.map(acknowledge))}>Stop all {alerts.length}</button>}
-        <a className="bt-alert-open" href={href("bench/timers")} onClick={() => changeTimers((timers) => timers.map(acknowledge))}>Stop and open timers</a>
+        {alerts.length > 1 && <button type="button" className="bt-btn bt-stop-all" onClick={() => changeTimers((timers, now) => timers.map((t) => acknowledge(t, now)))}>Stop all {alerts.length}</button>}
+        <a className="bt-alert-open" href={href("bench/timers")} onClick={() => changeTimers((timers, now) => timers.map((t) => acknowledge(t, now)))}>Stop and open timers</a>
       </div>
     </dialog>
   );
