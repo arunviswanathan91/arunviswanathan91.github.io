@@ -13,7 +13,7 @@ import {
   type Phase, type PomoSettings,
 } from "./pomodoro.ts";
 import { changePomo, changePomoSettings, pomoSnapshot, skip, usePomodoro } from "./pomoStore.ts";
-import { BUILT_IN_PRESETS, SOUND_BY_ID, sameMix } from "./sounds.ts";
+import { BUILT_IN_PRESETS, MOODS, SOUND_BY_ID, sameMix } from "./sounds.ts";
 import { Grain } from "./Grain.tsx";
 import "./focus.css";
 
@@ -194,12 +194,14 @@ function PomoSettingsPanel({ settings: s }: { settings: PomoSettings }) {
 
 function Background({ settings }: { settings: PomoSettings }) {
   const mixer = useMixer();
-  const options = [
-    { id: "none", label: "Silence" },
-    { id: "current", label: "My mix" },
-    ...BUILT_IN_PRESETS.map((p) => ({ id: p.id, label: p.label })),
-    ...mixer.presets.map((p) => ({ id: p.id, label: p.label })),
-  ];
+  const choose = (id: string) => {
+    changePomoSettings({ ambience: id });
+    // Picked while a focus session runs: it starts now.
+    const p = pomoSnapshot();
+    if (p.status === "running" && p.phase === "focus") startAmbience({ ...settings, ambience: id });
+    if (id === "none" && mixerState().playing && p.status !== "idle") pause();
+  };
+  const quick = [{ id: "none", label: "Silence" }, { id: "current", label: "My current mix" }];
   const names = Object.keys(mixer.mix).map((id) => SOUND_BY_ID.get(id)?.title).filter(Boolean);
   return (
     <div className="fx-card">
@@ -208,18 +210,23 @@ function Background({ settings }: { settings: PomoSettings }) {
         <a href={href("sounds")}>Soundscapes →</a>
       </div>
       <p className="fx-note">Plays when a focus session starts.</p>
-      <div className="fx-chips" role="radiogroup" aria-label="Background sound">
-        {options.map((o) => (
-          <button key={o.id} type="button" role="radio" aria-checked={settings.ambience === o.id} className={settings.ambience === o.id ? "on" : ""}
-            onClick={() => {
-              changePomoSettings({ ambience: o.id });
-              // Pick while a focus session runs: it starts now.
-              const p = pomoSnapshot();
-              if (p.status === "running" && p.phase === "focus") startAmbience({ ...settings, ambience: o.id });
-              if (o.id === "none" && mixerState().playing && p.status !== "idle") pause();
-            }}>{o.label}</button>
+      <div className="fx-chips" role="group" aria-label="Background sound">
+        {quick.map((o) => (
+          <button key={o.id} type="button" aria-pressed={settings.ambience === o.id} className={settings.ambience === o.id ? "on" : ""} onClick={() => choose(o.id)}>{o.label}</button>
         ))}
       </div>
+      <label className="fx-inline">
+        <span>Or a mix</span>
+        <select value={quick.some((o) => o.id === settings.ambience) ? "" : settings.ambience} onChange={(e) => e.target.value && choose(e.target.value)}>
+          <option value="">Choose a mix…</option>
+          {MOODS.map((g) => (
+            <optgroup key={g.id} label={g.label}>
+              {BUILT_IN_PRESETS.filter((p) => p.mood === g.id).map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+            </optgroup>
+          ))}
+          {mixer.presets.length > 0 && <optgroup label="My mixes">{mixer.presets.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</optgroup>}
+        </select>
+      </label>
       <label className="fx-inline">
         <span>On breaks</span>
         <select value={settings.onBreak} onChange={(e) => changePomoSettings({ onBreak: e.target.value as PomoSettings["onBreak"] })}>

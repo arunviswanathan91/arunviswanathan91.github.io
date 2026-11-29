@@ -42,6 +42,12 @@ function set(patch: Partial<MixerState>, persist = false) {
   listeners.forEach((fn) => fn());
   sync();
 }
+/** Change what the page shows only (spinners, errors): the audio is left alone, so this can
+ *  never feed back into sync(). */
+function show(patch: Partial<MixerState>) {
+  state = { ...state, ...patch };
+  listeners.forEach((fn) => fn());
+}
 const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
 export const useMixer = () => useSyncExternalStore(subscribe, () => state);
 export const mixerState = () => state;
@@ -141,6 +147,7 @@ async function open(id: string): Promise<Channel | null> {
     return { gain, noise: src };
   }
   const el = new Audio();
+  elements.add(el);
   el.loop = true;
   el.preload = "auto";
   el.crossOrigin = "anonymous";
@@ -157,6 +164,10 @@ async function open(id: string): Promise<Channel | null> {
     } catch { gain = null; }
   }
   el.volume = direct ? 0 : 1;
+  el.addEventListener("waiting", () => { if (!el.paused) setLoading(id, true); });
+  el.addEventListener("playing", () => setLoading(id, false));
+  el.addEventListener("pause", () => setLoading(id, false));
+  el.addEventListener("error", () => { setLoading(id, false); if (elements.has(el)) show({ failed: { ...state.failed, [id]: "Could not play this file" } }); });
   el.src = await signedUrl(sound.file!);
   return { gain, el, direct };
 }
@@ -165,26 +176,67 @@ const opening = new Map<string, Promise<void>>();
 
 function setLoading(id: string, on: boolean) {
   const has = state.loading.includes(id);
-  if (on !== has) set({ loading: on ? [...state.loading, id] : state.loading.filter((x) => x !== id) });
+  if (on !== has) show({ loading: on ? [...state.loading, id] : state.loading.filter((x) => x !== id) });
+}
+
+/** Every audio element ever made, so a stray one can always be silenced. */
+const elements = new Set<HTMLAudioElement>();
+
+function dispose(ch: Channel) {
+  if (ch.stopTimer) window.clearTimeout(ch.stopTimer);
+  if (ch.el) { ch.el.pause(); ch.el.removeAttribute("src"); ch.el.load(); elements.delete(ch.el); }
+  try { ch.noise?.stop(); } catch { /* already stopped */ }
+  ch.gain?.disconnect();
+}
+
+// sync() changes state (loading flags), which calls sync() again. Instead of running inside
+// itself, a nested call just asks the running one to go round once more.
+let syncing = false;
+let again = false;
+function sync() {
+  if (syncing) { again = true; return; }
+  syncing = true;
+  try {
+    do { again = false; syncOnce(); } while (again);
+  } finally { syncing = false; }
+  updateMediaSession();
+  scheduleSleep();
+  sweep();
+}
+
+/** After a fade, pause any element that is not meant to be heard (belt and braces). */
+let sweepTimer: number | null = null;
+function sweep() {
+  if (sweepTimer !== null) window.clearTimeout(sweepTimer);
+  sweepTimer = window.setTimeout(() => {
+    sweepTimer = null;
+    const wanted = new Set<HTMLAudioElement>();
+    for (const [id, ch] of channels) if (ch.el && target(id) > 0) wanted.add(ch.el);
+    for (const el of elements) if (!wanted.has(el) && !el.paused) el.pause();
+  }, FADE * 1000 + 200);
 }
 
 /** Bring every channel in line with the state: open what is wanted, fade the rest out. */
-function sync() {
+function syncOnce() {
   const a = ctx;
   for (const id of new Set([...channels.keys(), ...Object.keys(state.mix)])) {
     const want = target(id);
     const ch = channels.get(id);
     if (!ch) {
       if (want > 0 && !opening.has(id) && !state.failed[id]) {
-        setLoading(id, true);
+        // Claim it before anything else can run, so it is only ever opened once.
         opening.set(id, open(id).then((c) => {
-          if (c) channels.set(id, c);
+          if (!c) return;
+          if (channels.has(id)) dispose(c); // a copy already exists: never keep two
+          else channels.set(id, c);
+        }).catch((e: unknown) => {
+          show({ failed: { ...state.failed, [id]: e instanceof Error ? e.message : "Could not load" } });
+        }).finally(() => {
+          opening.delete(id);
           setLoading(id, false);
           sync();
-        }).catch((e: unknown) => {
-          setLoading(id, false);
-          set({ failed: { ...state.failed, [id]: e instanceof Error ? e.message : "Could not load" } });
-        }).finally(() => { opening.delete(id); }));
+        }));
+        setLoading(id, true);
       }
       continue;
     }
@@ -195,14 +247,14 @@ function sync() {
       if (want > 0 && ch.el.paused) {
         // play() first: it marks the element as playing at once, so the update below
         // (which runs sync again) does not start it twice.
-        const started = ch.el.play();
-        ch.el.addEventListener("playing", () => setLoading(id, false), { once: true });
-        started.catch((e: unknown) => {
+        const el = ch.el;
+        if (el.readyState < 3) setLoading(id, true);
+        el.play().catch((e: unknown) => {
           setLoading(id, false);
+          // The browser wants a tap first: show the mix as paused, so Play is one tap away.
           if (e instanceof DOMException && e.name === "NotAllowedError") set({ playing: false });
-          else if (!(e instanceof DOMException && e.name === "AbortError")) set({ failed: { ...state.failed, [id]: "Could not play this file" } });
+          else if (!(e instanceof DOMException && e.name === "AbortError")) show({ failed: { ...state.failed, [id]: "Could not play this file" } });
         });
-        setLoading(id, ch.el.readyState < 3);
       } else if (want === 0 && !ch.el.paused) {
         // Pause once faded, so nothing streams in the background.
         ch.stopTimer = window.setTimeout(() => ch.el?.pause(), FADE * 1000 + 80);
@@ -212,16 +264,12 @@ function sync() {
     if (!(id in state.mix)) {
       if (ch.stopTimer) window.clearTimeout(ch.stopTimer);
       ch.stopTimer = window.setTimeout(() => {
-        ch.el?.pause();
-        if (ch.el) ch.el.removeAttribute("src");
-        try { ch.noise?.stop(); } catch { /* already stopped */ }
-        ch.gain?.disconnect();
+        if (id in state.mix || channels.get(id) !== ch) return;
+        dispose(ch);
         channels.delete(id);
       }, FADE * 1000 + 120);
     }
   }
-  updateMediaSession();
-  scheduleSleep();
 }
 
 // ── Lock screen / headphone controls ─────────────────────────────────────────

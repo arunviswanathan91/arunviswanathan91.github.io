@@ -337,3 +337,17 @@
   .extension-workspace .fx-now input { flex: 1; min-width: 120px; }
   .extension-workspace .fx-now-names { flex-basis: calc(100% - 50px); }
 }
+
+/* Mixes, grouped by mood: cards that name what is in them. */
+.extension-workspace .fx-mixes { display: grid; gap: 14px; }
+.extension-workspace .fx-mix-group { display: grid; gap: 8px; }
+.extension-workspace .fx-mixes .fx-preset-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; overflow: visible; }
+.extension-workspace .fx-mixes .fx-preset { border-radius: 16px; align-items: stretch; }
+.extension-workspace .fx-mixes .fx-preset > button:first-child { flex: 1; min-width: 0; align-items: flex-start; justify-content: flex-start; gap: 10px; padding: 12px 14px; text-align: left; white-space: normal; }
+.extension-workspace .fx-mixes .fx-preset > button:first-child > svg { flex: none; margin-top: 2px; }
+.extension-workspace .fx-mixes .fx-preset > button:first-child > span { display: grid; gap: 2px; min-width: 0; }
+.extension-workspace .fx-mixes .fx-preset small { color: var(--fx-dim); font-size: 0.74rem; font-weight: 400; line-height: 1.35; }
+.extension-workspace .fx-mixes .fx-preset-x { align-self: center; }
+@media (max-width: 600px) { .extension-workspace .fx-mixes .fx-preset-row { grid-template-columns: 1fr 1fr; } }
+.extension-workspace .fx-inline > span { flex: none; }
+.extension-workspace .fx-inline select { min-width: 0; max-width: 64%; text-overflow: ellipsis; }

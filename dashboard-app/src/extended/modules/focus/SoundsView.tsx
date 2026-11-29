@@ -7,7 +7,7 @@ import {
 } from "./mixer.ts";
 import { PHASE_LABEL, clock, remaining } from "./pomodoro.ts";
 import { usePomodoro } from "./pomoStore.ts";
-import { BUILT_IN_PRESETS, CATEGORIES, SOUNDS, sameMix, shuffleMix, type Sound } from "./sounds.ts";
+import { BUILT_IN_PRESETS, CATEGORIES, MOODS, SOUNDS, SOUND_BY_ID, sameMix, shuffleMix, type Sound } from "./sounds.ts";
 import { Grain } from "./Grain.tsx";
 import "./focus.css";
 
@@ -70,19 +70,31 @@ export function SoundsView() {
           </form>
         )}
 
-        <div className="fx-preset-row" role="list" aria-label="Mixes">
-          {presets.map((p) => {
-            const Icon = p.icon;
-            return (
-              <span key={p.id} role="listitem" className={"fx-preset" + (current?.id === p.id ? " on" : "")}>
-                <button type="button" onClick={() => loadMix(p.mix, true)}>
-                  {Icon ? <Icon size={15} aria-hidden /> : <TimerIcon size={15} aria-hidden />}{p.label}
-                </button>
-                {!p.builtIn && <button type="button" className="fx-preset-x" onClick={() => deletePreset(p.id)} aria-label={`Delete ${p.label}`}><Trash2 size={13} /></button>}
-              </span>
-            );
-          })}
-        </div>
+      </div>
+
+      <div className="fx-mixes">
+        {[...MOODS.map((g) => ({ label: g.label, items: BUILT_IN_PRESETS.filter((p) => p.mood === g.id) })), { label: "My mixes", items: m.presets }]
+          .filter((g) => g.items.length)
+          .map((g) => (
+            <div key={g.label} className="fx-mix-group">
+              <h2 className="fx-cat-title">{g.label}</h2>
+              <div className="fx-preset-row" role="list" aria-label={g.label}>
+                {g.items.map((p) => {
+                  const Icon = p.icon;
+                  const names = Object.keys(p.mix).map((id) => SOUND_BY_ID.get(id)?.title).filter(Boolean).join(" · ");
+                  return (
+                    <span key={p.id} role="listitem" className={"fx-preset" + (current?.id === p.id ? " on" : "")}>
+                      <button type="button" onClick={() => loadMix(p.mix, true)} title={names}>
+                        {Icon ? <Icon size={16} aria-hidden /> : <TimerIcon size={16} aria-hidden />}
+                        <span><strong>{p.label}</strong><small>{names}</small></span>
+                      </button>
+                      {!p.builtIn && <button type="button" className="fx-preset-x" onClick={() => deletePreset(p.id)} aria-label={`Delete ${p.label}`}><Trash2 size={13} /></button>}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
       </div>
 
       {CATEGORIES.map((c) => (
