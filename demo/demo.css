@@ -109,8 +109,9 @@ body { font-family: var(--font); font-size: var(--fs-body); line-height: 20px; t
 /* the now line runs behind the blocks: it marks the time above and between them but never cuts through a label */
 .thread .track { z-index: 1; }
 .thread .now { z-index: 0; }
-.thread .mk { position: absolute; top: 9px; width: 1px; height: 10px; background: var(--text); }
-.thread .mk span { position: absolute; left: 4px; top: -3px; color: var(--text); font-size: var(--fs-tiny); font-weight: 600; line-height: 16px; }
+/* a point in the day (a passage due, a bench step) is a small tag in the block style, centred on its time */
+.thread .mk { position: absolute; top: 2px; bottom: 2px; width: 22px; margin-left: -11px; display: grid; place-items: center; border-radius: var(--radius-row); background: var(--block); color: var(--block-ink); box-shadow: inset 0 0 0 1px var(--border); }
+.thread .mk span { font-size: 11px; font-weight: 600; line-height: 16px; }
 .thread .now { position: absolute; top: 18px; bottom: 0; width: 1px; background: var(--accent); transition: left var(--t-ui) var(--ease-out); }
 .thread .now > span { position: absolute; white-space: nowrap; top: -18px; left: 50%; transform: translateX(-50%); padding: 0 4px; background: var(--ground); color: var(--text); font-size: var(--fs-small); font-weight: 600; line-height: 16px; }
 .thread .msg { position: absolute; left: 12px; top: 30px; color: var(--muted); font-size: var(--fs-small); }
@@ -367,8 +368,8 @@ a.kpi:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 }
 
 /* ---------- review repairs ---------- */
-/* agenda: time, title, duration and place sit together on the left; people close the row on the right */
-.agenda li { grid-template-columns: 52px minmax(0, 300px) 64px minmax(0, 200px) minmax(0, 1fr); }
+/* agenda: the title takes the spare width; duration, place and people sit together at the right edge */
+.agenda li { grid-template-columns: 52px minmax(0, 1fr) 64px minmax(0, 160px) 64px; }
 .agenda .dur { text-align: right; }
 .title-row .sub .demo-inline { display: none; }
 .r .today-step { display: inline-flex; align-items: center; gap: 12px; }
@@ -382,7 +383,7 @@ a.kpi:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
   .title-row .sub .demo-inline { display: inline; }
   .r .today-step { margin-left: auto; }
 }
-@media (min-width: 641px) { .agenda .ppl { justify-content: flex-start; } }
+@media (min-width: 641px) { .agenda .ppl { justify-content: flex-end; } }
 
 /* ---------- labelled sidebar (Settings > Navigation, or ?nav=labels) ---------- */
 .sidebar { display: none; }
