@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MAX_SECONDS, acknowledge, addTime, advance, clampSeconds, clearFinished, createTimer, describeSeconds, due, formatClock, formatElapsed, lapTimes, move, parseHms, parseSetData,
- pause, projectedEnds, remaining, reminderChanges, reset, resume, ringing, sequenceInfo, soonest, splitHms, start, startAll, startLoaded, stopwatchElapsed, stopwatchLap, stopwatchStart,
+ pause, pomodoroSet, projectedEnds, remaining, reminderChanges, reset, resume, ringing, sequenceInfo, soonest, splitHms, start, startAll, startLoaded, stopwatchElapsed, stopwatchLap, stopwatchStart,
  stopwatchStop, STOPWATCH_ZERO, timersFromSet, toSetData, wantedReminders, type Timer } from '../src/extended/modules/bench/timers/logic.ts';
 
 const T0=1_800_000_000_000;
@@ -209,4 +209,33 @@ test('the stopwatch counts from timestamps and keeps laps',()=>{
  assert.deepEqual(w.laps,[10_000,22_000]);
  assert.deepEqual(lapTimes(w.laps),[10_000,12_000]);
  assert.equal(stopwatchStart(w,T0+200_000),w);
+});
+
+test('pomodoroSet expands cycles into a sequential work/break set',()=>{
+ const p=pomodoroSet(4);
+ assert.equal(p.sequential,true);
+ assert.equal(p.timers.length,8); // 4 work + 3 short breaks + 1 long break
+ assert.deepEqual(p.timers.map(t=>t.name),['Work 1','Break 1','Work 2','Break 2','Work 3','Break 3','Work 4','Long break']);
+ assert.ok(p.timers.filter(t=>t.name.startsWith('Work')).every(t=>t.seconds===1200)); // 20 min
+ assert.ok(p.timers.filter(t=>t.name.startsWith('Break')).every(t=>t.seconds===300)); // 5 min
+ assert.equal(p.timers.at(-1).seconds,900); // 15 min long break
+ // every phase is at least the 2-min Telegram threshold, so each notifies the phone
+ assert.ok(p.timers.every(t=>t.seconds>=120));
+ // a different cycle count
+ assert.equal(pomodoroSet(2).timers.length,4); // Work1,Break1,Work2,Long break
+ assert.equal(pomodoroSet(1).timers.length,2); // Work1, Long break
+ assert.equal(pomodoroSet(0).timers.length,2); // clamped to at least 1 cycle
+});
+
+test('a repeating timer re-arms when acknowledged; a plain one stays done',()=>{
+ const now=T0;
+ const rep=timer('belt',3600,{status:'done',finishedAt:now-1000,acked:false,repeat:true});
+ const again=acknowledge(rep,now);
+ assert.equal(again.status,'running');
+ assert.equal(again.endsAt,now+3600*1000); // full length again
+ assert.equal(again.acked,false);
+ const plain=timer('x',1200,{status:'done',finishedAt:now-1000,acked:false});
+ const ack=acknowledge(plain,now);
+ assert.equal(ack.status,'done');
+ assert.equal(ack.acked,true);
 });

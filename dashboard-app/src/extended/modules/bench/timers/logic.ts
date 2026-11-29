@@ -36,6 +36,8 @@ export interface Timer {
   setTitle?: string;
   /** Done, in a sequence: the step that started when this one ended. */
   startedNext?: string;
+  /** Rings and re-arms for another round each time it is acknowledged (e.g. an hourly belt timer). */
+  repeat?: boolean;
 }
 
 /** What a saved set keeps (the `data` of a `timer_set` bench item). */
@@ -96,9 +98,9 @@ export function describeSeconds(seconds: number): string {
   return [h && `${h} h`, m && `${m} min`, s && `${s} s`].filter(Boolean).join(" ") || "0 s";
 }
 
-export function createTimer(id: string, name: string, seconds: number, color?: string): Timer {
+export function createTimer(id: string, name: string, seconds: number, color?: string, repeat?: boolean): Timer {
   const length = Math.max(1, clampSeconds(seconds));
-  return { id, name: name.trim() || describeSeconds(length), seconds: length, ...(color ? { color } : {}), status: "idle", endsAt: null, remainingMs: length * 1000 };
+  return { id, name: name.trim() || describeSeconds(length), seconds: length, ...(color ? { color } : {}), ...(repeat ? { repeat: true } : {}), status: "idle", endsAt: null, remainingMs: length * 1000 };
 }
 
 /** Start, resume, or (once done) run again from the full length. */
@@ -127,9 +129,10 @@ export function addTime(t: Timer, ms: number, now: number): Timer {
   return { ...t, remainingMs: Math.min(cap, t.remainingMs + ms) };
 }
 
-/** Stop the alert of a finished timer. */
-export function acknowledge(t: Timer): Timer {
-  return t.status === "done" ? { ...t, acked: true } : t;
+/** Stop the alert of a finished timer. A repeating timer re-arms for another round instead. */
+export function acknowledge(t: Timer, now: number = Date.now()): Timer {
+  if (t.status !== "done") return t;
+  return t.repeat ? start(reset(t), now) : { ...t, acked: true };
 }
 
 export function remaining(t: Timer, now: number): number {
@@ -259,6 +262,21 @@ export function parseSetData(data: unknown): TimerSetData {
 }
 
 /** What "Save as set" stores for the timers on screen. */
+/**
+ * A Pomodoro as a sequential set: work and break blocks for `cycles` rounds, then a long break.
+ * The engine runs it one pass, auto-starting each phase as the one before it ends.
+ */
+export function pomodoroSet(cycles: number, workMin = 20, breakMin = 5, longBreakMin = 15): TimerSetData {
+  const n = Math.max(1, Math.min(12, Math.round(cycles || 0)));
+  const timers: TimerSetData["timers"] = [];
+  for (let i = 1; i <= n; i++) {
+    timers.push({ name: `Work ${i}`, seconds: Math.round(workMin * 60), color: "red" });
+    if (i < n) timers.push({ name: `Break ${i}`, seconds: Math.round(breakMin * 60), color: "green" });
+  }
+  timers.push({ name: "Long break", seconds: Math.round(longBreakMin * 60), color: "blue" });
+  return { timers, sequential: true };
+}
+
 export function toSetData(timers: Timer[], sequential: boolean): TimerSetData {
   return { timers: timers.map((t) => ({ name: t.name, seconds: t.seconds, ...(t.color ? { color: t.color } : {}) })), sequential };
 }
