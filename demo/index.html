@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark" data-area="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arun's Workspace · redesign demo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/favicon.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icons/apple-touch-icon.png">
+<script>
+  // apply the saved theme before first paint so there is no flash
+  (() => { const p = localStorage.getItem('aw-demo-theme') || 'dark';
+    const t = p === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : p;
+    document.documentElement.dataset.theme = t;
+    const n = new URLSearchParams(location.search).get('nav') || localStorage.getItem('aw-demo-nav') || 'rail';
+    document.documentElement.dataset.nav = n === 'labels' ? 'labels' : 'rail'; })();
+</script>
+<link rel="preload" href="fonts/DMSans-wght.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="app.css?v=13">
+<link rel="stylesheet" href="demo.css?v=15">
+</head>
+<body>
+<!-- the grain gradient the current menu icon is drawn with: the current area's three colours, turning very slowly -->
+<svg id="grain-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="grain-stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" style="stop-color: var(--chip-1)"/>
+      <stop offset="0.5" style="stop-color: var(--chip-2)"/>
+      <stop offset="1" style="stop-color: var(--chip-3)"/>
+      <animateTransform attributeName="gradientTransform" type="rotate" from="0 0.5 0.5" to="360 0.5 0.5" dur="24s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+</svg>
+<div class="app">
+  <nav class="rail" aria-label="Arun's Workspace">
+    <a class="rail-btn rail-mark" href="#/home" aria-label="Arun's Workspace, Home"><span class="mark" aria-hidden="true">AV</span><span class="tip">Arun's Workspace</span></a>
+    <div class="group" id="rail-groups"></div>
+    <div class="bottom">
+      <button class="rail-btn" type="button" id="rail-search" aria-label="Search, Ctrl K" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="tip">Search  Ctrl K</span></button>
+      <button class="rail-btn" type="button" id="rail-theme" aria-label="Theme" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="tip">Theme</span></button>
+      <a class="rail-btn" href="#/trash" data-group="trash" aria-label="Trash"><svg viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span class="tip">Trash</span></a>
+      <a class="rail-btn" href="#/settings" id="rail-settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg><span class="tip">Settings</span></a>
+    </div>
+    <span class="rail-bar" id="rail-bar" aria-hidden="true"></span>
+  </nav>
+  <nav class="sidebar" id="sidebar" aria-label="Arun's Workspace menu"></nav>
+
+  <div class="main-col">
+    <header class="topbar">
+      <span class="nm" id="topbar-name">Home</span>
+      <button class="rail-btn" type="button" id="top-search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+      <button class="btn primary" type="button" id="top-action">Add task</button>
+    </header>
+    <main class="canvas" id="view" tabindex="-1"></main>
+  </div>
+
+  <nav class="bottombar" aria-label="Sections" id="bottombar"></nav>
+</div>
+
+<div class="timer-dock" id="timer-dock" hidden></div>
+
+<div class="sheet" id="more-sheet" role="dialog" aria-modal="true" aria-label="More" hidden></div>
+
+<div class="pop" id="theme-pop" role="radiogroup" aria-label="Theme" hidden></div>
+<div class="pop" id="form-pop" role="dialog" aria-modal="false" hidden></div>
+
+<div class="palette-wrap" id="palette-wrap" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Search">
+    <input id="palette-input" type="text" autocomplete="off" placeholder="Jump to a module or run an action" aria-label="Jump to a module or run an action" aria-controls="palette-res" role="combobox" aria-expanded="true">
+    <div class="res" id="palette-res" role="listbox"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="charts.js?v=13"></script>
+<script src="data.js?v=13"></script>
+<script src="demo.js?v=14"></script>
+</body>
+</html>
