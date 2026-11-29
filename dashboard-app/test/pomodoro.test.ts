@@ -80,3 +80,15 @@ test("mixes keep known sounds only, and shuffle picks two to four", () => {
   }
   assert.ok(sameMix({ a: 0.5 }, { a: 0.501 }));
 });
+
+test("every built-in mix uses real sounds, has a mood, and ids are unique", async () => {
+  const { BUILT_IN_PRESETS, SOUND_BY_ID, MOODS } = await import("../src/extended/modules/focus/sounds.ts");
+  const ids = new Set<string>();
+  for (const p of BUILT_IN_PRESETS) {
+    assert.ok(!ids.has(p.id), p.id); ids.add(p.id);
+    assert.ok(MOODS.some((m) => m.id === p.mood), p.id);
+    for (const id of Object.keys(p.mix)) assert.ok(SOUND_BY_ID.has(id), `${p.id}: ${id}`);
+  }
+  assert.ok(BUILT_IN_PRESETS.length >= 24);
+  for (const m of MOODS) assert.equal(BUILT_IN_PRESETS.filter((p) => p.mood === m.id).length, 6, m.id);
+});
