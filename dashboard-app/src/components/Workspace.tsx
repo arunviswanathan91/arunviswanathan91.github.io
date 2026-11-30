@@ -16,6 +16,7 @@ import { useRoute } from "../extended/lib/route";
 import { TimerHost } from "../extended/modules/bench/timers/TimerHost";
 import { FocusHost } from "../extended/modules/focus/FocusHost";
 import { Sidebar } from "./Sidebar";
+import { AreaTabs } from "./AreaTabs";
 import { HomeView } from "./HomeView";
 import { SettingsView } from "./SettingsView";
 import { EntityView } from "./entity/EntityView";
@@ -127,6 +128,7 @@ function Shell(){
      <button className="icon-button" onClick={n.dismiss} aria-label="Dismiss"><X/></button>
     </p>)}
 
+    {!projectOnly&&<AreaTabs current={ui.view==="extended"?{tool:route.path[0]}:{view:ui.view}}/>}
     <div className="page-transition" key={pageKey}>{loading&&!toolPage
      ?<div className="skeleton-stack">{Array.from({length:5}).map((_,i)=><div className="skeleton" key={i}/>)}</div>
      :projectOnly&&sharedProject&&sharedPublication?<PublicationView publicationId={sharedPublication.id}

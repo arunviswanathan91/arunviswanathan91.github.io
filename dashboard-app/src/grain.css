@@ -82,24 +82,19 @@
 :root:root .project-tabs button.active{border-bottom-color:transparent;border-radius:var(--r-2)}
 
 /* icons and labels inside a selected item take the ink, not the old accent */
-/* The sidebar marks the page you are on without filling it: a thin grain outline (a pill,
-   or a circle when the sidebar is folded to icons), the icon drawn in the grain, and a small
-   grain bar that glides down the edge to the current page (Sidebar.tsx moves it). */
+/* The sidebar marks the page you are on with no fill and no outline of any shape: only its
+   icon is drawn in the grain and its label turns ink and bold, while a small grain bar glides
+   down the sidebar's edge to the current page (Sidebar.tsx moves it). */
 :root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active){
- border:1.5px solid transparent;
- background:linear-gradient(var(--bg),var(--bg)) padding-box,
-  linear-gradient(135deg,var(--g-1),var(--g-2) 55%,var(--g-3)) border-box;
- color:var(--text);font-weight:600;
+ border-color:transparent;background:transparent;box-shadow:none;color:var(--text);font-weight:600;
 }
-:root:root .sidebar.collapsed :is(nav button.active,.extension-nav.active){border-radius:var(--r-full)}
-:root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active) :is(svg,.sec-chip svg){stroke:url(#grain-stroke)}
+:root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active) :is(svg,.sec-chip svg){stroke:url(#grain-stroke);stroke-width:2.2}
 :root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active) .sec-chip{background:transparent;color:var(--text)}
 :root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active) :is(.nav-count,small){color:var(--text-2)}
 :root:root .sidebar nav{position:relative}
 :root:root .sidebar .nav-glide{
- position:absolute;left:-8px;top:0;width:3px;height:0;border-radius:var(--r-full);pointer-events:none;opacity:0;
- background-color:var(--g-2);
- background-image:linear-gradient(180deg,var(--g-1),var(--g-2) 55%,var(--g-3));
+ position:absolute;left:-5px;top:0;width:3px;height:0;border-radius:var(--r-full);pointer-events:none;opacity:0;z-index:1;
+ background:linear-gradient(180deg,var(--g-1),var(--g-2) 55%,var(--g-3));
  transition:transform .42s cubic-bezier(.22,1,.36,1),height .42s cubic-bezier(.22,1,.36,1),opacity .2s ease-out;
 }
 
@@ -165,3 +160,23 @@
 :root:root .extension-workspace input.check:checked::after { border-color: var(--g-ink); }
 :root:root .extension-workspace .tabs button.on .tab-count { background: color-mix(in srgb, var(--g-ink) 14%, transparent); color: var(--g-ink); }
 @media (prefers-reduced-motion:reduce){:root:root .sidebar .nav-glide{transition:none}}
+
+/* ============================================================================
+   The accent, redefined: links and small highlights in ink instead of green, soft
+   accent panels a neutral tint, the focus ring the grain's sky. Green is left only
+   where it means something good (positive money, done).
+   ========================================================================= */
+:root{--accent:#141815;--accent-hover:#000000;--accent-text:#ffffff;--accent-soft:#eceeec;--accent-border:#c9cfca;--focus:#3f8fd0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#e7ece9;--accent-hover:#ffffff;--accent-text:#0e1211;--accent-soft:#1f2522;--accent-border:#3b433e;--focus:#7cc4f2}}
+:root[data-theme="dark"]{--accent:#e7ece9;--accent-hover:#ffffff;--accent-text:#0e1211;--accent-soft:#1f2522;--accent-border:#3b433e;--focus:#7cc4f2}
+:root:root .extension-workspace a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Folded sidebar = icon rail (Sidebar.tsx): one icon per area, thin hairlines between groups */
+:root:root .sidebar .nav-hair{display:block;height:1px;margin:6px 10px;background:var(--border)}
+:root:root .sidebar .nav-hair-before{margin-top:13px;position:relative}
+:root:root .sidebar .nav-hair-before::before{content:"";position:absolute;left:10px;right:10px;top:-7px;height:1px;background:var(--border)}
+
+/* Positive amounts and "done" marks in plain ink, as in the demo; only negatives and errors keep colour */
+:root:root .extension-workspace{--pos:var(--text);--pos-soft:var(--surface-2)}
+:root:root :is(.status-ok,.bool-yes,.discovery-done .discovery-icon,.discovery-done .discovery-status,.node-done){color:var(--text)}
+:root:root .publication-node.node-done{border-left-color:var(--text-2)}

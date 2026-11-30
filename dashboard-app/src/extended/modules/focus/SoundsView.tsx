@@ -9,6 +9,7 @@ import { PHASE_LABEL, clock, remaining } from "./pomodoro.ts";
 import { usePomodoro } from "./pomoStore.ts";
 import { BUILT_IN_PRESETS, CATEGORIES, MOODS, SOUNDS, SOUND_BY_ID, sameMix, shuffleMix, type Sound } from "./sounds.ts";
 import { Grain } from "./Grain.tsx";
+import { Scene, sceneForMix } from "./Scene.tsx";
 import "./focus.css";
 
 const SLEEP = [15, 30, 45, 60, 90];
@@ -24,7 +25,8 @@ export function SoundsView() {
 
   return (
     <section className="fx-page fx-sounds" data-playing={m.playing || undefined}>
-      <div className="fx-hero fx-mixer-hero">
+      <div className="fx-hero fx-mixer-hero has-scene">
+        <Scene name={sceneForMix(current?.id, current?.label, current?.mood)} />
         <Grain />
         <header className="fx-hero-head">
           <div>

@@ -47,3 +47,79 @@
 @media (prefers-reduced-motion: reduce) {
   .extension-workspace :is(.segmented button.on, .chip-filter button.on, .chip-toggle[aria-pressed="true"], .chip-toggle.on) { animation: none; }
 }
+
+/* ============================================================================
+   Bench: full-screen modes, plate map, counting chamber, timers and recipe pages.
+   No green and no section colour: ink for marks, the grain for what you act on.
+   ========================================================================= */
+/* Read-first headers (recipes, protocols, notes): a quiet surface, no coloured band or stripe */
+.extension-workspace .detail-head { background: var(--surface-2); }
+.extension-workspace .detail-head::before { display: none; }
+.extension-workspace :is(.bench-hint, .bench-results) { border-color: var(--border); }
+
+/* Slide to exit: a grain knob, its arrow centred */
+:root:root .slide-exit button.slide-exit-handle,
+:root:root .extension-workspace .slide-exit button.slide-exit-handle,
+:root:root .extension-workspace .slide-exit button.slide-exit-handle:hover:not(:disabled) {
+  display: grid; place-items: center; line-height: 0; color: var(--g-ink);
+  background-color: var(--g-2);
+  background-image: var(--grain-url),
+    radial-gradient(110% 150% at var(--gx1) var(--gy1), var(--g-1) 0%, transparent 70%),
+    radial-gradient(110% 150% at var(--gx2) var(--gy2), var(--g-3) 0%, transparent 70%);
+  background-size: 220px 220px, 100% 100%, 100% 100%; background-blend-mode: soft-light, normal, normal;
+  animation: grain-drift 22s ease-in-out infinite alternate;
+}
+:root:root .slide-exit button.slide-exit-handle svg { display: block; margin: 0; width: 20px; height: 20px; }
+
+/* Primary buttons of the full-screen modes and timers (Pipetted, Start, Stop) in the grain */
+:root:root :is(.pp-btn.pp-primary, .bt-btn.bt-primary, .bt-alert .bt-stop, .bt-alert .bt-stop-all, .pp-now-well[data-finished]),
+:root:root :is(.pp-btn.pp-primary, .bt-btn.bt-primary):hover:not(:disabled) {
+  border-color: transparent; color: var(--g-ink);
+  background-color: var(--g-2);
+  background-image: var(--grain-url),
+    radial-gradient(110% 150% at var(--gx1) var(--gy1), var(--g-1) 0%, transparent 70%),
+    radial-gradient(110% 150% at var(--gx2) var(--gy2), var(--g-3) 0%, transparent 70%);
+  background-size: 220px 220px, 100% 100%, 100% 100%; background-blend-mode: soft-light, normal, normal;
+  animation: grain-drift 22s ease-in-out infinite alternate;
+}
+:root:root :is(.pp-btn.pp-primary, .bt-btn.bt-primary):hover:not(:disabled) { filter: brightness(1.04); }
+
+/* Plate: the current well ringed in ink, done wells in ink on the mini map, the big well disc ink-edged */
+:root:root .pp-well.pp-well.pp-well[data-state~="current"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--text); }
+:root:root .pp-plate[data-group] .pp-well.pp-well.pp-well[data-state~="current"],
+:root:root .pp-plate[data-dense] .pp-well.pp-well.pp-well[data-state~="current"] { box-shadow: 0 0 0 3px var(--text); }
+:root:root .pm-well.pm-well.pm-well[data-on] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+:root:root .pm-plate[data-dense] .pm-well.pm-well.pm-well[data-on] { box-shadow: 0 0 0 2px var(--text); }
+:root:root .pp-map rect[data-s="done"] { fill: var(--text); }
+:root:root .pp-now-well { border-color: var(--text); }
+:root:root :is(.pm-table tr[data-on] td, .pm-list.pm-list li > button[data-on]) { background: color-mix(in srgb, var(--g-2) 14%, transparent); }
+:root:root :is(.pm-plates button.on.on, .bt-btn.bt-quick-chip.on, .extension-workspace .hc-chips button.on) {
+  border-color: transparent; color: var(--g-ink); font-weight: 600;
+  background-color: var(--g-2);
+  background-image: var(--grain-url),
+    radial-gradient(110% 150% at var(--gx1) var(--gy1), var(--g-1) 0%, transparent 70%),
+    radial-gradient(110% 150% at var(--gx2) var(--gy2), var(--g-3) 0%, transparent 70%);
+  background-size: 220px 220px, 100% 100%, 100% 100%; background-blend-mode: soft-light, normal, normal;
+}
+:root:root .pm-switch.pm-switch.pm-switch:checked { background: var(--text); border-color: var(--text); }
+:root:root .pm-switch.pm-switch.pm-switch:checked::after { background: var(--surface); }
+:root:root :is(.pm-check input[type="radio"], .pp-radio.pp-radio input, .extension-workspace .cl-slider) { accent-color: var(--text); }
+
+/* Counting chamber: counted cells as ink dots, the picked square outlined in ink */
+:root:root .extension-workspace :is(.hc-key, .hc-map i[data-now]) { background: var(--text); }
+:root:root .extension-workspace .hc-dots i:not([data-dead]) { background: var(--text); opacity: 0.6; }
+:root:root .extension-workspace button.hc-pick.on { background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--text); }
+:root:root .extension-workspace button.hc-pick.on .hc-label { color: var(--text); }
+:root:root .extension-workspace :is(button.hc-tap, button.hc-focus-tap):active:not(:disabled) { background: var(--surface-2); }
+
+/* Timers: the bell and chips in ink */
+:root:root :is(.bt-page, .bt-chip, .bt-alert, .bt-links) { --bt-fg: var(--text); --bt-bg: var(--surface-2); }
+:root:root .bt-alert-bell { color: var(--text); }
+:root:root .extension-workspace :is(.cl-plot .cl-split, .bench-plot .fit) { fill: var(--text); stroke: var(--text); }
+:root:root .extension-workspace .cl-plot .cl-split-label { fill: var(--text); }
+:root:root .extension-workspace .bench-tubes .liquid { fill: color-mix(in srgb, var(--g-2) 55%, var(--surface-2)); }
+:root:root .extension-workspace .bench-suggest tr.on { background: color-mix(in srgb, var(--g-2) 14%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root :is(.slide-exit button.slide-exit-handle, .pp-btn.pp-primary, .bt-btn.bt-primary, .bt-alert .bt-stop, .bt-alert .bt-stop-all) { animation: none; }
+}

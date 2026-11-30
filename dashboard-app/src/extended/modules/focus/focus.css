@@ -388,3 +388,45 @@
 @media (prefers-reduced-motion: reduce) {
   .extension-workspace :is(.fx-main-btn, .fx-big-play, .fx-play-sm, .fx-phases button.on, .fx-chips button.on, .fx-chip-btn.on, .fx-presets button.on, .fx-preset.on, .fx-sound.on .fx-sound-ic) { animation: none; }
 }
+
+/* ============================================================================
+   The scene from the redesign demo (Scene.tsx): the hero and full screen sit on a
+   drifting grain colour field in the phase's or mood's palette, with white ink on it
+   in both themes. Replaces the dark card with an accent glow.
+   ========================================================================= */
+.extension-workspace .fx-hero.has-scene, .extension-workspace .fx-zen.has-scene {
+  --fx-text: #ffffff; --fx-dim: rgba(255, 255, 255, 0.82); --fx-line: rgba(255, 255, 255, 0.3);
+  --fx-faint: rgba(255, 255, 255, 0.1); --fx-card: rgba(6, 12, 20, 0.22);
+  background: #0b1420; border-color: transparent; color: var(--fx-text);
+}
+.extension-workspace .has-scene > .fx-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.extension-workspace .fx-scene-drift { position: absolute; inset: -8%; animation: fx-scene-drift 48s ease-in-out infinite alternate; will-change: transform; }
+.extension-workspace .fx-scene-art { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.extension-workspace .fx-scene-art :is(.base, circle) {
+  transition: fill 1.6s cubic-bezier(0.22, 1, 0.36, 1), cx 1.6s cubic-bezier(0.22, 1, 0.36, 1), cy 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+    r 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.extension-workspace .fx-scene.still .fx-scene-art * { transition: none; }
+.extension-workspace .fx-scene-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 10, 18, 0.42) 0%, rgba(4, 10, 18, 0.08) 52%, rgba(4, 10, 18, 0.34) 100%); }
+@keyframes fx-scene-drift {
+  0%   { transform: translate3d(-2%, -1.5%, 0) scale(1.02) rotate(-1deg); }
+  50%  { transform: translate3d(1.5%, 1%, 0) scale(1.08) rotate(0.6deg); }
+  100% { transform: translate3d(2.5%, -1%, 0) scale(1.04) rotate(1.2deg); }
+}
+.extension-workspace .has-scene .fx-grain { z-index: 0; }
+.extension-workspace .has-scene .fx-intent { background: rgba(6, 12, 20, 0.22); color: #fff; }
+.extension-workspace .has-scene .fx-intent::placeholder { color: rgba(255, 255, 255, 0.7); }
+.extension-workspace .has-scene .fx-ring-fill { stroke: #ffffff; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .extension-workspace .fx-scene-drift { animation: none; }
+  .extension-workspace .fx-scene-art * { transition: none; }
+}
+
+/* No orange, teal or violet per phase: the scene carries the phase's colour, the controls stay ink
+   (white over the scene), and the ring and selected chips take the grain. */
+:root:root :is(.fx-page, .fx-zen, .fx-dock-pomo, .fx-sounds),
+:root:root :is(.fx-page, .fx-zen, .fx-dock-pomo)[data-phase] { --fx-accent: var(--text); --fx-accent-2: var(--g-2); --fx-accent-ink: var(--surface); }
+:root:root .has-scene { --fx-accent: #ffffff; --fx-accent-2: #ffffff; --fx-accent-ink: #0b1420; }
+:root:root .extension-workspace .fx-kicker { color: var(--fx-dim, var(--text-2)); }
+:root:root .extension-workspace .fx-ring-fill { stroke: var(--text); filter: none; }
+:root:root .extension-workspace .has-scene .fx-ring-fill { stroke: #ffffff; }
