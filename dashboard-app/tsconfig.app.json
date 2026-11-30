@@ -19,7 +19,12 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "preview-mode": [
+        "./src/preview/off.ts"
+      ]
+    }
   },
   "include": [
     "src"
