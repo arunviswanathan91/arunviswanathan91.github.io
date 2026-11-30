@@ -106,6 +106,13 @@ export const useEntityTable=(key:EntityKey)=>useData().tables[key];
 export function applyTheme(theme:Theme){
  const el=document.documentElement;
  if(theme==="system")el.removeAttribute("data-theme"); else el.setAttribute("data-theme",theme);
+ // The phone's status and navigation bars take the page ground, so no colour band shows
+ // above or below the app. A chosen theme wins over the system one.
+ const GROUND={light:"#f7f7f6",dark:"#0f0f0f"};
+ document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(m=>{
+  const scheme=(m.media.match(/(light|dark)/)?.[1]??"light") as "light"|"dark";
+  m.content=GROUND[theme==="system"?scheme:theme];
+ });
 }
 
 const initialRoute=():{view:ViewKey;scope:Scope;publicationId:string|null}=>{
