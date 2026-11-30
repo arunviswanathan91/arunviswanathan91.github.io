@@ -1,0 +1,21 @@
+/* Fold (components/ui/Fold.tsx): a read-first section. Title and summary always visible,
+   the body slides open. Shared by the main app and the workspace tools. */
+.fold { border-top: 1px solid var(--border); }
+.fold:first-child { border-top: 0; }
+.fold-head { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+:root:root .fold-head > button.fold-toggle, :root:root .fold-head > button.fold-toggle:hover:not(:disabled), :root:root .fold-head > button.fold-toggle:active:not(:disabled) { flex: 1; min-height: 0; box-shadow: none; transform: none; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 2px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-2, 8px); }
+.fold-toggle:hover .fold-title { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+:root:root .fold-head > button.fold-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fold-icon { display: inline-grid; color: var(--text-2); }
+.fold-icon svg { width: 16px; height: 16px; }
+.fold-title { flex: none; font-size: var(--f-sm); font-weight: 600; }
+.fold-count { flex: none; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); font-size: var(--f-2xs); font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.fold-summary { flex: 1; min-width: 0; color: var(--text-2); font-size: var(--f-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fold-chev { flex: none; margin-left: auto; width: 16px; height: 16px; color: var(--text-2); transition: transform .28s cubic-bezier(.22,1,.36,1); }
+.fold[data-open] .fold-chev { transform: rotate(180deg); }
+.fold-actions { flex: none; display: flex; align-items: center; gap: 6px; }
+.fold-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .28s cubic-bezier(.22,1,.36,1), visibility 0s linear .28s; }
+.fold[data-open] .fold-body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .28s cubic-bezier(.22,1,.36,1), visibility 0s; }
+.fold-inner { min-height: 0; overflow: hidden; }
+.fold[data-open] .fold-inner { padding: 2px 2px 14px; }
+@media (prefers-reduced-motion: reduce) { .fold-body, .fold[data-open] .fold-body, .fold-chev { transition: none; } }

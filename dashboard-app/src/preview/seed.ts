@@ -1,4 +1,8 @@
 import { PREVIEW_USER_ID as U } from "./schema.ts";
+import { SQL as SWIPE } from "./seed-swipe.ts";
+import { SQL as RESEARCH } from "./seed-research.ts";
+import { SQL as PLANNING } from "./seed-planning.ts";
+import { SQL as PUBLICATIONS } from "./seed-publications.ts";
 
 // Sample data for preview mode: made-up records, the same story as the redesign demo, dated
 // from today so every screen looks current. Runs as the database owner with auth.uid() already
@@ -131,4 +135,4 @@ select public.move_to_trash('tasks', 'aaaaaaaa-0000-4000-8000-0000000000f2');
 select public.ws_trash('notes', 'aaaaaaaa-0000-4000-8000-0000000000f3');
 `;
 
-export const SEED = RAW.replaceAll("current_date", "(now() at time zone 'Asia/Kolkata')::date");
+export const SEED = [RAW, PUBLICATIONS, RESEARCH, PLANNING, SWIPE].join(String.fromCharCode(10)).replaceAll("current_date", "(now() at time zone 'Asia/Kolkata')::date");
