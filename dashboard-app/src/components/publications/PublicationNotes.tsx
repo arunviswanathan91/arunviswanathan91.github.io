@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { supabase } from "../../lib/supabase";
 import { formatDate } from "../../lib/format";
+import { Fold } from "../ui/Fold";
 import { decodeNote, encodeNote, MAX_NOTE_BYTES, noteFilename, noteWords, PAPER_NOTES_BUCKET } from "../../lib/paperNotes";
 
 type Note={path:string;title:string;body:string;raw:string;updated:string};
@@ -51,8 +52,9 @@ export function PublicationNotes({publicationId,canEdit,canDelete}:{publicationI
   finally{if(current===generation.current)setLoading(false)}
  },[publicationId]);
  useEffect(()=>{void load();return()=>{generation.current++}},[load]);
- return <section className="panel paper-notes">
-  <header className="panel-head"><h2>Paper notes</h2>{canEdit&&<button type="button" className="secondary" onClick={()=>setSelected("new")}><Plus/>Add note</button>}</header>
+ return <><Fold className="pub-fold paper-notes" icon={<FileText/>} title="Paper notes" count={loading?undefined:notes.length} persist="publication.notes"
+  summary={loading?"Loading…":error?"Some notes could not be loaded":notes[0]?.title??"None yet"}
+  actions={canEdit&&<button type="button" className="secondary" onClick={()=>setSelected("new")}><Plus/>Add note</button>}>
   <p className="muted-note">Reviewer comments, replies and other long notes. Saved as Markdown files.</p>
   {error&&<div className="data-notice" role="alert">{error} <button type="button" className="link-button" onClick={()=>void load()}>Retry</button></div>}
   {loading&&<p role="status" className="muted-note">Loading notes…</p>}
@@ -62,11 +64,12 @@ export function PublicationNotes({publicationId,canEdit,canDelete}:{publicationI
    <span className="paper-note-excerpt">{note.body.slice(0,240)}</span>
    <small>{noteWords(note.body).toLocaleString()} words · {formatDate(note.updated,true)} · .md</small>
   </button>)}</div>
+ </Fold>
   {selected&&<NoteDialog key={selected==="new"?"new":selected.path} note={selected==="new"?null:selected} publicationId={publicationId}
    canEdit={canEdit} canDelete={canDelete} onClose={()=>{setSelected(null);void load()}} onSaved={note=>{
     generation.current++;setLoading(false);setError("");setNotes(rows=>[note,...rows.filter(row=>row.path!==note.path)]);setSelected(note);
    }} onDeleted={path=>{generation.current++;setLoading(false);setNotes(rows=>rows.filter(row=>row.path!==path));setSelected(null)}}/>}
- </section>;
+ </>;
 }
 
 function NoteDialog({note,publicationId,canEdit,canDelete,onClose,onSaved,onDeleted}:{note:Note|null;publicationId:string;canEdit:boolean;canDelete:boolean;onClose():void;onSaved(note:Note):void;onDeleted(path:string):void}){

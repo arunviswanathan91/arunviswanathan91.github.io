@@ -1,232 +1,251 @@
 {
   "version": 1,
   "foundation": {
-    "strategy": "preserve",
+    "strategy": "extend",
     "existingAssets": [
-      "demo/app.css (tokens: dark default ground #151917, surface #111412, text #ffffff, muted #8d928f, accent #48b98a; light theme ground #f5f6f5, text #141815, accent #1f6b4f; radius-control 999px; hit 44px)",
-      "demo/demo.css lines 47-52 (.utabs underline row and its base .ind) and 704-716 (the grain pill .ind: 30px tall, box-sizing content-box, padding 0 var(--pill-x) where --pill-x is 12px, margin-left -12px, radius 999px, transform and width glide over 420ms var(--ease-settle); the .scene .utabs .ind grain fill from --chip-1..3 with the feTurbulence grain)",
-      "demo/demo.js placeInd() at lines 497-506 (moves the pill to the selected label by transform and width) and renderSounds at line 1488 (when SND.mood is empty it only sets the pill's width to 0)",
-      "demo/fonts/DMSans-wght.ttf (DM Sans variable, SIL OFL 1.1)",
-      "demo/icons (AV grain mark set)",
-      "user-reference-1 (screenshot: Soundscapes after Clear, 'Nothing playing', with a small grain blob left at the start of 'Forest desk' in the mood tabs)"
+      "dashboard-app/src/styles.css (DM Sans interface face; token names --bg, --surface, --surface-2, --surface-3, --border, --border-strong, --text, --text-2, --text-3, --danger, still tinted toward green)",
+      "dashboard-app/src/grain.css (grain tokens --g-1 #8fe0b5, --g-2 #7cc4f2, --g-3 #f7b98a, --g-ink #0b2e21, --grain-url, grain-drift, ink accent #141815 / #e7ece9, gliding sidebar bar)",
+      "dashboard-app/src/screens.css (grain fill recipe on .area-tabs a.on, area tabs, page grid fix)",
+      "dashboard-app/public/icons/favicon.svg and favicon-96.png (round grain mark)",
+      "dashboard-app/src/components/ui/Fold.tsx and src/fold.css (read-first collapsible section)",
+      "dashboard-app/src/redesign/*.css and src/extended/redesign-*.css (per-area redesign layers in progress)",
+      "dashboard-app/src/lib/areas.ts and src/components/AreaTabs.tsx (area grouping and tabs)",
+      "demo/demo.js, demo/demo.css, demo/app.css (approved redesign reference)"
     ],
     "assetActions": [
       {
-        "asset": "Mood tabs indicator (.moods .ind in demo/demo.js and demo/demo.css)",
-        "action": "evolve",
-        "reason": "The blob is the pill's own 12px + 12px padding left behind when only its width is set to 0: a 24x30px grain capsule stuck at the last mood. With no selection, the pill must fade out to opacity 0 in place, without shrinking. On the next selection it must appear at that tab's full size and position, with no glide from the old spot or from a collapsed width."
+        "asset": "DM Sans interface typeface",
+        "action": "protect",
+        "reason": "It is the existing brand face across every screen. Under the precedence rule it replaces the sheet's Geist, and the sheet's sizes and weights apply to it."
       },
       {
-        "asset": "placeInd() (demo/demo.js)",
+        "asset": "Grain tokens and the grain fill recipe",
+        "action": "protect",
+        "reason": "The agreed signature of the redesign: the only colour fill, kept for the one primary action and the selected item."
+      },
+      {
+        "asset": "Round grain favicon / AV mark",
         "action": "preserve",
-        "reason": "The glide between two selected tabs stays as shipped; only the no-selection and return-from-none cases change."
+        "reason": "It is the product's mark in the shell and the browser tab. It is drawn from the product's grain, not a black square."
       },
       {
-        "asset": "Grain chip and pill system (demo/app.css, demo/demo.css)",
-        "action": "protect",
-        "reason": "The approved selection design: a filled grain pill in dark ink, never a coloured line."
+        "asset": "Green-tinted neutral tokens in styles.css (--bg #f5f6f5, --surface-2 #eef0ee, --surface-3 #e4e7e4, --border #e0e4e0, --border-strong #c9cfca, --text-2 #5b655f, --text-3 #818b85; dark #0e1211, #161b19, #1c2220, #252c29)",
+        "action": "evolve",
+        "reason": "These are the 'green tinge' the owner rejected. Remap them to the achromatic values below while keeping the token names, so every screen inherits the fix."
       },
       {
-        "asset": "Soundscapes header, Play, volume, Clear and sound tiles",
-        "action": "protect",
-        "reason": "Shipped and approved; only the tabs' empty state is in scope."
+        "asset": "Success greens (--success, --pos), green habit ticks, green progress gradients, green chip outlines",
+        "action": "retire",
+        "reason": "The owner asked for no green. Positive and done read in ink; the sign or the word carries the meaning."
       },
       {
-        "asset": "demo/fonts/DMSans-wght.ttf",
-        "action": "protect",
-        "reason": "The single interface typeface already loaded by the demo."
+        "asset": "Coloured stage, priority, category and project pills (amber, red fills, purple, tone-* and tint-* classes)",
+        "action": "retire",
+        "reason": "They become the neutral pill pair. Danger text is reserved for urgent, overdue and rejected; project identity shrinks to a 6px dot."
+      },
+      {
+        "asset": "Fold component and the per-area redesign style files",
+        "action": "preserve",
+        "reason": "They are the read-first building blocks already in use; the remaining areas reuse them."
       }
     ],
     "lockedDecisions": [
-      "The existing Arun's Workspace demo brand outranks the dealt Achromatic ledger sheet and the Icon rail shell: grain chips, area and scene palettes, DM Sans, the dark default theme and the shipped rail shell stay as they are.",
-      "DM Sans is the only family; Geist and Geist Mono are not introduced.",
-      "Selection is shown only by a full grain pill behind the label with the label in dark ink. With no selection there is no pill, no remnant and no coloured line.",
-      "The pill keeps its shipped size (label width plus 12px each side, 30px tall), its radius, its grain fill and its 420ms var(--ease-settle) glide between selected tabs.",
-      "After Clear no mood tab is aria-selected; Play still starts the remembered last mood and then shows it as selected.",
-      "Only demo/ changes; dashboard-app/src and dashboard-app/public are untouched; no commit or deploy without an explicit request."
+      "No green anywhere, in chrome or data, in light or dark",
+      "The chrome is achromatic ink on true-neutral surfaces",
+      "The grain (g-1 #8fe0b5, g-2 #7cc4f2, g-3 #f7b98a, g-ink #0b2e21 label) is the only colour fill, used on the screen's one primary action and on selected tabs, chips and the current item",
+      "Ink accent: #141815 in light, #e7ece9 in dark",
+      "Danger red only for overdue, urgent, rejected and negative values",
+      "DM Sans is the interface face",
+      "Sentence-case labels, no tracked uppercase",
+      "Every existing control and data point stays; secondary detail sits one click away in a Fold",
+      "Light and dark both first class; no sideways page scroll at 390px"
     ],
     "assumptions": [
-      "The same empty-state rule applies to any .utabs pill that can lose its selection; Soundscapes' mood tabs are the only known case.",
-      "The fade-out reuses the selected-state opacity timing already used by the other grain fills (about 200ms ease-out), and reduced motion makes it immediate.",
-      "The prompt 'Press Play for Forest desk' stays as shipped, because it names the remembered mood without showing it as selected."
+      "The primary button keeps the grain fill instead of the sheet's near-black, because the grain primary is an existing brand lock already shipped across the app; it stays the single coloured control per screen",
+      "The one chart hue is the grain blue deepened to #2F6F9F (about 5.6:1 on white) in place of the sheet's #1d5fbf, so data colour and brand stay one family",
+      "The sheet's positive green and its pale positive and warning pills are neutralised, because the owner rejected green and amber",
+      "Instrument Serif stays for the Home greeting only, as the brief asks for a serif greeting; it is set at the sheet's title size, so it is not a display face",
+      "The sheet's icon rail matches the app's existing folded sidebar (one icon per area); the labelled sidebar stays available when unfolded"
     ]
   },
   "creativeDirection": {
-    "summary": "Face: the approved AV grain brand, where every selected state is a softly drifting grain pill in dark ink on a calm DM Sans interface over the drifting scene. This run makes that selection honest: the pill is either whole behind the chosen mood or gone, never a crumb left at the last one.",
+    "summary": "Achromatic ledger, research edition. Its face: the one chart hue on the main data element. The grain blue, deepened to #2F6F9F, marks only what is happening now (today's spend on the budget track, the current period's column, the now-line on the day thread), while every other mark, money figure and count is ink on true-neutral paper.",
     "traits": [
       {
-        "quality": "Truthful state",
-        "boundary": "not decorative: no leftover mark once nothing is chosen"
+        "quality": "Read-first: facts as plain text, figures in ink at regular weight, detail one click away",
+        "boundary": "not a wall of inputs and dashes"
       },
       {
-        "quality": "Calm motion",
-        "boundary": "not springy: a quiet fade out, a quiet arrival at full size"
+        "quality": "Achromatic chrome: true greys with no hue drift",
+        "boundary": "not sage, mint or teal-tinted surfaces"
       },
       {
-        "quality": "Tactile grain",
-        "boundary": "not glossy: no glow or outline added to the pill"
+        "quality": "Ledger-precise: tabular figures, right-aligned money, honest zeros in grey",
+        "boundary": "not count-up numbers or decorative KPIs"
+      },
+      {
+        "quality": "One quiet glow: the grain on the single primary and the selected item",
+        "boundary": "not grain on cards, tags or headers"
       }
     ],
-    "productiveTension": "A living grain pill that glides between moods, held to a strict rule: whole when something is chosen, gone when nothing is.",
+    "productiveTension": "A researcher's whole life (bench, papers, money, habits) packed into one tool that still reads like a printed ledger: dense in content, silent in chrome, with colour spent only on what is now and what is wrong.",
     "signatureDevice": {
-      "description": "The grain selection pill: a 30px capsule filled with the scene's three colours under a fine film grain, sitting behind the selected mood's label in dark ink and gliding to the next mood when the choice changes.",
-      "status": "existing",
+      "description": "The now marker: a single 1px line and figure in the data hue that marks the present across the product. It is the now-line on Home's day thread, today's spend on the budget plan track, the current step of a publication's stepper and the deadline nearest today. It is the product's own object (a researcher's day measured against the clock), and the only hue in the data.",
+      "status": "candidate",
       "invariants": [
-        "Present only when a tab is selected; otherwise opacity 0, with no width-only collapse that leaves padding showing",
-        "Size: the label's width plus 12px on each side, 30px tall, centred on the label, radius 999px",
-        "Fill: --chip-2 base with --chip-1 and --chip-3 radial fields and grain at soft-light; label in --chip-ink or scene ink at 4.5:1 or better",
-        "Motion: a 420ms var(--ease-settle) glide only between two selected tabs; appearing from none places it at once and fades it in; all of it immediate under reduced motion"
+        "Only the present takes #2F6F9F; everything before it is ink and everything after it is grey",
+        "At most one data-hue mark per block",
+        "The marker is a 1px line or a 2px-thick fill, never a large area",
+        "It always carries its value or time as a small label in ink",
+        "It is never green, never decorative, and never used for chrome"
       ]
     },
-    "restraint": "Change only how the mood pill leaves and returns. No new colour, size, label or control.",
+    "restraint": "Under 1% coloured pixels on any screen: the grain on one primary and the selected tab or chip, the data hue on the now marker, and danger red on the failing fact only. Everything else is ink, two greys and hairlines. No shadows at rest, no tinted cards, no icons in tinted squares, no bold except money.",
     "avoid": [
-      "A shrunken capsule, dot or blob as an empty state",
-      "Animating the pill's width down to 0",
-      "A glide in from the last mood or from the tab row's left edge when reselecting after Clear",
-      "A coloured underline in place of the pill",
-      "Showing a mood as selected after Clear"
+      "Any green or teal, including success ticks and progress bars",
+      "Tinted cards, KPI tiles or panel bands",
+      "Amber, purple or red-filled tags",
+      "Bold numbers other than money",
+      "Gradients outside the grain fill",
+      "Charts without a y-scale",
+      "Grey pills as the only control for a screen's main job"
     ]
   },
   "colorPalette": [
     {
       "name": "ground",
-      "value": "#151917",
-      "usage": "Page ground in the default dark theme (light: #f5f6f5). The existing brand value replaces the sheet's #f8f8f8."
+      "value": "#F7F7F6",
+      "usage": "Page ground in light, achromatic within 1 level of the sheet's #f8f8f8 (remaps the greenish --bg #f5f6f5). Dark: #0F0F0F."
     },
     {
       "name": "surface",
-      "value": "#111412",
-      "usage": "Cards and panels (light: #ffffff)."
+      "value": "#FFFFFF",
+      "usage": "Cards and panels. Dark: #171717."
     },
     {
       "name": "raised",
-      "value": "#1f2421",
-      "usage": "Raised rows and hover step (light: #f0f2f0)."
-    },
-    {
-      "name": "active",
-      "value": "#1f2421",
-      "usage": "Neutral active state where grain is not used (light: #e9ece9)."
+      "value": "#EEEEEE",
+      "usage": "Row hover, neutral pill fills, date blocks, tracks, the secondary grey pill. Remaps --surface-2. Dark: #222222."
     },
     {
       "name": "border",
-      "value": "#232826",
-      "usage": "1px card edges and the tabs' underline rule outside scenes (light: #e0e4e0)."
+      "value": "#E6E6E6",
+      "usage": "1px card and panel edges. Remaps --border #e0e4e0. Dark: #2A2A2A."
     },
     {
       "name": "rule",
-      "value": "#1c201e",
-      "usage": "Row rules (light: #eef0ee)."
+      "value": "#F0F0F0",
+      "usage": "Row separators inside cards, Fold dividers, chart gridlines. Dark: #202020."
     },
     {
       "name": "control",
-      "value": "#3a3f3c",
-      "usage": "Control borders (light: #c9cfca)."
+      "value": "#D4D4D4",
+      "usage": "Input, checkbox and outlined-button borders; border-strong on hover. Remaps --border-strong #c9cfca. Dark: #444444."
     },
     {
       "name": "text",
-      "value": "#ffffff",
-      "usage": "Primary text (light: #141815)."
+      "value": "#0A0A0A",
+      "usage": "Ink: titles, values, money, High priority, done ticks, positive amounts. Dark: #EDEDED."
     },
     {
       "name": "muted",
-      "value": "#8d928f",
-      "usage": "Secondary text and unselected tab labels outside scenes, 4.5:1 or better on the ground (light: #5d625e)."
+      "value": "#6B6B6B",
+      "usage": "Labels, meta, captions, zero values, Low and Medium priority. About 5.3:1 on white and 4.9:1 on #F7F7F6. Remaps --text-2 #5b655f. Dark: #A8A8A8 (secondary) with #8F8F8F for meta."
     },
     {
       "name": "accent",
-      "value": "#48b98a",
-      "usage": "Brand green for data and status (light: #1f6b4f). Selection uses the grain pill instead."
+      "value": "#141815",
+      "usage": "Ink accent (existing lock): links on hover, focus-adjacent emphasis, the near-black secondary emphasis. Dark: #E7ECE9."
     },
     {
       "name": "positive",
-      "value": "#48b98a",
-      "usage": "Good change; equals the accent, so there is one green (light: #1f6b4f)."
+      "value": "#0A0A0A",
+      "usage": "Positive values and done states in ink, as the owner rejected green. A small up triangle in ink may mark a gain."
     },
     {
       "name": "negative",
-      "value": "#e5566f",
-      "usage": "Bad change and destructive state (light: #c4242a)."
+      "value": "#B0463A",
+      "usage": "Overdue, urgent, rejected, over budget, negative money; text and small marks only. About 5.3:1 on white. Dark: #E0806F."
     },
     {
       "name": "warning",
-      "value": "#d9a441",
-      "usage": "Notice text (light: #92400e)."
+      "value": "#0A0A0A",
+      "usage": "Due-soon notices in ink with a clock icon, keeping the no-amber rule; escalates to negative once overdue."
     },
     {
       "name": "chart-1",
-      "value": "#48b98a",
-      "usage": "Main data series, taken from the accent."
+      "value": "#0A0A0A",
+      "usage": "The main series up to now, and spent bars, in ink."
     },
     {
       "name": "chart-2",
-      "value": "#e5566f",
-      "usage": "Second series or the over-limit marker (light: #c4242a)."
+      "value": "#8A8A8A",
+      "usage": "Comparison series, plan, remaining and future, in grey."
     },
     {
       "name": "chart-3",
-      "value": "#f2f2f3",
-      "usage": "Ink series on dark (light: #141815)."
+      "value": "#2F6F9F",
+      "usage": "The one data hue: the now marker on the main data element (today's point, the current period, the now-line). The grain blue g-2 deepened for contrast, under 1% of pixels. Dark: #6FA8D8."
     },
     {
       "name": "pill-positive-bg",
-      "value": "#17291f",
-      "usage": "Positive pill fill (light: #dcfae5)."
+      "value": "#EEEEEE",
+      "usage": "Neutralised: done, accepted and published statuses use the neutral pill. Dark: #222222."
     },
     {
       "name": "pill-positive-ink",
-      "value": "#5fc79b",
-      "usage": "Positive pill text (light: #04250e)."
+      "value": "#0A0A0A",
+      "usage": "Ink on the neutral pill for positive statuses. Dark: #EDEDED."
     },
     {
       "name": "pill-negative-bg",
-      "value": "#2c1a20",
-      "usage": "Negative pill fill (light: #ffedea)."
+      "value": "#FBEAE7",
+      "usage": "Only for an explicit failing status pill (Rejected, Desk rejected, Over budget). Priority never uses it. Dark: #3A201C."
     },
     {
       "name": "pill-negative-ink",
-      "value": "#e5566f",
-      "usage": "Negative pill text (light: #831c1e)."
+      "value": "#8A2A20",
+      "usage": "Text on the negative pill, about 7.5:1. Dark: #F0A091."
     },
     {
       "name": "pill-warning-bg",
-      "value": "#2a2416",
-      "usage": "Warning pill fill (light: #fffbeb)."
+      "value": "#EEEEEE",
+      "usage": "Neutralised: due-soon pills use the neutral fill."
     },
     {
       "name": "pill-warning-ink",
-      "value": "#d9a441",
-      "usage": "Warning pill text (light: #92400e)."
+      "value": "#0A0A0A",
+      "usage": "Ink on due-soon pills."
     },
     {
       "name": "pill-neutral-bg",
-      "value": "#1f2421",
-      "usage": "Neutral pill fill (light: #eeeeee)."
+      "value": "#EEEEEE",
+      "usage": "Every tag, category, stage and project chip, with a 1px #E6E6E6 border. Dark: #222222 with #2A2A2A."
     },
     {
       "name": "pill-neutral-ink",
-      "value": "#bdc1be",
-      "usage": "Neutral pill text (light: #3d3d3d)."
+      "value": "#3D3D3D",
+      "usage": "Text on neutral pills, about 10:1. Dark: #CFCFCF."
     },
     {
-      "name": "chip-1",
-      "value": "#f5ad85",
-      "usage": "Grain field 1 for the Personal area (Soundscapes); scenes may map their own mood palette onto --chip-1..3."
+      "name": "grain-1",
+      "value": "#8FE0B5",
+      "usage": "Grain stop 1, only inside the animated grain fill (always mixed with g-2 and g-3 under film grain, never a flat mint)."
     },
     {
-      "name": "chip-2",
-      "value": "#a5c3f2",
-      "usage": "Grain base for the Personal area; the mood pill's base colour."
+      "name": "grain-2",
+      "value": "#7CC4F2",
+      "usage": "Grain base for the one primary action and selected tabs and chips."
     },
     {
-      "name": "chip-3",
-      "value": "#bfe39a",
-      "usage": "Grain field 3 for the Personal area."
+      "name": "grain-3",
+      "value": "#F7B98A",
+      "usage": "Grain stop 3."
     },
     {
-      "name": "chip-ink",
-      "value": "#24160c",
-      "usage": "Ink on Personal grain at 7.13:1 or better; in scenes the selected label uses the scene ink."
+      "name": "grain-ink",
+      "value": "#0B2E21",
+      "usage": "Label ink on grain fills, about 9:1 on the grain."
     }
   ],
   "typefaces": [
@@ -235,83 +254,98 @@
       "source": "Google Fonts",
       "roles": [
         "interface",
-        "figures",
-        "tab labels"
+        "figures with tabular-nums",
+        "labels"
       ],
       "weights": [
-        300,
         400,
         500,
-        600,
         700
+      ]
+    },
+    {
+      "family": "Instrument Serif",
+      "source": "Google Fonts",
+      "roles": [
+        "Home greeting h1 only"
+      ],
+      "weights": [
+        400
       ]
     }
   ],
-  "interfaceDirection": "Unchanged shell: a 56px icon rail (or a labelled 232px sidebar) on the ground, a fluid canvas with a 32px pad and 24px gap, 34px controls, 44px hit areas and 42px rows, labels in 12px sentence-case grey. In Soundscapes, the scene header holds the title ('Nothing playing' or the mix name), one sentence, the Play grain chip, Volume with its slider and percentage, and Clear as a secondary ring button (disabled when nothing is on). Under them sit the mood tabs on a 1px scene rule, 24px apart, each with a 44px hit area. Tab states: unselected labels in scene ink 2; hover raises the label to scene ink; the selected label sits on the full grain pill in dark ink; focus-visible shows the shipped ring; with no selection, every label is unselected and the pill is invisible. Status pills use the pale or dark-tint pairs.",
+  "interfaceDirection": "Shell: the icon rail (the app's folded sidebar, about 64px) on the page ground with a 1px edge. It holds the round grain AV mark at the top, then one 16px outline icon per area (Home; Planning, Research, Bench; Money, Personal, Workflows) on a 40px pitch, with 20px hairlines between groups, and Trash, theme and Settings pushed to the bottom. The active area shows only the icon's grain outline plus the 3px gliding grain bar at the rail edge, with no fill. Every icon has a tooltip and an accessible name. Unfolded, the labelled sidebar uses the same marks. There is no top bar beyond the quiet breadcrumb and the Search & commands button. The current area's pages run as tabs along the top of the canvas (grain fill on the open tab).\n\nDensity is sparse to medium:\n- 44px one-line rows, 56px two-line rows\n- 24px card padding and one 12px gap everywhere\n- 36px controls\n- body 14px, labels 12px, card titles 16/500, page title 24/500, KPIs 30/400, money 700 only\n\nThe one label style is 12px sentence case in muted. Status pills are neutral (#EEEEEE fill, 1px border, #3D3D3D text); only failing states use the negative pair (#FBEAE7 / #8A2A20). Priority is plain text: High in ink, Urgent in negative, Low and Medium in muted.\n\nControl states:\n- Hover: the border goes to control and the fill to raised.\n- Focus: a 2px #3F8FD0 ring with a 2px offset.\n- Pressed: translateY(1px).\n- Selected: the grain fill with g-ink text.\n- Disabled: 40% opacity with a reason.\n\nSecondary detail lives in Folds: title, count and one-line summary when closed. Empty states are one line plus an inline add. On a phone the rail becomes a 48px top bar with a full-screen menu sheet, area tabs scroll inside their row, and margins are 16px.",
   "designTokens": {
     "typeScale": {
-      "display": "26px",
-      "h1": "26px",
-      "h2": "20px",
-      "h3": "20px",
-      "body": "13px",
+      "display": "24px",
+      "h1": "24px",
+      "h2": "16px",
+      "h3": "30px",
+      "body": "14px",
       "small": "12px",
       "label": "12px"
     },
     "radius": {
       "scale": [
-        "4px",
-        "6px"
+        "6px",
+        "8px"
       ],
       "pill": "999px"
     },
     "spacing": {
-      "section": "32px",
-      "gutter": "24px",
-      "stack": "24px"
+      "section": "24px",
+      "gutter": "12px",
+      "stack": "12px"
     },
     "buttons": {
-      "primary": "The grain chip: a 34px pill (999px) filled with the area's drifting grain gradient and set in --chip-ink at 500; one per view (Play in Soundscapes).",
-      "secondary": "A 34px pill on the surface or scene with a 1px grain or scene-line ring and text in --text or scene ink (Clear)."
+      "primary": "Grain fill (existing brand lock in place of near-black): g-2 base with g-1 and g-3 radial stops under film grain, slow drift, g-ink #0B2E21 label at 14/500, 36px tall, 6px radius on tight surfaces or 999px in pill rows, no border, no shadow; hover brightness +4%; exactly one per screen (Add task, + Transaction, Shortlist).",
+      "secondary": "Surface fill #FFFFFF (dark #171717) with a 1px #D4D4D4 control border, ink label at 14/500, 36px tall, 6px radius; hover fills raised #EEEEEE and the border goes to ink at 40%."
     },
-    "surfaces": "Dark ground #151917 with surface #111412 cards separated by 1px #232826 borders and no shadow at rest. The Soundscapes header is a drifting grain scene with a translucent tab rule. Only floating menus, popovers and the timer dock cast a faint shadow."
+    "surfaces": "White 8px cards on a #F7F7F6 ground (dark: #171717 on #0F0F0F), each with one 1px #E6E6E6 edge and no shadow. Inside a card there is one layer only: rows and Fold sections split by 1px #F0F0F0 rules, never cards in cards or tinted bands. KPIs sit in one card split by 1px dividers. Only floating layers cast a shadow (menus, popovers, the command palette, the swipe card's lift while dragging): 0 8px 24px rgba(0,0,0,.12)."
   },
   "imageDirection": {
-    "summary": "No imagery in this fix. The product's own visuals are the grain scenes, the grain chips and pills, and the AV mark.",
+    "summary": "The product shows almost no imagery. Its objects are text and small marks: people as initials on pale tints of their own hue in meeting and participant rows, projects as 6px colour dots, papers as title, authors and venue, and real uploaded files (PDFs, figures, statements) as file rows with a type icon. Soundscapes keeps its drifting colour scene behind the player, as the one existing illustrative field.",
     "subjects": [
-      "Soundscapes grain scene",
-      "Grain selection pill behind the chosen mood"
+      "Participant initials on pale tints at least 60 degrees apart",
+      "Project identity dots (6px)",
+      "File rows for uploaded PDFs and images with type icon, name and size",
+      "The existing Soundscapes and Pomodoro scene field"
     ],
-    "treatment": "Procedural SVG grain and CSS gradients only, in the area or scene palette.",
+    "treatment": "16px outline icons at 1.5px stroke in muted grey, no containers. Initials at 11px/500 on 20-24px circles. File thumbnails only where the file itself is an image, at 40px with an 6px radius and a 1px border.",
     "avoid": [
       "Stock photography",
-      "Illustration",
-      "Decorative icons in tinted squares",
-      "Any leftover mark standing in for an empty selection"
+      "Illustration or decorative art",
+      "Icons in tinted circles or squares",
+      "Coloured category badges",
+      "Emoji"
     ]
   },
   "motionDirection": {
-    "summary": "Motion is feedback, plus the brand's ever-so-slow grain drift. The pill glides between moods, fades away when nothing is chosen, and arrives in place when a choice returns.",
+    "summary": "Feedback only, on one shared timing of 180ms with cubic-bezier(.22,1,.36,1). Nothing performs an entrance; the grain drifts slowly on the one primary and the selected item and freezes under reduced motion.",
     "principles": [
-      "Change of mood; a mood tab or keyboard arrow selects another mood; the pill glides from the old label to the new one, changing transform and width together; 420ms; the shipped var(--ease-settle), a soft ease-out",
-      "Clear; Clear stops every sound; the pill fades to opacity 0 where it stands, with no width or position change; about 200ms; ease-out",
-      "Return from none; a mood is picked, or Play starts the remembered mood; the pill is placed at once at the new label's full size and fades in, with no glide; about 200ms; ease-out",
-      "Reduced motion; any of the above; the final state applies at once with no glide or fade; immediate"
+      "Fold disclosure: on clicking a section head, the body opens by grid-row from 0fr to 1fr and the chevron turns; affects only that section and its summary line; 200-280ms; strong ease-out; instant under reduced motion",
+      "Task and habit check: on ticking a box, the ink tick draws and the row title fades to muted with a strikethrough; affects the row and the counts that include it; 160-200ms; ease-out; instant under reduced motion",
+      "Tab and nav selection: on choosing an area tab or rail item, the grain fill or gliding bar moves to the new item; affects the old and new items only; 180-220ms; strong ease-out; jumps under reduced motion",
+      "Swipe review: on dragging the opportunity card, it follows the pointer and then exits left or right, or expands upward on a vertical drag, with the next card settling in place; affects the current card and the deck; 180-250ms; ease-out with no bounce; replaced by instant state changes under reduced motion",
+      "Now marker: on each minute tick, the 1px data-hue line slides to the new time; affects the day thread and whether an event counts as current; 200-250ms; ease-out; jumps under reduced motion",
+      "Menus, popovers and composers: on open, they scale from 98% and fade in, and focus moves inside; Escape closes them and returns focus to the trigger; 150-200ms; strong ease-out"
     ],
     "avoid": [
-      "Animating width to 0",
-      "A glide in from the last mood after Clear",
-      "Bounce or overshoot",
-      "Entrance animation on load"
+      "Entrance or stagger reveals",
+      "Count-up numbers",
+      "Bouncy or spring easing",
+      "Perpetual motion beyond the slow grain drift",
+      "Animating tags or chips"
     ]
   },
   "voice": {
-    "summary": "Short, calm words of the workspace: 'Nothing playing', 'Press Play for Forest desk, pick a mix below, or switch sounds on one by one.', 'Clear', 'Sounds 0 on', and mood names such as Monsoon study and Deep focus.",
+    "summary": "A researcher's own bench and desk words, short and specific. Labels name the thing: 'Due today', '2 overdue', 'Submitted to Bioinformatics, 3 days', 'Not submitted yet', 'Passage HEK293T', 'EMI ₹5,450.25 · Laptop loan in 5 days', 'Spent ₹17,415.50 of ₹23,500.00', 'Reading 30 minutes left'. Empty states say what is absent and offer the next step: 'No reading notes yet. Add notes', 'Nothing due today.', 'No meetings this week. Add one'. Fold summaries are one line of facts: '3 files · 2 PDFs', '4 steps · last edited 27 Nov'.",
     "avoid": [
-      "Generic nouns such as 'Item' or 'Option'",
-      "Exclamation marks",
-      "Tracked capitals",
-      "Copy that calls a mood selected when nothing is playing"
+      "Welcome back",
+      "Generic nouns: Items, Records, Entries, Data",
+      "Exclamation marks and emoji",
+      "Instructions about the interface ('This page shows...')",
+      "Tracked uppercase labels"
     ]
   }
 }

@@ -1,0 +1,38 @@
+/* ============================================================================
+   Tags, chips and pills across the app: neutral and text-first (brand.json).
+   One neutral pill (raised fill, 1px border, 999px); priority is text, not a
+   colour fill: High in ink, Urgent and overdue in danger text; a project shows
+   its identity only as a small dot. Done ticks are ink, not grain or green.
+   ========================================================================= */
+:root:root .extension-workspace .badge,
+:root:root :is(.badge, .chip-sample, .tag-chip, .column-name) {
+  background: var(--surface-2); color: var(--pill-neutral-ink); border: 1px solid var(--border); box-shadow: none; font-weight: 500;
+}
+:root:root .extension-workspace .badge.quiet { background: transparent; }
+/* Priority as words */
+:root:root .extension-workspace :is(.badge.warn, .badge.high) { background: transparent; border-color: transparent; color: var(--text); padding-inline: 0; }
+:root:root .extension-workspace :is(.badge.danger, .badge.overdue, .badge.urgent) { background: transparent; border-color: transparent; color: var(--danger); padding-inline: 0; }
+:root:root .extension-workspace .badge :is(svg) { color: currentColor; }
+/* Failing statuses keep the one tinted pair (Rejected, Over budget) */
+:root:root :is(.badge.tone-red, .tone-red.badge, .pill-negative) { background: var(--pill-negative-bg); color: var(--pill-negative-ink); border-color: transparent; }
+/* Project chips: neutral pill with a dot */
+:root:root .extension-workspace .task-project {
+  display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); color: var(--pill-neutral-ink);
+  border: 1px solid var(--border); filter: none;
+}
+:root:root .extension-workspace .task-project::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--text-2); }
+/* Done ticks in ink */
+:root:root .extension-workspace input.check:checked,
+:root:root .extension-workspace input.check:checked:hover {
+  background: var(--text); background-image: none; border-color: var(--text); animation: none;
+}
+:root:root .extension-workspace input.check:checked::after { border-color: var(--surface); }
+:root:root .extension-workspace input.check:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: none; }
+:root:root input[type="checkbox"]:not(.check) { accent-color: var(--text); }
+
+/* Nothing under 11px: the month under a deadline's day number */
+:root:root .extension-workspace .deadline-date :is(small, span:last-child) { font-size: 11px; }
+/* Live clocks and money stay right-aligned so columns line up at their right edge */
+:root:root .extension-workspace :is(.num, td.num, .money, .amount) { text-align: right; }
+/* Home's alert line: an overdue item is red text, never a red outline */
+:root:root .extension-workspace .attention .urgent { border-color: var(--border); color: var(--danger); }

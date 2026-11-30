@@ -169,6 +169,9 @@ function moneyAttention(loans: Loan[], payments: Payment[], now: string): Attent
   return out;
 }
 
+/** Today's place in its month (0-100), for the now marker on the Money track. */
+const monthShare = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return (100 * d) / new Date(y, m, 0).getDate(); };
+
 export function HomeView() {
   const now = today();
   const settings = useSettings();
@@ -217,6 +220,12 @@ export function HomeView() {
   const fx = useFx(cur, Object.keys(loanTotals).length > 1 || needsFx(data?.txs ?? [], cur));
   const spent = (data?.txs ?? []).filter((t) => !t.for_contact_id).reduce((s, t) => s + cents(inBase(t, cur, fx) ?? 0), 0);
   const budgeted = (data?.budgets ?? []).filter((b) => b.currency === cur).reduce((s, b) => s + cents(b.amount), 0);
+  // Figures shown twice must agree (Home's KPI strip, the greeting and the cards read the same values).
+  if (data) {
+    console.assert(todays.length === overdue.length + dueToday.length, "Tasks today must be overdue + due today", todays.length);
+    console.assert(habitsDone <= habitsDue.length, "Habits done cannot exceed habits due", habitsDone, habitsDue.length);
+    console.assert(Number.isInteger(spent) && Number.isInteger(budgeted), "Money is summed in whole cents", spent, budgeted);
+  }
   const overdueLoans = loans.filter((l) => loanStatus(l, payments, now) === "overdue").length;
   const loansNetAll = fx ? combine(Object.fromEntries(Object.entries(loanTotals).map(([c, t]) => [c, t.net])), fx) : null;
 
@@ -322,7 +331,7 @@ export function HomeView() {
             <div className="stat-line"><span>Spent this month</span><strong>{formatMoney(spent / 100, cur)}</strong></div>
             {budgeted > 0 && (
               <>
-                <div className={`bar ${spent > budgeted ? "over" : ""}`}><span style={{ width: `${Math.min(100, (100 * spent) / budgeted)}%` }} /></div>
+                <div className={`bar hm-plan ${spent > budgeted ? "over" : ""}`}><span style={{ width: `${Math.min(100, (100 * spent) / budgeted)}%` }} /><i className="hm-now-tick" style={{ left: `${monthShare(now)}%` }} title={`Today: day ${Number(now.slice(8, 10))} of the month`} aria-hidden /></div>
                 <p className="small muted hm-bar-note">of {formatMoney(budgeted / 100, cur)} budgeted</p>
               </>
             )}

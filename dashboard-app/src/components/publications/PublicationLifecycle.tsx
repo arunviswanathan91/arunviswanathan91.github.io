@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { EditToggle } from "../ui/EditToggle";
-import { Check, FolderKanban, History, Inbox, Tag } from "lucide-react";
+import { ArrowRight, Check, FolderKanban, History, Inbox, Tag } from "lucide-react";
 import { PUBLICATION_STAGE } from "../../entities";
 import type { Row } from "../../entities/types";
 import { formatDate } from "../../lib/format";
 import { useData, useUi } from "../../lib/store";
 import { SelectMenu } from "../ui/SelectMenu";
+import { Fold } from "../ui/Fold";
 
 const MAIN_PATH=["Idea","Drafting","Under Review","Revision Requested","Accepted","Published"] as const;
 
@@ -22,11 +23,25 @@ const possibleOutcomes=(stage:string)=>stage==="Under Review"?"Revision requeste
  stage==="Rejected"?"Return to drafting or close the paper":
  stage==="Accepted"?"Published":null;
 
+/** The paper's next action: its own, else the usual one for its stage. */
+export const nextActionFor=(publication:Row)=>String(publication.next_action||"").trim()||fallbackAction(String(publication.stage||"Idea"));
+
+/** How long the paper has been at its current stage, from its stage history (else its last edit). */
+export function stageAge(publication:Row,events:Row[]){
+ const stage=String(publication.stage||"Idea");
+ const own=events.filter(e=>e.publication_id===publication.id).sort((a,b)=>b.created_at.localeCompare(a.created_at));
+ const recorded=own.some(e=>e.to_stage===stage);
+ const enteredAt=own.find(e=>e.to_stage===stage)?.created_at??publication.updated_at??publication.created_at;
+ const days=enteredAt?Math.max(0,Math.floor((Date.now()-Date.parse(enteredAt))/86400000)):null;
+ return {stage,days,recorded,waiting:(stage==="Under Review"||stage==="Revision Requested")&&days!==null&&days>=60};
+}
+
 /** Canonical editorial lifecycle and durable stage history. It intentionally
- * stays separate from PublicationWorkflow's freely editable paper work nodes. */
-export function PublicationLifecycle({publication,canEdit=true,canReassign=true,stageFollowsTrail=false}:{publication:Row;canEdit?:boolean;canReassign?:boolean;
+ * stays separate from PublicationWorkflow's freely editable paper work nodes.
+ * `inPage` is the publication page, where the paper's title is already the page heading. */
+export function PublicationLifecycle({publication,canEdit=true,canReassign=true,stageFollowsTrail=false,inPage=false}:{publication:Row;canEdit?:boolean;canReassign?:boolean;
  /** The stage is set by the submission trail; only Published is chosen by hand (when the paper is out). */
- stageFollowsTrail?:boolean}){
+ stageFollowsTrail?:boolean;inPage?:boolean}){
  const {projects,tables,publicationStageEvents,tags}=useData();
  const ui=useUi();
  const [editingId,setEditingId]=useState<string|null>(null);
@@ -43,11 +58,9 @@ export function PublicationLifecycle({publication,canEdit=true,canReassign=true,
  const paperTagIds=tags.idsFor("publication",publication.id);
  const tagProjects=projects.rows.filter(project=>project.id!==publication.project_id&&
   paperTagIds.some(tagId=>tags.idsFor("project",project.id).includes(tagId)));
- const next=String(publication.next_action||"").trim()||fallbackAction(stage);
+ const next=nextActionFor(publication);
  const outcomes=possibleOutcomes(stage);
- const enteredAt=events.find(e=>e.to_stage===stage)?.created_at??publication.updated_at??publication.created_at;
- const daysInStage=enteredAt?Math.max(0,Math.floor((Date.now()-Date.parse(enteredAt))/86400000)):null;
- const waiting=(stage==="Under Review"||stage==="Revision Requested")&&daysInStage!==null&&daysInStage>=60;
+ const {days:daysInStage,recorded,waiting}=stageAge(publication,publicationStageEvents.rows);
 
  const history=events.map(event=>({
   id:event.id,
@@ -55,11 +68,14 @@ export function PublicationLifecycle({publication,canEdit=true,canReassign=true,
   at:event.created_at,
  }));
  if(!history.length)history.push({id:"current",label:`Current stage recorded as ${stage}`,at:publication.updated_at||publication.created_at});
+ const historyCount=history.length+(publication.decision_email_url?1:0);
 
  const openProject=(id:string)=>{ui.closeDrawer();ui.openProject(id)};
- return <section className="publication-lifecycle field-wide" aria-labelledby="publication-lifecycle-heading">
+ const headingId=`publication-lifecycle-heading-${publication.id}`;
+ return <section className={"publication-lifecycle field-wide"+(inPage?" is-page":"")} aria-labelledby={headingId}>
   <header className="paper-lifecycle-head">
-   <div><span className="field-label">Selected paper</span><h3 id="publication-lifecycle-heading">{publication.title}</h3>
+   <div>
+    {inPage?<h2 id={headingId}>Stage</h2>:<><span className="field-label">Selected paper</span><h3 id={headingId}>{publication.title}</h3></>}
     <div className="paper-lifecycle-meta">
      {publication.venue&&<span>{publication.venue}</span>}
      <span className={directProject?"paper-project-link":"paper-project-link is-inbox"}>
@@ -71,7 +87,7 @@ export function PublicationLifecycle({publication,canEdit=true,canReassign=true,
      </span>
     </div>
    </div>
-   <div>{canEdit&&<EditToggle editing={editing} onChange={value=>setEditingId(value?publication.id:null)} label="publication stage and project"/>}
+   <div className="paper-lifecycle-tools">{canEdit&&<EditToggle editing={editing} onChange={value=>setEditingId(value?publication.id:null)} label="publication stage and project"/>}
    {editing&&<label className="paper-stage-control"><span>Update stage</span>
     <SelectMenu className="paper-stage-select" value={stage} label="Update publication stage" disabled={!canEdit}
      options={PUBLICATION_STAGE.filter(value=>!stageFollowsTrail||value===stage||value==="Published").map(value=>({value,label:value}))}
@@ -81,7 +97,7 @@ export function PublicationLifecycle({publication,canEdit=true,canReassign=true,
   </header>
 
   <div className="paper-stage-scroll">
-   <ol className="paper-stage-flow" style={{gridTemplateColumns:`repeat(${stages.length},minmax(86px,1fr))`}}
+   <ol className="paper-stage-flow" style={{"--steps":stages.length} as CSSProperties}
     aria-label={`Publication is currently ${stage}`}>
     {stages.map((value,index)=>{
      const state=index<currentIndex?"is-done":index===currentIndex?"is-current":"";
@@ -93,33 +109,40 @@ export function PublicationLifecycle({publication,canEdit=true,canReassign=true,
    </ol>
   </div>
 
-  {daysInStage!==null&&<p className={"paper-stage-age"+(waiting?" is-long":"")}>In {stage} for {daysInStage} day{daysInStage===1?"":"s"}{!events.some(e=>e.to_stage===stage)?" (since last edit)":""}{waiting?" — a polite note to the editor is reasonable now.":""}</p>}
-  <p className="paper-next-action"><strong>Next action:</strong> {next}{outcomes&&<> · <span>Possible outcomes: {outcomes}.</span></>}</p>
+  <p className="paper-next-action"><ArrowRight aria-hidden/><span className="paper-next-label">Next action</span><span className="paper-next-text">{next}</span></p>
+  {(daysInStage!==null||outcomes)&&<p className={"paper-stage-age"+(waiting?" is-long":"")}>
+   {daysInStage!==null&&<>In {stage} for {daysInStage} day{daysInStage===1?"":"s"}{!recorded?" (since last edit)":""}{waiting?<strong> — a polite note to the editor is reasonable now.</strong>:"."}</>}
+   {outcomes&&<span> Possible outcomes: {outcomes}.</span>}
+  </p>}
 
-  {canReassign&&<div className="paper-project-relations">
-   <div className="paper-section-label"><Tag/>Project connections from shared tags</div>
-   {tagProjects.length?<div className="paper-related-projects">{tagProjects.map(project=>{
-    const shared=paperTagIds.filter(tagId=>tags.idsFor("project",project.id).includes(tagId))
-     .map(tagId=>tags.byId.get(tagId)?.name).filter(Boolean);
-    return <span className="paper-related-project" key={project.id}>
-     <button onClick={()=>openProject(project.id)}>{project.name}</button>
-     <small>{shared.join(", ")}</small>
-     {editing&&<button className="link-button" onClick={()=>void tables.publications.update(publication.id,{project_id:project.id})}>Link directly</button>}
-    </span>;
-   })}</div>:<p className="muted-note">Give the paper and a project the same tag to relate them without moving the paper.</p>}
-  </div>}
+  <div className="paper-folds">
+   {canReassign&&<Fold className="paper-relations-fold" icon={<Tag/>} title="Project connections from shared tags" count={tagProjects.length}
+    summary={tagProjects.length?tagProjects.map(project=>project.name).join(", "):"None yet"} persist="publication.connections">
+    {tagProjects.length?<div className="paper-related-projects">{tagProjects.map(project=>{
+     const shared=paperTagIds.filter(tagId=>tags.idsFor("project",project.id).includes(tagId))
+      .map(tagId=>tags.byId.get(tagId)?.name).filter(Boolean);
+     return <span className="paper-related-project" key={project.id}>
+      <button onClick={()=>openProject(project.id)}>{project.name}</button>
+      <small>{shared.join(", ")}</small>
+      {editing&&<button className="link-button" onClick={()=>void tables.publications.update(publication.id,{project_id:project.id})}>Link directly</button>}
+     </span>;
+    })}</div>:<p className="muted-note">Give the paper and a project the same tag to relate them without moving the paper.</p>}
+   </Fold>}
 
-  <div className="paper-history">
-   <div className="paper-section-label"><History/>Stage history</div>
-   {history.map(item=><div className="paper-history-row" key={item.id}>
-    <span><i/>{item.label}</span><small>{formatDate(item.at,true)}{publication.venue?` · ${publication.venue}`:""}</small>
-   </div>)}
-   {publication.decision_email_url&&<div className="paper-history-row">
-    <span><i/>Decision email linked</span><small>Linked to this paper</small>
-   </div>}
-   {publicationStageEvents.error
-    ?<p className="paper-history-note">Stage history storage is not enabled yet. The current stage still works; run the latest Supabase schema once to start recording changes.</p>
-    :!events.length&&<p className="paper-history-note">Earlier stage changes predate history tracking; new changes will be recorded automatically.</p>}
+   <Fold className="paper-history-fold" icon={<History/>} title="Stage history" count={historyCount}
+    summary={`${history[0].label} · ${formatDate(history[0].at)}`} persist="publication.history">
+    <ol className="paper-history-list">
+     {history.map(item=><li className="paper-history-row" key={item.id}>
+      <span><i/>{item.label}</span><small>{formatDate(item.at,true)}{publication.venue?` · ${publication.venue}`:""}</small>
+     </li>)}
+     {publication.decision_email_url&&<li className="paper-history-row">
+      <span><i/>Decision email linked</span><small>Linked to this paper</small>
+     </li>}
+    </ol>
+    {publicationStageEvents.error
+     ?<p className="paper-history-note">Stage history storage is not enabled yet. The current stage still works; run the latest Supabase schema once to start recording changes.</p>
+     :!events.length&&<p className="paper-history-note">Earlier stage changes predate history tracking; new changes will be recorded automatically.</p>}
+   </Fold>
   </div>
  </section>;
 }

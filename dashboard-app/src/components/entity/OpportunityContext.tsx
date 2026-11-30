@@ -1,13 +1,10 @@
 import type { ReactNode } from "react";
-import {
- Building2, BusFront, ExternalLink, MapPin, ShieldCheck, Sparkles,
- ThermometerSun, Users,
-} from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
 import { formatDate } from "../../lib/format";
 import { currencyConversionFor } from "../../lib/currency";
 import type { Row } from "../../entities/types";
 import type { DecisionBrief } from "../../lib/decision";
-import { DecisionBriefView } from "./DecisionBrief";
+import { BriefFold, DecisionBriefView, firstSentence, useFolds, type BriefFolds } from "./DecisionBrief";
 
 export interface OpportunityContext {
  institution?:string;
@@ -38,44 +35,60 @@ export const contextFor=(row:Row):OpportunityContext=>{
  return context;
 };
 
+/** The older, brief-less context (institution, place, city facts and sources), read first: each part
+ *  a title and a one-line summary that opens on demand. `why` is the ranking's own reason, shown
+ *  first when given; `pending` is the line shown when the pipeline has not described the place yet. */
+export function ContextFolds({context,folds,why,pending}:{context:OpportunityContext;folds:BriefFolds;why?:string|null;pending?:ReactNode}){
+ const sources=(context.sources??[]).filter(source=>safeUrl(source.url));
+ const facts=([["Population",context.population],["Typical climate",context.climate],["Public transport",context.transport]] as [string,string|undefined][])
+  .filter((fact):fact is [string,string]=>Boolean(fact[1]));
+ const life=context.place||context.living||facts.length>0;
+ return <div className="brief-folds context-folds">
+  {why&&<BriefFold folds={folds} k="why" title="Why it matched" summary={firstSentence(why)}><p className="context-copy">{why}</p></BriefFold>}
+  {context.institution&&<BriefFold folds={folds} k="institution" title="Institution" summary={firstSentence(context.institution)}>
+   <p className="context-copy">{context.institution}</p></BriefFold>}
+  {life&&<BriefFold folds={folds} k="life" title="Place & everyday life" summary={firstSentence(context.place||context.living||facts[0]?.[1])}>
+   {context.place&&<ContextSection label="Place" value={context.place}/>}
+   {context.living&&<ContextSection label="Why consider living there" value={context.living}/>}
+   {facts.length>0&&<dl className="context-facts">{facts.map(([label,value])=><div key={label} className="context-fact"><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+  </BriefFold>}
+  {context.inclusion&&<BriefFold folds={folds} k="inclusion" title="Inclusion and safety context" summary={firstSentence(context.inclusion)}>
+   <p className="context-copy">{context.inclusion}</p></BriefFold>}
+  {sources.length>0&&<BriefFold folds={folds} k="sources" title="Context sources" summary={`${sources.length} source${sources.length===1?"":"s"} read`}>
+   <ul className="brief-source-list">{sources.map((source,index)=><li key={(source.url??"")+index}><a href={safeUrl(source.url)??undefined}
+    target="_blank" rel="noopener noreferrer">{source.label||new URL(String(source.url)).hostname}<ArrowUpRight aria-hidden/></a>
+    {source.checked_at&&<small> Read {formatDate(source.checked_at)}</small>}</li>)}</ul>
+  </BriefFold>}
+  {pending&&<p className="context-pending">{pending}</p>}
+ </div>;
+}
+
 export function OpportunityContextDetails({row}:{row:Row}){
  const context=contextFor(row);
+ const own=useFolds();
  if(Number(context.brief?.version??0)>=2)return <div className="field-wide"><DecisionBriefView key={row.id} context={context} currencyConversion={currencyConversionFor(row)}/></div>;
- const sources=(context.sources??[]).filter(source=>safeUrl(source.url));
  const ready=Boolean(context.institution||context.place||context.living||context.inclusion);
  return <section className="opportunity-context-details field-wide" aria-label="AI decision context">
-  <div className="opportunity-context-head">
-   <div><Sparkles/><span><strong>AI decision context</strong><small>Evidence-backed institution and local information</small></span></div>
+  <p className="brief-intro-label"><span>AI decision context</span>
    {context.generated_at&&<small>Updated {formatDate(context.generated_at,true)}</small>}
-  </div>
-  {!ready?<div className="context-pending"><Sparkles/><span>
+   {ready&&<button type="button" className="brief-expand" onClick={own.allOpen?own.collapseAll:own.expandAll}>
+    {own.allOpen?<><ChevronUp aria-hidden/>Collapse all</>:<><ChevronDown aria-hidden/>Expand all</>}</button>}
+  </p>
+  {!ready?<p className="context-pending">
    Context has not been generated yet. AI briefs are generated in small batches by a background worker,
    not on demand — dispatch the "AI context backfill" GitHub Actions workflow (mode: backfill) to generate one
    for this opportunity, or wait for the next scheduled run. If briefs never appear, confirm GEMINI_API_KEY,
    GROQ_API_KEY or OPENROUTER_API_KEY is set for the discovery worker.
-  </span></div>:<div className="opportunity-context-grid">
-   <div className="opportunity-context-copy">
-    <ContextSection icon={<Building2/>} label="Institution" value={context.institution}/>
-    <ContextSection icon={<MapPin/>} label="Place" value={context.place}/>
-    <ContextSection icon={<Sparkles/>} label="Why consider living there" value={context.living}/>
-    <ContextSection icon={<ShieldCheck/>} label="Inclusion and safety context" value={context.inclusion}/>
-   </div>
-   <div className="swipe-context">
-    <ContextFact icon={<Users/>} label="Population" value={context.population}/>
-    <ContextFact icon={<ThermometerSun/>} label="Typical climate" value={context.climate}/>
-    <ContextFact icon={<BusFront/>} label="Public transport" value={context.transport}/>
-    {sources.length>0&&<div className="context-sources"><strong>Context sources</strong>
-     {sources.map((source,index)=><a key={(source.url??"")+index} href={safeUrl(source.url)??undefined}
-      target="_blank" rel="noopener noreferrer"><ExternalLink/>{source.label||new URL(String(source.url)).hostname}</a>)}
-    </div>}
-   </div>
-  </div>}
+  </p>:<>
+   <p className="brief-meta">Evidence-backed institution and local information</p>
+   <ContextFolds context={context} folds={own.folds}/>
+  </>}
  </section>;
 }
 
-function ContextSection({icon,label,value}:{icon:ReactNode;label:string;value?:string}){
+function ContextSection({label,value}:{label:string;value?:string}){
  if(!value)return null;
- return <div><h3>{icon}{label}</h3><p>{value}</p></div>;
+ return <div className="context-section"><h4>{label}</h4><p className="context-copy">{value}</p></div>;
 }
 
 export function ContextFact({icon,label,value}:{icon:ReactNode;label:string;value?:string}){

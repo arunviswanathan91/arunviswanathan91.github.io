@@ -1,0 +1,315 @@
+/* ============================================================================
+   Boards: read-first redesign (Board.tsx, BoardCard.tsx, QuickActions.tsx,
+   publications/SubmissionTrail.tsx). Loads after styles.css, grain.css and
+   screens.css; ":root:root" lifts a rule over theirs without editing them.
+
+   - Columns are a fixed width and the board scrolls sideways; a card can never
+     be wider than its column. No column box: the stage name in ink over a
+     hairline, the cards are the only surfaces.
+   - A card reads first: title, one line of context, the project, where it
+     stands, what is next, then the date and the stage at the foot. Stage pills
+     are neutral; only negative states (rejected, overdue, expired) use danger.
+   - The selected card keeps the grain outline (screens.css .card-item.selected).
+   ========================================================================= */
+
+/* ---------- the board and its columns ---------- */
+/* The page is a one-track grid; the area tabs above (width: max-content) would size that track to
+   their own width on a phone and push the toolbar, the board's scroller or the empty state off
+   screen. screens.css now holds the shared rule (.page); this repeats it for every entity page, in
+   Board, Table or empty, so these pages stay the screen's width whatever that rule becomes. */
+:root:root .page:has(.entity-view, .board) { grid-template-columns: minmax(0, 1fr); }
+:root:root .board {
+  grid-auto-columns: 288px; gap: var(--s-4);
+  min-width: 0; max-width: 100%; padding: 0 0 var(--s-3);
+  scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+:root:root .board .column {
+  min-width: 0; min-height: 140px; padding: 0; border-radius: 0;
+  background: transparent; scroll-snap-align: start;
+}
+:root:root .board-opportunities .column { min-height: 0; }
+/* while a card is dragged over a column that takes it: the head's line in ink, the column's space lit */
+:root:root .board .column-body { border-radius: var(--r-2); transition: background-color .16s ease, box-shadow .16s ease; }
+:root:root .board:not(.board-opportunities) .column-body { min-height: 96px; }
+:root:root .board .column.is-over .column-head { border-bottom-color: var(--text); }
+:root:root .board .column.is-over .column-body { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+
+:root:root .board .column-head {
+  display: flex; align-items: center; gap: 8px; min-height: 32px;
+  margin: 0 0 var(--s-2); padding: 0 2px var(--s-1); border-bottom: 1px solid var(--border);
+}
+.column-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); }
+:root:root .board .column-name {
+  min-width: 0; margin: 0; padding: 0; border-radius: 0; background: none;
+  color: var(--text); font-size: var(--f-sm); font-weight: 600; line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root:root .board .column-head b { flex: none; color: var(--text-2); font-size: var(--f-xs); font-weight: 500; font-variant-numeric: tabular-nums; }
+:root:root .board .column-add { flex: none; margin-left: auto; color: var(--text-2); }
+:root:root .board .column-add:hover { color: var(--text); }
+:root:root .board .column-body { gap: var(--s-2); min-width: 0; }
+:root:root .board .column-body > * { min-width: 0; }
+:root:root .board .column-empty { margin: 0; padding: 6px 2px; text-align: left; color: var(--text-2); font-size: var(--f-xs); }
+:root:root .board .column-empty-add { padding: 0; color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+:root:root .board .column-empty-add:hover { text-decoration-color: currentColor; }
+
+/* ---------- the card ---------- */
+:root:root .card-item {
+  position: relative; display: flex; flex-direction: column; gap: 8px;
+  /* never wider than the column, whatever is inside */
+  min-width: 0; max-width: 100%; contain: inline-size; overflow-wrap: anywhere;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-2);
+  background: var(--surface); box-shadow: none; color: var(--text);
+  transition: border-color .15s ease, opacity .15s ease;
+}
+:root:root .card-item:hover:not(.selected) { border-color: var(--border-strong); box-shadow: none; }
+:root:root .card-item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+:root:root .card-item.is-dragging { opacity: .45; }
+/* the chosen card: the grain outline, as screens.css draws it */
+:root:root .card-item.selected {
+  border: 1.5px solid transparent; box-shadow: none;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg, var(--g-1), var(--g-2) 55%, var(--g-3)) border-box;
+}
+
+:root:root .card-item .card-top { display: flex; align-items: flex-start; gap: 8px; }
+:root:root .card-item .card-title {
+  flex: 1; min-width: 0; margin: 0;
+  font-size: .875rem; font-weight: 600; line-height: 1.4; color: var(--text);
+}
+/* the checkbox keeps its place, so the title never jumps when it appears */
+:root:root .card-item .card-check { display: flex; align-items: center; flex: none; height: 19.6px; padding: 0; visibility: hidden; }
+:root:root .card-item .card-check.shown,
+:root:root .card-item:hover .card-check,
+:root:root .card-item:focus-within .card-check { display: flex; visibility: visible; }
+:root:root .card-item .card-check input { width: 15px; height: 15px; margin: 0; cursor: pointer; }
+/* the whole card is the drag handle */
+:root:root .card-item .card-grip { display: none; }
+
+:root:root .card-item .card-sub {
+  margin: -4px 0 0; color: var(--text-2); font-size: var(--f-sm); line-height: 1.4;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden;
+}
+:root:root .card-item .card-sub > * { display: inline; }
+:root:root .card-item :is(.card-sub, .card-meta) .link-value { color: var(--text-2); font-size: inherit; text-decoration: none; }
+:root:root .card-item :is(.card-sub, .card-meta) .link-value:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+:root:root .card-item .card-sub .link-value svg { width: 12px; height: 12px; vertical-align: -1px; margin-right: 4px; }
+
+/* the project, tags and marks: one neutral chip style */
+:root:root .card-item .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; }
+:root:root .card-item .card-meta:empty { display: none; }
+:root:root .card-item :is(.card-meta .project-pill, .card-meta .tag-chip, .card-meta .badge) {
+  display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%;
+  padding: 1px 8px; border: 0; border-radius: var(--r-full);
+  background: var(--surface-2); color: var(--text-2);
+  font-size: var(--f-xs); font-weight: 500; letter-spacing: 0; line-height: 18px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root:root .card-item .card-meta .project-pill { color: var(--text); display: inline-block; }
+/* a project keeps the small colour dot it has in the sidebar, and nothing more. Only projects:
+   FieldValue draws a person ("Assigned to") as a .project-pill too, without a tint-* class */
+:root:root .card-item .card-meta .project-pill[class*="tint-"]::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%;
+  vertical-align: 1px; background: var(--tone-slate-fg);
+}
+:root:root .card-item .card-meta .project-pill:is(.tint-amber)::before { background: var(--tone-amber-fg); }
+:root:root .card-item .card-meta .project-pill:is(.tint-blue)::before { background: var(--tone-blue-fg); }
+:root:root .card-item .card-meta .project-pill:is(.tint-violet)::before { background: var(--tone-violet-fg); }
+:root:root .card-item .card-meta .project-pill:is(.tint-green)::before { background: var(--tone-green-fg); }
+:root:root .card-item .card-meta .project-pill:is(.tint-red)::before { background: var(--tone-red-fg); }
+:root:root .card-item .card-meta .project-pill:is(.tint-pink)::before { background: var(--tone-pink-fg); }
+:root:root .card-item .card-meta .project-pill:is(.tint-teal)::before { background: var(--tone-teal-fg); }
+:root:root .card-item .card-meta .tag-chips { display: contents; }
+:root:root .card-item .card-meta .card-meta-text { color: var(--text-2); font-size: var(--f-xs); line-height: 18px; }
+:root:root .card-item .card-meta .card-meta-text .card-label { margin: 0; }
+:root:root .card-item .card-meta .link-value { font-size: var(--f-xs); max-width: 100%; }
+:root:root .card-item .card-meta .link-value svg { width: 12px; height: 12px; flex: none; }
+:root:root .card-item .card-meta .dot { background: var(--text-2); }
+
+/* words from the footer slot: "Next action  Finish the methods", "Salary  ..." */
+:root:root .card-item .card-line {
+  margin: 0; color: var(--text); font-size: var(--f-sm); line-height: 1.4;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+:root:root .card-item .card-line-value > * { display: inline; }
+:root:root .card-item .card-label { margin-right: 2px; color: var(--text-2); font-size: var(--f-xs); font-weight: 400; }
+
+/* the foot: dates on the left, links and the stage on the right */
+:root:root .card-item .card-foot {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 4px 8px; min-height: 22px; margin-top: 2px;
+}
+:root:root .card-item .card-foot-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-width: 0; font-size: var(--f-xs); }
+:root:root .card-item .card-foot-left:empty { display: none; }
+:root:root .card-item .card-date { white-space: nowrap; }
+:root:root .card-item .card-date .date-value { color: var(--text); font-size: var(--f-xs); }
+:root:root .card-item .card-date .date-value.overdue { color: var(--danger); font-weight: 600; }
+/* a finished thing (Done, Accepted, Published, Completed ...) is not overdue: its past date is history */
+:root:root .card-item[data-closed] .card-date .date-value.overdue { color: var(--text); font-weight: inherit; }
+:root:root .card-item .card-foot-right { display: flex; align-items: center; gap: 6px; margin-left: auto; min-width: 0; }
+:root:root .card-item .card-foot-right .link-value { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: var(--r-1); color: var(--text-2); }
+:root:root .card-item .card-foot-right .link-value:hover { background: var(--surface-2); color: var(--text); }
+:root:root .card-item .card-foot-right .link-value svg { width: 14px; height: 14px; }
+:root:root .card-item .card-foot-right .badge {
+  padding: 1px 8px; border-radius: var(--r-full); background: var(--surface-2); color: var(--text-2);
+  font-size: var(--f-xs); font-weight: 500; line-height: 18px; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+}
+:root:root .card-item .card-foot-right .badge.tone-red { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+
+/* ---------- quick actions (cards and table rows) ---------- */
+:root:root .card-item .card-quick { gap: 4px; }
+:root:root .quick-btn {
+  gap: 5px; padding: 3px 9px; border: 1px solid var(--border); border-radius: var(--r-full);
+  background: transparent; color: var(--text-2); font-size: var(--f-xs); font-weight: 500; line-height: 16px;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+:root:root .quick-btn svg { width: 13px; height: 13px; }
+:root:root .quick-btn:is(:hover, .tone-green:hover, .tone-amber:hover, .tone-violet:hover, .tone-blue:hover, .tone-slate:hover) {
+  border-color: var(--border-strong); background: var(--surface-2); color: var(--text);
+}
+:root:root .quick-btn.tone-red:hover { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); color: var(--danger); }
+:root:root .quick-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+/* ---------- phones and touch: the checkbox is always there ---------- */
+@media (max-width: 860px), (hover: none) {
+  :root:root .card-item .card-check { visibility: visible; }
+}
+@media (max-width: 520px) {
+  :root:root .board { grid-auto-columns: min(288px, calc(100vw - 64px)); gap: var(--s-3); scroll-padding-inline: 0; }
+}
+
+/* ============================================================================
+   Submission trail (publications/SubmissionTrail.tsx)
+   Compact: a board card and a project's paper tile. Full: the publication page.
+   Class names used by other stylesheets: .submission-trail (.is-compact),
+   .submission-headline, .submission-list, .submission-row, .submission-n,
+   .submission-main, .submission-notes, .submission-tools, .submission-edit,
+   .submission-actions, .submission-on.
+   ========================================================================= */
+.submission-trail { container-type: inline-size; }
+.submission-trail .is-negative { color: var(--danger); }
+
+/* ---------- compact ---------- */
+/* spaced by sibling margins, not a grid gap: a gap would stay open around the closed "Update" panel */
+:root:root .submission-trail.is-compact { display: grid; gap: 0; margin: 0; padding: 0; border: 0; min-width: 0; }
+:root:root .submission-trail.is-compact > * + * { margin-top: 6px; }
+.submission-head { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+:root:root .submission-status { flex: 1; min-width: 0; margin: 0; color: var(--text); font-size: var(--f-sm); font-weight: 500; line-height: 1.4; }
+:root:root .submission-status.is-negative { color: var(--danger); }
+:root:root .submission-update-toggle {
+  flex: none; display: inline-flex; align-items: center; gap: 2px; min-height: 0;
+  padding: 1px 5px 1px 8px; border: 1px solid var(--border); border-radius: var(--r-full);
+  background: transparent; color: var(--text-2); font: inherit; font-size: var(--f-xs); font-weight: 500; line-height: 18px; cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+:root:root .submission-update-toggle:hover { border-color: var(--border-strong); color: var(--text); }
+:root:root .submission-update-toggle[aria-expanded="true"] { border-color: var(--border-strong); background: var(--surface-2); color: var(--text); }
+:root:root .submission-update-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.submission-update-toggle svg { width: 13px; height: 13px; transition: transform .28s cubic-bezier(.22,1,.36,1); }
+.submission-update-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* the journals tried, one line each: number, journal, outcome (a rejection in danger) */
+.submission-steps { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.submission-step { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: var(--f-xs); line-height: 1.5; }
+:root:root .submission-step .submission-n {
+  flex: none; display: inline; width: auto; height: auto; border-radius: 0; background: none;
+  color: var(--text-3); font-size: var(--f-xs); font-weight: 500; font-variant-numeric: tabular-nums;
+}
+.submission-journal { flex: 1 1 auto; min-width: 0; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* while updating, each step takes two lines: the journal (wrapping, never hidden) with its edit and
+   remove buttons, the outcome under it */
+.submission-trail.is-updating .submission-steps { gap: 6px; }
+.submission-trail.is-updating .submission-step { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 6px; align-items: baseline; }
+.submission-trail.is-updating .submission-journal { grid-column: 2; grid-row: 1; white-space: normal; overflow-wrap: anywhere; }
+.submission-trail.is-updating .submission-outcome { grid-column: 2; grid-row: 2; }
+:root:root .submission-trail.is-updating .submission-step .submission-tools { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+.submission-outcome { flex: none; color: var(--text-2); }
+:root:root .submission-step .submission-tools { flex: none; align-self: center; gap: 0; }
+:root:root .submission-step .submission-tools .icon-button { padding: 3px; min-width: 0; min-height: 0; color: var(--text-2); }
+:root:root .submission-step .submission-tools .icon-button:hover { color: var(--text); }
+:root:root .submission-step .submission-tools .icon-button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); }
+.submission-step .submission-tools svg { width: 13px; height: 13px; }
+:root:root .submission-trail.is-compact .submission-edit { grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 6px 0 8px; }
+
+/* "Update": slides open below, like a Fold */
+.submission-update {
+  display: grid; grid-template-rows: 0fr; visibility: hidden; min-width: 0;
+  transition: grid-template-rows .28s cubic-bezier(.22,1,.36,1), margin-top .28s cubic-bezier(.22,1,.36,1), visibility 0s linear .28s;
+}
+.submission-update[data-open] { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .28s cubic-bezier(.22,1,.36,1), margin-top .28s cubic-bezier(.22,1,.36,1), visibility 0s; }
+.submission-update-inner { display: grid; gap: 8px; min-height: 0; min-width: 0; overflow: hidden; padding: 0 2px; }
+.submission-update[data-open] .submission-update-inner { padding: 8px 2px 2px; border-top: 1px solid var(--border); }
+/* closed, the panel takes no space at all: no margin above its 0px row */
+:root:root .submission-trail.is-compact > .submission-update:not([data-open]) { margin-top: 0; }
+:root:root .submission-trail.is-compact .submission-actions { margin: 0; gap: 6px; }
+:root:root .submission-trail.is-compact .submission-actions > .input { flex: 1 1 100%; min-width: 0; }
+:root:root .submission-trail.is-compact .submission-counts { margin: 0; font-size: var(--f-xs); color: var(--text-2); }
+:root:root .submission-error { margin: 0; color: var(--danger); font-size: var(--f-xs); }
+
+/* ---------- both: the record-outcome row ---------- */
+:root:root .submission-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.submission-actions-label { flex: 1 0 100%; margin: 0; color: var(--text-2); font-size: var(--f-xs); line-height: 1.4; }
+:root:root .submission-actions .chip-button { border-color: var(--border-strong); background: var(--surface); color: var(--text); font-weight: 500; }
+:root:root .submission-actions .chip-button:hover:not(:disabled) { background: var(--surface-2); }
+:root:root .submission-actions .chip-button:disabled { opacity: .55; cursor: default; }
+:root:root .submission-on { color: var(--text-2); font-size: var(--f-xs); }
+:root:root .submission-on .input { width: auto; min-width: 0; }
+
+/* ---------- full: the publication page's panel ---------- */
+.submission-summary { display: grid; gap: 2px; }
+:root:root .submission-trail:not(.is-compact) .submission-headline { margin: 0; color: var(--text); font-size: var(--f-md); font-weight: 600; line-height: 1.45; }
+:root:root .submission-trail:not(.is-compact) .submission-headline.is-negative { color: var(--danger); }
+.submission-detail { margin: 0; max-width: 70ch; color: var(--text-2); font-size: var(--f-sm); line-height: 1.5; }
+:root:root .submission-trail .submission-list { display: block; margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+:root:root .submission-trail .submission-list > li { padding: 14px 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+:root:root .submission-trail .submission-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; align-items: start; gap: 4px 12px; }
+:root:root .submission-trail .submission-list .submission-n {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2); color: var(--text-2);
+  font-size: var(--f-xs); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+/* the journal that has the paper now: its number in ink */
+:root:root .submission-trail .submission-list > li.is-current .submission-n { background: var(--text); color: var(--surface); }
+:root:root .submission-trail .submission-main { min-width: 0; gap: 2px; }
+:root:root .submission-trail .submission-main strong { color: var(--text); font-size: var(--f-sm); font-weight: 600; line-height: 24px; }
+:root:root .submission-trail .submission-main small { color: var(--text-2); font-size: var(--f-xs); line-height: 1.55; }
+:root:root .submission-trail .submission-main a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+:root:root .submission-trail .submission-notes { max-width: 70ch; margin: 4px 0 0; color: var(--text); font-size: var(--f-sm); line-height: 1.55; }
+:root:root .submission-trail .submission-pill {
+  margin-top: 2px; padding: 1px 8px; border-radius: var(--r-full); background: var(--surface-2); color: var(--text-2);
+  font-size: var(--f-xs); font-weight: 500; line-height: 18px; white-space: nowrap;
+}
+:root:root .submission-trail .submission-pill.is-negative { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+:root:root .submission-trail .submission-row > .submission-tools { display: inline-flex; gap: 2px; }
+:root:root .submission-trail .submission-row > .submission-tools .icon-button { color: var(--text-2); }
+:root:root .submission-trail .submission-row > .submission-tools .icon-button:hover { color: var(--text); }
+:root:root .submission-trail .submission-row > .submission-tools .icon-button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); }
+:root:root .submission-trail .submission-list .submission-edit { margin: 12px 0 0 36px; gap: 10px var(--s-3); }
+:root:root .submission-trail .submission-edit label { color: var(--text-2); font-size: var(--f-xs); }
+/* recording what happened: its own row under a hairline */
+:root:root .submission-trail:not(.is-compact) .submission-actions { margin-top: 0; padding-top: 14px; border-top: 1px solid var(--border); }
+:root:root .submission-trail:not(.is-compact) .submission-list + .submission-actions { margin-top: 0; }
+:root:root .submission-trail:not(.is-compact) .submission-summary + .submission-actions { margin-top: var(--s-4); }
+:root:root .submission-trail:not(.is-compact) .submission-actions > .input { flex: 1 1 220px; min-width: 0; width: auto; }
+:root:root .submission-trail:not(.is-compact) .submission-error { margin-top: var(--s-2); }
+
+/* a narrow panel: the outcome and the tools go under the journal's name */
+@container (max-width: 480px) {
+  :root:root .submission-trail .submission-row { grid-template-columns: 24px minmax(0, 1fr) auto; }
+  :root:root .submission-trail .submission-row > .submission-pill { grid-column: 2; grid-row: 2; justify-self: start; margin-top: 0; }
+  :root:root .submission-trail .submission-row > .submission-main { grid-row: 1 / span 1; }
+  :root:root .submission-trail .submission-row > .submission-tools { grid-column: 3; grid-row: 1; }
+  :root:root .submission-trail .submission-list .submission-edit { margin-left: 0; grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root .card-item, :root:root .board .column-body, .submission-update, .submission-update[data-open],
+  .submission-update-toggle svg, :root:root .quick-btn, :root:root .submission-update-toggle { transition: none; }
+}
+
+/* touch: the small controls on a card get a finger-sized target, the icons keep their size */
+@media (pointer: coarse) {
+  :root:root .submission-update-toggle { min-height: 32px; padding-inline: 12px 8px; }
+  :root:root .submission-step .submission-tools .icon-button,
+  :root:root .card-item .card-foot-right .link-value { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; }
+}

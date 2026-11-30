@@ -1,17 +1,17 @@
 {
   "version": 1,
   "page": {
-    "title": "Soundscapes",
-    "route": "/soundscapes",
-    "description": "Arun's Workspace demo, Soundscapes view (hash route #/soundscapes). In this run only the mood tabs' grain pill changes: it disappears cleanly after Clear and comes back whole when a mood is chosen. Everything else stays as shipped."
+    "title": "Good afternoon, Arun",
+    "route": "/",
+    "description": "Arun's Workspace: a personal research OS on the achromatic ledger. Home (#/home) answers what needs Arun today. The other views the redesign touches (Publications board, Opportunities review, Budget, a paper, Projects, Soundscapes) follow the same read-first rules: ink on true-neutral paper, the grain only on the one primary and the selected item, the data hue only on the now marker, and red only on the failing fact."
   },
   "architecture": {
-    "contract": "This screen answers: what is playing right now, and which mix do I want next? Face: the approved AV grain brand, with the grain pill as the selected state over the drifting scene. Signature element: the grain selection pill behind the chosen mood. Finding for this run: after Clear, a 24x30px grain remnant of the pill stays at the start of 'Forest desk', so the tabs claim a selection that no longer exists.",
+    "contract": "This screen answers: what needs me today, and what is next? Face: the one data hue (#2F6F9F) on the now marker. Signature: the now marker on the day thread.",
     "mode": "operate_monitor",
-    "novelty": "low",
-    "grid": "Unchanged shipped grid. The shell is a 56px rail (or a 232px labelled sidebar), then a fluid canvas with a 32px pad and a 24px gap. The scene header spans the full canvas width. The mood tabs run in one row on the scene's 1px rule, 24px apart, inside a 12px pill inset on each side (padding-inline 12px, margin-inline -12px), so the first label lines up with the header text. The pill is the selected label's width + 2 x 12px wide and 30px tall, centred on the 44px tab row. The sound tiles sit below in two equal columns: (canvas - 24) / 2 each, so 2 x col + 24 = canvas.",
-    "signatureRule": "The style's move comes from the approved brand, not the dealt ledger sheet: one filled grain chip per view (Play), grain rings on secondary buttons (Clear), and selected states filled with a full grain pill in dark ink. Nothing is shown as selected unless it is; there is no coloured line and no remnant.",
-    "rhythm": "Unchanged density: 13px body, 12px labels, 34px controls, 44px hit areas, 42px rows, 32px pad and 24px gap. Tabs: a 44px row with 30px pills."
+    "novelty": "medium",
+    "grid": "Centred 1104px column on 12 columns of 81px with 12px gutters: 12 x 81 + 11 x 12 = 1104.\n- KPI strip: 4 cells of 3 columns (4 x 267 + 3 x 12 = 1104).\n- Row A: Today 6 + Upcoming deadlines 3 + Upcoming meetings 3 (546 + 12 + 267 + 12 + 267 = 1104).\n- Row B: Habits today 3 + Active projects 6 + Money 3 (267 + 12 + 546 + 12 + 267 = 1104).\n- Row C: Reading 6 + Recent notes 3 + Timers 3 (546 + 12 + 267 + 12 + 267 = 1104).\nEvery internal edge falls on columns 3, 6 or 9, matching the KPI dividers. Rows use align-items:start, and lists are capped so that row-mates end level. The other views use the same 12px gap with a fluid canvas and 24px side padding.",
+    "signatureRule": "Achromatic ledger:\n- The chrome holds no colour.\n- Money and counts are ink (700 for money only); zeros are grey.\n- The one data hue #2F6F9F marks only the present (the now-line on the day thread, today's spend on the budget track, the current publication step).\n- The grain fills the one primary (Add task) and the selected tab or chip.\n- Danger red marks only the overdue, urgent or rejected fact.",
+    "rhythm": "Sparse to medium:\n- Rows are 44px for one line and 56px for two, split by 1px #F0F0F0 rules.\n- Card padding 24px; one 12px gap everywhere.\n- Body 14px, labels 12px, card titles 16/500, h1 24px, KPI figures 30/400 tabular.\n- Controls are 36px; row actions 28px."
   },
   "navigation": [
     {
@@ -19,40 +19,28 @@
       "target": "#/home"
     },
     {
-      "label": "Today",
-      "target": "#/today"
+      "label": "Planning",
+      "target": "#/tools/agenda"
     },
     {
-      "label": "Tasks",
-      "target": "#/tasks"
+      "label": "Research",
+      "target": "#/tools/projects"
     },
     {
-      "label": "Agenda",
-      "target": "#/agenda"
+      "label": "Bench",
+      "target": "#/tools/bench"
     },
     {
-      "label": "Deadlines",
-      "target": "#/deadlines"
+      "label": "Money",
+      "target": "#/tools/budget"
     },
     {
-      "label": "Focus",
-      "target": "#/focus"
+      "label": "Personal",
+      "target": "#/tools/focus"
     },
     {
-      "label": "Soundscapes",
-      "target": "#/soundscapes"
-    },
-    {
-      "label": "Habits",
-      "target": "#/habits"
-    },
-    {
-      "label": "Budget",
-      "target": "#/budget"
-    },
-    {
-      "label": "Clippings",
-      "target": "#/clippings"
+      "label": "Workflows",
+      "target": "#/opportunities"
     },
     {
       "label": "Trash",
@@ -65,15 +53,17 @@
   ],
   "navigationDesign": {
     "layoutCase": "app-shell",
-    "layout": "Unchanged shipped shell: a 56px icon rail with the AV grain mark at the top (or a labelled 232px sidebar in labels mode), groups for Planning, Research, Bench, Money, Personal and Workflows, and search, theme, Trash and Settings at the bottom. The active item is filled with grain behind its icon or label; Soundscapes sits under Personal.",
+    "layout": "Icon rail (the app's folded sidebar), 64px wide, on the page ground with a 1px edge:\n- Top: the round grain AV mark, labelled 'Arun's workspace' in its tooltip.\n- Then 16px outline icons on a 40px pitch: Home; a 20px hairline; Planning, Research, Bench; a hairline; Money, Personal, Workflows.\n- Bottom: Trash, the theme switch and Settings.\n- Active area: the icon's grain outline plus the 3px gliding grain bar on the rail edge, with no fill.\n- Every icon has a tooltip and an accessible name.\n\nThe unfolded labelled sidebar stays available, with the same items. Across the canvas top sit the breadcrumb 'Workspace / <page>' and the 'Search & commands' button (Ctrl K). On every page in a multi-page area, its pages run as tabs (the open tab in grain fill).",
     "behavior": [
-      "Every item opens its real hash route and renders only that view, with one h1.",
-      "Nothing in navigation changes in this run."
+      "The gliding grain bar slides to the active area on route change (180ms, cubic-bezier(.22,1,.36,1); instant under reduced motion)",
+      "Area tabs scroll sideways inside their own row on narrow screens, with the open tab centred and an edge fade",
+      "Every item is a real route, never an anchor inside the current page",
+      "Search & commands opens the palette; Escape closes it and returns focus to the trigger"
     ],
     "transformation": {
-      "compact": "Under 640px: a 48px top bar with the view name, and a bottom bar of sections with a grain pill behind the active icon.",
-      "medium": "641-1100px: the top bar and rail as shipped.",
-      "expanded": "Over 1100px: the rail or labelled sidebar."
+      "compact": "A 48px top bar with a menu button, the page name and search. The menu opens a full-screen sheet with the labelled nav, the theme switch and Settings. Content runs full width with 16px margins.",
+      "medium": "64px icon rail with tooltips; canvas with 24px side padding.",
+      "expanded": "64px icon rail, or the labelled sidebar by choice; Home in a centred 1104px column."
     }
   },
   "sections": [
@@ -81,228 +71,999 @@
       "id": "shell",
       "layoutFamily": "dashboard",
       "layoutCases": [
-        "app-screen"
+        "icon-rail"
       ],
-      "purpose": "Name the product and reach every workspace area; unchanged in this run.",
-      "userQuestion": "Where am I in Arun's Workspace, and how do I reach Soundscapes?",
+      "purpose": "Name the product and its scope, and give one-click access to every area.",
+      "userQuestion": "Where am I, and where else can I go?",
       "stage": "orient",
       "dependencies": [],
       "evidence": [
-        "demo/index.html rail markup",
-        "demo/demo.js GROUPS and VIEWS"
+        "src/components/Sidebar.tsx with areas from src/lib/areas.ts",
+        "Round grain favicon / AV mark"
       ],
       "copy": {
-        "heading": "Arun's Workspace",
+        "heading": "Arun's workspace",
         "body": [
-          "The AV grain mark, then Planning, Research, Bench, Money, Personal and Workflows, with Search, Theme, Trash and Settings at the foot."
+          "Personal research OS",
+          "Home, Planning, Research, Bench, Money, Personal, Workflows, Trash, Settings"
         ],
         "callsToAction": [
           {
-            "label": "Soundscapes",
-            "target": "#/soundscapes"
+            "label": "Search & commands",
+            "target": "#palette"
+          },
+          {
+            "label": "Settings",
+            "target": "#/settings"
           }
         ]
       },
-      "layout": "Shipped rail or labelled sidebar on the page ground with no shadow; the active item filled with grain. No change.",
+      "layout": "64px rail on the ground with a 1px edge. Icons are 16px outline at 1.5px stroke in muted grey; the active one carries the grain outline and the gliding bar. Hairlines separate the groups, and utilities sit at the bottom.",
       "motion": {
         "purpose": "state_change",
         "trigger": "state_change",
-        "behavior": "The grain pill moves to the new active item on route change, as shipped.",
-        "durationMs": 200,
-        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "reducedMotion": "The pill appears on the new item at once."
+        "behavior": "The grain bar glides to the newly active icon.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "The bar jumps with no transition."
       },
       "componentNeeds": [],
       "assetNeeds": [],
       "transformation": {
-        "compact": "Folds into the 48px top bar and the bottom bar.",
-        "medium": "Top bar with the rail as shipped.",
-        "expanded": "Rail or labelled sidebar."
+        "compact": "48px top bar plus a full-screen menu sheet.",
+        "medium": "64px rail.",
+        "expanded": "64px rail or the labelled sidebar."
       }
     },
     {
-      "id": "sound-scene",
+      "id": "greeting",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Greet, state today's finding, and put the most frequent job (adding a task) one click away.",
+      "userQuestion": "What is the one thing I should know about today?",
+      "stage": "orient",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: 5 tasks due today, 2 overdue; Lab safety training renewal due 2 Dec, in 2 days; Thesis committee check-in Wed 2 Dec, 11:00"
+      ],
+      "copy": {
+        "heading": "Good afternoon, Arun",
+        "body": [
+          "Monday 30 November. 2 tasks overdue; Lab safety training renewal due in 2 days.",
+          "Sample data: 5 due today, 2 overdue, next meeting Thesis committee check-in Wed 2 Dec 11:00"
+        ],
+        "callsToAction": [
+          {
+            "label": "Add task",
+            "target": "#composer-task"
+          },
+          {
+            "label": "Project",
+            "target": "#composer-project"
+          },
+          {
+            "label": "Paper",
+            "target": "#composer-paper"
+          },
+          {
+            "label": "Note",
+            "target": "#composer-note"
+          },
+          {
+            "label": "Meeting",
+            "target": "#composer-meeting"
+          },
+          {
+            "label": "Deadline",
+            "target": "#composer-deadline"
+          },
+          {
+            "label": "Expense",
+            "target": "#composer-expense"
+          },
+          {
+            "label": "Habit check-in",
+            "target": "#composer-habit"
+          }
+        ]
+      },
+      "layout": "Spans 12 columns, 48px below the breadcrumb.\n- h1 in Instrument Serif at 24px (32px allowed only at 1440 or wider), in ink.\n- Below it, one 14px muted line: the date, then the finding (the overdue count in negative text).\n- 16px below that, the quick-add row: Add task as the one 36px grain primary, then seven 36px secondary buttons (white fill, 1px control border).\n- No emoji, no uppercase eyebrow.\n- Zero state: 'Nothing due today. Next: Lab safety training renewal on 2 Dec.'\n- Loading: grey bars at the h1 and line sizes.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "press",
+        "behavior": "Buttons take the raised fill on hover and press down 1px. Each composer opens as a popover anchored to its button.",
+        "durationMs": 160,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant; grain drift frozen."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "h1 at 24px; the finding wraps; Add task plus a More button that opens a sheet with the other seven.",
+        "medium": "Quick-add buttons wrap onto two lines.",
+        "expanded": "All eight buttons on one line."
+      }
+    },
+    {
+      "id": "day-thread",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Today as one hour ruler, with the now marker.",
+      "userQuestion": "What is on when, and what is on right now?",
+      "stage": "orient",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: Lab meeting 09:30-10:30; 1:1 with M. Keller 14:00-15:00; now 14:26"
+      ],
+      "copy": {
+        "heading": "Today",
+        "body": [
+          "Sample data: 07:00 to 23:00. Lab meeting 09:30-10:30; 1:1 with M. Keller 14:00-15:00, on now."
+        ],
+        "callsToAction": [
+          {
+            "label": "Open agenda",
+            "target": "#/tools/agenda"
+          }
+        ]
+      },
+      "layout": "Spans 12 columns, 64px tall, sitting on the ground with no card.\n- Hour labels every 2 hours at 12px muted, with 1px #F0F0F0 hour lines.\n- Events are blocks on the raised fill with a 1px border, radius 6, a 13px ink title and a 12px outline kind icon.\n- The current event takes the grain fill with g-ink text.\n- The now marker is a 1px #2F6F9F line with a small ink time label ('14:26').\n- Empty: the ruler and now-line stay, with 'Nothing scheduled today'.\n- Loading: grey event bars.",
+      "motion": {
+        "purpose": "status",
+        "trigger": "state_change",
+        "behavior": "Each minute the now-line slides to the new time, and the current event's grain crossfades in.",
+        "durationMs": 220,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Jumps."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "A 720px ruler that scrolls inside its own frame, opening on the now-line.",
+        "medium": "Full width, labels every 3 hours.",
+        "expanded": "Full 1104px."
+      }
+    },
+    {
+      "id": "kpi-strip",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Four counts that size the day.",
+      "userQuestion": "How much is on my plate today and this week?",
+      "stage": "qualify",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: Tasks today 5 (2 overdue, 0 done); Deadlines this week 3; Habits today 2 of 3; Budget left ₹6,084.50 of ₹23,500.00"
+      ],
+      "copy": {
+        "heading": "Today at a glance",
+        "body": [
+          "Sample data: Tasks today 5, '2 overdue · 0 done'",
+          "Deadlines this week 3, 'Next: Lab safety training renewal, in 2 days'",
+          "Habits today 2 of 3, 'Read 30 minutes left'",
+          "Budget left ₹6,084.50, '74% of ₹23,500.00 spent'"
+        ],
+        "callsToAction": [
+          {
+            "label": "Tasks today",
+            "target": "#/tasks"
+          },
+          {
+            "label": "Deadlines this week",
+            "target": "#/tools/deadlines"
+          },
+          {
+            "label": "Habits today",
+            "target": "#/tools/habits"
+          },
+          {
+            "label": "Budget left",
+            "target": "#/tools/budget"
+          }
+        ]
+      },
+      "layout": "One white 8px card with a 1px border, split into 4 cells by 1px dividers.\n- Each cell: a 12px muted label, a 30/400 tabular ink value (Budget left at 700 because it is money), then a 12px muted caption.\n- No icons, sparklines or deltas. 2 overdue is in negative text.\n- Each cell links to its view.\n- Zero prints 0. With no budget: a grey dash and 'No budget set · Set one'.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "hover",
+        "behavior": "A cell takes the raised fill on hover and a focus ring on focus.",
+        "durationMs": 140,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "2 x 2 grid inside the one card.",
+        "medium": "4 cells in one row.",
+        "expanded": "4 cells of 267px."
+      }
+    },
+    {
+      "id": "alert-line",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Time-sensitive money and task nudges before the lists.",
+      "userQuestion": "What is about to bite?",
+      "stage": "evaluate",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: EMI ₹5,450.25 · Laptop loan in 5 days; Northbank Rewards card minimum ₹430.00 in 3 days; 2 overdue tasks; Grant progress report in 3 days; Read 30 minutes still open"
+      ],
+      "copy": {
+        "heading": "Coming up",
+        "body": [
+          "Sample data: EMI ₹5,450.25 · Laptop loan in 5 days",
+          "Northbank Rewards card: minimum ₹430.00 in 3 days",
+          "2 overdue tasks",
+          "Grant progress report · in 3 days",
+          "1 habit open: Read 30 minutes"
+        ],
+        "callsToAction": [
+          {
+            "label": "2 overdue tasks",
+            "target": "#/tasks?view=overdue"
+          },
+          {
+            "label": "EMI · Laptop loan",
+            "target": "#/tools/loans"
+          }
+        ]
+      },
+      "layout": "Spans 12 columns. Neutral pills: 32px tall, #EEEEEE fill, 1px border, 13px #3D3D3D text and a 12px outline icon. The overdue pill alone uses negative text, with no fill or outline colour. At most 2 wrapped lines on desktop. When empty, the row is removed.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "hover",
+        "behavior": "The pill border steps to control on hover.",
+        "durationMs": 140,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "One row that scrolls inside itself, with an edge fade.",
+        "medium": "Wraps.",
+        "expanded": "Wraps to 2 lines at most."
+      }
+    },
+    {
+      "id": "today",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Tick off today's tasks, the most frequent job.",
+      "userQuestion": "Which tasks are due today or overdue?",
+      "stage": "act",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: Take images for the rest of the IHC slides (27 Nov, 3 days ago, High, Obesity and the PDAC microenvironment); Write the methods section for chapter 2 (29 Nov, yesterday, Medium, Thesis); Reply to reviewer 2 (today, Urgent, Uttroside B in liver cancer); Order DMEM and FBS (today, High); Passage HEK293T (today, Low)"
+      ],
+      "copy": {
+        "heading": "Today",
+        "body": [
+          "Sample data: 5 tasks, 2 overdue.",
+          "Take images for the rest of the IHC slides · 27 Nov, 3 days ago · High · Obesity and the PDAC microenvironment"
+        ],
+        "callsToAction": [
+          {
+            "label": "View all",
+            "target": "#/tasks"
+          },
+          {
+            "label": "Add task",
+            "target": "#composer-task"
+          }
+        ]
+      },
+      "layout": "Card spanning 6 columns, with the title 'Today' at 16/500, a count '5' and 'View all' in muted.\n- Rows are 56px, split by rules. Each row has an 18px checkbox (ink tick), the title at 14px ink, and a 12px meta line:\n  - the date, in negative text when overdue\n  - the priority as text: High in ink, Urgent in negative, Low and Medium in muted\n  - the project as a neutral pill with a 6px dot\n- Capped at 5 rows.\n- Empty: 'Nothing due today.' plus Add task. Error: 'Couldn't load tasks.' plus Retry.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "press",
+        "behavior": "Ticking draws the ink tick, mutes and strikes the title, and updates the counts.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Final state at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full width, first after the KPI strip.",
+        "medium": "Full width.",
+        "expanded": "6 columns."
+      }
+    },
+    {
+      "id": "deadlines",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Fixed dates, nearest first.",
+      "userQuestion": "What fixed dates are coming?",
+      "stage": "evaluate",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: 2 Dec Lab safety training renewal (Administration, High); 3 Dec Grant progress report (Administration, High); 7 Dec Conference abstract; 18 Dec Manuscript revisions (Urgent)"
+      ],
+      "copy": {
+        "heading": "Upcoming deadlines",
+        "body": [
+          "Sample data: 4 upcoming, nearest in 2 days.",
+          "2 Dec · Lab safety training renewal · Administration · in 2 days · High"
+        ],
+        "callsToAction": [
+          {
+            "label": "View all",
+            "target": "#/tools/deadlines"
+          }
+        ]
+      },
+      "layout": "Card spanning 3 columns.\n- Rows are 56px: a 36x40 date block on the raised fill, the title in ink, and a muted meta line of category · relative time · priority as text.\n- The nearest deadline's day number carries the data hue as the now marker.\n- Capped at 4 rows.\n- Empty: 'No deadlines ahead. Add one'.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "hover",
+        "behavior": "Rows take the raised fill on hover.",
+        "durationMs": 140,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full width.",
+        "medium": "Half width.",
+        "expanded": "3 columns."
+      }
+    },
+    {
+      "id": "meetings",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Next meetings and who they are with.",
+      "userQuestion": "Who am I meeting next, and when?",
+      "stage": "evaluate",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: 1:1 with M. Keller, Mon 30 Nov 14:00, Collaboration; Thesis committee check-in, Wed 2 Dec 11:00, Supervisor"
+      ],
+      "copy": {
+        "heading": "Upcoming meetings",
+        "body": [
+          "Sample data: 2 this week.",
+          "1:1 with M. Keller · Mon 30 Nov, 14:00 · Collaboration"
+        ],
+        "callsToAction": [
+          {
+            "label": "View all",
+            "target": "#/tools/meetings"
+          }
+        ]
+      },
+      "layout": "Card spanning 3 columns. Rows are 56px: 22px initials on a pale tint of that person's hue, the title in ink, and a muted line with time and type. Capped at 4 rows, top-aligned. Empty: 'No meetings this week. Add one'.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "hover",
+        "behavior": "Rows take the raised fill on hover.",
+        "durationMs": 140,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full width.",
+        "medium": "Half width.",
+        "expanded": "3 columns."
+      }
+    },
+    {
+      "id": "habits",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Today's habit check-ins.",
+      "userQuestion": "Which habits are still open?",
+      "stage": "act",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: Read 30 minutes (open); Write for one hour (done, streak 2); Stretch (done, streak 2)"
+      ],
+      "copy": {
+        "heading": "Habits today",
+        "body": [
+          "Sample data: 2 of 3 done.",
+          "Read 30 minutes · open"
+        ],
+        "callsToAction": [
+          {
+            "label": "View all",
+            "target": "#/tools/habits"
+          }
+        ]
+      },
+      "layout": "Card spanning 3 columns. Rows are 44px: a checkbox with an ink tick (no green), the name, and the streak as a muted figure. Done rows are muted. Empty: 'No habits yet. Add one'.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "press",
+        "behavior": "Ticking draws the ink tick and updates the streak and the KPI.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full width.",
+        "medium": "Half width.",
+        "expanded": "3 columns."
+      }
+    },
+    {
+      "id": "projects",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Where open work sits.",
+      "userQuestion": "Which project holds the most open work?",
+      "stage": "evaluate",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: Obesity and the PDAC microenvironment 4 open (1 overdue); Thesis 1 open (1 overdue); Uttroside B in liver cancer 1 open"
+      ],
+      "copy": {
+        "heading": "Active projects",
+        "body": [
+          "Sample data: 3 active, 6 open tasks.",
+          "Obesity and the PDAC microenvironment · 4 open · 1 overdue"
+        ],
+        "callsToAction": [
+          {
+            "label": "View all",
+            "target": "#/tools/projects"
+          }
+        ]
+      },
+      "layout": "Card spanning 6 columns, as a sorted bar list.\n- Rows are 48px: a 6px project dot, the name in ink, and the open count as a tabular figure at right ('1 overdue' in negative text).\n- Below each, a 4px track on the raised fill with an ink fill at the row's share of the largest count.\n- Empty: 'No active projects. Start one'.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "hover",
+        "behavior": "Rows take the raised fill on hover; a click opens the project.",
+        "durationMs": 140,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full width.",
+        "medium": "Full width.",
+        "expanded": "6 columns."
+      }
+    },
+    {
+      "id": "money",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Spending against the plan, and what is owed.",
+      "userQuestion": "How much of this month's budget is spent?",
+      "stage": "evaluate",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: Spent ₹17,415.50 of ₹23,500.00 (74%); left ₹6,084.50; Loans net −₹60,000.00"
+      ],
+      "copy": {
+        "heading": "Money",
+        "body": [
+          "Sample data: Spent ₹17,415.50 of ₹23,500.00.",
+          "Loans net −₹60,000.00"
+        ],
+        "callsToAction": [
+          {
+            "label": "Budget",
+            "target": "#/tools/budget"
+          },
+          {
+            "label": "Loans",
+            "target": "#/tools/loans"
+          }
+        ]
+      },
+      "layout": "Card spanning 3 columns.\n- 'Spent this month' with ₹17,415.50 at 20/700 tabular.\n- A plan track as long as the budget: ink fill for spent, a 1px #2F6F9F tick marking today's share of the month as the now marker, and any overrun past the end in negative. The caption reads 'of ₹23,500.00'.\n- A rule, then 'Loans net' with −₹60,000.00 in negative.\n- Empty: 'No budget for November. Set one'.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "The fill moves when a transaction is added.",
+        "durationMs": 220,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Jumps."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full width, moved up after the alert line.",
+        "medium": "Half width.",
+        "expanded": "3 columns."
+      }
+    },
+    {
+      "id": "reading",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Papers in progress.",
+      "userQuestion": "What am I reading?",
+      "stage": "continue",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: Adipose inflammation and the pancreatic tumour niche (Cancer Cell 2025, Reading, High priority); Spatial transcriptomics of early PDAC lesions (Nature Medicine 2024, Reading)"
+      ],
+      "copy": {
+        "heading": "Reading",
+        "body": [
+          "Sample data: 2 in progress.",
+          "Adipose inflammation and the pancreatic tumour niche · Cancer Cell 2025 · High priority"
+        ],
+        "callsToAction": [
+          {
+            "label": "View all",
+            "target": "#/tools/papers"
+          }
+        ]
+      },
+      "layout": "Card spanning 6 columns. Rows are 56px: the title in ink, then a muted line of authors · year · venue · status · priority. Capped at 3. Empty: 'Nothing in progress. Pick one from To read'.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "hover",
+        "behavior": "Rows take the raised fill on hover.",
+        "durationMs": 140,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full width.",
+        "medium": "Full width.",
+        "expanded": "6 columns."
+      }
+    },
+    {
+      "id": "notes",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Latest notes.",
+      "userQuestion": "What did I write down last?",
+      "stage": "continue",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: Panel B: try a log scale; IHC run, batch 4; Questions for Monday (all 30 Nov)"
+      ],
+      "copy": {
+        "heading": "Recent notes",
+        "body": [
+          "Sample data: 3 notes today.",
+          "IHC run, batch 4 · Antigen retrieval 20 min; CD8 staining weaker than batch 3 · Lab notebook"
+        ],
+        "callsToAction": [
+          {
+            "label": "View all",
+            "target": "#/tools/notes"
+          }
+        ]
+      },
+      "layout": "Card spanning 3 columns. Rows are 56px: the title in ink, a one-line muted snippet, and the type and date in muted. Capped at 3. Empty: 'No notes yet. Write one'.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "hover",
+        "behavior": "Rows take the raised fill on hover.",
+        "durationMs": 140,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full width.",
+        "medium": "Half width.",
+        "expanded": "3 columns."
+      }
+    },
+    {
+      "id": "timers",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "workspace-home-greeting"
+      ],
+      "purpose": "Start a timer in one click.",
+      "userQuestion": "Which timer do I start?",
+      "stage": "act",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: Pomodoro 25/5 min; Sacral belt 1 h repeats; Disc-bulge move 20 min"
+      ],
+      "copy": {
+        "heading": "Timers",
+        "body": [
+          "Sample data: 3 timers ready.",
+          "Pomodoro · 25/5 min"
+        ],
+        "callsToAction": [
+          {
+            "label": "Focus",
+            "target": "#/tools/focus"
+          },
+          {
+            "label": "Start",
+            "target": "#timer-start"
+          }
+        ]
+      },
+      "layout": "Card spanning 3 columns. Rows are 44px: the name in ink, the duration as a muted figure, and a 28px secondary 'Start' button. While running, the row shows the remaining time in ink and a Pause button. Empty: 'No timers. Set one up in Focus'.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "press",
+        "behavior": "Start swaps the row to its running state.",
+        "durationMs": 160,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full width; 44px buttons.",
+        "medium": "Half width.",
+        "expanded": "3 columns."
+      }
+    },
+    {
+      "id": "publications-board",
       "layoutFamily": "dashboard",
       "layoutCases": [
         "app-screen"
       ],
-      "purpose": "The Soundscapes header: what is playing, the one primary action and the master controls; unchanged in this run.",
-      "userQuestion": "What is playing right now, and how do I start, adjust or stop it?",
-      "stage": "act",
-      "dependencies": [
-        "shell"
-      ],
+      "purpose": "Publications view (#/publications): every manuscript by stage.",
+      "userQuestion": "Where is each manuscript, and what does each need next?",
+      "stage": "evaluate",
+      "dependencies": [],
       "evidence": [
-        "demo/demo.js renderSounds and sndPlayPause",
-        "user-reference-1 header state after Clear"
+        "Sample data: Predict MUO, MHO, MHL in TCGA (Idea, not submitted); Bayesian models for BMI-associated variation (Under review, submitted to Bioinformatics 3 days ago, 1 desk rejection at Briefings in Bioinformatics)"
       ],
       "copy": {
-        "heading": "Nothing playing",
+        "heading": "Publications",
         "body": [
-          "Sample data: after Clear the header reads 'Nothing playing' with 'Press Play for Forest desk, pick a mix below, or switch sounds on one by one.', and the volume sits at 70%. While a mix plays, the title becomes the mix name, for example 'Forest desk', with its count of sounds on."
+          "Sample data: 2 manuscripts across 7 stages.",
+          "Bayesian models for BMI-associated variation · Submitted to Bioinformatics, 3 days · Next: follow up if it runs long"
+        ],
+        "callsToAction": [
+          {
+            "label": "New",
+            "target": "#composer-publication"
+          },
+          {
+            "label": "Update",
+            "target": "#submission-update"
+          }
+        ]
+      },
+      "layout": "Board with fixed 288px columns and horizontal scroll inside the board.\n- Column heads: the stage name in ink, a count, and an add button, over a 1px hairline. No coloured pills.\n- Cards: the title (2 lines max), venue, a project chip, the status line ('Submitted to X, N days' or 'Not submitted yet'), the next action and a neutral stage pill. Rejections show in negative text only.\n- Submission controls sit behind a small 'Update' disclosure, closed by default.\n- Drag and drop, selection, Enter to open and x to select all keep working.\n- Empty column: 'Nothing here · Add'.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "press",
+        "behavior": "Update opens inline as a fold; a dragged card fades and the target column lightens.",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Columns of 85vw that snap while scrolling.",
+        "medium": "288px columns with scroll.",
+        "expanded": "288px columns with scroll."
+      }
+    },
+    {
+      "id": "opportunities-review",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "Opportunities swipe review (#/opportunities, swipe layout).",
+      "userQuestion": "Is this opportunity worth a closer look?",
+      "stage": "act",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: Postdoctoral Research Scientist, CRUK Scotland Institute, Glasgow; deadline 5 Dec 2026; £38,203-£45,332; strong fit"
+      ],
+      "copy": {
+        "heading": "Opportunities",
+        "body": [
+          "Sample data: 4 waiting for review.",
+          "Postdoctoral Research Scientist · CRUK Scotland Institute · Glasgow · Deadline 5 Dec · £38,203-£45,332"
+        ],
+        "callsToAction": [
+          {
+            "label": "Shortlist",
+            "target": "#swipe-shortlist"
+          },
+          {
+            "label": "Dismiss",
+            "target": "#swipe-dismiss"
+          },
+          {
+            "label": "Back",
+            "target": "#swipe-back"
+          },
+          {
+            "label": "Expand",
+            "target": "#swipe-expand"
+          }
+        ]
+      },
+      "layout": "A 640px card centred over a soft grain glow (low opacity, slow drift).\n- Compact by default: fit pill, role, organisation, facts row, one-line brief, then every section as a Fold with a one-line summary.\n- Swipe up, Expand or ArrowUp opens all sections; swipe down, Collapse, ArrowDown or Escape closes them.\n- Left and right swipes dismiss and shortlist. Vertical drags never decide.\n- Buttons: Back (B hint), Dismiss (negative text, ← hint), Shortlist (grain primary, → hint). One label each, no thumbs icons; hints hidden on touch.\n- Empty: 'No new opportunities to review.' plus Discover.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "press",
+        "behavior": "The card follows the drag and exits sideways, or expands upward; the next card settles in.",
+        "durationMs": 220,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant state changes."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full-width card with buttons pinned below.",
+        "medium": "640px card.",
+        "expanded": "640px card."
+      }
+    },
+    {
+      "id": "budget",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "Budget view (#/tools/budget) in the demo's structure.",
+      "userQuestion": "How much of November's plan is left, and where did it go?",
+      "stage": "evaluate",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: Income ₹42,000.00; expenses ₹17,415.50; net ₹24,584.50; budgeted ₹23,500.00; left ₹6,084.50; Eating out ₹1,450.00 of ₹3,000.00"
+      ],
+      "copy": {
+        "heading": "Budget",
+        "body": [
+          "Sample data: November 2026. ₹6,084.50 left of ₹23,500.00.",
+          "Eating out ₹1,450.00 spent of ₹3,000.00"
+        ],
+        "callsToAction": [
+          {
+            "label": "Transaction",
+            "target": "#composer-transaction"
+          },
+          {
+            "label": "Categories",
+            "target": "#budget-categories"
+          }
+        ]
+      },
+      "layout": "Title row with a month switcher, Categories (secondary) and + Transaction (grain primary). Then:\n- A KPI card split into Income, Expenses, Net and Left (money at 700; negatives in negative).\n- Plan-track rows per category, sorted by share: spent in ink, a now tick in the data hue, overrun in negative, and the budget amount editable on click.\n- Bills and EMIs as a short list.\n- Transactions as 44px rows: date, description and method, category select, and amount right-aligned (income in ink with +).\n- Filters by type and category.\n- Savings accounts and money-out stay in the side column.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "Tracks and totals update when a transaction is added or filtered.",
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Jumps."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Single column; transactions as two-line rows.",
+        "medium": "Main column with the side column below.",
+        "expanded": "Main column of 8 plus a side column of 4."
+      }
+    },
+    {
+      "id": "paper-detail",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "A paper (#/tools/papers/<id>), read first.",
+      "userQuestion": "What is this paper, and what have I taken from it?",
+      "stage": "explain",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: Spatial transcriptomics of early PDAC lesions · Chen Y, Duarte F · Nature Medicine 2024 · Reading · Medium priority · started 28 Nov 2026"
+      ],
+      "copy": {
+        "heading": "Spatial transcriptomics of early PDAC lesions",
+        "body": [
+          "Sample data: Chen Y, Duarte F · Nature Medicine · 2024 · Reading since 28 Nov.",
+          "No reading notes yet."
+        ],
+        "callsToAction": [
+          {
+            "label": "Add notes",
+            "target": "#paper-notes-edit"
+          },
+          {
+            "label": "BibTeX",
+            "target": "#cite-bibtex"
+          },
+          {
+            "label": "RIS",
+            "target": "#cite-ris"
+          },
+          {
+            "label": "Edit details",
+            "target": "#paper-edit"
+          }
+        ]
+      },
+      "layout": "A plain heading on the ground with actions on the right.\n- Main column: reading notes as prose under small headings. When all are empty, one line reads 'No reading notes yet · Add notes'.\n- Page references, linked notes, and PDF and files are Folds with counts.\n- Side column: a facts list (status, rating, priority, projects, tags, started) whose controls stay quiet until hover; the reading timer sits on one row.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "press",
+        "behavior": "Folds open and close.",
+        "durationMs": 240,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Side facts move above the notes.",
+        "medium": "Single column.",
+        "expanded": "8 + 4 columns."
+      }
+    },
+    {
+      "id": "projects-list",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "Projects view (#/tools/projects) as read-first cards.",
+      "userQuestion": "How is each project doing?",
+      "stage": "evaluate",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: Obesity and the PDAC microenvironment (Active, Research, 4 open, 1 overdue, 0 papers, target 18 Jun 2027); Thesis (1 open, 1 overdue, 17 Aug 2027); Uttroside B in liver cancer (1 open, 28 Feb 2027)"
+      ],
+      "copy": {
+        "heading": "Projects",
+        "body": [
+          "Sample data: 3 active projects.",
+          "Obesity and the PDAC microenvironment · 4 open · 1 overdue · 0 papers · 18 Jun 2027"
+        ],
+        "callsToAction": [
+          {
+            "label": "Project",
+            "target": "#composer-project"
+          }
+        ]
+      },
+      "layout": "Cards in a 3-column grid with a 12px gap. White 8px cards with a 1px border and no coloured top edge.\n- The title first, at 16/500 ink.\n- Status and area as quiet text, and pinned as a small icon.\n- The description in muted.\n- One line of facts below, with overdue in negative.\n- The filter row wraps on phones.\n- Empty: 'No projects yet. Start one'.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "hover",
+        "behavior": "The border steps to control on hover.",
+        "durationMs": 140,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "1 column.",
+        "medium": "2 columns.",
+        "expanded": "3 columns."
+      }
+    },
+    {
+      "id": "soundscapes",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "Soundscapes player (#/tools/sounds) with an on-theme sleep timer.",
+      "userQuestion": "What am I listening to, and when does it stop?",
+      "stage": "act",
+      "dependencies": [],
+      "evidence": [
+        "Sample data: mixes Monsoon study, Deep focus, Café desk, Quiet library, Rainy café, Forest desk; master volume 80"
+      ],
+      "copy": {
+        "heading": "Soundscapes",
+        "body": [
+          "Sample data: 6 focus mixes. Volume 80.",
+          "Sleep timer off"
         ],
         "callsToAction": [
           {
             "label": "Play",
-            "target": "sndPlayPause"
+            "target": "#sound-play"
           },
           {
-            "label": "Clear",
-            "target": "sndClear"
+            "label": "Shuffle",
+            "target": "#sound-shuffle"
+          },
+          {
+            "label": "Sleep timer",
+            "target": "#sleep-timer"
           }
         ]
       },
-      "layout": "The full-width drifting grain scene: the title as the view's h1, one sentence, then one control row with the Play grain chip (primary), Volume and its slider, the percentage in tabular figures, and Clear as a secondary ring button (disabled while nothing is on). Play and Pause swap labels at a fixed width, as shipped. No change.",
-      "motion": {
-        "purpose": "state_change",
-        "trigger": "press",
-        "behavior": "Play and Pause roll their labels in place; the scene palette blends to the chosen mood over the shipped timing.",
-        "durationMs": 200,
-        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "reducedMotion": "Labels and scene change at once."
-      },
-      "componentNeeds": [],
-      "assetNeeds": [],
-      "transformation": {
-        "compact": "Title at 22px; the control row wraps with Play and Clear on one line and the volume slider full width below.",
-        "medium": "One control row across the scene.",
-        "expanded": "As shipped."
-      }
-    },
-    {
-      "id": "mood-tabs",
-      "layoutFamily": "dashboard",
-      "layoutCases": [
-        "app-screen"
-      ],
-      "referenceDirectionId": "user-reference-1",
-      "purpose": "The one change in this run: the grain pill shows only behind a selected mood, and is fully gone after Clear.",
-      "userQuestion": "Which mix is chosen, if any, and how do I switch to another?",
-      "stage": "act",
-      "dependencies": [
-        "sound-scene"
-      ],
-      "evidence": [
-        "user-reference-1: a small grain capsule left at the start of 'Forest desk' after Clear",
-        "demo/demo.js line 1488: with no mood, only the pill's width is set to 0",
-        "demo/demo.css lines 706-709: the pill is content-box with 12px padding on each side, so width 0 still paints a 24x30px capsule"
-      ],
-      "copy": {
-        "heading": "Mixes",
-        "body": [
-          "Six mixes by mood: Monsoon study, Deep focus, Café desk, Forest desk, Dawn chorus and Night forest. One is chosen at a time; after Clear none is."
-        ],
-        "callsToAction": [
-          {
-            "label": "Monsoon study",
-            "target": "mood:monsoon"
-          },
-          {
-            "label": "Deep focus",
-            "target": "mood:deep"
-          },
-          {
-            "label": "Café desk",
-            "target": "mood:cafe"
-          },
-          {
-            "label": "Forest desk",
-            "target": "mood:forest"
-          },
-          {
-            "label": "Dawn chorus",
-            "target": "mood:dawn"
-          },
-          {
-            "label": "Night forest",
-            "target": "mood:night"
-          }
-        ]
-      },
-      "layout": "Underline tab row on the scene rule, labels 24px apart, each tab a 44px hit area, with one absolutely positioned grain pill behind the selected label. Selected: full pill (label width + 24px, 30px tall) with the label in dark ink, and aria-selected true on that tab only. None selected (after Clear, or before any choice): the pill is at opacity 0 with its width and position left where they were (never shrunk), it is aria-hidden, no tab is aria-selected, and all labels are in scene ink 2. Hover lifts the label to scene ink. Focus-visible shows the shipped ring. Disabled does not occur. The row scrolls sideways inside itself on narrow screens, never the page. There is no loading, empty or error data state; the six mixes are static.",
-      "motion": {
-        "purpose": "state_change",
-        "trigger": "state_change",
-        "behavior": "Between two selected moods the pill glides over the shipped 420ms var(--ease-settle), moving transform and width together. On Clear the pill fades to opacity 0 in place. From none to a mood, the pill is placed at once at the new label's full size and position, then fades in; it never glides from the old mood or grows from 0.",
-        "durationMs": 200,
-        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "reducedMotion": "No glide or fade: the pill appears at full size or disappears at once."
-      },
-      "componentNeeds": [],
-      "assetNeeds": [],
-      "transformation": {
-        "compact": "At 390px the row scrolls sideways inside itself; the same rules hold, and the selected tab scrolls into view.",
-        "medium": "One row, all six mixes visible.",
-        "expanded": "One row under the control row, as shipped."
-      }
-    },
-    {
-      "id": "sounds-list",
-      "layoutFamily": "dashboard",
-      "layoutCases": [
-        "app-screen"
-      ],
-      "purpose": "The individual sounds with their on state and volume; unchanged in this run.",
-      "userQuestion": "Which sounds are on, and how loud is each?",
-      "stage": "evaluate",
-      "dependencies": [
-        "mood-tabs"
-      ],
-      "evidence": [
-        "demo/demo.js sound tiles",
-        "user-reference-1 'Sounds 0 on'"
-      ],
-      "copy": {
-        "heading": "Sounds",
-        "body": [
-          "Sample data: after Clear the count reads '0 on' and every tile shows Off. With Forest desk playing, its sounds are on at their own volumes and the count shows how many are on."
-        ],
-        "callsToAction": [
-          {
-            "label": "Switch a sound on",
-            "target": "sound toggle"
-          }
-        ]
-      },
-      "layout": "Two equal columns of sound tiles under a 'Sounds' header with the on count in grey. Each tile has its name, an Off or Playing state on a grain fill when on, and a volume slider. No change.",
+      "layout": "The scene hero keeps its drifting field. Shuffle and Sleep timer are matching white-ink pills on the scene. Sleep timer opens a glass menu with Off, 15, 30, 45, 60 and 90 min, marks the chosen value, and supports arrow keys, Escape and focus return. While set, the pill shows the time left ('Stops in 24 min'). The mix grid stays below.",
       "motion": {
         "purpose": "feedback",
         "trigger": "press",
-        "behavior": "A tile's state fades between Off and Playing, as shipped.",
-        "durationMs": 200,
-        "easing": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "reducedMotion": "The state changes at once."
+        "behavior": "The menu scales from 98% and fades in.",
+        "durationMs": 160,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "reducedMotion": "Instant."
       },
       "componentNeeds": [],
       "assetNeeds": [],
       "transformation": {
-        "compact": "One column of tiles.",
-        "medium": "Two columns.",
-        "expanded": "Two columns."
+        "compact": "Pills wrap; the menu opens as a bottom sheet.",
+        "medium": "Inline menu.",
+        "expanded": "Inline menu."
       }
     }
   ],
   "responsive": [
-    "The mood pill rule holds at 390, 768 and 1440px wide, in dark and light themes and in every mood palette.",
-    "At 390px the mood row scrolls inside itself; the page never scrolls sideways.",
-    "Tabs keep 44px hit areas at every width."
+    "390px:\n  - 48px top bar and menu sheet; 16px margins.\n  - Home order: greeting, quick-add, day thread (scrolls inside), KPI 2 x 2, alert row (scrolls inside), Today, Money, Deadlines, Meetings, Habits, Active projects, Reading, Recent notes, Timers.\n  - Boards snap per column; the swipe card is full width.\n  - No sideways page scroll anywhere.",
+    "641-1100px: 64px rail. Home cards in rows of 2 (Today and Active projects full width). Budget stacks its side column under the main column.",
+    "1440px: Home in a centred 1104px column on the 12-column grid. Every Home block's header and first rows are visible at 1440x900 down to Row A, with Row B's headers in view.",
+    "Light and dark both use the achromatic tokens: dark #0F0F0F ground, #171717 cards, #2A2A2A borders, data hue #6FA8D8. No green in either theme."
   ],
   "interactions": [
-    "Choose a mood: the pill glides to it if another mood was selected, or appears at full size in place if none was; that mix starts; only that tab is aria-selected.",
-    "Clear: all sounds stop; the header reads 'Nothing playing'; Sounds reads '0 on'; the pill fades out where it is; no tab is aria-selected; Clear becomes disabled.",
-    "Play after Clear: the remembered last mood starts, and its pill appears at full size behind it with no glide.",
-    "Rapid input (choose, Clear, choose another, Clear, Play) never leaves a partial pill or a remnant, and never animates the pill from a collapsed width.",
-    "Keyboard: Tab reaches the tabs; Enter or Space selects; arrow keys move between tabs as shipped; focus-visible shows the ring.",
-    "Window resize with nothing selected keeps the pill hidden; with a selection, it re-measures to the label.",
-    "prefers-reduced-motion: every change is immediate, with the same rules."
+    "Ticking a task or habit updates its row, its count chip, the KPI, and the greeting's finding at once, with an undo toast for 5 seconds.",
+    "Quick-add opens an anchored composer: Tab stays inside it, and Escape closes it and returns focus.",
+    "The day thread's now-line updates every 60 seconds; clicking an event opens it.",
+    "A timer's Start and Pause toggle the running state; one timer runs at a time.",
+    "Fold heads toggle with Enter or Space, with aria-expanded set; closed bodies are hidden from focus.",
+    "On the board, Update opens the submission controls inline; drag and drop moves cards between columns that accept them.",
+    "In the swipe review: ArrowLeft dismisses, ArrowRight shortlists, B goes back, ArrowUp expands, and ArrowDown or Escape collapses.",
+    "Every row, KPI cell, pill and button is keyboard reachable with a 2px #3F8FD0 focus ring.",
+    "Hover: the raised fill on rows and the control border on cards. Selected: the grain fill on the open tab and chip. Disabled: 40% opacity with a reason.",
+    "Loading: frames and headers stay, with grey bars at the real value sizes and no shimmer. Error: one line plus Retry inside the failed block only.",
+    "Reduced motion: transitions are instant and the grain drift is frozen."
   ],
   "acceptanceCriteria": [
-    "Measured in a real browser after Clear: the pill's computed opacity is 0, it has aria-hidden, no element in the mood row has aria-selected=\"true\", and no grain pixels remain anywhere in the tab row (compare a crop of the row against the expected labels-only state).",
-    "After choosing a mood from none, the pill's box equals the selected label's box plus 12px on each side (within 1px) and is 30px tall, and its opacity reaches 1; no frame shows it narrower than the label.",
-    "Between two selected moods, the 420ms glide is unchanged.",
-    "The same checks pass at 1440x900 and 390x844, in dark and light themes, and under reduced motion.",
-    "Sample data unchanged: 6 moods (Monsoon study, Deep focus, Café desk, Forest desk, Dawn chorus, Night forest); volume 70%; after Clear 'Sounds 0 on'; Play starts the remembered mood (Forest desk in the reference).",
-    "The full run.mjs suite still shows one h1 per view, no target under 44px, no sideways scroll, nothing under 11px, data.js assertions passing and 0 console errors; views.mjs still shows Play working and logs [].",
-    "Only demo/demo.js and/or demo/demo.css change; dashboard-app/src and dashboard-app/public are untouched; no commit or deploy."
+    "Sample dataset shape:\n  - Tasks: 5 due or overdue (2 overdue, 0 done).\n  - Deadlines: 4 (3 within 7 days).\n  - Meetings: 2.\n  - Habits: 3 (2 done).\n  - Projects: 3 active, with open tasks 4 + 1 + 1 = 6.\n  - Budget: ₹23,500.00 budgeted with ₹17,415.50 spent, so left is ₹6,084.50 and 74% is spent.\n  - Income ₹42,000.00 minus expenses ₹17,415.50 gives net ₹24,584.50.\n  - Loans net: −₹60,000.00.\n  - Papers in progress: 2. Notes: 3. Timers: 3.\n  - Publications: 2. Opportunities waiting: 4.",
+    "Figures that agree:\n  - 'Tasks today' equals the Today list count.\n  - The overdue count matches in the greeting, the KPI and the alert pill.\n  - Budget left equals budgeted minus spent on Home and on Budget.\n  - Project open counts sum to the open tasks.",
+    "No green: no computed colour in light or dark has a hue of 80-190 with saturation above 12%. That covers chrome, ticks, tracks, pills and text.",
+    "Colour budget under 1% per view:\n  - grain only on the one primary and the selected tab or chip\n  - #2F6F9F only on the now marker\n  - negative only on overdue, urgent, rejected and negative money",
+    "Every tag is a neutral pill with a 1px border; priority shows as text; project identity shows only as a 6px dot.",
+    "DM Sans is verified loaded through document.fonts at 400, 500 and 700; Instrument Serif only on the Home h1; tabular-nums visibly changes digit widths.",
+    "Cards are 8px radius and controls 6px radius; the gap is 12px everywhere; nothing casts a shadow at rest.",
+    "Row-mates on Home end level within 8px, with no blank band over 40px inside any card.",
+    "At 390px there is no sideways page scroll on Home, Publications, Opportunities, Budget, the paper page, Projects or Soundscapes.",
+    "Every existing control, field, shortcut, drag and drop, and View all link is still present and works, at most one click away.",
+    "Figures come from the preview sample data, and one quiet 'Preview mode · sample data' notice shows per view.",
+    "All text tiers pass 4.5:1 on their surface in light and dark."
   ]
 }

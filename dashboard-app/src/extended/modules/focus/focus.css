@@ -430,3 +430,27 @@
 :root:root .extension-workspace .fx-kicker { color: var(--fx-dim, var(--text-2)); }
 :root:root .extension-workspace .fx-ring-fill { stroke: var(--text); filter: none; }
 :root:root .extension-workspace .has-scene .fx-ring-fill { stroke: #ffffff; }
+
+/* Sleep timer (SoundsView SleepTimer): a pill like Shuffle and a small glass menu on the scene.
+   The menu is the one floating layer, so it alone casts a shadow. */
+.extension-workspace .fx-sleep { position: relative; }
+.extension-workspace .fx-sleep .fx-chip-btn { min-height: 44px; }
+.extension-workspace .fx-sleep .fx-chip-btn.is-set { font-variant-numeric: tabular-nums; }
+.extension-workspace .fx-sleep-menu {
+  position: absolute; z-index: 20; left: 0; top: calc(100% + 6px); min-width: 168px; padding: 4px; display: grid;
+  border-radius: 8px; border: 1px solid rgba(255,255,255,.22); background: #10141c; color: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,.28);
+  transform-origin: top left; animation: fx-sleep-in .16s cubic-bezier(.22,1,.36,1);
+}
+.extension-workspace .fx-sleep-menu button,
+.extension-workspace .fx-sleep-menu button:hover:not(:disabled) {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 12px;
+  border: 0; border-radius: 6px; background: transparent; color: #fff; font: inherit; font-size: 14px; text-align: left; box-shadow: none; transform: none;
+}
+.extension-workspace .fx-sleep-menu button:hover:not(:disabled), .extension-workspace .fx-sleep-menu button:focus-visible { background: rgba(255,255,255,.12); outline: none; }
+.extension-workspace .fx-sleep-menu button[aria-checked="true"] { font-weight: 500; }
+@keyframes fx-sleep-in { from { opacity: 0; transform: scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .extension-workspace .fx-sleep-menu { animation: none; } }
+@media (max-width: 640px) {
+  .extension-workspace .fx-sleep-menu { position: fixed; left: 12px; right: 12px; top: auto; bottom: 12px; min-width: 0; }
+}

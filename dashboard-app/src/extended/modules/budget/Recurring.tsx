@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { ask } from "../../../lib/dialogs.tsx";
-import { Pause, Pencil, Play, Plus, Repeat, Trash2 } from "lucide-react";
+import { Pause, Pencil, Play, Plus, Trash2 } from "lucide-react";
 import { insert, list, remove, update, useLoad } from "../../lib/db.ts";
 import { fmtDate, today } from "../../lib/dates.ts";
 import { CURRENCIES, type BudgetCategory } from "../../lib/types.ts";
@@ -29,27 +29,32 @@ export interface Recurring {
 
 interface Card { id: string; account_name: string | null; card_last4: string | null; currency: string }
 
-/** Rent, salary, subscriptions: posted to the budget automatically on their day each month. */
+/** Rent, salary, subscriptions: posted to the budget automatically on their day each month.
+ *  Read first: each row is the name, when it is next posted and the amount; pause, edit and
+ *  delete sit at the row's end (shown on hover or focus where there is a mouse). */
 export function RecurringCard({ categories, currency }: { categories: BudgetCategory[]; currency: string }) {
   const { data, error } = useLoad(() => list<Recurring>("recurring", { order: [["next_on"]] }), []);
   const [editing, setEditing] = useState<Recurring | "new" | null>(null);
   const rows = data ?? [];
   return (
-    <div className="card pad">
-      <div className="section-head">
-        <h3><Repeat size={14} /> Recurring</h3>
-        <button className="small" onClick={() => setEditing("new")}><Plus size={13} /> Add</button>
-      </div>
+    <section className="bud-sec bud-recurring" aria-labelledby="bud-rec-h">
+      <header className="bud-head">
+        <h2 id="bud-rec-h">Recurring</h2>
+        {rows.length > 0 && <span className="bud-head-note">{rows.filter((r) => !r.paused).length} active</span>}
+        <span className="bud-head-actions"><button className="small" aria-label="Add a recurring item" onClick={() => setEditing("new")}><Plus size={13} /> Add</button></span>
+      </header>
       <ErrorText error={error} />
-      {rows.length === 0 ? <p className="muted small">Rent, salary, subscriptions and EMIs paid by auto-debit can be added here; they are posted on their day each month.</p> : (
-        <ul className="mini-list recurring-list">
+      {rows.length === 0 ? <p className="bud-quiet">Rent, salary, subscriptions and EMIs paid by auto-debit can be added here; they are posted on their day each month.</p> : (
+        <ul className="bud-rows recurring-list">
           {rows.map((r) => (
-            <li key={r.id} className={r.paused ? "muted" : ""}>
-              <span className="recurring-name">
-                <strong>{r.description}</strong>
-                <span className="muted small">{r.kind === "income" ? "+" : ""}{formatMoney(Number(r.amount), r.currency)} · day {r.day_of_month}{r.interval_months > 1 ? ` every ${r.interval_months} months` : ""} · {r.paused ? "paused" : `next ${fmtDate(r.next_on, { day: "numeric", month: "short" })}`}</span>
+            <li key={r.id} className={r.paused ? "paused" : ""}>
+              <span className="bud-row-name">{r.description}</span>
+              <span className="bud-row-amt num">{r.kind === "income" ? "+" : ""}{formatMoney(Number(r.amount), r.currency)}</span>
+              <span className="bud-row-meta">
+                {r.paused ? <span className="bud-pill">Paused</span> : `Next ${fmtDate(r.next_on, { weekday: "short", day: "numeric", month: "short" })}`}
+                {` · day ${r.day_of_month}${r.interval_months > 1 ? ` every ${r.interval_months} months` : ""}`}
               </span>
-              <span className="row">
+              <span className="bud-row-actions">
                 <button className="icon" aria-label={r.paused ? `Resume ${r.description}` : `Pause ${r.description}`} onClick={() => void update("recurring", r.id, { paused: !r.paused, next_on: r.paused && r.next_on < today() ? firstOn(today(), r.day_of_month) : r.next_on })}>{r.paused ? <Play size={13} /> : <Pause size={13} />}</button>
                 <button className="icon" aria-label={`Edit ${r.description}`} onClick={() => setEditing(r)}><Pencil size={13} /></button>
                 <button className="icon danger" aria-label={`Delete ${r.description}`} onClick={async () => { if (await ask(`Stop “${r.description}”? Transactions already posted are kept.`)) void remove("recurring", { id: r.id }); }}><Trash2 size={13} /></button>
@@ -63,7 +68,7 @@ export function RecurringCard({ categories, currency }: { categories: BudgetCate
           <RecurringForm item={editing === "new" ? undefined : editing} categories={categories} currency={currency} onDone={() => setEditing(null)} />
         </Modal>
       )}
-    </div>
+    </section>
   );
 }
 

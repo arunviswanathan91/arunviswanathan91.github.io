@@ -1,0 +1,5 @@
+/* Local interface fonts (SIL Open Font License 1.1; licences in public/fonts/<family>/OFL.txt).
+   DM Sans is the one interface face; Instrument Serif sets the Home greeting only. */
+@font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans/DMSans-wght.ttf") format("truetype"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans/DMSans-Italic-wght.ttf") format("truetype"); font-weight: 100 1000; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("/fonts/instrument-serif/InstrumentSerif-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }

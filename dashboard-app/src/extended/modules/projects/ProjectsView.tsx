@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { useData } from "../../../lib/store";
-import { CalendarClock, CheckSquare, FileText, Pin, Plus } from "lucide-react";
+import { FileText, Pin, Plus } from "lucide-react";
 import { list, useLoad } from "../../lib/db.ts";
 import { fmtDate, today } from "../../lib/dates.ts";
 import { href, setQuery, type Route } from "../../lib/route.ts";
 import { PROJECT_AREA, PROJECT_STATUS, type Project, type ProjectArea, type ProjectPaper, type ProjectStatus, type Task } from "../../lib/types.ts";
 import { Modal } from "../../components/Modal.tsx";
 import { TagList, useAllTags } from "../../components/TagInput.tsx";
-import { Badge, Empty, ErrorText, PageHeader, SearchBox, Select } from "../../components/ui.tsx";
+import { Empty, ErrorText, PageHeader, SearchBox, Select } from "../../components/ui.tsx";
 import { isOpen } from "../tasks/logic.ts";
 import { noteExcerpt } from "../notes/NoteRows.tsx";
 import { ProjectForm } from "./ProjectForm.tsx";
@@ -92,19 +92,19 @@ export function ProjectsView({ route }: { route: Route }) {
             const papers = data!.links.filter((l) => l.project_id === p.id).length;
             return (
               <a key={p.id} className={"card project-card" + (p.status === "completed" ? " is-closed" : "")} href={href(`projects/${p.id}`)}>
+                <h3>{p.title}</h3>
                 <div className="project-card-head">
-                  <Badge tone={statusTone(p.status)}>{PROJECT_STATUS[p.status]}</Badge>
+                  <span className="project-card-status">{PROJECT_STATUS[p.status]}</span>
                   <span className="muted small">{PROJECT_AREA[p.area]}</span>
                   {p.pinned && <Pin size={13} className="muted" aria-label="Pinned" />}
                 </div>
-                <h3>{p.title}</h3>
                 {output && <p className="small"><FileText size={13} /> {String(output.title)}</p>}
                 {p.description && <p className="muted small clamp">{noteExcerpt(p.description, 200)}</p>}
-                <div className="project-card-meta">
-                  <span><CheckSquare size={13} /> {open.length} open{overdue ? <span className="neg"> · {overdue} overdue</span> : null}</span>
-                  <span><FileText size={13} /> {papers} papers</span>
-                  {p.target_date && <span><CalendarClock size={13} /> {fmtDate(p.target_date)}</span>}
-                </div>
+                <p className="project-card-meta">
+                  <span>{open.length} open{overdue ? <span className="neg"> · {overdue} overdue</span> : null}</span>
+                  <span>{papers} {papers === 1 ? "paper" : "papers"}</span>
+                  {p.target_date && <span>Target {fmtDate(p.target_date)}</span>}
+                </p>
                 <TagList tags={p.tags} />
               </a>
             );

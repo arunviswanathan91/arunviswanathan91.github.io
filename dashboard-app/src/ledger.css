@@ -1,0 +1,133 @@
+/* ============================================================================
+   Achromatic ledger: the token layer, loaded last (brand.json).
+   No green anywhere. The chrome is ink on true-neutral greys; colour is spent on
+   the grain (the one primary, the selected item), the data hue #2F6F9F (the now
+   marker only) and danger red (overdue, urgent, rejected, negative money).
+   Every rule below only re-points the app's existing token names, so every screen
+   inherits it without per-screen edits.
+   ========================================================================= */
+:root:root {
+  --bg: #f7f7f6; --surface: #ffffff; --surface-2: #eeeeee; --surface-3: #e6e6e6; --surface-raised: #ffffff;
+  --border: #e6e6e6; --border-strong: #d4d4d4; --rule: #f0f0f0;
+  --text: #0a0a0a; --text-2: #6b6b6b; --text-3: #6b6b6b; --muted: #6b6b6b;
+  --accent: #141815; --accent-hover: #000000; --accent-text: #ffffff; --accent-soft: #eeeeee; --accent-border: #d4d4d4; --accent-ink: #0a0a0a;
+  --success: #0a0a0a; --success-soft: #eeeeee; --pos: #0a0a0a; --pos-soft: #eeeeee;
+  --warning: #0a0a0a; --warning-soft: #eeeeee; --info: #0a0a0a; --info-soft: #eeeeee;
+  --danger: #b0463a; --danger-soft: #fbeae7;
+  --focus: #3f8fd0; --scrim: rgba(10,10,10,.42);
+  --data: #2f6f9f;
+  --shadow-1: none; --shadow-2: 0 8px 24px rgba(0,0,0,.12); --shadow-3: 0 18px 48px rgba(0,0,0,.18);
+  --tone-slate-fg:#3d3d3d; --tone-slate-bg:#eeeeee; --tone-amber-fg:#3d3d3d; --tone-amber-bg:#eeeeee;
+  --tone-blue-fg:#3d3d3d;  --tone-blue-bg:#eeeeee;  --tone-violet-fg:#3d3d3d; --tone-violet-bg:#eeeeee;
+  --tone-green-fg:#3d3d3d; --tone-green-bg:#eeeeee; --tone-pink-fg:#3d3d3d;  --tone-pink-bg:#eeeeee;
+  --tone-teal-fg:#3d3d3d;  --tone-teal-bg:#eeeeee;  --tone-dim-fg:#6b6b6b;   --tone-dim-bg:#eeeeee;
+  --tone-red-fg:#8a2a20;   --tone-red-bg:#fbeae7;
+  /* the kit's token names (src/kit/app.css), pointed at the same values */
+  --ground: var(--bg); --raised: var(--surface-2); --control: var(--border-strong); --negative: var(--danger);
+  --pill-neutral-bg: #eeeeee; --pill-neutral-ink: #3d3d3d; --pill-negative-bg: #fbeae7; --pill-negative-ink: #8a2a20;
+  --chart-1: #0a0a0a; --chart-2: #8a8a8a; --chart-3: var(--data);
+}
+@media (prefers-color-scheme: dark) {
+  :root:root:not([data-theme="light"]) {
+    --bg: #0f0f0f; --surface: #171717; --surface-2: #222222; --surface-3: #2a2a2a; --surface-raised: #222222;
+    --border: #2a2a2a; --border-strong: #444444; --rule: #202020;
+    --text: #ededed; --text-2: #a8a8a8; --text-3: #8f8f8f; --muted: #a8a8a8;
+    --accent: #e7ece9; --accent-hover: #ffffff; --accent-text: #0f0f0f; --accent-soft: #222222; --accent-border: #444444; --accent-ink: #ededed;
+    --success: #ededed; --success-soft: #222222; --pos: #ededed; --pos-soft: #222222;
+    --warning: #ededed; --warning-soft: #222222; --info: #ededed; --info-soft: #222222;
+    --danger: #e0806f; --danger-soft: #3a201c; --focus: #7cc4f2; --data: #6fa8d8;
+    --tone-slate-fg:#cfcfcf; --tone-slate-bg:#222222; --tone-amber-fg:#cfcfcf; --tone-amber-bg:#222222;
+    --tone-blue-fg:#cfcfcf;  --tone-blue-bg:#222222;  --tone-violet-fg:#cfcfcf; --tone-violet-bg:#222222;
+    --tone-green-fg:#cfcfcf; --tone-green-bg:#222222; --tone-pink-fg:#cfcfcf;  --tone-pink-bg:#222222;
+    --tone-teal-fg:#cfcfcf;  --tone-teal-bg:#222222;  --tone-dim-fg:#a8a8a8;   --tone-dim-bg:#222222;
+    --tone-red-fg:#f0a091;   --tone-red-bg:#3a201c;
+    --pill-neutral-bg: #222222; --pill-neutral-ink: #cfcfcf; --pill-negative-bg: #3a201c; --pill-negative-ink: #f0a091;
+    --chart-1: #ededed;
+  }
+}
+:root:root[data-theme="dark"] {
+  --bg: #0f0f0f; --surface: #171717; --surface-2: #222222; --surface-3: #2a2a2a; --surface-raised: #222222;
+  --border: #2a2a2a; --border-strong: #444444; --rule: #202020;
+  --text: #ededed; --text-2: #a8a8a8; --text-3: #8f8f8f; --muted: #a8a8a8;
+  --accent: #e7ece9; --accent-hover: #ffffff; --accent-text: #0f0f0f; --accent-soft: #222222; --accent-border: #444444; --accent-ink: #ededed;
+  --success: #ededed; --success-soft: #222222; --pos: #ededed; --pos-soft: #222222;
+  --warning: #ededed; --warning-soft: #222222; --info: #ededed; --info-soft: #222222;
+  --danger: #e0806f; --danger-soft: #3a201c; --focus: #7cc4f2; --data: #6fa8d8;
+  --tone-slate-fg:#cfcfcf; --tone-slate-bg:#222222; --tone-amber-fg:#cfcfcf; --tone-amber-bg:#222222;
+  --tone-blue-fg:#cfcfcf;  --tone-blue-bg:#222222;  --tone-violet-fg:#cfcfcf; --tone-violet-bg:#222222;
+  --tone-green-fg:#cfcfcf; --tone-green-bg:#222222; --tone-pink-fg:#cfcfcf;  --tone-pink-bg:#222222;
+  --tone-teal-fg:#cfcfcf;  --tone-teal-bg:#222222;  --tone-dim-fg:#a8a8a8;   --tone-dim-bg:#222222;
+  --tone-red-fg:#f0a091;   --tone-red-bg:#3a201c;
+  --pill-neutral-bg: #222222; --pill-neutral-ink: #cfcfcf; --pill-negative-bg: #3a201c; --pill-negative-ink: #f0a091;
+  --chart-1: #ededed;
+}
+/* The workspace tools set their own copies of these names on .extension-workspace */
+:root:root .extension-workspace { --tone: var(--text); --tone-soft: var(--surface-2); --tone-ink: var(--text); --pos: var(--text); --pos-soft: var(--surface-2); }
+/* Shadows only on what floats */
+:root:root :is(.card, .panel, .card-item, .home-card, .hm-card, .tile) { box-shadow: none; }
+
+/* Section tones and the workspace tools' status names: neutral (no per-section tints) */
+:root:root{--sec-deadlines:var(--text);--sec-deadlines-soft:var(--surface-2);--sec-deadlines-ink:var(--text);--sec-habits:var(--text);--sec-habits-soft:var(--surface-2);--sec-habits-ink:var(--text);--sec-home:var(--text);--sec-home-soft:var(--surface-2);--sec-home-ink:var(--text);--sec-lab:var(--text);--sec-lab-soft:var(--surface-2);--sec-lab-ink:var(--text);--sec-meetings:var(--text);--sec-meetings-soft:var(--surface-2);--sec-meetings-ink:var(--text);--sec-money:var(--text);--sec-money-soft:var(--surface-2);--sec-money-ink:var(--text);--sec-notes:var(--text);--sec-notes-soft:var(--surface-2);--sec-notes-ink:var(--text);--sec-papers:var(--text);--sec-papers-soft:var(--surface-2);--sec-papers-ink:var(--text);--sec-projects:var(--text);--sec-projects-soft:var(--surface-2);--sec-projects-ink:var(--text);--sec-tasks:var(--text);--sec-tasks-soft:var(--surface-2);--sec-tasks-ink:var(--text);--warn:var(--text);--warn-soft:var(--surface-2);--neg:var(--danger);}
+
+/* Loading frame (Workspace, before the membership check returns): the page's title and the
+   shape of what is coming, flat grey bars at real sizes, no shimmer. */
+.loading-frame { width: 100%; max-width: 1104px; margin: 0 auto; display: grid; gap: 12px; }
+.loading-frame h1 { margin: 24px 0 0; font-size: 24px; font-weight: 500; color: var(--text); }
+.loading-frame.is-home h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); }
+.loading-line { margin: 0 0 12px; }
+.skeleton-bar { display: block; height: 12px; border-radius: 6px; background: var(--surface-2); }
+.skeleton-bar.tall { height: 30px; }
+.loading-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.loading-kpis > div { display: grid; gap: 10px; padding: 20px 24px; border-left: 1px solid var(--border); }
+.loading-kpis > div:first-child { border-left: 0; }
+.loading-cards { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+.loading-cards > div { display: grid; gap: 14px; align-content: start; padding: 24px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+@media (max-width: 640px) {
+  .loading-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .loading-kpis > div:nth-child(3) { border-left: 0; }
+  .loading-kpis > div:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .loading-cards { grid-template-columns: 1fr; }
+}
+/* The access and opening card rests on the ground: a border, no shadow */
+:root:root .auth-card { box-shadow: none; }
+/* A page's title while its code loads (Extension PageLoading) */
+:root:root .extension-workspace .page-loading h1 { margin: 24px 0 0; font-size: 24px; font-weight: 500; color: var(--text); }
+/* The loading frame's shell (LoadingFrame.tsx): the icon rail with the mark, then the canvas */
+:root:root .loading-shell { display: grid; grid-template-columns: 64px minmax(0, 1fr); min-height: 100dvh; background: var(--bg); }
+:root:root .loading-rail { display: flex; justify-content: center; padding-top: 16px; border-right: 1px solid var(--border); background: var(--bg); }
+:root:root .loading-shell main { min-width: 0; display: flex; flex-direction: column; }
+@media (max-width: 860px) {
+  :root:root .loading-shell { grid-template-columns: minmax(0, 1fr); }
+  :root:root .loading-rail { display: none; }
+}
+
+/* ---- Review fixes ---- */
+/* Workflow dates: the title takes the spare width, the type pill and the date keep their own */
+:root:root .due-row > span.clamp-1 { flex: 1 1 auto; min-width: 0; }
+:root:root .due-row > :not(.clamp-1) { flex: none; white-space: nowrap; }
+:root:root .due-row > small { min-width: 88px; text-align: right; font-variant-numeric: tabular-nums; }
+/* Workflow counts: one card split by hairlines, no icon on top of each cell */
+:root:root .stat-grid { gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+:root:root .stat-grid > .stat-card { border: 0; border-left: 1px solid var(--border); border-radius: 0; box-shadow: none; background: transparent; }
+:root:root .stat-grid > .stat-card:first-child { border-left: 0; }
+:root:root .stat-card > svg { display: none; }
+/* Active projects: the open count stays one figure */
+:root:root .extension-workspace .hm-page li > .row.small { white-space: nowrap; flex: none; font-variant-numeric: tabular-nums; }
+/* Phone: the day thread keeps a readable scale and scrolls inside its own frame */
+@media (max-width: 640px) {
+  :root:root .extension-workspace .hm-thread { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
+  :root:root .extension-workspace .hm-thread::-webkit-scrollbar { display: none; }
+  :root:root .extension-workspace :is(.hm-thread-hours, .hm-thread-track) { min-width: 720px; }
+}
+/* 44px hit areas: controls keep their drawn size; the box around them is at least 44px */
+:root:root :is(.topbar, .page) :is(button, a.chip-button, .icon-button):not(.fold-toggle) { min-height: 44px; }
+:root:root :is(.topbar) .icon-button { min-width: 44px; }
+:root:root .page :is(a, button):not(.fold-toggle):not(.task-project) { position: relative; }
+:root:root .page :is(a, button):not(.fold-toggle):not(.task-project)::before { content: ""; position: absolute; inset: 50% 50%; min-width: 44px; min-height: 44px; transform: translate(-50%, -50%); }
+:root:root .extension-workspace input.check {
+  box-sizing: border-box; width: 44px; height: 44px; margin: -12.5px; border: 12.5px solid transparent;
+  background-clip: padding-box; box-shadow: inset 0 0 0 1.5px var(--border-strong); border-radius: 18px;
+}
+:root:root .extension-workspace input.check:checked { box-shadow: inset 0 0 0 1.5px var(--text); }
+/* Project chips keep their dot; their hit area comes from padding instead */
+:root:root .extension-workspace .task-project { min-height: 28px; padding-block: 4px; }

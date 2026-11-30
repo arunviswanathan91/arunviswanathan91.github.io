@@ -17,6 +17,7 @@ import { TimerHost } from "../extended/modules/bench/timers/TimerHost";
 import { FocusHost } from "../extended/modules/focus/FocusHost";
 import { Sidebar } from "./Sidebar";
 import { AreaTabs } from "./AreaTabs";
+import { LoadingFrame } from "./LoadingFrame";
 import { HomeView } from "./HomeView";
 import { SettingsView } from "./SettingsView";
 import { EntityView } from "./entity/EntityView";
@@ -99,10 +100,8 @@ function Shell(){
   if(!projectRoute&&!publicationRoute)ui.openProject(sharedProject.id);
  },[loading,projectOnly,sharedProject,sharedPublication,ui]);
 
- if(membership===undefined)return <div className="shell project-only-shell"><main>
-  <header className="topbar"><div className="crumb"><strong>Loading workspace…</strong></div></header>
-  <div className="page"><div className="skeleton-stack">{Array.from({length:5}).map((_,i)=><div className="skeleton" key={i}/>)}</div></div>
- </main></div>;
+ // While the membership check runs, the same loading frame as the sign-in gate, titled for this page.
+ if(membership===undefined)return <LoadingFrame title={title} home={ui.view==="home"}/>;
 
  const pageKey=ui.view==="publication"?`publication:${ui.publicationId}`:`${ui.view}:${String(ui.scope)}`;
 

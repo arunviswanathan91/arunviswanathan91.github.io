@@ -1,25 +1,70 @@
 {
   "version": 1,
   "verdict": "repair",
-  "summary": "Both captures show the wrong page. They are the repository's root personal academic site (index.html at the repo root: 'Arun Viswanathan', About, Research, Publications, CV, Contact), not the Arun's Workspace demo in demo/ that this run changed. Neither capture contains the Soundscapes view, the mood tabs or the grain pill, so the fix (no blob after Clear, full pill on reselect) cannot be judged from them; confidence on it is unknown. The DOM audit's 24 desktop and 17 phone target-size violations (nav links about 27px tall, 40px social icons, inline text links, a 34px menu toggle) all belong to that root site, which is outside this run's scope and was not edited. The Build phase's own headless-Chrome checks of demo/#/soundscapes did show the fix working: opacity 0 and no pressed mood after Clear, the full-size pill on reselect with no glide or growth, and correct results at 1440 and 390, in both themes and under reduced motion. The root cause is the preview plan: cwd '.' resolved to the repository root instead of demo/. One repair re-captures the right page. TasteCode DOM audit found 2 blocking accessibility groups.",
+  "summary": "The captures now show a working app, but three problems remain. (1) On desktop, the main Home block (greeting, quick-add, day thread, KPI strip, cards) is still a grey skeleton when the capture fires, so the screen's question goes unanswered on the first desktop screen. Only the lower 'Workflows' summary has rendered. (2) The 390px DOM audit fails the 44x44 hit-area rule for most controls. (3) The phone day thread squeezes its events to unreadable 'L' stubs, and the lower Workflows summary repeats an icon on top of every count tile, and its 'Workflow dates' rows stretch each type pill across half the row. On the phone the shell, greeting, KPI 2x2, alert line, cards and figures read correctly: 5 tasks today with 2 overdue matches the greeting and the alert chip, and ₹6,084.50 left matches 74% of ₹23,500.00 spent (23,500.00 − 17,415.50 = 6,084.50). The colour stays neutral with red only on overdue, urgent and negative money. TasteCode DOM audit found 1 blocking accessibility group.",
   "findings": [
     {
-      "id": "preview_serves_wrong_site",
+      "id": "desktop_home_block_still_loading",
       "severity": "blocking",
-      "area": "Preview setup, both viewports",
+      "area": "1440x1000 Home, top block",
       "evidenceType": "visual_inspection",
       "confidence": "high",
-      "evidence": "The 1440x1000 and 390x844 captures show the root personal site (photo header, Research Interests chips, Publications, Curriculum Vitae, Contact) instead of the demo's Soundscapes view. No rail, scene header, mood tabs or grain pill is visible, so the requested fix cannot be reviewed.",
-      "repair": "Serve the demo, not the repository root: set the preview plan's cwd to 'demo' with entry 'index.html', and capture at /index.html#/soundscapes. Then capture after pressing Clear and after choosing a mood, so the pill's empty and selected states both show."
+      "evidence": "At 1440 the first card under the breadcrumb is four flat grey bars (the extended Home's loading state). The greeting, quick-add row, day thread, KPI strip, alert line and the Today, Deadlines and Meetings cards are not visible, while the lower 'Workflows' summary below has already rendered. The screen's question (what needs me today) is unanswered on the first desktop screen.",
+      "repair": "Don't make Home wait on its own lazy chunk. Import the extended HomeView eagerly in Extension.tsx (or preload it with loadHomeView() at module load, next to the Workspace chunk) so it renders as soon as its data arrives. Render its greeting h1, date line and quick-add row immediately from local values, with grey bars standing in only for the data-driven figures and rows. Keep the h1 count at one by removing the duplicate loading heading once HomeView mounts."
     },
     {
-      "id": "audit_targets_out_of_scope_site",
-      "severity": "minor",
-      "area": "DOM audit, both viewports",
+      "id": "hit_areas_under_44px",
+      "severity": "major",
+      "area": "390x844 Home, all interactive elements",
       "evidenceType": "automated",
       "confidence": "high",
-      "evidence": "The interactive-target violations (for example #nav-links anchors at 27px tall, #about social icons at 40x40, #nav-toggle at 34x34) come from the root personal site's markup, not from demo/. The demo's own suite (run.mjs) reports no target under 44px.",
-      "repair": "No edit to the root site in this run. Re-run the audit against demo/index.html once the preview cwd is fixed, and repair any violations reported there."
+      "evidence": "The DOM audit lists 58 targets under 44x44. Among them:\n- Toggle navigation and Sign out at 26x26.\n- The search button at 32px tall.\n- The eight quick-add buttons at 36px tall.\n- The alert chips at 32px.\n- 'View all' links at 18px tall.\n- Task and habit checkboxes at 19x19.\n- Project chips at 24.7px.\n- Timer Start buttons at 32px.\n- Day-thread event links at 22x24.\n- 'Workflow dates' rows at 36px.",
+      "repair": "Add one shared rule in ledger.css that gives interactive elements a 44px hit area without changing their drawn size. Set min-height:44px and min-width:44px on buttons and links inside .topbar and .page, and on icon buttons, with inline-flex centring. For 'View all', the 19px checkboxes, chips and event blocks, add a transparent ::before inset of -10px to -13px (position:relative on the element) so the visible control stays at the sheet's size. Make the phone quick-add buttons and Start buttons a full 44px tall."
+    },
+    {
+      "id": "phone_day_thread_unreadable",
+      "severity": "major",
+      "area": "390x844 day thread",
+      "evidenceType": "visual_inspection",
+      "confidence": "high",
+      "evidence": "On the phone the 07:00-22:00 ruler is squeezed into 358px. The Lab meeting block shows only 'L' and the 1:1 with M. Keller block shows only a sliver ('·'), so neither event can be read. The plan calls for a 720px ruler that scrolls inside its own frame on compact screens.",
+      "repair": "Below 640px, give the day-thread track a min-width of 720px inside an overflow-x:auto wrapper with the edge fade the area tabs use. Scroll it on mount so the now-line sits near the middle, and keep hour labels every 3 hours. The page itself must still not scroll sideways."
+    },
+    {
+      "id": "workflows_tiles_icons_on_every_card",
+      "severity": "major",
+      "area": "1440x1000 and 390x844, Workflows summary",
+      "evidenceType": "visual_inspection",
+      "confidence": "high",
+      "evidence": "The 'Workflows' section shows six separate count tiles (Opportunities 5, Publications 3, Documents 0, Job tracker 0, Reminders 1, Reads 0), each with an outline icon on top. That is the banned icon on top of every peer card, and the six boxes break the 'one container split by hairlines' KPI rule that the Home strip above follows. The zero tiles are also drawn at full ink weight.",
+      "repair": "In the compact HomeView (components/HomeView.tsx), render the workflow counts as one card split by 1px dividers, like Home's KPI strip: no icons, a 12px muted label above a 30/400 tabular value, and zero values in muted grey. Six cells across on desktop, 2 or 3 columns on the phone."
+    },
+    {
+      "id": "workflow_dates_pills_stretched",
+      "severity": "major",
+      "area": "1440x1000 Workflow dates list",
+      "evidenceType": "visual_inspection",
+      "confidence": "high",
+      "evidence": "In 'Workflow dates' each type pill ('reminder', 'opportunity', 'publication') stretches into a 500px-wide bar between the title and the date, leaving long empty pills. The dates sit in a ragged column (03 Dec 2026 starts at a different x from 10 Jan 2027), and the grid gives the pill the flexible track.",
+      "repair": "Lay out each row as a grid of minmax(0,1fr), auto, auto. The pill gets flex:none and white-space:nowrap at its natural width, and the date column is right-aligned with tabular figures, so every date ends on one right edge. On the phone, put the type pill and date on a second muted line under the title."
+    },
+    {
+      "id": "preview_badge_overlaps_chip",
+      "severity": "minor",
+      "area": "390x844 alert line",
+      "evidenceType": "visual_inspection",
+      "confidence": "medium",
+      "evidence": "The fixed 'Preview mode · sample data' label sits over the 'Grant progress report · in 3 days' chip and cuts its text to 'in 3 da'.",
+      "repair": "Move the preview label in preview/db.ts to the top-right corner below the 48px top bar, or give the page bottom padding equal to the label's height plus 12px, so it never covers content. Give it pointer-events:none so it stays out of the way."
+    },
+    {
+      "id": "phone_project_count_wraps",
+      "severity": "minor",
+      "area": "390x844 Active projects",
+      "evidenceType": "visual_inspection",
+      "confidence": "medium",
+      "evidence": "In Active projects on the phone, '4 open' breaks onto two lines ('4' above 'open') beside the wrapped project name, so the count no longer reads as one right-aligned figure.",
+      "repair": "Give the open-count cell white-space:nowrap and flex:none, right-aligned with tabular figures, and let the project name truncate or wrap within minmax(0,1fr)."
     },
     {
       "id": "interactive_target_size",
@@ -27,7 +72,7 @@
       "area": "Interaction targets",
       "evidenceType": "automated",
       "confidence": "high",
-      "evidence": "41 visible interactive targets below 44x44 CSS px. 1440px nav > a (Arun Viswanathan): 143.53125x28.546875; 1440px #nav-links > li:nth-of-type(1) > a (About): 50.203125x27.1875; 1440px #nav-links > li:nth-of-type(2) > a (Research): 76.296875x27.1875; 1440px #nav-links > li:nth-of-type(3) > a (Publications): 105.296875x27.1875; 1440px #nav-links > li:nth-of-type(4) > a (CV): 20.5x27.1875",
+      "evidence": "54 visible interactive targets below 44x44 CSS px. 390px header > button (Toggle navigation): 26x26; 390px header > div:nth-of-type(2) > button:nth-of-type(1) (Open command palette): 189.515625x31.9375; 390px div:nth-of-type(2) > button:nth-of-type(2) (Sign out): 26x26; 390px section > div:nth-of-type(1) > button:nth-of-type(1) (Add task): 81.578125x36; 390px section > div:nth-of-type(1) > button:nth-of-type(2) (Project): 71.828125x36",
       "repair": "Make every visible interactive target at every reviewed viewport at least 44x44 CSS px."
     }
   ]

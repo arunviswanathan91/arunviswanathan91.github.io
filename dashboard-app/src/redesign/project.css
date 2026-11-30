@@ -1,0 +1,254 @@
+/* project: read-first redesign of the project page (ProjectView.tsx) and the item drawer
+   (entity/Drawer.tsx). Ink on neutral surfaces, sections parted by hairlines, small
+   sentence-case labels; the grain only marks the open tab and the one primary action.
+   ":root:root" lifts these rules above styles.css without editing it. */
+
+/* ============================================================================
+   Project page
+   ========================================================================= */
+:root:root .project-view { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+
+/* Heading: the name, one line of facts (phase, area, dates), the description as prose */
+:root:root .project-head { align-items: flex-start; gap: var(--s-5); }
+.project-head-main { display: grid; gap: 8px; min-width: 0; }
+:root:root .project-head h1 { font-size: var(--f-2xl); line-height: 1.15; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.project-facts { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; margin: 0; color: var(--text-2); font-size: var(--f-sm); line-height: 1.5; }
+.project-facts > span { white-space: nowrap; }
+/* The dot goes before a fact, so a wrapped line starts "· Target …" and never ends on a dangling dot */
+.project-facts > span + span:not(:nth-child(2))::before { content: "·"; margin: 0 8px; color: var(--text-3); font-weight: 400; }
+:root:root .project-facts .project-phase { margin-right: 10px; padding: 2px 10px; border-radius: var(--r-full); background: var(--surface-2); color: var(--text); font-size: var(--f-xs); font-weight: 600; }
+.project-facts .is-late { color: var(--danger); font-weight: 600; }
+.project-lede { max-width: 70ch; margin: 0; color: var(--text); font-size: var(--f-md); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Page actions: the one primary action in the grain, the rest quiet until hovered */
+:root:root .project-head-actions { flex: none; max-width: 56%; gap: 4px; padding-top: 18px; }
+:root:root .project-head-actions .secondary { border-color: transparent; background: transparent; color: var(--text-2); text-decoration: none; transition: background-color .15s ease-out, color .15s ease-out; }
+:root:root .project-head-actions .secondary:hover { background: var(--surface-2); color: var(--text); }
+:root:root .project-head-actions .primary { margin-left: 6px; }
+/* Pinned is a pressed state, not a second grain action; aria-pressed carries it for assistive tech.
+   Four :root beat grain.css, whose :is() list (with ".pm-plates button.on.on" and :hover) weighs 0,6,1. */
+:root:root:root:root .project-head-actions .icon-button.active { background: var(--surface-2); background-image: none; color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); animation: none; }
+:root:root:root:root .project-head-actions .icon-button.active:hover { background: var(--surface-3); }
+
+/* The paper line and the closed note: plain sentences, no tinted band */
+:root:root .project-paper-line { color: var(--text); font-size: var(--f-sm); }
+.project-line-label { margin-right: 4px; color: var(--text-2); }
+:root:root .project-paper-line .link-button { padding: 0; color: var(--text); font-size: var(--f-sm); font-weight: 600; text-align: left; }
+:root:root .project-closed-banner { padding: 10px 0; border: 0; border-block: 1px solid var(--border); border-radius: 0; background: transparent; color: var(--text); }
+:root:root .project-closed-banner svg { color: var(--text-2); }
+:root:root .project-closed-banner small { color: var(--text-2); }
+
+/* Section tabs: the same pill bar as the area tabs, the open one in the grain. Thirteen tabs
+   do not fit one line on a laptop, so the bar wraps to a second row rather than hiding tabs
+   off its edge; the 21px radius (half a one-row bar) keeps a single row a pill and hugs the
+   corner buttons of two rows. Only a phone scrolls it sideways (see the 640px rule below). */
+:root:root .project-tabs { flex-wrap: wrap; gap: 4px; width: max-content; max-width: 100%; padding: 4px; overflow: visible; border: 0; border-radius: 21px; background: var(--surface-2); }
+:root:root .project-tabs button { flex: none; min-height: 34px; padding: 6px 11px; border: 0; border-radius: var(--r-full); color: var(--text-2); font-size: var(--f-xs); font-weight: 500; }
+:root:root .project-tabs button:hover:not(.active) { background: var(--surface-3); color: var(--text); }
+:root:root .project-tabs button.active { border-radius: var(--r-full); font-weight: 600; }
+:root:root .project-tabs button span { color: inherit; opacity: .7; font-weight: 500; }
+
+/* Overview: two surfaces, sections parted by hairlines */
+:root:root .project-overview-grid { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: var(--s-4); }
+:root:root :is(.project-main-panel, .project-side-panel) { gap: 0; padding: 4px 22px; }
+.project-block { display: grid; gap: 10px; align-content: start; min-width: 0; padding: 16px 0 18px; }
+.project-block + .project-block { border-top: 1px solid var(--border); }
+:root:root .project-block.project-summary-panel { gap: 10px; }
+.project-block-head { display: flex; align-items: center; gap: 8px; min-height: 34px; }
+.project-block-head h2 { font-size: var(--f-sm); font-weight: 600; line-height: 1.3; }
+.project-block-head > :is(.link-button, .secondary) { margin-left: auto; }
+:root:root .project-block-head .secondary { padding: 5px 10px; }
+:root:root .project-block-head .link-button { color: var(--text-2); font-weight: 500; }
+:root:root .project-block-head .link-button:hover { color: var(--text); }
+.project-block-head .link-button svg { width: 14px; height: 14px; }
+.project-count { flex: none; min-width: 20px; padding: 0 6px; border-radius: var(--r-full); background: var(--surface-2); color: var(--text-2); font-size: var(--f-2xs); font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Rows of the glance lists: title in ink, its date or state on the right */
+.project-rows { display: grid; margin: 0; padding: 0; list-style: none; }
+.project-rows > li { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 44px; padding: 8px 0; }
+.project-rows > li + li { border-top: 1px solid var(--border); }
+.project-row-main { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.project-row-main small { color: var(--text-2); font-size: var(--f-xs); line-height: 1.45; overflow-wrap: anywhere; }
+:root:root .project-row-title { flex: 1; min-width: 0; min-height: 0; padding: 0; color: var(--text); font-size: var(--f-sm); font-weight: 500; line-height: 1.45; text-align: left; overflow-wrap: anywhere; }
+.project-row-title:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+.project-row-meta { flex: none; color: var(--text-2); font-size: var(--f-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.project-row-meta.is-late { color: var(--danger); font-weight: 600; }
+.project-more { justify-self: start; }
+
+/* Neutral pills; only a rejected paper takes the danger colour */
+:root:root .badge.project-stage { flex: none; background: var(--surface-2); color: var(--text); font-weight: 600; }
+:root:root .badge.project-stage.is-quiet { background: transparent; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-2); }
+:root:root .badge.project-stage.is-neg { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+
+/* Empty sections: one quiet line with its add action inline */
+.project-empty { margin: 0; color: var(--text-2); font-size: var(--f-sm); line-height: 1.55; }
+:root:root .project-empty .link-button { display: inline; min-height: 0; padding: 0 2px; color: var(--text); font-size: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+:root:root .project-empty .link-button:hover { text-decoration-color: currentColor; }
+.project-empty-line { padding: 14px 0; border-top: 1px solid var(--border); }
+.project-empty-line > svg { width: 15px; height: 15px; margin-right: 8px; vertical-align: -3px; color: var(--text-3); }
+
+/* "Add objective, … or tags": the empty facts, folded into one line that opens the editor */
+:root:root .project-add-line { justify-self: start; display: inline-flex; align-items: flex-start; gap: 6px; min-height: 0; padding: 2px 0; color: var(--text-2); font-size: var(--f-sm); line-height: 1.5; text-align: left; }
+.project-add-line svg { flex: none; width: 14px; height: 14px; margin-top: 3px; }
+.project-add-line:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+
+/* Facts: small label, value in ink */
+:root:root .project-view .detail-summary { gap: 12px; }
+.project-objective { display: grid; gap: 4px; }
+:root:root .project-objective p { max-width: 70ch; margin: 0; color: var(--text); font-size: var(--f-sm); line-height: 1.6; }
+.project-facts-list { display: grid; gap: 10px; margin: 0; }
+.project-facts-list > div { display: grid; grid-template-columns: minmax(90px, 38%) minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.project-facts-list dt { color: var(--text-2); font-size: var(--f-xs); line-height: 1.45; overflow-wrap: anywhere; }
+.project-facts-list dd { display: grid; gap: 2px; justify-items: start; min-width: 0; margin: 0; color: var(--text); font-size: var(--f-sm); line-height: 1.5; overflow-wrap: anywhere; }
+.project-facts-list dd.is-empty { color: var(--text-3); }
+:root:root .project-facts-list dd .link-button { padding: 0; color: var(--text); font-size: var(--f-sm); font-weight: 600; text-align: left; }
+:root:root :is(.project-view, .record) .field-label { color: var(--text-2); font-size: var(--f-xs); font-weight: 500; }
+
+/* Links, custom details, documents: plain rows */
+:root:root .project-side-panel .resource-list { gap: 2px; }
+:root:root .project-side-panel .resource-row { min-height: 34px; }
+:root:root .project-side-panel .resource-row a { gap: 8px; color: var(--text); font-size: var(--f-sm); }
+:root:root .project-side-panel .resource-row a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+:root:root .project-side-panel .resource-row a svg { flex: none; width: 14px; height: 14px; color: var(--text-2); }
+:root:root .project-side-panel .resource-button { margin: 0 -6px; padding: 8px 6px; color: var(--text); font-size: var(--f-sm); }
+:root:root .project-side-panel .resource-button small { color: var(--text-2); font-size: var(--f-xs); }
+:root:root .project-side-panel .project-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:root:root .project-side-panel .compact-add-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) auto; }
+
+/* Section heads inside the tabs */
+:root:root .project-section-head { align-items: flex-end; }
+:root:root .project-section-head h2 { font-size: var(--f-md); font-weight: 600; }
+:root:root .project-section-head .subtitle { max-width: 70ch; margin-top: 2px; color: var(--text-2); font-size: var(--f-xs); line-height: 1.5; }
+:root:root .project-workspace { gap: var(--s-4); }
+
+/* Work board: neutral lanes. The stage colour is still stored and set in Manage stages,
+   but the lane marks it only with a neutral dot: no per-stage tint on the board. */
+:root:root .project-column-head .project-dot { background: var(--text-3); }
+:root:root .project-board { grid-auto-columns: minmax(250px, 300px); gap: 12px; }
+:root:root .project-column { min-height: 150px; padding: 10px; background: var(--surface-2); }
+:root:root .project-column-head { gap: 8px; padding: 4px 4px 10px; }
+:root:root .project-column-head .column-name { padding: 0; background: none; color: var(--text); font-size: var(--f-sm); font-weight: 600; letter-spacing: 0; text-transform: none; }
+:root:root .project-column-head b { color: var(--text-2); font-weight: 500; }
+:root:root .project-task-list { gap: 8px; }
+:root:root .project-task { gap: 6px; padding: 12px 14px; border-color: var(--border); box-shadow: none; transition: border-color .15s ease-out; }
+:root:root .project-task:hover { border-color: var(--border-strong); box-shadow: none; }
+:root:root .project-task-title { color: var(--text); font-weight: 600; }
+:root:root .project-task-title:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+:root:root :is(.project-task-paper, .follow-up-meta) { color: var(--text-2); font-weight: 500; }
+:root:root .project-task-meta.is-late { color: var(--danger); font-weight: 600; }
+:root:root .project-task-actions .select-trigger { border-color: transparent; background: transparent; color: var(--text-2); }
+:root:root .project-task-actions .select-trigger:hover:not(:disabled) { border-color: var(--border); background: var(--surface-2); color: var(--text); }
+:root:root .project-column .column-empty { padding: 6px 4px; color: var(--text-3); font-size: var(--f-xs); }
+
+/* Publication tiles: room to read; the submission trail sits in its own band */
+:root:root .project-paper-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--s-4); }
+:root:root .project-paper { gap: 10px; padding: 18px 20px; border-color: var(--border); box-shadow: none; transition: border-color .15s ease-out; }
+:root:root .project-paper:hover { border-color: var(--border-strong); box-shadow: none; }
+:root:root .project-paper-head { gap: 6px; }
+:root:root .project-paper-title { color: var(--text); font-size: var(--f-md); font-weight: 600; line-height: 1.4; }
+:root:root .project-paper-title:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+:root:root .project-paper > .subtitle { margin-top: -6px; }
+:root:root .project-paper .submission-trail.is-compact { margin: 2px 0 0; padding-top: 12px; }
+:root:root .project-paper .paper-progress { padding-top: 10px; border-top: 1px solid var(--border); color: var(--text-2); font-size: var(--f-xs); }
+
+/* Reads and people: one surface, rows parted by hairlines */
+:root:root :is(.project-read-list, .people-grid) { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 18px; border: 1px solid var(--border); border-radius: var(--r-3); background: var(--surface); }
+:root:root :is(.project-read, .person-card) { border: 0; border-radius: 0; background: transparent; }
+:root:root .project-read { min-height: 50px; padding: 10px 0; }
+:root:root .person-card { padding: 12px 0; }
+:root:root :is(.project-read + .project-read, .person-card + .person-card) { border-top: 1px solid var(--border); }
+:root:root .project-read > svg { width: 16px; height: 16px; color: var(--text-3); }
+:root:root .project-read button { color: var(--text); font-size: var(--f-sm); }
+:root:root .project-read button:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+:root:root .project-read a { color: var(--text-2); }
+:root:root .assign-read { padding: 0; border: 0; background: transparent; }
+:root:root .person-avatar { background: var(--surface-2); color: var(--text); }
+:root:root .person-main strong { font-size: var(--f-sm); font-weight: 600; }
+:root:root .person-main small { color: var(--text-2); }
+
+/* ============================================================================
+   Item drawer (the record modal): facts first, editing on demand
+   ========================================================================= */
+.record { display: grid; gap: 14px; min-width: 0; padding-bottom: 4px; }
+:root:root .record-toolbar { min-height: 36px; }
+.record-toolbar h3 { color: var(--text-2); font-size: var(--f-xs); font-weight: 500; }
+.record-facts { display: grid; margin: 0; }
+.record-fact { display: grid; grid-template-columns: minmax(92px, 34%) minmax(0, 1fr); gap: 14px; align-items: center; min-height: 42px; padding: 7px 0; }
+.record-fact + .record-fact { border-top: 1px solid var(--border); }
+.record-fact dt { color: var(--text-2); font-size: var(--f-xs); line-height: 1.45; overflow-wrap: anywhere; }
+.record-fact dd { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; color: var(--text); font-size: var(--f-sm); line-height: 1.5; }
+.record-fact-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.record-fact dd > :is(.icon-button, .secondary) { flex: none; }
+.record-fact dd > .icon-button { margin: -4px 0; color: var(--text-2); }
+:root:root .record-fact .badge { background: var(--surface-2); color: var(--text); font-weight: 600; }
+:root:root .record-fact dd[data-neg] .badge { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+:root:root .record-fact .project-pill { display: inline; padding: 0; border-radius: 0; background: none; color: var(--text); font-size: var(--f-sm); font-weight: 500; letter-spacing: 0; }
+/* Every date reads in ink, past or not; only a due date of an open record that has passed
+   (Drawer.tsx marks it data-late and writes "Overdue ·" before it) takes the danger colour. */
+:root:root .record-fact .date-value,
+:root:root .record-fact .date-value.overdue { color: var(--text); font-size: var(--f-sm); font-weight: 400; }
+:root:root .record-fact dd[data-late] .record-fact-text,
+:root:root .record-fact dd[data-late] .date-value.overdue { color: var(--danger); font-weight: 600; }
+:root:root .record-fact .link-value { color: var(--text); }
+:root:root .record-fact .muted-note { color: var(--text-2); font-size: var(--f-sm); }
+:root:root .record-add-line { justify-self: start; display: inline-flex; align-items: flex-start; gap: 6px; min-height: 0; padding: 2px 0; color: var(--text-2); font-size: var(--f-sm); line-height: 1.5; text-align: left; }
+.record-add-line svg { flex: none; width: 14px; height: 14px; margin-top: 3px; }
+.record-add-line:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+.record-prose { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--border); }
+.record-prose h4 { margin: 0; color: var(--text-2); font-size: var(--f-xs); font-weight: 500; }
+.record-prose p { max-width: 70ch; margin: 0; color: var(--text); font-size: var(--f-sm); line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.record-empty { margin: 0; color: var(--text-2); font-size: var(--f-sm); }
+:root:root .record .record-edit-grid { gap: 14px; }
+/* A long choice (a project name in the Project select) shortens with an ellipsis inside its column */
+:root:root .record .record-edit-grid > .field { min-width: 0; }
+:root:root .record .record-edit-grid :is(.field-with-action, .field-with-action > *) { min-width: 0; }
+:root:root .record .record-edit-grid .select-trigger { max-width: 100%; min-width: 0; }
+:root:root .record .record-edit-grid .select-trigger > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root:root .modal-head:has(+ .modal-body > .record) h2 { overflow-wrap: anywhere; }
+
+/* Switching between reading and editing settles in, never jumps */
+@keyframes record-settle { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+:is(.record > .record-facts, .record > .record-edit-grid, .project-block > .detail-summary, .project-block > .field:first-of-type) { animation: record-settle .18s cubic-bezier(.22,1,.36,1); }
+
+/* ============================================================================
+   Narrow screens and reduced motion
+   ========================================================================= */
+@media (max-width: 1100px) {
+  :root:root .project-overview-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  :root:root .project-head { gap: var(--s-3); }
+  :root:root .project-head-actions { max-width: none; padding-top: 0; justify-content: flex-start; }
+  :root:root .project-head-actions .primary { margin-left: 0; }
+  :root:root .project-section-head { align-items: stretch; }
+  :root:root .project-section-head > :is(.primary, .secondary) { align-self: flex-start; }
+}
+/* Phones: the tab bar is one scrolling row, and a fade on the edge that hides more tabs says
+   there are more (ProjectView.tsx sets data-fade-start / data-fade-end as it scrolls, and
+   scrolls the open tab into view, so a deep link never opens on a hidden tab). */
+@media (max-width: 640px) {
+  :root:root .project-tabs { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; border-radius: var(--r-full); scrollbar-width: none; }
+  :root:root .project-tabs::-webkit-scrollbar { display: none; }
+  :root:root .project-tabs button { padding-inline: 14px; }
+  :root:root .project-tabs[data-fade-end="true"] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+  :root:root .project-tabs[data-fade-start="true"] { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 44px), transparent); }
+  :root:root .project-tabs[data-fade-start="true"][data-fade-end="true"] { -webkit-mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent); }
+}
+@media (max-width: 520px) {
+  :root:root :is(.project-main-panel, .project-side-panel) { padding: 2px 16px; }
+  :root:root :is(.project-read-list, .people-grid) { padding: 0 14px; }
+  :root:root .project-paper { padding: 16px; }
+  :root:root .project-side-panel .project-detail-grid { grid-template-columns: minmax(0, 1fr); }
+  :root:root .project-side-panel .compact-add-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-rows > li { flex-wrap: wrap; row-gap: 6px; }
+  .project-rows > li > .project-row-main { flex-basis: 100%; }
+  .project-rows > li > .badge { order: -1; }
+}
+/* touch: the quiet text actions keep a finger-sized target */
+@media (pointer: coarse) {
+  :root:root :is(.project-add-line, .record-add-line, .project-row-title) { min-height: 36px; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.record > .record-facts, .record > .record-edit-grid, .project-block > .detail-summary, .project-block > .field:first-of-type) { animation: none; }
+  :root:root :is(.project-head-actions .secondary, .project-task, .project-paper) { transition: none; }
+}

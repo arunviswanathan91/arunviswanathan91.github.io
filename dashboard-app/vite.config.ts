@@ -23,5 +23,7 @@ export default defineConfig(({ mode }) => ({
   resolve: { alias: { "preview-mode": fileURLToPath(new URL(mode === "sample" ? "./src/preview/entry.ts" : "./src/preview/off.ts", import.meta.url)) } },
   // The sample database reads the migrations in ../supabase and runs PGlite, whose
   // WebAssembly must not be pre-bundled.
-  ...(mode === "sample" ? { server: { fs: { allow: [".."] } }, optimizeDeps: { exclude: ["@electric-sql/pglite"] } } : {}),
+  ...(mode === "sample" ? { server: { fs: { allow: [".."] },
+    // Transform the first screen's modules as the server starts, so a cold first load is fast.
+    warmup: { clientFiles: ["./src/main.tsx", "./src/components/AuthGate.tsx", "./src/components/Workspace.tsx", "./src/extended/Extension.tsx", "./src/extended/modules/home/HomeView.tsx", "./src/preview/entry.ts"] } }, optimizeDeps: { exclude: ["@electric-sql/pglite"] } } : {}),
 }));
