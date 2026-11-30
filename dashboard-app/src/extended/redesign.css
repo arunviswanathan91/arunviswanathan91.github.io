@@ -1,0 +1,49 @@
+/* ============================================================================
+   Redesign of the workspace's shared building blocks, so every screen that uses them
+   follows it: selections are grain, progress fills are grain, decoration loses its
+   section tints (status colours stay, since they carry meaning), labels are quiet.
+   Loaded after styles.css. Grain tokens come from src/grain.css.
+   ========================================================================= */
+
+/* Selected options in segmented controls and filter chips: grain with dark ink */
+.extension-workspace :is(.segmented button.on, .chip-filter button.on, .chip-toggle[aria-pressed="true"], .chip-toggle.on) {
+  background-color: var(--g-2);
+  background-image: var(--grain-url),
+    radial-gradient(110% 150% at var(--gx1) var(--gy1), var(--g-1) 0%, transparent 70%),
+    radial-gradient(110% 150% at var(--gx2) var(--gy2), var(--g-3) 0%, transparent 70%);
+  background-size: 220px 220px, 100% 100%, 100% 100%; background-blend-mode: soft-light, normal, normal;
+  border-color: transparent; box-shadow: none; color: var(--g-ink); font-weight: 600;
+  animation: grain-drift 22s ease-in-out infinite alternate;
+}
+
+/* Progress: a grain fill on a quiet track; only an overrun turns red */
+.extension-workspace .bar { background: var(--surface-3); }
+.extension-workspace .bar span { background: linear-gradient(90deg, var(--g-1), var(--g-2) 55%, var(--g-3)); }
+.extension-workspace .bar.over span { background: var(--neg); }
+
+/* Decoration without section tints */
+.extension-workspace .empty-icon { background: transparent; color: var(--text-3); }
+.extension-workspace .badge.accent { background: var(--surface-2); color: var(--text-2); }
+.extension-workspace .tag { background: var(--surface-2); color: var(--text-2); }
+.extension-workspace .deadline-date { background: var(--surface-2); color: var(--text); }
+.extension-workspace .deadline-date span { text-transform: none; letter-spacing: 0; color: var(--text-2); }
+.extension-workspace .deadline-date.danger { background: var(--danger-soft); color: var(--neg); }
+.extension-workspace .deadline-date.danger span { color: var(--neg); }
+.extension-workspace .section-title svg { color: var(--text-2); }
+.extension-workspace .section-head a { color: var(--text-2); }
+.extension-workspace .section-head a:hover { color: var(--text); }
+
+/* Quiet labels */
+.extension-workspace :is(.stat-cur, .calendar-dow) { text-transform: none; letter-spacing: 0; font-size: var(--f-xs); font-weight: 600; }
+
+/* Calendars: today a light grain tint, its date a grain disc */
+.extension-workspace .calendar-day.today { background: color-mix(in srgb, var(--g-2) 14%, var(--surface-2)); }
+.extension-workspace .calendar-day.today .calendar-num {
+  background-color: var(--g-2);
+  background-image: radial-gradient(110% 150% at 0 0, var(--g-1) 0%, transparent 70%), radial-gradient(110% 150% at 100% 100%, var(--g-3) 0%, transparent 70%);
+  color: var(--g-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .extension-workspace :is(.segmented button.on, .chip-filter button.on, .chip-toggle[aria-pressed="true"], .chip-toggle.on) { animation: none; }
+}

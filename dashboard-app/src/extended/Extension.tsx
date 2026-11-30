@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { useRoute, type Route } from "./lib/route";
 import { toneStyle, type SectionId, SECTIONS } from "./lib/sections";
 import "./styles.css";
+import "./redesign.css";
 import { QuickAddHost } from "./components/QuickAdd.tsx";
 import { TasksView } from "./modules/tasks/TasksView.tsx";
 import { SearchView } from "./modules/search/Search.tsx";
