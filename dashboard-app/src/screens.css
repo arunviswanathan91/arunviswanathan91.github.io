@@ -64,3 +64,11 @@ tbody tr.selected { background: color-mix(in srgb, var(--g-2) 12%, transparent);
   animation: grain-drift 22s ease-in-out infinite alternate;
 }
 @media (prefers-reduced-motion: reduce) { .area-tabs a.on { animation: none; } }
+
+/* The page column is the screen width, never the width of its widest child: the area tabs (or
+   any wide row) scroll inside themselves instead of pushing every page off the right edge. */
+.page { grid-template-columns: minmax(0, 1fr); }
+.area-tabs { min-width: 0; }
+.area-tabs[data-more-right="1"] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+.area-tabs[data-more-left="1"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px); mask-image: linear-gradient(90deg, transparent, #000 36px); }
+.area-tabs[data-more-left="1"][data-more-right="1"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
