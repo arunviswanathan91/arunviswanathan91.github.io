@@ -1,6 +1,6 @@
 import { SECTIONS, type SectionId } from "../extended/lib/sections";
 import { href, useRoute } from "../extended/lib/route";
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, ChevronRight, Highlighter, Home, Inbox, Moon, PanelLeftClose, PanelLeftOpen, Plus, Send, Settings, Sun, SunMoon, Trash2 } from "lucide-react";
 import { useData, useUi } from "../lib/store";
 import { ENTITIES, ENTITY_ORDER } from "../entities";
@@ -49,6 +49,17 @@ export function Sidebar({open,collapsed,onToggleCollapsed,onNewProject}:{open:bo
  };
  const research=group("research"),personal=group("personal"),workflows=group("workflows");
 
+ const navRef=useRef<HTMLElement>(null);
+ // The grain bar beside the current page glides to it whenever the page or the menu changes.
+ useLayoutEffect(()=>{
+  const nav=navRef.current,bar=nav?.querySelector<HTMLElement>(".nav-glide");if(!nav||!bar)return;
+  const cur=nav.querySelector<HTMLElement>('[aria-current="page"]');
+  if(!cur){bar.style.opacity="0";return;}
+  bar.style.height=`${Math.round(cur.offsetHeight*0.6)}px`;
+  bar.style.transform=`translateY(${Math.round(cur.offsetTop+cur.offsetHeight*0.2)}px)`;
+  bar.style.opacity="1";
+ });
+
  return <aside className={"sidebar"+(open?" open":"")+(collapsed?" collapsed":"")}>
   <div className="identity" title={collapsed?"Arun’s workspace":undefined}>
    <span className="avatar">AV</span>
@@ -59,7 +70,8 @@ export function Sidebar({open,collapsed,onToggleCollapsed,onNewProject}:{open:bo
    </button>
   </div>
 
-  <nav>
+  <nav ref={navRef}>
+   <span className="nav-glide" aria-hidden/>
    <button className={ui.view==="home"?"active":""} aria-current={ui.view==="home"?"page":undefined}
     title={collapsed?"Home":undefined} onClick={()=>go("home")}><span className="sec-chip"><Home/></span><span className="nav-text">Home</span></button>
 
@@ -96,7 +108,7 @@ export function Sidebar({open,collapsed,onToggleCollapsed,onNewProject}:{open:bo
      <span className="sec-chip"><def.icon/></span><span className="nav-text">{def.plural}</span><span className="nav-count">{counts[key]}</span>
     </button>;
    })}
-   {workflows.open&&menu.isShown(viewKey("clippings"))&&<button className={ui.view==="clippings"?"active":""} title="Clippings" onClick={()=>go("clippings")}><span className="sec-chip"><Highlighter/></span><span className="nav-text">Clippings</span></button>}
+   {workflows.open&&menu.isShown(viewKey("clippings"))&&<button className={ui.view==="clippings"?"active":""} aria-current={ui.view==="clippings"?"page":undefined} title="Clippings" onClick={()=>go("clippings")}><span className="sec-chip"><Highlighter/></span><span className="nav-text">Clippings</span></button>}
    <button className={ui.view==="trash"?"active":""} aria-current={ui.view==="trash"?"page":undefined}
     title={collapsed?"Trash":undefined} onClick={()=>go("trash")}>
     <span className="sec-chip"><Trash2/></span><span className="nav-text">Trash</span><span className="nav-count">{trashItems.rows.length}</span>

@@ -30,3 +30,20 @@
 
 /* Board columns: the stage name in quiet sentence case */
 .column-name { text-transform: none; letter-spacing: 0; font-size: var(--f-xs); }
+
+/* ============================================================================
+   The main app's boards, tables, briefs and discovery: decoration in quiet grey,
+   information panels neutral, selections in the grain rather than a green line.
+   ========================================================================= */
+:is(.scope-banner-copy > svg, .discovery-icon, .swipe-facts svg, .swipe-main-copy h3 svg, .context-fact svg, .context-pending svg,
+  .opportunity-context-head svg, .opportunity-context-copy h3 svg, .swipe-finished > svg, .brief-heading svg, .brief-block-heading > svg,
+  .brief-group summary svg, .nav-tick) { color: var(--text-2); }
+:is(.scope-banner, .discovery-search, .brief, .brief-fit) { background: var(--surface-2); border-color: var(--border); }
+.project-phase { background: var(--surface-2); color: var(--text); }
+.bulk-count { color: var(--text); }
+tbody tr.selected { background: color-mix(in srgb, var(--g-2) 12%, transparent); }
+.card-item.selected {
+  border: 1.5px solid transparent; box-shadow: none;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg, var(--g-1), var(--g-2) 55%, var(--g-3)) border-box;
+}
