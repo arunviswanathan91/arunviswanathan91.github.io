@@ -351,3 +351,40 @@
 @media (max-width: 600px) { .extension-workspace .fx-mixes .fx-preset-row { grid-template-columns: 1fr 1fr; } }
 .extension-workspace .fx-inline > span { flex: none; }
 .extension-workspace .fx-inline select { min-width: 0; max-width: 64%; text-overflow: ellipsis; }
+
+/* ============================================================================
+   Redesign: the phase colours stay as the scene behind the timer; the controls on it
+   use the grain (src/grain.css). The main action and every selected option are grain
+   with dark ink, labels are quiet sentence case, and nothing sits in a tinted square.
+   ========================================================================= */
+.extension-workspace :is(.fx-main-btn, .fx-big-play, .fx-play-sm, .fx-phases button.on, .fx-chips button.on, .fx-chip-btn.on, .fx-presets button.on, .fx-preset.on, .fx-sound.on .fx-sound-ic) {
+  background-color: var(--g-2);
+  background-image: var(--grain-url),
+    radial-gradient(110% 150% at var(--gx1) var(--gy1), var(--g-1) 0%, transparent 70%),
+    radial-gradient(110% 150% at var(--gx2) var(--gy2), var(--g-3) 0%, transparent 70%);
+  background-size: 220px 220px, 100% 100%, 100% 100%;
+  background-blend-mode: soft-light, normal, normal;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--g-ink) !important;
+  animation: grain-drift 22s ease-in-out infinite alternate;
+}
+.extension-workspace :is(.fx-main-btn, .fx-big-play) { animation-duration: 16s; }
+.extension-workspace :is(.fx-main-btn, .fx-big-play):hover:not(:disabled) { filter: brightness(1.05); }
+.extension-workspace :is(.fx-presets button.on, .fx-preset.on) * { color: var(--g-ink) !important; opacity: 1; }
+.extension-workspace .fx-toggle input:checked { background: var(--g-ink); }
+:root[data-theme="dark"] .extension-workspace .fx-toggle input:checked { background: var(--g-1); }
+
+/* labels: quiet sentence case, not tracked capitals in the accent */
+.extension-workspace :is(.fx-kicker, .fx-cat-title) { text-transform: none; letter-spacing: 0; font-size: var(--f-xs); font-weight: 600; color: var(--fx-dim); }
+
+/* figures stand on their own: no icon stacked on each one */
+.extension-workspace .fx-stats svg { display: none; }
+
+/* sound tiles: a plain icon, a round grain disc when the sound is on */
+.extension-workspace .fx-sound-ic { width: 40px; height: 40px; border-radius: 50%; background: transparent; color: var(--fx-dim); }
+.extension-workspace .fx-sound.on { border-color: var(--fx-line); background: var(--fx-card); box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .extension-workspace :is(.fx-main-btn, .fx-big-play, .fx-play-sm, .fx-phases button.on, .fx-chips button.on, .fx-chip-btn.on, .fx-presets button.on, .fx-preset.on, .fx-sound.on .fx-sound-ic) { animation: none; }
+}
