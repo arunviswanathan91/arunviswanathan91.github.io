@@ -117,3 +117,50 @@
 :root:root .extension-workspace .summary-line svg { color: var(--text-2); }
 :root:root .extension-workspace :is(.hm-stat-value) { font-weight: 400; font-size: 30px; }
 :root:root .extension-workspace .hm-card, :root:root .extension-workspace .home-card { border-radius: 8px; box-shadow: none; }
+
+/* No meetings: the note sits beside the now-line rather than in the middle of the day. */
+:root:root .extension-workspace .hm-thread-empty.by-now { inset: 0 auto 0 auto; padding-inline: 10px; white-space: nowrap; }
+:root:root .extension-workspace .hm-thread-empty.by-now.before { transform: translateX(-100%); }
+
+/* The aura: the grain rises from the day thread like warmth off a horizon, spreads, drifts
+   across, drifts back and settles, on a ninety-second loop. It sits behind the greeting and
+   quick add, never over them, and holds still for readers who ask for less motion. */
+.extension-workspace .hm-top { position: relative; isolation: isolate; display: grid; gap: var(--s-4); }
+.extension-workspace .hm-top > * { min-width: 0; }
+.extension-workspace .hm-aura {
+  position: absolute; z-index: -1; pointer-events: none; inset: -48px 0 36px 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, #000 35%, transparent 100%);
+}
+.extension-workspace .hm-aura > i {
+  position: absolute; left: 2%; bottom: 0; width: 55%; height: 100%; transform-origin: 50% 100%;
+  background-image: var(--grain-url),
+    radial-gradient(50% 75% at 28% 100%, var(--g-3) 0%, transparent 100%),
+    radial-gradient(50% 90% at 55% 100%, var(--g-2) 0%, transparent 100%),
+    radial-gradient(45% 70% at 80% 100%, var(--g-1) 0%, transparent 100%);
+  background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100%;
+  background-blend-mode: soft-light, normal, normal, normal;
+  -webkit-mask-image: radial-gradient(50% 100% at 50% 100%, #000 0%, rgb(0 0 0 / .6) 45%, transparent 100%);
+  mask-image: radial-gradient(50% 100% at 50% 100%, #000 0%, rgb(0 0 0 / .6) 45%, transparent 100%); mask-repeat: no-repeat;
+  opacity: 0; animation: hm-aura 90s ease-in-out infinite;
+}
+.extension-workspace .hm-aura { opacity: .7; }
+:root[data-theme="dark"] .extension-workspace .hm-aura { opacity: .55; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .extension-workspace .hm-aura { opacity: .55; } }
+@keyframes hm-aura {
+  0%   { opacity: 0; transform: translateX(0) scale(.7, .1); }
+  10%  { opacity: 1; }
+  24%  { transform: translateX(0) scale(1, 1); }
+  50%  { transform: translateX(70%) scale(1.1, .9); }
+  76%  { transform: translateX(0) scale(1, 1); }
+  90%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(0) scale(.7, .1); }
+}
+@keyframes hm-aura-phone { 0% { opacity: 0; transform: translateX(0) scale(.7, .1); } 10% { opacity: 1; } 24% { transform: translateX(0) scale(1, 1); } 50% { transform: translateX(25%) scale(1.1, .9); } 76% { transform: translateX(0) scale(1, 1); } 90% { opacity: 1; } 100% { opacity: 0; transform: translateX(0) scale(.7, .1); } }
+@container home (max-width: 620px) {
+  .extension-workspace .hm-aura > i { width: 80%; left: 0; }
+  .extension-workspace .hm-aura > i { animation-name: hm-aura-phone; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .extension-workspace .hm-aura > i { animation: none; opacity: 1; }
+}

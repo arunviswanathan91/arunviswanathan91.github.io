@@ -1,6 +1,6 @@
 /* Habits, redesigned: a done day is a grain cell with an ink tick, today's column is a
-   light tint rather than a solid band, and the heatmap uses one hue (ink on light, mint on dark). */
-.extension-workspace .habit-week .today { background: color-mix(in srgb, var(--g-2) 12%, transparent); }
+   light tint rather than a solid band, and the heatmap is ink on neutral: a done day is solid ink, a missed day a faint ink step. */
+.extension-workspace .habit-week .today { background: var(--surface-2); }
 .extension-workspace .cell.done, .extension-workspace .cell.done:hover:not(:disabled) {
   background-color: var(--g-2);
   background-image: var(--grain-url),
@@ -9,5 +9,8 @@
   background-size: 220px 220px, 100% 100%, 100% 100%; background-blend-mode: soft-light, normal, normal;
   color: var(--g-ink); border-color: transparent;
 }
-.extension-workspace .heat.on { background: var(--g-tick); }
-.extension-workspace .heat.miss { background: color-mix(in srgb, var(--g-tick) 16%, transparent); }
+:root:root .extension-workspace .heat.on { background: var(--text); }
+:root:root .extension-workspace .heat.miss { background: color-mix(in srgb, var(--text) 22%, transparent); }
+:root:root .extension-workspace .heat { background: color-mix(in srgb, var(--text) 7%, transparent); }
+:root:root .extension-workspace .heat.future { background: transparent; box-shadow: inset 0 0 0 1px var(--border); }
+:root:root .extension-workspace .heat.paused { background: repeating-linear-gradient(45deg, var(--surface-2) 0 2px, var(--border-strong) 2px 3px); }

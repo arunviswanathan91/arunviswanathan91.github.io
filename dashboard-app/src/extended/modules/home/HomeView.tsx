@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { AlertTriangle, CalendarClock, CheckSquare, ChevronRight, CreditCard, HandCoins, Pause, Play, Repeat, Users, Wallet } from "lucide-react";
 import { list, useLoad } from "../../lib/db.ts";
 import { addTimer } from "../bench/timers/store.ts";
@@ -87,8 +87,23 @@ function DayThread({ meetings }: { meetings: Meeting[] }) {
   const showNow = nowH >= from && nowH <= to;
   const labels: number[] = [];
   for (let h = from; h <= to; h += 3) labels.push(h);
+  // When the thread is wider than the screen (phones), it opens with the time now in the middle.
+  const box = useRef<HTMLDivElement>(null);
+  const nowPct = showNow ? pct(nowH) : null;
+  useLayoutEffect(() => {
+    const el = box.current; if (!el || nowPct === null) return;
+    const centre = () => {
+      const track = el.querySelector<HTMLElement>(".hm-thread-track"); if (!track || el.scrollWidth <= el.clientWidth + 1) return;
+      el.scrollLeft = track.offsetLeft + (track.offsetWidth * nowPct) / 100 - el.clientWidth / 2;
+    };
+    centre();
+    const frame = requestAnimationFrame(centre);
+    const ro = new ResizeObserver(centre); ro.observe(el);
+    return () => { cancelAnimationFrame(frame); ro.disconnect(); };
+  }, [nowPct]);
+  const emptySide = nowPct !== null && nowPct > 70 ? "before" : "after";
   return (
-    <div className="hm-thread" role="group" aria-label="Today's meetings">
+    <div ref={box} className="hm-thread" role="group" aria-label="Today's meetings">
       <div className="hm-thread-hours" aria-hidden>
         {labels.map((h) => <span key={h} style={{ left: `${pct(h)}%` }} className={showNow && Math.abs(pct(h) - pct(nowH)) < 4 ? "under-now" : undefined}>{String(h % 24).padStart(2, "0")}</span>)}
         {showNow && <span className="hm-thread-now-label num" style={{ left: `${pct(nowH)}%` }}>{fmtTime(now.toISOString())}</span>}
@@ -106,7 +121,7 @@ function DayThread({ meetings }: { meetings: Meeting[] }) {
             </a>
           );
         })}
-        {!spans.length && <span className="hm-thread-empty">No meetings today</span>}
+        {!spans.length && <span className={`hm-thread-empty${nowPct !== null ? ` by-now ${emptySide}` : ""}`} style={nowPct !== null ? { left: `${nowPct}%` } : undefined}>No meetings today</span>}
       </div>
     </div>
   );
@@ -234,6 +249,8 @@ export function HomeView() {
 
   return (
     <section className={`hm-page${!data && !error ? " is-loading" : ""}`} aria-busy={!data && !error || undefined}>
+      <div className="hm-top">
+      <div className="hm-aura" aria-hidden><i /></div>
       <header className="home-hero hm-hero">
         <h1>{greeting}, Arun</h1>
         <p className="hm-date">{dateLabel}</p>
@@ -256,6 +273,7 @@ export function HomeView() {
 
       <ErrorText error={error} />
       {data && <DayThread meetings={data.todaysMeetings} />}
+      </div>
 
       {data && (
         <div className="card hm-stats">

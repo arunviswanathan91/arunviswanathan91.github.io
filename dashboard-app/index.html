@@ -25,6 +25,7 @@
 try{
  var t=JSON.parse(localStorage.getItem("dash.v1.theme")||'"system"');
  if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);
+ if(t==="dark"||t==="light")document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==="dark"?"#0f0f0f":"#f7f7f6"});
 }catch(e){}
 </script>
 <style>
@@ -36,6 +37,9 @@ try{
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .boot{background:#0f0f0f}}
 :root[data-theme="dark"] .boot{background:#0f0f0f}
 @media (prefers-reduced-motion:reduce){.boot-mark{animation:none}}
+html{background:#f7f7f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){background:#0f0f0f}}
+:root[data-theme="dark"]{background:#0f0f0f}
 body{margin:0}
 </style>
 </head>
