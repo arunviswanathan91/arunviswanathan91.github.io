@@ -45,13 +45,13 @@ export const SECTIONS: Record<SectionId, Section> = {
   settings: { id: "settings", label: "Settings", icon: Settings, tone: "home" },
 };
 
-/** Inline style that points the generic --tone variables at one section's colours. */
-export function toneStyle(id: SectionId): React.CSSProperties {
-  const t = SECTIONS[id].tone;
+/** Inline style for a section's page. The redesign drops the per-section colours: every page
+ *  uses ink and the neutral surface, and colour is kept for the grain on what is selected. */
+export function toneStyle(_id: SectionId): React.CSSProperties {
   return {
-    ["--tone" as string]: `var(--sec-${t})`,
-    ["--tone-soft" as string]: `var(--sec-${t}-soft)`,
-    ["--tone-ink" as string]: `var(--sec-${t}-ink)`,
+    ["--tone" as string]: "var(--text)",
+    ["--tone-soft" as string]: "var(--surface-2)",
+    ["--tone-ink" as string]: "var(--text)",
   };
 }
 

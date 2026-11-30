@@ -15,6 +15,7 @@ import {
 import { changePomo, changePomoSettings, pomoSnapshot, skip, usePomodoro } from "./pomoStore.ts";
 import { BUILT_IN_PRESETS, MOODS, SOUND_BY_ID, sameMix } from "./sounds.ts";
 import { Grain } from "./Grain.tsx";
+import { Scene } from "./Scene.tsx";
 import "./focus.css";
 
 const PHASES: Phase[] = ["focus", "short", "long"];
@@ -70,7 +71,8 @@ export function FocusView() {
 
   return (
     <section className="fx-page" data-phase={pomo.phase}>
-      <div className="fx-hero">
+      <div className="fx-hero has-scene">
+        <Scene name={pomo.phase} />
         <Grain />
         <header className="fx-hero-head">
           <div>
@@ -332,7 +334,8 @@ function Zen({ onClose }: { onClose(): void }) {
     return () => { if (document.fullscreenElement) void document.exitFullscreen().catch(() => {}); };
   }, []);
   return (
-    <div className="fx-zen" data-phase={pomo.phase} role="dialog" aria-label="Focus, full screen">
+    <div className="fx-zen has-scene" data-phase={pomo.phase} role="dialog" aria-label="Focus, full screen">
+      <Scene name={pomo.phase} />
       <Grain />
       <p className="fx-kicker">{PHASE_LABEL[pomo.phase]}{pomo.label ? ` · ${pomo.label}` : ""}</p>
       <div className="fx-zen-time">{clock(remaining(pomo, now))}</div>

@@ -6,6 +6,7 @@ import { useData, useUi } from "../lib/store";
 import { ENTITIES, ENTITY_ORDER } from "../entities";
 import type { Theme, ViewKey } from "../lib/store";
 import type { EntityKey } from "../entities/types";
+import { AREAS, areaOf } from "../lib/areas";
 import { MENU_GROUPS, PERSONAL_SECTIONS, RESEARCH_SECTIONS, toolKey, useMenuPrefs, viewKey } from "../lib/menuPrefs";
 
 const THEMES:{value:Theme;label:string;icon:any}[]=[
@@ -48,6 +49,10 @@ export function Sidebar({open,collapsed,onToggleCollapsed,onNewProject}:{open:bo
    <span>{def.label}</span>{folded?<ChevronRight/>:<ChevronDown/>}</button>};
  };
  const research=group("research"),personal=group("personal"),workflows=group("workflows");
+ // The folded sidebar (desktop) is the demo's icon rail: one icon per area, the area's pages as
+ // tabs along the top of the page (AreaTabs). Unfolded, or on a phone, it is the full labelled menu.
+ const rail=collapsed&&!foldable;
+ const currentArea=areaOf(ui.view==="extended"?{tool:route.path[0]}:{view:ui.view})?.id;
 
  const navRef=useRef<HTMLElement>(null);
  // The grain bar beside the current page glides to it whenever the page or the menu changes.
@@ -75,6 +80,13 @@ export function Sidebar({open,collapsed,onToggleCollapsed,onNewProject}:{open:bo
    <button className={ui.view==="home"?"active":""} aria-current={ui.view==="home"?"page":undefined}
     title={collapsed?"Home":undefined} onClick={()=>go("home")}><span className="sec-chip"><Home/></span><span className="nav-text">Home</span></button>
 
+   {rail?<>
+    <span className="nav-hair" aria-hidden/>
+    {AREAS.map((a,n)=><a key={a.id} className={"extension-nav"+(currentArea===a.id?" active":"")+(n===3?" nav-hair-before":"")}
+     aria-current={currentArea===a.id?"page":undefined} href={a.items[0].href} title={a.label} aria-label={a.label}>
+     <span className="sec-chip"><a.icon/></span><span className="nav-text">{a.label}</span></a>)}
+    <span className="nav-hair" aria-hidden/>
+   </>:<>
    <p className="nav-label">Projects</p>
    <button className={"nav-project"+(ui.scope==="all"?" active":"")} title={collapsed?"All projects":undefined} onClick={()=>{ui.setScope("all");if(ui.view==="project"||ui.view==="publication")ui.setView("home")}}>
     <span className="project-dot tint-slate"/><span className="nav-text">All projects</span>{ui.scope==="all"&&<Check className="nav-tick"/>}
@@ -109,6 +121,7 @@ export function Sidebar({open,collapsed,onToggleCollapsed,onNewProject}:{open:bo
     </button>;
    })}
    {workflows.open&&menu.isShown(viewKey("clippings"))&&<button className={ui.view==="clippings"?"active":""} aria-current={ui.view==="clippings"?"page":undefined} title="Clippings" onClick={()=>go("clippings")}><span className="sec-chip"><Highlighter/></span><span className="nav-text">Clippings</span></button>}
+   </>}
    <button className={ui.view==="trash"?"active":""} aria-current={ui.view==="trash"?"page":undefined}
     title={collapsed?"Trash":undefined} onClick={()=>go("trash")}>
     <span className="sec-chip"><Trash2/></span><span className="nav-text">Trash</span><span className="nav-count">{trashItems.rows.length}</span>
