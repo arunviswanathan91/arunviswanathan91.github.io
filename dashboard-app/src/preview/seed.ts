@@ -90,6 +90,45 @@ insert into public.ws_loans(contact_id, direction, amount, currency, issued_on, 
  (${C(2)}, 'borrowed', 0, 'INR', current_date - 400, 'credit_card', 'Northbank Rewards card', '4821', 150000, 8600, 430, current_date - 15, current_date + 3, null);
 insert into public.ws_loans(contact_id, direction, amount, currency, issued_on, account_type, account_name, emi_amount, emi_first_on, emi_tenure, interest_rate, note) values
  (${C(3)}, 'borrowed', 60000, 'INR', current_date - 25, 'bank', 'Laptop loan', 5450.25, current_date + 5, 12, 14, null);
+
+-- Publications at different stages, one with its stage history
+insert into public.publications(id, user_id, title, venue, stage, next_action, due_at, project_id) values
+ ('ffffffff-0000-4000-8000-000000000001', '${U}', 'Overweight status drives early tumour microenvironment reprogramming in PDAC', 'Cancer Research', 'Revision Requested', 'Answer reviewer 2 on the spatial cohort', ${at(9, "17:00")}, ${P(1)}),
+ ('ffffffff-0000-4000-8000-000000000002', '${U}', 'Uttroside B limits hepatocellular carcinoma spread through STAT-3', 'Cell Death Discovery', 'Under Review', null, null, ${P(2)}),
+ ('ffffffff-0000-4000-8000-000000000003', '${U}', 'A Bayesian model of cell-type composition in early PDAC', null, 'Drafting', 'Finish the methods', ${at(21, "17:00")}, ${P(1)});
+insert into public.publication_stage_events(user_id, publication_id, from_stage, to_stage, created_at) values
+ ('${U}', 'ffffffff-0000-4000-8000-000000000001', 'Drafting', 'Under Review', now() - interval '70 days'),
+ ('${U}', 'ffffffff-0000-4000-8000-000000000001', 'Under Review', 'Revision Requested', now() - interval '6 days');
+
+-- Clippings come from the browser clipper, which owns this table in the live project;
+-- preview mode makes a copy with the columns the Clippings screen reads.
+create table if not exists public.clippings(
+ id uuid primary key default gen_random_uuid(), user_id uuid not null default auth.uid(),
+ title text not null default '', original_url text not null default '', anchor jsonb not null default '{}'::jsonb,
+ notes text not null default '', tags text[] not null default '{}', created_at timestamptz not null default now(),
+ doi text, pmid text, pmcid text, zotero jsonb);
+alter table public.clippings enable row level security;
+create policy clippings_own on public.clippings for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+grant select, insert, update, delete on public.clippings to authenticated;
+insert into public.clippings(title, original_url, anchor, notes, tags, doi, created_at) values
+ ('Adipose inflammation and the pancreatic tumour niche', 'https://example.org/articles/adipose-niche',
+  '{"exact": "Visceral fat expansion preceded the first neoplastic lesions by several weeks, and macrophage recruitment tracked body weight rather than tumour size.", "authors": ["Rao P", "Lindqvist M", "Okafor T"]}',
+  'Timing argument for the intro.', array['pdac','obesity'], '10.5555/aw.2025.0101', now() - interval '2 days'),
+ ('Spatial transcriptomics of early PDAC lesions', 'https://example.org/articles/spatial-pdac',
+  '{"exact": "CD8 T cells were excluded from the lesion core in every sample from donors with a BMI above 30.", "authors": ["Chen Y", "Duarte F"]}',
+  '', array['spatial'], '10.5555/aw.2024.0207', now() - interval '5 days'),
+ ('STAT3 signalling in tumour-associated macrophages', 'https://example.org/articles/stat3-tams',
+  '{"exact": "Blocking STAT3 restored antigen presentation within 48 hours without changing macrophage numbers.", "authors": ["Haddad S", "Kowalski J"]}',
+  'Compare with our day 2 time point.', array['stat3'], null, now() - interval '12 days');
+
+-- A few things already in Trash, removed through the real trash function
+insert into public.tasks(id, user_id, project_id, title, status, priority, due_at) values
+ ('aaaaaaaa-0000-4000-8000-0000000000f1', '${U}', ${P(1)}, 'Order the old antibody lot', 'Backlog', 'Low', ${at(-10, "12:00")}),
+ ('aaaaaaaa-0000-4000-8000-0000000000f2', '${U}', null, 'Draft the poster abstract', 'Backlog', 'Medium', ${at(-4, "12:00")});
+insert into public.ws_notes(id, title, body, type) values ('aaaaaaaa-0000-4000-8000-0000000000f3', 'Old freezer map', 'Rack 3 moved to the -80 in room 2.', 'lab_notebook');
+select public.move_to_trash('tasks', 'aaaaaaaa-0000-4000-8000-0000000000f1');
+select public.move_to_trash('tasks', 'aaaaaaaa-0000-4000-8000-0000000000f2');
+select public.ws_trash('notes', 'aaaaaaaa-0000-4000-8000-0000000000f3');
 `;
 
 export const SEED = RAW.replaceAll("current_date", "(now() at time zone 'Asia/Kolkata')::date");

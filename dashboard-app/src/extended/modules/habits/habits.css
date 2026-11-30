@@ -1,0 +1,13 @@
+/* Habits, redesigned: a done day is a grain cell with an ink tick, today's column is a
+   light tint rather than a solid band, and the heatmap uses one hue (ink on light, mint on dark). */
+.extension-workspace .habit-week .today { background: color-mix(in srgb, var(--g-2) 12%, transparent); }
+.extension-workspace .cell.done, .extension-workspace .cell.done:hover:not(:disabled) {
+  background-color: var(--g-2);
+  background-image: var(--grain-url),
+    radial-gradient(110% 150% at var(--gx1) var(--gy1), var(--g-1) 0%, transparent 70%),
+    radial-gradient(110% 150% at var(--gx2) var(--gy2), var(--g-3) 0%, transparent 70%);
+  background-size: 220px 220px, 100% 100%, 100% 100%; background-blend-mode: soft-light, normal, normal;
+  color: var(--g-ink); border-color: transparent;
+}
+.extension-workspace .heat.on { background: var(--g-tick); }
+.extension-workspace .heat.miss { background: color-mix(in srgb, var(--g-tick) 16%, transparent); }

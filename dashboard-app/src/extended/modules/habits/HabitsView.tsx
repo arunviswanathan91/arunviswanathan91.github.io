@@ -10,6 +10,7 @@ import { Modal } from "../../components/Modal.tsx";
 import { Empty, ErrorText, Field, PageHeader } from "../../components/ui.tsx";
 import { describeSchedule, formatAmount, isDue, isPaused, pausesFor, planFor, summarise, type DayPlan, type DayState } from "./logic.ts";
 import { DateInput } from "../../../components/ui/DateInput";
+import "./habits.css";
 
 export function useHabits() {
   return useLoad(async () => {

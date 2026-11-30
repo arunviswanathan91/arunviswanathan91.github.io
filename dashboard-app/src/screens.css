@@ -1,0 +1,32 @@
+/* ============================================================================
+   Redesign of the main app's own screens: Clippings, Trash and the publication
+   journey. Shared pieces (grain, labels, tables, ticks) are in grain.css.
+   ========================================================================= */
+
+/* Clippings: wide cards that fill the row, the quote readable first, actions that wrap whole */
+.clippings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--s-4); align-items: start; }
+.clippings-grid > * { margin: 0; }
+.clipping-card { display: flex; flex-direction: column; gap: var(--s-2); padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--r-3); background: var(--surface); }
+.clipping-card h2 { margin: 0; font-size: var(--f-xs); font-weight: 600; color: var(--text-2); opacity: 1; }
+.clipping-card blockquote { margin: 0; padding-left: 14px; border-left: 2px solid var(--border-strong); color: var(--text); font-size: var(--f-sm); line-height: 1.6; }
+.clipping-actions { flex-wrap: wrap; gap: 6px 14px; margin-top: var(--s-1); font-size: var(--f-xs); }
+.clipping-actions > * { white-space: nowrap; }
+.clipping-delete-button { color: var(--danger); }
+
+/* Trash: the row's icon stands without a tile */
+.trash-icon { background: transparent; }
+
+/* Publication journey: done steps in ink, the current step a grain disc, no coloured line */
+.paper-stage-flow li.is-done::before, .paper-stage-flow li.is-current::before { background: var(--text-2); }
+.paper-stage-flow li.is-done .paper-stage-node { border-color: var(--text-2); color: var(--text); }
+.paper-stage-flow li.is-current .paper-stage-node {
+  border-color: transparent; color: var(--g-ink);
+  background-color: var(--g-2);
+  background-image: var(--grain-url),
+    radial-gradient(110% 150% at var(--gx1) var(--gy1), var(--g-1) 0%, transparent 70%),
+    radial-gradient(110% 150% at var(--gx2) var(--gy2), var(--g-3) 0%, transparent 70%);
+  background-size: 220px 220px, 100% 100%, 100% 100%; background-blend-mode: soft-light, normal, normal;
+}
+
+/* Board columns: the stage name in quiet sentence case */
+.column-name { text-transform: none; letter-spacing: 0; font-size: var(--f-xs); }
