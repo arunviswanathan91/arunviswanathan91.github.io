@@ -39,6 +39,7 @@
  .icon-button.active,
  .theme-toggle button.active,
  .project-tabs button.active,
+ .extension-workspace .tabs button.on,
  .assessment-subjects button.selected,
  .extension-workspace .weekday-picker button.on,
  .extension-workspace .hc-chips button.on,
@@ -57,6 +58,7 @@
  .icon-button.active,
  .theme-toggle button.active,
  .project-tabs button.active,
+ .extension-workspace .tabs button.on,
  .assessment-subjects button.selected,
  .extension-workspace .weekday-picker button.on,
  .extension-workspace .hc-chips button.on,
@@ -119,7 +121,32 @@
  :root:root :is(
   .avatar,.auth-mark,.primary,.extension-workspace button.primary,.sidebar nav button.active,.sidebar .extension-nav.active,
   .seg button.active,.pop-item.active,.palette-item.active,.select-option[aria-selected="true"],
-  .icon-button.active,.theme-toggle button.active,.project-tabs button.active,.assessment-subjects button.selected,
+  .icon-button.active,.theme-toggle button.active,.project-tabs button.active,.extension-workspace .tabs button.on,.assessment-subjects button.selected,
   .extension-workspace .weekday-picker button.on,.extension-workspace .hc-chips button.on,.pm-plates button.on.on,.bt-btn.bt-quick-chip.on
  ){animation:none;transition:none}
 }
+
+/* ============================================================================
+   Stage 3: pieces every screen shares. Labels and table headers read as quiet
+   sentence case with no filled header band, icons stand without tinted squares,
+   page titles lose their icon tile, and a ticked box is grain with an ink tick.
+   ========================================================================= */
+:root:root :is(.extension-workspace h3, .extension-workspace .kicker, .kicker, .extension-workspace .nav-group-label, .extension-workspace th, th,
+  .pop-label, .field-label, .column-head, .palette-group, .context-fact > span, .context-sources > strong, .extension-workspace .cl-fact-label) {
+  text-transform: none; letter-spacing: 0;
+}
+:root:root :is(.extension-workspace .kicker, .kicker) { color: var(--text-2); font-size: var(--f-xs); font-weight: 600; }
+:root:root :is(.extension-workspace h3, .extension-workspace th, th) { font-size: var(--f-xs); }
+:root:root th { background: var(--surface); }
+:root:root .extension-workspace .sec-chip { background: transparent; color: var(--text-2); }
+:root:root .extension-workspace .page-head .sec-chip.lg { display: none; }
+:root:root .extension-workspace input.check:checked {
+  background-color: var(--g-2);
+  background-image: var(--grain-url),
+    radial-gradient(110% 150% at var(--gx1) var(--gy1), var(--g-1) 0%, transparent 70%),
+    radial-gradient(110% 150% at var(--gx2) var(--gy2), var(--g-3) 0%, transparent 70%);
+  background-size: 220px 220px, 100% 100%, 100% 100%; background-blend-mode: soft-light, normal, normal;
+  border-color: transparent;
+}
+:root:root .extension-workspace input.check:checked::after { border-color: var(--g-ink); }
+:root:root .extension-workspace .tabs button.on .tab-count { background: color-mix(in srgb, var(--g-ink) 14%, transparent); color: var(--g-ink); }
