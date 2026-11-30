@@ -42,6 +42,13 @@ export function QuickAddHost() {
   useEffect(() => {
     const on = (e: Event) => setKind((e as CustomEvent<QuickKind>).detail);
     window.addEventListener("ws:quick", on);
+    // The home-screen shortcuts (long-press the app icon) open here with ?quick=task and so on:
+    // open that form once, then drop the parameter so a reload doesn't open it again.
+    const asked = new URLSearchParams(location.search).get("quick");
+    if (asked && QUICK_ACTIONS.some((a) => a.kind === asked)) {
+      history.replaceState(history.state, "", location.pathname + location.hash);
+      openQuick(asked as QuickKind);
+    }
     return () => window.removeEventListener("ws:quick", on);
   }, []);
   if (!kind) return null;

@@ -10,13 +10,79 @@
   "background_color": "#0f0f0f",
   "theme_color": "#0f0f0f",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Agenda", "url": "/dashboard/#/tools/agenda" },
-    { "name": "Tasks", "url": "/dashboard/#/tools/tasks" },
-    { "name": "Budget", "url": "/dashboard/#/tools/budget" }
+    {
+      "name": "Add task",
+      "short_name": "Add task",
+      "description": "Write down a task for today",
+      "url": "/dashboard/?quick=task#/home",
+      "icons": [
+        {
+          "src": "icons/shortcuts/add-task.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Add expense",
+      "short_name": "Expense",
+      "description": "Log money spent",
+      "url": "/dashboard/?quick=expense#/home",
+      "icons": [
+        {
+          "src": "icons/shortcuts/add-expense.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Agenda",
+      "short_name": "Agenda",
+      "url": "/dashboard/#/tools/agenda",
+      "icons": [
+        {
+          "src": "icons/shortcuts/agenda.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Budget",
+      "short_name": "Budget",
+      "url": "/dashboard/#/tools/budget",
+      "icons": [
+        {
+          "src": "icons/shortcuts/budget.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
   ]
 }

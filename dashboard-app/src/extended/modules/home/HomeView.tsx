@@ -12,6 +12,7 @@ import { useSettings } from "../../lib/settings.ts";
 import { combine, inBase, needsFx, useFx } from "../../lib/fx.ts";
 import type { Deadline, Habit, HabitCheckin, Meeting, MonthlyBudget, Note, Paper, Project, Task, Transaction } from "../../lib/types.ts";
 import { openQuick, QUICK_ACTIONS } from "../../components/QuickAdd.tsx";
+import { HomeAura } from "./HomeAura.tsx";
 import { Empty, ErrorText } from "../../components/ui.tsx";
 import { DeadlineRows, isOpenDeadline } from "../deadlines/DeadlineRows.tsx";
 import { summarise } from "../habits/logic.ts";
@@ -250,7 +251,7 @@ export function HomeView() {
   return (
     <section className={`hm-page${!data && !error ? " is-loading" : ""}`} aria-busy={!data && !error || undefined}>
       <div className="hm-top">
-      <div className="hm-aura" aria-hidden><i /></div>
+      <HomeAura />
       <header className="home-hero hm-hero">
         <h1>{greeting}, Arun</h1>
         <p className="hm-date">{dateLabel}</p>
