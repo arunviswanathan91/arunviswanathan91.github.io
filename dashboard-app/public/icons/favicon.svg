@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Arun's Workspace</title>
+  <defs>
+    <clipPath id="t"><circle cx="32" cy="32" r="32"/></clipPath>
+    <radialGradient id="m" cx="0" cy="0" r="1.15" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#8fe0b5"/><stop offset="0.7" stop-color="#8fe0b5" stop-opacity="0"/></radialGradient>
+    <radialGradient id="p" cx="1" cy="1" r="1.15" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#f7b98a"/><stop offset="0.7" stop-color="#f7b98a" stop-opacity="0"/></radialGradient>
+    <filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 -0.25"/></filter>
+  </defs>
+  <g clip-path="url(#t)">
+    <rect width="64" height="64" fill="#7cc4f2"/>
+    <rect width="64" height="64" fill="url(#m)"/>
+    <rect width="64" height="64" fill="url(#p)"/>
+    <rect width="64" height="64" filter="url(#g)" opacity="0.35" style="mix-blend-mode:soft-light"/>
+  </g>
+  <g fill="#0b2e21" transform="translate(14.080 41.210) scale(0.02631 -0.02631)">
+    <path d="M24.552001953125 0 280.207275390625 700H433.10107421875L688.342529296875 0H545L355.861083984375 545.7607421875L165.89453125 0ZM137.2763671875 158.8974609375 173 264.4130859375H529.274169921875L564.41162109375 158.8974609375Z"/>
+    <path transform="translate(652.0 0)" d="M271.931640625 0 17.13818359375 700H161.480712890625L354.93017578125 137.653076171875L549.79345703125 700H692.72216796875L437.9287109375 0Z"/>
+  </g>
+</svg>

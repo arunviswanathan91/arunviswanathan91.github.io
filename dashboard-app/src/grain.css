@@ -30,8 +30,6 @@
 :root:root :is(
  .primary,
  .extension-workspace button.primary,
- .sidebar nav button.active,
- .sidebar .extension-nav.active,
  .seg button.active,
  .pop-item.active,
  .palette-item.active,
@@ -49,8 +47,6 @@
 :root:root :is(
  .primary,
  .extension-workspace button.primary,
- .sidebar nav button.active,
- .sidebar .extension-nav.active,
  .seg button.active,
  .pop-item.active,
  .palette-item.active,
@@ -86,8 +82,26 @@
 :root:root .project-tabs button.active{border-bottom-color:transparent;border-radius:var(--r-2)}
 
 /* icons and labels inside a selected item take the ink, not the old accent */
-:root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active) .sec-chip{background:transparent;color:var(--g-ink)}
-:root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active) :is(.nav-count,.nav-tick,small){color:var(--g-ink)}
+/* The sidebar marks the page you are on without filling it: a thin grain outline (a pill,
+   or a circle when the sidebar is folded to icons), the icon drawn in the grain, and a small
+   grain bar that glides down the edge to the current page (Sidebar.tsx moves it). */
+:root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active){
+ border:1.5px solid transparent;
+ background:linear-gradient(var(--bg),var(--bg)) padding-box,
+  linear-gradient(135deg,var(--g-1),var(--g-2) 55%,var(--g-3)) border-box;
+ color:var(--text);font-weight:600;
+}
+:root:root .sidebar.collapsed :is(nav button.active,.extension-nav.active){border-radius:var(--r-full)}
+:root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active) :is(svg,.sec-chip svg){stroke:url(#grain-stroke)}
+:root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active) .sec-chip{background:transparent;color:var(--text)}
+:root:root :is(.sidebar nav button.active,.sidebar .extension-nav.active) :is(.nav-count,small){color:var(--text-2)}
+:root:root .sidebar nav{position:relative}
+:root:root .sidebar .nav-glide{
+ position:absolute;left:-8px;top:0;width:3px;height:0;border-radius:var(--r-full);pointer-events:none;opacity:0;
+ background-color:var(--g-2);
+ background-image:linear-gradient(180deg,var(--g-1),var(--g-2) 55%,var(--g-3));
+ transition:transform .42s cubic-bezier(.22,1,.36,1),height .42s cubic-bezier(.22,1,.36,1),opacity .2s ease-out;
+}
 
 /* ============================================================================
    Stage 2: the shell. The AV mark, quiet group headings, plain section icons,
@@ -119,7 +133,7 @@
 /* reduced motion: the grain holds still; nothing else in the app is touched */
 @media (prefers-reduced-motion:reduce){
  :root:root :is(
-  .avatar,.auth-mark,.primary,.extension-workspace button.primary,.sidebar nav button.active,.sidebar .extension-nav.active,
+  .avatar,.auth-mark,.primary,.extension-workspace button.primary,
   .seg button.active,.pop-item.active,.palette-item.active,.select-option[aria-selected="true"],
   .icon-button.active,.theme-toggle button.active,.project-tabs button.active,.extension-workspace .tabs button.on,.assessment-subjects button.selected,
   .extension-workspace .weekday-picker button.on,.extension-workspace .hc-chips button.on,.pm-plates button.on.on,.bt-btn.bt-quick-chip.on
@@ -150,3 +164,4 @@
 }
 :root:root .extension-workspace input.check:checked::after { border-color: var(--g-ink); }
 :root:root .extension-workspace .tabs button.on .tab-count { background: color-mix(in srgb, var(--g-ink) 14%, transparent); color: var(--g-ink); }
+@media (prefers-reduced-motion:reduce){:root:root .sidebar .nav-glide{transition:none}}
