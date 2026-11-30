@@ -1,0 +1,105 @@
+/* ============================================================================
+   Home, redesigned: the greeting and the day's one line, quick add with the one grain
+   action, the day thread, a summary strip, the attention chips, and a grid of panels
+   whose rows end level. Colours come from the shared tokens and the grain (src/grain.css).
+   ========================================================================= */
+.extension-workspace .hm-page { display: grid; gap: var(--s-4); container-type: inline-size; container-name: home; }
+.extension-workspace .hm-page > * { min-width: 0; }
+
+/* the title: app type, not a hero */
+.extension-workspace .hm-page .hm-hero { display: block; margin: 0; }
+.extension-workspace .hm-page .hm-hero h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.extension-workspace .hm-date { margin: 2px 0 0; color: var(--text-2); font-size: var(--f-sm); }
+.extension-workspace .hm-page .summary-line { margin-top: var(--s-2); font-size: var(--f-sm); }
+
+/* quick add: "Add task" is the one grain action, the rest are quiet */
+.extension-workspace .hm-quick { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.extension-workspace .hm-quick button { min-height: 36px; padding: 6px 14px; border-radius: var(--r-full); font-size: var(--f-xs); }
+
+/* the day thread: today's meetings on one line of hours, now marked */
+.extension-workspace .hm-thread { padding: 0 14px; }
+.extension-workspace .hm-thread-hours { position: relative; height: 22px; color: var(--text-3); font-size: var(--f-2xs); font-variant-numeric: tabular-nums; }
+.extension-workspace .hm-thread-hours span { position: absolute; top: 3px; transform: translateX(-50%); }
+.extension-workspace .hm-thread-hours span.under-now { visibility: hidden; }
+.extension-workspace .hm-thread-hours .hm-thread-now-label {
+  top: 0; padding: 1px 7px; border-radius: var(--r-full); color: var(--g-ink); font-weight: 600; z-index: 2;
+  background-color: var(--g-2);
+  background-image: var(--grain-url), radial-gradient(110% 150% at var(--gx1) var(--gy1), var(--g-1) 0%, transparent 70%), radial-gradient(110% 150% at var(--gx2) var(--gy2), var(--g-3) 0%, transparent 70%);
+  background-size: 220px 220px, 100% 100%, 100% 100%; background-blend-mode: soft-light, normal, normal;
+}
+.extension-workspace .hm-thread-track { position: relative; height: 36px; border-block: 1px solid var(--border); }
+.extension-workspace .hm-thread-tick { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--border); opacity: 0.6; }
+.extension-workspace .hm-thread-now { position: absolute; top: -5px; bottom: 0; width: 1px; background: var(--text-3); z-index: 0; }
+.extension-workspace .hm-blk {
+  position: absolute; top: 5px; bottom: 5px; z-index: 1; min-width: 6px; display: flex; align-items: center; padding: 0 8px;
+  border-radius: var(--r-1); background: var(--surface-3); color: var(--text); font-size: var(--f-xs); white-space: nowrap; overflow: hidden; text-decoration: none;
+}
+.extension-workspace .hm-blk span { overflow: hidden; text-overflow: ellipsis; }
+.extension-workspace .hm-blk:hover { text-decoration: none; box-shadow: inset 0 0 0 1px var(--border-strong); }
+.extension-workspace .hm-blk.past { opacity: 0.55; }
+.extension-workspace .hm-blk.cur {
+  color: var(--g-ink); font-weight: 600;
+  background-color: var(--g-2);
+  background-image: var(--grain-url), radial-gradient(110% 150% at var(--gx1) var(--gy1), var(--g-1) 0%, transparent 70%), radial-gradient(110% 150% at var(--gx2) var(--gy2), var(--g-3) 0%, transparent 70%);
+  background-size: 220px 220px, 100% 100%, 100% 100%; background-blend-mode: soft-light, normal, normal;
+  animation: grain-drift 22s ease-in-out infinite alternate;
+}
+.extension-workspace .hm-thread-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-3); font-size: var(--f-xs); }
+
+/* the summary strip: one card split by hairlines, figures large and captions plain */
+.extension-workspace .hm-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; overflow: hidden; box-shadow: none; }
+.extension-workspace .hm-stat { display: grid; gap: 2px; min-width: 0; padding: 16px 20px; color: inherit; text-decoration: none; border-left: 1px solid var(--border); }
+.extension-workspace .hm-stat:first-child { border-left: 0; }
+.extension-workspace .hm-stat:hover { text-decoration: none; background: var(--surface-2); }
+.extension-workspace .hm-stat-label { color: var(--text-2); font-size: var(--f-xs); }
+.extension-workspace .hm-stat-value { color: var(--text); font-size: 1.75rem; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.extension-workspace .hm-stat-value small { color: var(--text-2); font-size: var(--f-sm); font-weight: 400; }
+.extension-workspace .hm-stat-caption { color: var(--text-2); font-size: var(--f-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.extension-workspace .hm-stat-caption.neg { color: var(--neg); }
+
+/* attention chips sit in the page's rhythm */
+.extension-workspace .hm-page .attention { margin: 0; }
+.extension-workspace .hm-page .attention a { font-size: var(--f-xs); }
+
+/* the panels: flat cards in rows that end level */
+.extension-workspace .hm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); align-items: stretch; }
+.extension-workspace .hm-grid > .hm-card { margin: 0; min-width: 0; box-shadow: none; animation: none; }
+.extension-workspace .hm-card .section-title { font-size: var(--f-md); font-weight: 600; }
+.extension-workspace .hm-card .section-head .hm-more { display: inline-flex; align-items: center; gap: 2px; color: var(--text-2); font-size: var(--f-xs); }
+.extension-workspace .hm-card .section-head .hm-more:hover { color: var(--text); }
+.extension-workspace .hm-bar-note { margin: 4px 0 6px; }
+/* a task's project tag drops under its title, so the title keeps the panel's width */
+.extension-workspace .hm-card .task { flex-wrap: wrap; row-gap: 4px; }
+.extension-workspace .hm-card .task-main { flex: 1 1 calc(100% - 40px); }
+.extension-workspace .hm-card .task-project { order: 3; margin-left: 25px; max-width: calc(100% - 25px); }
+
+/* timers: name, length, start */
+.extension-workspace .hm-timer-list { list-style: none; margin: 0; padding: 0; }
+.extension-workspace .hm-timer-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s-3); padding: 8px 0; border-top: 1px solid var(--border); }
+.extension-workspace .hm-timer-list li:first-child { border-top: 0; }
+.extension-workspace .hm-timer-name { font-size: var(--f-sm); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.extension-workspace .hm-timer-name.on { font-weight: 700; }
+.extension-workspace .hm-timer-len { color: var(--text-2); font-size: var(--f-xs); font-variant-numeric: tabular-nums; }
+.extension-workspace .hm-timer-list .hm-timer-go { min-height: 32px; padding: 4px 12px; border-radius: var(--r-full); display: inline-flex; align-items: center; gap: 4px; }
+
+/* columns follow the room the page really has (sidebar open or not), not the window */
+@container home (max-width: 980px) {
+  .extension-workspace .hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .extension-workspace .hm-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@container home (max-width: 760px) {
+  .extension-workspace .hm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .extension-workspace .hm-stat:nth-child(3) { border-left: 0; }
+  .extension-workspace .hm-stat:nth-child(n + 3) { border-top: 1px solid var(--border); }
+}
+@container home (max-width: 620px) {
+  .extension-workspace .hm-grid { grid-template-columns: minmax(0, 1fr); }
+  .extension-workspace .hm-grid > :last-child:nth-child(odd) { grid-column: auto; }
+  .extension-workspace .hm-page .hm-hero h1 { font-size: 1.5rem; }
+  .extension-workspace .hm-stat { padding: 12px 14px; }
+  .extension-workspace .hm-stat-value { font-size: 1.4rem; }
+  .extension-workspace .hm-thread { padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .extension-workspace .hm-blk.cur { animation: none; }
+}
