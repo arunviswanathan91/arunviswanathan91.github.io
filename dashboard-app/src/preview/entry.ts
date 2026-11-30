@@ -6,3 +6,6 @@ import { previewDb } from "./db.ts";
 // (vite.config.ts); every other build gets ./off.ts instead, so PGlite never enters the bundle.
 export const previewClient = (): SupabaseClient<any, "public", any> | null =>
   createPreviewClient(previewDb) as unknown as SupabaseClient<any, "public", any>;
+
+// Start opening the sample database as soon as preview mode loads, not on the first query.
+void previewDb();

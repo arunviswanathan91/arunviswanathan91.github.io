@@ -103,3 +103,17 @@
 @media (prefers-reduced-motion: reduce) {
   .extension-workspace .hm-blk.cur { animation: none; }
 }
+
+/* Achromatic ledger (brand.json): the greeting in Instrument Serif, everything else ink on neutral;
+   the data hue marks only the present (the day thread's now-line, today on the Money track). */
+:root:root .extension-workspace .hm-hero h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); letter-spacing: 0; line-height: 1.15; }
+:root:root .extension-workspace .hm-thread-now { background: var(--data); width: 1px; }
+:root:root .extension-workspace .hm-thread-hours .hm-thread-now-label { background: var(--surface); color: var(--text); border: 1px solid var(--data); }
+:root:root .extension-workspace .bar { background: var(--surface-2); }
+:root:root .extension-workspace .bar span { background: var(--text); background-image: none; }
+:root:root .extension-workspace .bar.over span { background: var(--danger); }
+:root:root .extension-workspace .hm-plan { position: relative; overflow: visible; }
+:root:root .extension-workspace .hm-now-tick { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--data); transform: translateX(-0.5px); pointer-events: none; }
+:root:root .extension-workspace .summary-line svg { color: var(--text-2); }
+:root:root .extension-workspace :is(.hm-stat-value) { font-weight: 400; font-size: 30px; }
+:root:root .extension-workspace .hm-card, :root:root .extension-workspace .home-card { border-radius: 8px; box-shadow: none; }

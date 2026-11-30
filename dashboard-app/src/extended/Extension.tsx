@@ -8,6 +8,7 @@ import "./redesign-paper.css";
 import "./redesign-planning.css";
 import "./redesign-research.css";
 import "./redesign-budget.css";
+import "./redesign-cards.css";
 import { QuickAddHost } from "./components/QuickAdd.tsx";
 import { TasksView } from "./modules/tasks/TasksView.tsx";
 import { SearchView } from "./modules/search/Search.tsx";
@@ -55,7 +56,8 @@ const AgendaView = lazy(() => loadAgendaView().then((m) => ({ default: m.AgendaV
 const BudgetView = lazy(() => loadBudgetView().then((m) => ({ default: m.BudgetView })));
 const DeadlinePage = lazy(() => loadDeadlinePage().then((m) => ({ default: m.DeadlinePage })));
 const DeadlinesView = lazy(() => loadDeadlinesView().then((m) => ({ default: m.DeadlinesView })));
-const HomeView = lazy(() => loadHomeView().then((m) => ({ default: m.HomeView })));
+// Home is the first screen, so it ships with the workspace instead of waiting on its own chunk.
+import { HomeView } from "./modules/home/HomeView.tsx";
 const NetWorthView = lazy(() => loadNetWorthView().then((m) => ({ default: m.NetWorthView })));
 const LoansView = lazy(() => loadLoansView().then((m) => ({ default: m.LoansView })));
 const ThesisView = lazy(() => loadThesisView().then((m) => ({ default: m.ThesisView })));
@@ -90,7 +92,9 @@ function prefetchPages() {
   if (idle) idle(run, { timeout: 4000 }); else setTimeout(run, 1500);
 }
 /** Shown for the moment a page's code is still downloading: same skeleton as its data. */
-const PageLoading = () => <section className="is-loading" aria-busy="true" />;
+/** While a page's code loads, its title already stands as the page's one h1 (the greeting on Home). */
+const PageLoading = ({ heading }: { heading: string }) => <section className="is-loading page-loading" aria-busy="true"><h1>{heading}</h1></section>;
+const greetingNow = () => { const h = new Date().getHours(); return `${h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"}, Arun`; };
 
 function Page({ route }: { route: Route }) {
   const [section, id] = route.path;
@@ -133,7 +137,7 @@ export function Extension({home=false}:{home?:boolean}){
  useEffect(prefetchPages,[]);
  useEffect(()=>{document.body.classList.toggle("workspace-print",section==="print");return()=>document.body.classList.remove("workspace-print")},[section]);
  return <div className="extension-workspace" style={toneStyle(tone)}>
- <Suspense fallback={<PageLoading/>}>{section==="print" ? route.path[1]==="meetings"?<PrintMeetings ids={(route.query.get("ids")??"").split(",").filter(Boolean)}/>:route.path[1]==="protocol"?<PrintProtocol id={route.query.get("id")??""}/>:<PrintProject id={route.query.get("id")??""}/>:<Page route={route}/>}</Suspense>
+ <Suspense fallback={<PageLoading heading={section==="home"||!(section in SECTIONS)?greetingNow():SECTIONS[section as SectionId].label}/>}>{section==="print" ? route.path[1]==="meetings"?<PrintMeetings ids={(route.query.get("ids")??"").split(",").filter(Boolean)}/>:route.path[1]==="protocol"?<PrintProtocol id={route.query.get("id")??""}/>:<PrintProject id={route.query.get("id")??""}/>:<Page route={route}/>}</Suspense>
  <QuickAddHost/>
  </div>;
 }

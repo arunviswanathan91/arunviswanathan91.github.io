@@ -6,6 +6,7 @@ import { refreshLibrary, sameArticle, useLibrary } from "../../lib/libraryLinks"
 import { publishedLink, publishedOf, publishedSource, type Published } from "../../lib/published";
 import { lookupPaper } from "../../extended/modules/papers/lookup";
 import type { Row } from "../../entities/types";
+import { Fold } from "../ui/Fold";
 
 /** The final paper: fetched from its DOI (or PubMed id) and kept beside the manuscript's own record. */
 export function PublishedVersion({publication,canEdit}:{publication:Row;canEdit:boolean}){
@@ -52,8 +53,8 @@ export function PublishedVersion({publication,canEdit}:{publication:Row;canEdit:
  </div>;
 
  if(!saved&&!canEdit)return null;
- return <section className="panel published-panel">
-  <header className="panel-head"><h2><BookCheck aria-hidden/> Published version</h2></header>
+ return <Fold className="pub-fold published-panel" icon={<BookCheck/>} title="Published version" defaultOpen={!!saved}
+  summary={saved?[saved.journal,saved.year].filter(Boolean).join(", ")||saved.title:"Not yet. Add the final DOI when the paper is out"}>
   {saved?<>
    {reference(saved)}
    <div className="published-actions">
@@ -75,5 +76,5 @@ export function PublishedVersion({publication,canEdit}:{publication:Row;canEdit:
     <button className="secondary" onClick={()=>setFound(null)}>Cancel</button></div>
   </div>}
   {message&&<p className="muted-note" role="alert">{message}</p>}
- </section>;
+ </Fold>;
 }

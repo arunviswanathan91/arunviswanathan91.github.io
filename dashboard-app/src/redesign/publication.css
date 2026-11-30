@@ -1,1 +1,244 @@
-/* publication: read-first redesign (see the plan in the commit). */
+/* ============================================================================
+   Publication workspace (#/publication/ID): read-first.
+   The title, the stage and where the paper is now sit at the top; below them one
+   surface per region (Submissions, Stage, the paper's work, Paper details) with
+   sections split by spacing, hairlines and Folds. The grain marks only the current
+   step and the journal the paper is at now. Loaded after the shared sheets;
+   ":root:root" lifts a rule over them where a base rule is more specific.
+   ========================================================================= */
+
+/* the page's one column never grows past the screen (the area tabs above it scroll instead) */
+:root:root .page:has(.publication-page) { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- the head: title, stage, where it is now, what comes next ---------- */
+:root:root .publication-page { gap: var(--s-5); }
+:root:root .publication-page-head { display: block; }
+:root:root .publication-page-head .publication-back { margin: 0 0 var(--s-3); padding: 4px 2px; color: var(--text-2); font-weight: 500; }
+:root:root .publication-page-head .publication-back:hover { color: var(--text); }
+.publication-page-head .publication-back svg { width: 14px; height: 14px; }
+:root:root .publication-page-head h1 {
+  margin: 4px 0 0; max-width: 46ch; font-size: clamp(1.375rem, 1.05rem + 1.1vw, 1.75rem);
+  line-height: 1.22; letter-spacing: -.01em; overflow-wrap: anywhere; text-wrap: balance;
+}
+.pub-now { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; max-width: 78ch; margin: 14px 0 0; color: var(--text); font-size: var(--f-md); line-height: 1.55; }
+:root:root .pub-now .project-phase { flex: none; padding: 2px 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: var(--f-xs); font-weight: 600; line-height: 1.6; }
+.pub-now-where { min-width: 0; }
+.pub-now-where.is-negative { color: var(--danger); }
+.pub-now-next { max-width: 78ch; margin: 4px 0 0; color: var(--text); font-size: var(--f-sm); line-height: 1.55; }
+.pub-now-label { color: var(--text-2); }
+.pub-now-due { color: var(--text-2); }
+.pub-now-due.is-late { color: var(--danger); }
+
+/* ---------- the regions ---------- */
+:root:root .publication-page-grid { gap: var(--s-4); }
+:root:root .publication-page-main { gap: var(--s-4); }
+:root:root .publication-page :is(.submission-trail, .publication-lifecycle.is-page, .pub-work, .publication-details) { padding: 18px 20px; border-radius: var(--r-3); }
+:root:root .publication-page .panel-head h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--f-md); font-weight: 700; }
+:root:root .publication-page .panel-head h2 svg { width: 16px; height: 16px; color: var(--text-2); vertical-align: 0; }
+.publication-page .panel-head > .muted-note { color: var(--text-2); }
+
+/* ---------- Submissions (SubmissionTrail, full mode) ----------
+   Its rows, pills, tools and actions are styled with the component (redesign/boards.css);
+   here only what this page changes: the standing sentence already opens the page, under
+   the title, so the panel starts with its detail line and the list. */
+:root:root .publication-page .submission-trail:not(.is-compact) .submission-headline { display: none; }
+:root:root .publication-page .submission-trail .submission-detail { color: var(--text-2); font-size: var(--f-xs); }
+:root:root .publication-page .submission-trail .submission-summary:not(:has(.submission-detail)) { display: none; }
+:root:root .publication-page .submission-trail .submission-summary:not(:has(.submission-detail)) + .submission-list { margin-top: 0; }
+:root:root .publication-page .submission-trail .submission-summary + .submission-list { margin-top: var(--s-2); }
+:root:root .publication-page .submission-trail:not(.is-compact) .submission-summary:not(:has(.submission-detail)) + .submission-actions { margin-top: 0; }
+/* the number and the journal keep their own columns at every width (a row-locked item would
+   otherwise be auto-placed into the number's column in the narrow layout) */
+:root:root .publication-page .submission-trail .submission-row > .submission-n { grid-column: 1; grid-row: 1; }
+:root:root .publication-page .submission-trail .submission-row > .submission-main { grid-column: 2; }
+
+/* ---------- Stage (PublicationLifecycle): the stepper, the next action, two folds ---------- */
+.publication-lifecycle { container: paper-stage / inline-size; }
+:root:root .publication-lifecycle { grid-template-columns: minmax(0, 1fr); }
+:root:root .publication-lifecycle.is-page { gap: 14px; margin: 0; border: 1px solid var(--border); background: var(--surface); }
+:root:root .publication-lifecycle.is-page .paper-lifecycle-head { flex-direction: row; align-items: flex-start; padding-bottom: 0; border-bottom: 0; }
+.publication-lifecycle.is-page .paper-lifecycle-head > div:first-child { min-width: 0; }
+.publication-lifecycle.is-page .paper-lifecycle-tools { flex: none; }
+:root:root .publication-lifecycle.is-page .paper-lifecycle-head h2 { margin: 0; font-size: var(--f-md); font-weight: 700; line-height: 1.4; }
+:root:root .paper-lifecycle-meta { gap: 4px 8px; margin-top: 4px; color: var(--text-2); font-size: var(--f-xs); }
+:root:root :is(.paper-project-link, .paper-project-link.is-inbox) { padding: 2px 8px; background: var(--surface-2); color: var(--text); font-size: var(--f-xs); font-weight: 500; }
+:root:root .paper-project-link svg { color: var(--text-2); }
+:root:root .paper-project-link { max-width: 100%; min-width: 0; }
+.paper-project-link > span:not(.select-trigger) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.paper-lifecycle-tools { display: grid; justify-items: end; gap: 8px; }
+/* in the drawer the journey sits on the form's own surface, split by hairlines */
+:root:root .publication-lifecycle:not(.is-page) { padding: 4px 0 12px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; }
+.publication-lifecycle:not(.is-page) .fold-count { background: var(--surface-3); }
+
+/* the stepper: done steps in ink, the current step a grain disc, later ones rings */
+:root:root .paper-stage-scroll { overflow: visible; padding: 4px 0 0; }
+:root:root .paper-stage-flow { min-width: 0; margin: 0; grid-template-columns: repeat(var(--steps, 6), minmax(0, 1fr)); }
+:root:root .paper-stage-flow li { gap: 6px; padding: 0 2px; color: var(--text-2); font-size: var(--f-xs); }
+:root:root .paper-stage-flow li::before { top: 13px; height: 2px; background: var(--border-strong); }
+:root:root .paper-stage-flow li:is(.is-done, .is-current)::before { background: var(--text-2); }
+:root:root .paper-stage-node { width: 28px; height: 28px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text-2); font-size: var(--f-xs); font-weight: 600; }
+:root:root .paper-stage-node svg { width: 13px; height: 13px; stroke-width: 2.5; }
+:root:root .paper-stage-flow li.is-done .paper-stage-node { border-color: var(--text); background: var(--text); color: var(--surface); }
+:root:root .paper-stage-flow li.is-current .paper-stage-node {
+  width: 34px; height: 34px; margin: -3px 0; border: 0; font-size: var(--f-sm);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--g-2) 22%, transparent);
+  animation: grain-drift 22s ease-in-out infinite alternate;
+}
+:root:root .paper-stage-flow li strong { max-width: 13ch; color: var(--text-2); font-size: var(--f-xs); font-weight: 500; line-height: 1.3; }
+:root:root .paper-stage-flow li:is(.is-done, .is-current) strong { color: var(--text); }
+:root:root .paper-stage-flow li.is-current strong { font-weight: 700; }
+:root:root .paper-stage-flow li small { color: var(--text-3); font-size: var(--f-2xs); }
+:root:root .paper-stage-flow li.is-current small { color: var(--text-2); }
+/* narrow: the steps stand in a column, the line runs down the discs */
+@container paper-stage (max-width: 500px) {
+  :root:root .paper-stage-flow { grid-template-columns: minmax(0, 1fr); }
+  :root:root .paper-stage-flow li { grid-template-columns: 28px minmax(0, 1fr) auto; justify-items: start; align-items: center; column-gap: 12px; padding: 5px 0; text-align: left; }
+  :root:root .paper-stage-flow li::before { top: -50%; right: auto; left: 13px; width: 2px; height: 100%; }
+  :root:root .paper-stage-flow li strong { max-width: none; font-size: var(--f-sm); }
+  :root:root .paper-stage-flow li small { justify-self: end; font-size: var(--f-xs); }
+}
+
+/* the next action: one highlighted line */
+:root:root .paper-next-action { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 2px 0 0; padding: 11px 14px; border-radius: var(--r-2); background: var(--surface-2); color: var(--text); font-size: var(--f-sm); line-height: 1.5; }
+.paper-next-action > svg { flex: none; align-self: center; width: 15px; height: 15px; color: var(--text); }
+:root:root .paper-next-action .paper-next-label { color: var(--text-2); font-size: var(--f-xs); font-weight: 600; }
+:root:root .paper-next-action .paper-next-text { flex: 1 1 26ch; min-width: 0; color: var(--text); font-weight: 600; }
+:root:root .paper-stage-age, :root:root .paper-stage-age.is-long { max-width: 78ch; margin: -4px 0 0; color: var(--text-2); font-size: var(--f-xs); font-weight: 400; line-height: 1.55; }
+.paper-stage-age.is-long strong { color: var(--text); font-weight: 600; }
+
+/* the folds under the stepper: connections and history */
+.paper-folds { display: grid; }
+:root:root .paper-folds > .fold:first-child { border-top: 1px solid var(--border); }
+.publication-lifecycle.is-page .paper-folds { margin: 0 -2px -8px; }
+:root:root .paper-related-projects { gap: 0; }
+:root:root .paper-related-project { padding: 8px 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+:root:root .paper-related-project:first-child { border-top: 0; }
+:root:root .paper-related-project > button:first-child { color: var(--text); font-size: var(--f-sm); font-weight: 600; }
+:root:root .paper-related-project > button:first-child:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+:root:root .paper-related-project small { color: var(--text-2); font-size: var(--f-xs); }
+.paper-history-list { margin: 0; padding: 0; list-style: none; }
+:root:root .paper-history-row { gap: 4px 16px; padding: 8px 0; border-bottom: 0; border-top: 1px solid var(--border); font-size: var(--f-sm); }
+:root:root .paper-history-row:first-child { border-top: 0; }
+:root:root .paper-history-row span { gap: 10px; color: var(--text); line-height: 1.45; }
+:root:root .paper-history-row i { width: 6px; height: 6px; background: var(--text-3); }
+:root:root .paper-history-row:first-child i { background: var(--text); }
+:root:root .paper-history-row small { flex: none; color: var(--text-2); font-size: var(--f-xs); }
+:root:root .paper-history-note { margin: 6px 0 0; color: var(--text-2); font-size: var(--f-xs); font-style: normal; }
+
+/* ---------- the paper's work: one surface of folds ---------- */
+:root:root .publication-page .pub-work { gap: 0; padding-top: 6px; padding-bottom: 6px; }
+.pub-fold .fold-inner > * + * { margin-top: 10px; }
+.pub-fold .fold-inner > .muted-note:first-child { color: var(--text-2); font-size: var(--f-xs); line-height: 1.55; }
+/* titles shrink and wrap on a phone; the summary drops to its own line there */
+:is(.publication-page, .publication-lifecycle) .fold-title { flex: 0 1 auto; min-width: 0; }
+@media (max-width: 600px) {
+  :root:root :is(.publication-page, .publication-lifecycle) .fold-head > button.fold-toggle { flex-wrap: wrap; row-gap: 2px; }
+  :is(.publication-page, .publication-lifecycle) .fold-summary { order: 5; flex-basis: 100%; padding-left: 26px; white-space: normal; }
+}
+
+/* Paper steps (PublicationWorkflow): read as a list; the boxes come back only while editing */
+:root:root .publication-workflow.is-bare { gap: 10px; padding-top: 0; border-top: 0; }
+:root:root .publication-workflow .workflow-heading { align-items: center; }
+:root:root .publication-workflow .workflow-heading .muted-note { color: var(--text-2); line-height: 1.5; }
+:root:root .publication-nodes { gap: 0; }
+/* a Done step's article also carries the "node-done" class of the small Complete mark; undo that here */
+:root:root .publication-node.node-done:not(.is-reading) { display: grid; }
+:root:root .publication-node.node-done { color: var(--text); font-size: inherit; font-weight: inherit; }
+:root:root .publication-node.node-done > .node-done { display: flex; color: var(--text); font-size: var(--f-2xs); font-weight: 700; }
+:root:root .publication-node.is-reading { display: block; padding: 9px 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+:root:root .publication-node.is-reading:first-child { border-top: 0; }
+:root:root .publication-nodes:has(.is-editing) { gap: 8px; }
+:root:root .publication-node.is-editing { border-left-color: var(--border-strong); background: var(--surface-2); }
+:root:root .publication-node.is-editing.node-in-progress { border-left-color: var(--text); }
+:root:root .publication-node.is-editing.node-waiting { border-left-color: var(--text-2); }
+:root:root .paper-step { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px 10px; align-items: start; }
+.paper-step > :not(.paper-step-mark) { grid-column: 2; }
+.paper-step-mark { grid-row: 1 / span 3; display: grid; place-items: center; width: 16px; height: 16px; margin-top: 2px; border: 1.5px solid var(--border-strong); border-radius: 50%; }
+.paper-step-mark svg { width: 10px; height: 10px; stroke-width: 3; }
+.node-done .paper-step-mark { border-color: var(--text); background: var(--text); color: var(--surface); }
+.node-in-progress .paper-step-mark { border-color: var(--text); background: radial-gradient(circle, var(--text) 0 3px, transparent 3.5px); }
+.paper-step > strong { color: var(--text); font-size: var(--f-sm); font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.node-done .paper-step > strong { color: var(--text-2); font-weight: 500; }
+.paper-step-meta { display: flex; flex-wrap: wrap; gap: 0 6px; color: var(--text-2); font-size: var(--f-xs); line-height: 1.5; }
+.paper-step-meta > span + span::before { content: "·"; margin-right: 6px; color: var(--text-3); }
+.paper-step-meta .is-overdue { color: var(--danger); }
+:root:root .paper-step > p { max-width: 70ch; margin: 2px 0 0; color: var(--text); font-size: var(--f-sm); line-height: 1.55; }
+/* quiet one-line empty states, with the add action inline */
+:root:root :is(.publication-page, .publication-lifecycle) .workflow-empty,
+:root:root .publication-workflow .workflow-empty { padding: 2px 0; border: 0; border-radius: 0; color: var(--text-2); font-size: var(--f-sm); line-height: 1.55; }
+.workflow-empty .link-button { display: inline-flex; vertical-align: baseline; color: var(--text); font-size: var(--f-sm); }
+.workflow-empty .link-button svg { width: 13px; height: 13px; }
+
+/* Reviewer comments → tasks */
+:root:root .publication-page .review-points { gap: 0; max-height: 360px; }
+.publication-page .review-points input { accent-color: var(--text); }
+:root:root .publication-page .review-points li { padding: 8px 0; border-top: 1px solid var(--border); }
+:root:root .publication-page .review-points li:first-child { border-top: 0; }
+:root:root .publication-page .review-points strong { color: var(--text); font-size: var(--f-sm); font-weight: 500; line-height: 1.5; }
+:root:root .publication-page .review-points small { color: var(--text-2); line-height: 1.5; }
+:root:root .publication-page .review-points .is-done { opacity: 1; }
+:root:root .publication-page .review-points .is-done strong { color: var(--text-2); }
+:root:root .publication-page .review-tasks-foot { justify-content: flex-start; }
+
+/* Published version */
+:root:root .publication-page .published-reference { gap: 3px; font-size: var(--f-sm); line-height: 1.5; }
+:root:root .publication-page .published-reference span { color: var(--text-2); }
+:root:root .publication-page .published-reference a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+:root:root .publication-page .published-actions { margin-top: 0; gap: 8px 16px; }
+:root:root .publication-page :is(.published-actions, .review-tasks-foot) .link-button { color: var(--text); }
+:root:root .publication-page .published-fetch { margin-top: 0; }
+:root:root .publication-page .published-preview { margin-top: 0; }
+
+/* Linked (experiments, chapters, trips, deadlines): rows, not tiles */
+:root:root .publication-page .publication-linked-group { gap: 0; }
+:root:root .publication-page .publication-linked-group + .publication-linked-group { margin-top: 12px; }
+:root:root .publication-page .publication-linked-group .paper-section-label { margin-bottom: 2px; color: var(--text-2); font-size: var(--f-xs); font-weight: 600; }
+:root:root .publication-page .publication-linked-group .paper-section-label svg { color: var(--text-2); }
+:root:root .publication-page .publication-linked-group a { align-items: baseline; padding: 8px 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; color: var(--text); font-size: var(--f-sm); font-weight: 500; }
+:root:root .publication-page .publication-linked-group .paper-section-label + a { border-top: 0; }
+:root:root .publication-page .publication-linked-group a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+:root:root .publication-page .publication-linked-group a small { color: var(--text-2); font-size: var(--f-xs); }
+
+/* Paper notes: a list of notes, each a row that opens it */
+:root:root .publication-page .paper-note-cards { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 8px; }
+:root:root .publication-page .paper-note-card { gap: 4px; padding: 10px 8px; margin: 0 -8px; border: 0; border-top: 1px solid var(--border); border-radius: var(--r-2); background: none; }
+:root:root .publication-page .paper-note-card:first-child { border-top: 0; }
+:root:root .publication-page .paper-note-card:hover { background: var(--surface-2); }
+:root:root .publication-page .paper-note-card-title svg { width: 15px; color: var(--text-2); }
+:root:root .publication-page .paper-note-excerpt { -webkit-line-clamp: 2; color: var(--text-2); font-size: var(--f-sm); line-height: 1.55; opacity: 1; }
+:root:root .publication-page .paper-note-card small { color: var(--text-2); opacity: 1; }
+.publication-page .paper-notes .fold-actions .secondary { min-height: 32px; padding: 4px 10px; font-size: var(--f-xs); }
+.publication-page .paper-notes .fold-actions svg { width: 14px; height: 14px; }
+
+/* ---------- Paper details: a definition list; the form opens with Edit ---------- */
+:root:root .publication-page .publication-details { gap: 14px; }
+.pub-dl { display: grid; gap: 14px; margin: 0; }
+.pub-dl > div { display: grid; gap: 2px; min-width: 0; }
+.pub-dl dt { color: var(--text-2); font-size: var(--f-xs); font-weight: 400; line-height: 1.4; }
+.pub-dl dd { min-width: 0; margin: 0; color: var(--text); font-size: var(--f-sm); line-height: 1.55; overflow-wrap: anywhere; }
+.pub-dl dd small { margin-left: 4px; color: var(--text-2); font-size: var(--f-2xs); }
+.pub-dl dd .date-value { color: var(--text); font-size: var(--f-sm); }
+.pub-dl dd .date-value.overdue { color: var(--danger); }
+.pub-dl-prose { display: block; max-width: 70ch; white-space: pre-wrap; }
+.pub-dl-link { display: inline-flex; align-items: center; gap: 5px; color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+.pub-dl-link svg { width: 13px; height: 13px; color: var(--text-2); }
+:root:root .pub-add-line { justify-self: start; gap: 6px; padding: 4px 0; color: var(--text-2); font-size: var(--f-xs); font-weight: 500; text-align: left; line-height: 1.5; }
+:root:root .pub-add-line:hover { color: var(--text); }
+.pub-add-line svg { flex: none; width: 14px; height: 14px; }
+:root:root .publication-page .publication-earlier { gap: 4px; margin-top: 0; color: var(--text); line-height: 1.55; }
+:root:root .publication-page .publication-details-foot { align-items: center; padding-top: 14px; }
+:root:root .publication-page .publication-details-foot .stamp-row { color: var(--text-2); font-size: var(--f-2xs); line-height: 1.5; }
+:root:root .publication-page .publication-details-foot .danger-button { padding: 5px 10px; border-color: var(--border); font-size: var(--f-xs); }
+:root:root .publication-page .publication-details-foot .danger-button svg { width: 14px; height: 14px; }
+
+/* ---------- phone ---------- */
+@media (max-width: 600px) {
+  :root:root .publication-page { gap: var(--s-4); }
+  :root:root .publication-page :is(.submission-trail, .publication-lifecycle.is-page, .pub-work, .publication-details) { padding: 14px 16px; }
+  :root:root .publication-page .pub-work { padding-top: 4px; padding-bottom: 4px; }
+  .pub-now { font-size: var(--f-sm); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root .paper-stage-flow li.is-current .paper-stage-node { animation: none; }
+}

@@ -4,6 +4,7 @@ import { supabase } from "../../lib/supabase";
 import { useData } from "../../lib/store";
 import type { AssessmentPreferences as Preferences } from "../../lib/decision";
 import { SelectMenu } from "../ui/SelectMenu";
+import { Fold } from "../ui/Fold";
 import { applyDestinationChoice, DEFAULT_DESTINATIONS, DESTINATION_NAMES, DESTINATION_OPTIONS } from "../../lib/destinations";
 import { CURRENCY_OPTIONS } from "../../lib/currencies";
 
@@ -70,8 +71,11 @@ export function AssessmentPreferences({disabled=false,registerSave}:{disabled?:b
  useEffect(()=>{registerSave?.(persist)},[persist,registerSave]);
  const save = (event: FormEvent) => { event.preventDefault(); void persist(); };
  const selected = split(topics);
- return <details className="assessment-preferences">
-  <summary><SlidersHorizontal/>Search destinations, research & relocation preferences</summary>
+ // Read first: where the search looks and for what, in one line; the form opens on demand.
+ const where = countries.length ? `${countries.length} search destination${countries.length === 1 ? "" : "s"}${remoteOk ? " and remote" : ""}` : remoteOk ? "Remote roles only" : "No search destinations";
+ const what = selected.length ? selected.slice(0, 3).join(", ") + (selected.length > 3 ? ` and ${selected.length - 3} more` : "") : "no research interests yet";
+ return <Fold className="assessment-preferences" icon={<SlidersHorizontal/>} persist="opportunities.assessment-preferences"
+  title="Search destinations, research & relocation preferences" summary={loading ? "Loading…" : `${where} · ${what}`}>
   <form onSubmit={save}>
    <p>Search destinations control where vacancies are found. Citizenship, residence and display currency are separate preferences and never change search geography.</p>
    <fieldset disabled={loading || saving || loadError || disabled}>
@@ -113,5 +117,5 @@ export function AssessmentPreferences({disabled=false,registerSave}:{disabled?:b
    </fieldset>
    {message && <p role="status">{message}</p>}
   </form>
- </details>;
+ </Fold>;
 }

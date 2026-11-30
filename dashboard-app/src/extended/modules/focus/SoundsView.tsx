@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { AlertCircle, Loader2, Moon, Pause, Play, Plus, Shuffle, Timer as TimerIcon, Trash2, Volume2, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AlertCircle, Check, Loader2, Moon, Pause, Play, Plus, Shuffle, Timer as TimerIcon, Trash2, Volume2, X } from "lucide-react";
 import { href } from "../../lib/route.ts";
 import { useNow } from "../bench/timers/store.ts";
 import {
@@ -53,14 +53,7 @@ export function SoundsView() {
 
         <div className="fx-toolbar">
           <button type="button" className="fx-chip-btn" onClick={() => loadMix(shuffleMix(), true)}><Shuffle size={15} aria-hidden /> Shuffle</button>
-          <label className="fx-chip-btn fx-select">
-            <Moon size={15} aria-hidden />
-            <select value="" onChange={(e) => setSleep(Number(e.target.value) || null)} aria-label="Sleep timer">
-              <option value="">{m.sleepAt ? `Stops in ${clock(m.sleepAt - now)}` : "Sleep timer"}</option>
-              {SLEEP.map((n) => <option key={n} value={n}>{n} min</option>)}
-              {m.sleepAt && <option value="0">Off</option>}
-            </select>
-          </label>
+          <SleepTimer sleepAt={m.sleepAt} now={now} />
           {count > 0 && naming === null && <button type="button" className="fx-chip-btn" onClick={() => setNaming("")}><Plus size={15} aria-hidden /> Save mix</button>}
           {count > 0 && <button type="button" className="fx-chip-btn" onClick={clearMix}><X size={15} aria-hidden /> Clear</button>}
         </div>
@@ -131,6 +124,56 @@ function SoundCard({ sound: s }: { sound: Sound }) {
       {on && (
         <input className="fx-sound-vol" type="range" min={0} max={1} step={0.01} value={m.mix[s.id]} style={{ ["--v" as string]: m.mix[s.id] }}
           onChange={(e) => setVolume(s.id, Number(e.target.value))} aria-label={`${s.title} volume`} />
+      )}
+    </div>
+  );
+}
+
+/** The sleep timer: a pill like Shuffle that opens a small menu on the scene (no native select).
+ *  The pill shows the time left while a timer runs. Arrow keys move through the menu, Enter or
+ *  Space chooses, Escape or a click outside closes it and returns focus to the pill. */
+function SleepTimer({ sleepAt, now }: { sleepAt: number | null; now: number }) {
+  const [open, setOpen] = useState(false);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const pill = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const options: (number | null)[] = [null, ...SLEEP];
+  const current = sleepAt ? chosen : null;
+  useEffect(() => {
+    if (!open) return;
+    const items = () => [...(menu.current?.querySelectorAll<HTMLButtonElement>("[role=menuitemradio]") ?? [])];
+    (items().find((b) => b.getAttribute("aria-checked") === "true") ?? items()[0])?.focus();
+    const away = (e: PointerEvent) => { if (!menu.current?.contains(e.target as Node) && !pill.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
+  const close = () => { setOpen(false); pill.current?.focus(); };
+  const pick = (n: number | null) => { setChosen(n); setSleep(n); close(); };
+  const onKey = (e: React.KeyboardEvent) => {
+    const items = [...(menu.current?.querySelectorAll<HTMLButtonElement>("[role=menuitemradio]") ?? [])];
+    const i = items.indexOf(document.activeElement as HTMLButtonElement);
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length]?.focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length]?.focus(); }
+    else if (e.key === "Home") { e.preventDefault(); items[0]?.focus(); }
+    else if (e.key === "End") { e.preventDefault(); items[items.length - 1]?.focus(); }
+    else if (e.key === "Tab") setOpen(false);
+  };
+  return (
+    <div className="fx-sleep">
+      <button ref={pill} type="button" className={"fx-chip-btn" + (sleepAt ? " is-set" : "")} aria-haspopup="menu" aria-expanded={open}
+        onClick={() => setOpen((v) => !v)} onKeyDown={(e) => { if (e.key === "ArrowDown" && !open) { e.preventDefault(); setOpen(true); } }}>
+        <Moon size={15} aria-hidden /> {sleepAt ? `Stops in ${clock(sleepAt - now)}` : "Sleep timer"}
+      </button>
+      {open && (
+        <div ref={menu} className="fx-sleep-menu" role="menu" aria-label="Sleep timer" onKeyDown={onKey}>
+          {options.map((n) => (
+            <button key={n ?? "off"} type="button" role="menuitemradio" aria-checked={current === n} tabIndex={-1} onClick={() => pick(n)}>
+              <span>{n === null ? "Off" : `${n} min`}</span>
+              {current === n && <Check size={14} aria-hidden />}
+            </button>
+          ))}
+        </div>
       )}
     </div>
   );

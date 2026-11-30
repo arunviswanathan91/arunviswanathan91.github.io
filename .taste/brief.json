@@ -1,34 +1,51 @@
 {
-  "originalRequest": "when press celar the button croshed into wierd little thingy like blig and hang in there in the sound scpaes",
-  "subject": "Arun's Workspace redesign demo (demo/), Soundscapes view: the mood tabs (Monsoon study, Deep focus, Café desk, Forest desk, Dawn chorus, Night forest) and their sliding grain selection pill.",
+  "originalRequest": "continue this please",
+  "subject": "Arun's Workspace (dashboard-app): continue the agreed read-first, no-green redesign of the personal research OS, starting with the Home screen and including the board cards, detail pages, Budget, Opportunities swipe card, tags, project cards and Soundscapes controls",
   "pageType": "dashboard",
-  "scope": "A focused bug fix. After Clear, no mood is selected, but the tabs' grain indicator collapses into a small blob that stays stuck over 'Forest desk' (between Café desk and Forest desk in the user's screenshot). When nothing is selected, the indicator must disappear cleanly; when a mood is selected again, it must reappear at that tab's full size. Nothing else changes.",
-  "primaryGoal": "After Clear, the mood tabs show no selected state at all: no leftover blob or partial pill. Choosing a mood or pressing Play restores the full grain pill behind that tab.",
-  "audience": "The workspace owner using Soundscapes on desktop and phone.",
-  "offer": "Calm sound mixes by mood, with selection states that always tell the truth.",
-  "primaryAction": "Pick a mood or press Play; Clear stops everything and resets the selection.",
-  "creativeControl": "Fix only; follow the existing approved design exactly.",
+  "scope": "Continue the redesign already in progress on the existing app. Finish the Home screen rework (no green tinge, neutral read-first cards, the day thread), complete the read-first pass that was interrupted (Paper, Deadline, Meeting, Trip, Experiment, Note and Library detail pages, plus the outstanding fixes on board cards, Budget, the project page and the shared detail look), and apply the queued polish (neutral tags app-wide, project list cards, the Soundscapes sleep timer control, and the Opportunities swipe buttons without doubled icons). All existing data and actions are kept.",
+  "primaryGoal": "A calm, read-first workspace with ink on true-neutral surfaces: no green anywhere, the grain only on the primary or selected item, red only for negative states, and cards that put their key facts first",
+  "audience": "The workspace owner, a single cancer-biology researcher who uses the app many times a day on desktop and phone, in light and dark themes",
+  "offer": "One place to see what is due, what is next and how work, money and habits stand, readable in seconds and quick to act on",
+  "primaryAction": "Act on today's items from Home: tick a task, open a deadline or meeting, start a timer, or add something with the quick-add buttons",
+  "creativeControl": "High within the agreed demo language and the brand system already set; the owner wants it finished in one pass, not step by step",
   "requiredContent": [
-    "Soundscapes header: 'Nothing playing' after Clear, with Play, the volume slider and percentage, and Clear (disabled when nothing is on).",
-    "Mood tabs: Monsoon study, Deep focus, Café desk, Forest desk, Dawn chorus, Night forest on their underline rule. The selected tab shows the full grain pill behind its label in dark ink. With no selection, the pill fades out completely (opacity 0, no shrunken remnant) and hides from assistive technology, and no tab is aria-selected.",
-    "Reselection: choosing a mood, or Play starting the last mood, brings the pill back at that tab's full width and position with the shipped glide; there is no animation from a collapsed size.",
-    "Sounds list: '0 on' after Clear, with every sound tile off, as shipped."
+    "Home greeting: 'Good afternoon, Arun' as a serif h1, the date and one finding line (due today, overdue, next deadline, next meeting), and quick-add buttons (Add task as the single grain primary; Project, Paper, Note, Meeting, Deadline, Expense, Habit check-in as neutral pills)",
+    "Home day thread: an hour ruler 07:00-23:00 with today's events as neutral blocks, a 1px ink now-line, and the current or next event in the grain",
+    "Home KPI strip: Tasks today, Deadlines this week, Habits today and Budget left in one divided panel; figures in ink at regular weight; overdue in danger text",
+    "Home alert line: EMI due, card minimum due, overdue tasks, near deadlines and open habit as neutral chips; overdue in danger text only",
+    "Home cards (Today, Upcoming deadlines, Upcoming meetings, Habits today, Active projects, Money, Reading, Recent notes, Timers): one hairline surface each, a sentence-case title with a count and 'View all', hairline-separated rows, priority as text, project as a neutral pill with a colour dot, ink ticks and ink progress tracks, one-line empty states",
+    "Board cards (Publications, Tasks, Documents, Jobs, Reminders, Reads, Opportunities): fixed-width columns, read-first cards with the submission controls behind an Update disclosure, neutral stage names and pills",
+    "Detail pages (Paper, Deadline, Meeting, Trip, Experiment, Note, Library, publication workspace, project page, item drawer): plain heading, facts list side column, Fold sections with counts, compact empty states, every control kept",
+    "Budget: the demo's structure with KPIs, plan-track rows per category, bills and a transactions list; positives in ink, negatives in danger",
+    "Opportunities swipe card: soft grain glow behind it, all sections folded to a one-line summary, swipe up or Expand to open everything, swipe down or Collapse to close; Dismiss and Shortlist with one label and one quiet arrow-key hint each",
+    "Tags everywhere: neutral pills with a 1px border; High in ink, Urgent and overdue in danger text, project identity only as a 6px dot",
+    "Projects list cards: no coloured top border; title first, status and area quiet, one line of facts",
+    "Soundscapes sleep timer: an on-theme pill with a menu (Off, 15, 30, 45, 60, 90 min) replacing the native select, showing remaining time when set"
   ],
   "constraints": [
-    "Edit only demo/ (demo/demo.js and/or demo/demo.css); dashboard-app/src and dashboard-app/public stay untouched.",
-    "Keep the approved grain selection design (filled grain pill and dark ink, no coloured lines) and the slow motion. Respect prefers-reduced-motion.",
-    "Keep 44px targets, keyboard operation of the tabs, and the Play and Clear behaviour shipped earlier.",
-    "No commit or deploy without an explicit request."
+    "No green tinge anywhere: remap the greenish neutral tokens to true neutrals; no green accents, borders, fills, ticks, progress bars or text",
+    "The grain only on the primary or selected item; danger red only for overdue, urgent or negative values",
+    "Keep every existing data point, link, button, checkbox, timer, keyboard shortcut and quick action",
+    "Light and dark themes; 390px and 1440px with no sideways page scroll",
+    "Useful transitions only (hover, check, fold, swipe, now-marker), with reduced-motion fallbacks",
+    "Work on the redesign-complete branch; do not edit the root personal site; the user pushes"
   ],
   "brandInputs": [
-    "Existing demo brand (demo/app.css, demo/demo.css): DM Sans; per-area grain palettes mapped to --chip-1..3 with --chip-ink; the utabs .ind is a 30px grain pill that glides between tabs.",
-    "User screenshot: the Soundscapes scene in its green 'Nothing playing' state, with a small grain blob left over 'Forest desk' after Clear."
+    "DM Sans interface typeface (dashboard-app/src/styles.css)",
+    "Grain tokens --g-1 #8fe0b5, --g-2 #7cc4f2, --g-3 #f7b98a, --g-ink #0b2e21 and the grain fill recipe (dashboard-app/src/grain.css, screens.css .area-tabs a.on)",
+    "Accent redefined as ink: #141815 in light, #e7ece9 in dark (grain.css)",
+    "Brand system from the previous run: true-neutral ground #F7F7F6, surface #FFFFFF, raised #F2F2F1, border #E6E6E4, text #161716, muted #5F605D, negative #B0463A; dark #0F0F0F, #171717, #2A2A2A; Instrument Serif for the Home greeting only",
+    "Shared Fold component (dashboard-app/src/components/ui/Fold.tsx) and the per-area style files under src/redesign/ and src/extended/redesign-*.css",
+    "Demo reference: demo/demo.js and demo/demo.css"
   ],
   "assumptions": [
-    "The blob is the utabs .ind indicator. With no active tab, its width collapses toward 0 (or it keeps a min size or padding) while its left position stays on the last mood, so it shows as a small rounded remnant. The fix hides the indicator with opacity 0 whenever no tab is selected and does not animate its width to 0.",
-    "The demo's last selected mood (Forest desk) is still remembered for Play, but it is not shown as selected after Clear.",
-    "The fix applies to every utabs instance that can have no selection, not only Soundscapes."
+    "'Continue this' means resume the interrupted redesign and finish everything queued, with the Home screen brief and blueprint from the previous step as the next build",
+    "The background workflow stopped before finishing; completed areas are reused and only unfinished parts are rebuilt",
+    "The green tinge comes from greenish neutral tokens and leftover success colours, so the fix is global, not only on Home",
+    "'Rework the credits' from an earlier request means the project cards"
   ],
-  "unresolved": [],
+  "unresolved": [
+    "Whether the Home alert chip row should merge into the KPI strip (default: keep it as a separate quiet row)"
+  ],
   "explicitAnswers": []
 }

@@ -1,0 +1,26 @@
+/* cards: read-first list cards in the workspace tools (projects and others). */
+
+/* Projects list cards (ProjectsView): title first, quiet status line, one line of facts.
+   No coloured top edge, no lift; the border steps darker on hover. */
+:root:root .extension-workspace .card-grid { gap: 12px; }
+:root:root .extension-workspace .project-card {
+  border: 1px solid var(--border); border-top: 1px solid var(--border); border-radius: 8px; padding: 20px; gap: 6px;
+  box-shadow: none; transform: none; transition: border-color .14s cubic-bezier(.22,1,.36,1);
+}
+:root:root .extension-workspace .project-card:hover { transform: none; box-shadow: none; border-color: var(--border-strong); }
+:root:root .extension-workspace .project-card:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:root:root .extension-workspace .project-card h3 { font-size: 16px; font-weight: 500; line-height: 1.35; }
+:root:root .extension-workspace .project-card-head { gap: 8px; font-size: 12px; color: var(--text-2); }
+:root:root .extension-workspace .project-card-status { color: var(--text-2); font-size: 12px; }
+:root:root .extension-workspace .project-card-status::after { content: "·"; margin-left: 8px; }
+:root:root .extension-workspace .project-card-meta {
+  display: flex; flex-wrap: wrap; gap: 0; margin: auto 0 0; padding-top: 10px; border-top: 1px solid var(--rule);
+  font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums;
+}
+:root:root .extension-workspace .project-card-meta > span + span::before { content: "·"; margin: 0 8px; color: var(--text-2); }
+:root:root .extension-workspace .project-card-meta .neg { color: var(--danger); }
+@media (prefers-reduced-motion: reduce) { :root:root .extension-workspace .project-card { transition: none; } }
+@media (max-width: 640px) {
+  :root:root .extension-workspace .filters { flex-wrap: wrap; }
+  :root:root .extension-workspace .filters > * { flex: 1 1 140px; min-width: 0; }
+}

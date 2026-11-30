@@ -3,6 +3,7 @@ import { ListChecks } from "lucide-react";
 import type { Row } from "../../entities/types";
 import { pointTitle, reviewPoints } from "../../lib/reviewPoints";
 import { useData } from "../../lib/store";
+import { Fold } from "../ui/Fold";
 
 /** Turns pasted reviewer comments into tasks linked to the paper, skipping ones already on the board. */
 export function ReviewTasks({publication}:{publication:Row}){
@@ -25,8 +26,10 @@ export function ReviewTasks({publication}:{publication:Row}){
   setStatus(n?`Created ${n} task${n>1?"s":""} on the task board, linked to this paper.`:"No tasks were created.");
  };
 
- return <section className="panel review-tasks">
-  <header className="panel-head"><h2><ListChecks/> Reviewer comments → tasks</h2></header>
+ const already=points.filter(p=>existing.has(pointTitle(p))).length;
+ return <Fold className="pub-fold review-tasks-fold" icon={<ListChecks/>} title="Reviewer comments → tasks" count={points.length}
+  summary={already===points.length?"All on the task board":already?`${points.length-already} not yet tasks, ${already} already on the board`:`${points.length} point${points.length===1?"":"s"} to turn into tasks`}
+  persist="publication.review-tasks">
   <p className="muted-note">Each point below becomes a task linked to this paper. Untick anything you don’t want to track.</p>
   <ul className="review-points">
    {points.map((p,i)=>{
@@ -44,5 +47,5 @@ export function ReviewTasks({publication}:{publication:Row}){
    {status&&<span className="muted-note">{status}</span>}
    <button className="primary" disabled={busy||!chosen.length} onClick={()=>void create()}>{busy?"Creating…":`Create ${chosen.length} task${chosen.length===1?"":"s"}`}</button>
   </div>
- </section>;
+ </Fold>;
 }

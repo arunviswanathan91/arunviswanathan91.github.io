@@ -1,11 +1,11 @@
 import { EditToggle } from "../ui/EditToggle";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
  ArrowLeft, ArrowRight, BookMarked, CalendarClock, CircleCheck, ExternalLink,
- FileDown, FileText, FlaskConical, FolderKanban, Mail, Pencil, Pin, Plus, Send, Trash2, UserRound, Users,
+ FileDown, FlaskConical, FolderKanban, Mail, Pencil, Pin, Plus, Send, Trash2, UserRound, Users,
 } from "lucide-react";
 import { ENTITIES, TASK_STATUS } from "../../entities";
-import { formatDate } from "../../lib/format";
+import { dayDelta, formatDate } from "../../lib/format";
 import { TAG_COLORS } from "../../lib/tags";
 import { useData, useUi } from "../../lib/store";
 import { Composer } from "../entity/Composer";
@@ -19,7 +19,7 @@ import type { Person, Project, ProjectStage } from "../../lib/store";
 import { ProjectSection, type ProjectSectionTab } from "../../extended/modules/projects/ProjectSections";
 import { DateInput } from "../ui/DateInput";
 import { PROJECT_PHASES, phaseLabel, phasePatch, rememberProjectTab, takeProjectTab } from "../../lib/projectPhase";
-import { paperOfProject, summarise } from "../../lib/submissions";
+import { paperOfProject, summarise, type Submission } from "../../lib/submissions";
 import { today } from "../../extended/lib/dates";
 import { SubmissionTrail, useSubmissions } from "../publications/SubmissionTrail";
 import { publishedLink, publishedOf, publishedSource } from "../../lib/published";
@@ -37,6 +37,17 @@ const isClosed=(p:Project)=>p.phase==="Completed";
 
 const cleanTelegram=(value:string|null)=>value?.trim().replace(/^@/,"")||null;
 const safeHttp=(value:string)=>{try{const u=new URL(value);return u.protocol==="http:"||u.protocol==="https:"?u.toString():null}catch{return null}};
+/** "a, b or c": the empty facts of a section, offered as one "Add …" line. */
+const listOr=(items:string[])=>items.length<2?items.join(""):`${items.slice(0,-1).join(", ")} or ${items.at(-1)}`;
+/** Past its date and still open: the one state shown in the danger colour. */
+const isLate=(iso:unknown,open=true)=>open&&typeof iso==="string"&&dayDelta(iso)<0;
+const byDue=(a:Row,b:Row)=>(a.due_at?Date.parse(a.due_at):Infinity)-(b.due_at?Date.parse(b.due_at):Infinity)||String(a.title).localeCompare(String(b.title));
+/** A tab bar that scrolls sideways (phones) says which edges hide more tabs, so the fade is drawn only there. */
+const markTabEdges=(nav:HTMLElement)=>{
+ const more=nav.scrollWidth-nav.clientWidth>1;
+ nav.dataset.fadeStart=String(more&&nav.scrollLeft>1);
+ nav.dataset.fadeEnd=String(more&&nav.scrollLeft<nav.scrollWidth-nav.clientWidth-1);
+};
 
 export function ProjectView({projectId,accessRole}:{projectId:string;accessRole?:"editor"|"viewer"}){
  const data=useData(),ui=useUi();
@@ -60,6 +71,22 @@ export function ProjectView({projectId,accessRole}:{projectId:string;accessRole?
  const projectPersonIds=useMemo(()=>new Set(data.projectPeople.rows.filter(row=>row.project_id===projectId).map(row=>row.person_id)),[data.projectPeople.rows,projectId]);
  const projectPeople=useMemo(()=>data.people.rows.filter(person=>projectPersonIds.has(person.id)),[data.people.rows,projectPersonIds]);
  const submissions=useSubmissions().data;
+ // The open tab is always in view: a deep link such as ?tab=people scrolls the bar to it on a phone.
+ const tabsRef=useRef<HTMLElement>(null);
+ useEffect(()=>{
+  const nav=tabsRef.current,active=nav?.querySelector<HTMLElement>("button.active");
+  if(!nav)return;
+  if(active&&nav.scrollWidth>nav.clientWidth){
+   const n=nav.getBoundingClientRect(),a=active.getBoundingClientRect(),room=40;
+   if(a.left<n.left+room)nav.scrollLeft-=n.left+room-a.left;
+   else if(a.right>n.right-room)nav.scrollLeft+=a.right-(n.right-room);
+  }
+  markTabEdges(nav);
+ },[tab,!!project]);
+ useEffect(()=>{
+  const nav=tabsRef.current;if(!nav||typeof ResizeObserver==="undefined")return;
+  const ro=new ResizeObserver(()=>markTabEdges(nav));ro.observe(nav);return()=>ro.disconnect();
+ },[!!project]);
 
  if(!project)return <div className="empty-state"><FolderKanban/><p>This project is unavailable or was deleted.</p>
   <button className="primary" onClick={()=>ui.setView("home")}>Return home</button></div>;
@@ -91,32 +118,45 @@ export function ProjectView({projectId,accessRole}:{projectId:string;accessRole?
   {key:"reads",label:"Reads",count:projectReads.length},{key:"files",label:"Files"},{key:"people",label:"People"},
  ];
 
+ // The heading reads as one line of facts: phase, area and the dates the project runs between.
+ const area=AREAS.find(a=>a.value===(project.area||"research"))?.label;
+ const targetLate=isLate(project.target_date,!isClosed(project)&&project.phase!=="Archived");
+
  return <div className="project-view">
   <header className="project-head">
-   <div><p className="kicker">Scientific project</p><h1>{project.name}</h1>
-    <p className="subtitle">{project.description||"Add a description and objective for this project."}</p></div>
+   <div className="project-head-main"><p className="kicker">Scientific project</p><h1>{project.name}</h1>
+    <p className="project-facts">
+     <span className="project-phase">{phaseLabel(project.phase)}</span>
+     {area&&<span>{area}</span>}
+     {project.start_date&&<span>{dayDelta(project.start_date)>0?"Starts":"Started"} {formatDate(project.start_date)}</span>}
+     {project.target_date&&<span className={targetLate?"is-late":undefined}>Target {formatDate(project.target_date)}{targetLate&&" (passed)"}</span>}
+    </p>
+    {project.description&&<p className="project-lede">{project.description}</p>}</div>
    <div className="project-head-actions">
-    <span className="project-phase">{phaseLabel(project.phase)}</span>
     {isOwner&&<button className={"icon-button"+(project.pinned?" active":"")} aria-pressed={!!project.pinned} title={project.pinned?"Unpin":"Pin to the top of Projects"}
      onClick={()=>void data.projects.update(projectId,{pinned:!project.pinned})}><Pin/></button>}
     <a className="secondary" href={`#/tools/print/project?id=${projectId}`}><FileDown/>PDF summary</a>
     {canEdit&&<button className="secondary" onClick={()=>setManageStages(true)}><FolderKanban/>Manage stages</button>}
     {isOwner&&!isClosed(project)&&project.phase!=="Archived"&&<button className="secondary" onClick={()=>setClosing(true)}><CircleCheck/>Close project</button>}
-    {canEdit&&<button className="primary" onClick={()=>newEntity("tasks",{stage_id:stages[0]?.id})}><Plus/>Add work</button>}
+    {/* The page's one grain action: on tabs with their own "New …" it steps back to a quiet button. */}
+    {canEdit&&<button className={tab==="overview"||tab==="work"?"primary":"secondary"} onClick={()=>newEntity("tasks",{stage_id:stages[0]?.id})}><Plus/>Add work</button>}
    </div>
   </header>
 
-  {paperId&&paperTrail?.current&&!isClosed(project)&&<p className="project-paper-line"><span>Paper: <button className="link-button" onClick={()=>openPaper(paperId)}>{paperTrail.headline}</button></span>
+  {paperId&&paperTrail?.current&&!isClosed(project)&&<p className="project-paper-line"><span><span className="project-line-label">Paper</span> <button className="link-button" onClick={()=>openPaper(paperId)}>{paperTrail.headline}</button></span>
    {paperTrail.current.status==="accepted"&&project.phase!=="Archived"&&<button className="secondary" onClick={()=>setClosing(true)}><CircleCheck/>Paper accepted: close this project?</button>}</p>}
   {isClosed(project)&&<ClosedBanner project={project} isOwner={isOwner} onOpen={openPaper}/>}
   {closing&&<CloseProjectDialog project={project} onClose={()=>setClosing(false)}/>}
 
-  <nav className="project-tabs" aria-label="Project sections">
+  <nav ref={tabsRef} className="project-tabs" aria-label="Project sections" onScroll={e=>markTabEdges(e.currentTarget)}>
    {tabs.map(t=><button key={t.key} className={tab===t.key?"active":""} aria-current={tab===t.key?"page":undefined}
     onClick={()=>setTab(t.key)}>{t.label}{t.count!==undefined&&<span>{t.count}</span>}</button>)}
   </nav>
 
-  {tab==="overview"&&<ProjectOverview key={project.id} project={project} canEdit={canEdit} isOwner={isOwner}/>}
+  {tab==="overview"&&<ProjectOverview key={project.id} project={project} canEdit={canEdit} isOwner={isOwner}
+   tasks={projectTasks} direct={directPapers} related={relatedPapers} submissions={isOwner?submissions??null:null}
+   onOpenTask={id=>ui.openDrawer("tasks",id)} onOpenPaper={openPaper} onTab={setTab}
+   onAddWork={()=>newEntity("tasks",{stage_id:stages[0]?.id})} onAddPaper={()=>newEntity("publications")}/>}
   {tab==="work"&&<ProjectBoard project={project} stages={stages} tasks={projectTasks}
    canEdit={canEdit} onAdd={stageId=>newEntity("tasks",{stage_id:stageId})} onOpen={id=>ui.openDrawer("tasks",id)} onManage={()=>setManageStages(true)}/>}
   {tab==="publications"&&<ProjectPublications project={project} direct={directPapers} related={relatedPapers}
@@ -174,7 +214,10 @@ function CloseProjectDialog({project,onClose}:{project:Project;onClose():void}){
  </Modal>;
 }
 
-function ProjectOverview({project,canEdit,isOwner}:{project:Project;canEdit:boolean;isOwner:boolean}){
+function ProjectOverview({project,canEdit,isOwner,tasks,direct,related,submissions,onOpenTask,onOpenPaper,onTab,onAddWork,onAddPaper}:{
+ project:Project;canEdit:boolean;isOwner:boolean;tasks:Row[];direct:Row[];related:Row[];submissions:Submission[]|null;
+ onOpenTask(id:string):void;onOpenPaper(id:string):void;onTab(tab:ProjectTab):void;onAddWork():void;onAddPaper():void;
+}){
  const {projects,projectLinks,projectFields,tables,tags}=useData();
  const {openDrawer,openPublication}=useUi();
  const {ask,confirmation}=useConfirmDialog();
@@ -200,77 +243,113 @@ function ProjectOverview({project,canEdit,isOwner}:{project:Project;canEdit:bool
    field_type:"text",position:(fields.at(-1)?.position??-1)+1});
   setFieldLabel("");setFieldValue("");
  };
+ // Read first: what is still open, sooner due first, and where each paper stands.
+ const open=tasks.filter(t=>ENTITIES.tasks.openWhen?.(t)??true).sort(byDue);
+ const papers=[...direct.map(p=>({p,related:false})),...related.map(p=>({p,related:true}))];
+ const headline=(id:string)=>submissions?summarise(submissions.filter(s=>s.publication_id===id),today()).headline:null;
+ // Empty facts are not listed; they are offered as one "Add …" line that opens the editor.
+ // Only the owner can set the output publication and the tags, so only the owner is offered them.
+ const missing=[!project.objective&&"objective",!project.description&&"description",!project.start_date&&"start date",
+  !project.target_date&&"target date",isOwner&&!output&&"output publication",isOwner&&!selectedTags.length&&"tags"].filter(Boolean) as string[];
+ const SHOWN=5;
 
  return <><div className="project-overview-grid">
-  <section className="panel project-summary-panel">
-   <header className="panel-head"><h2>Overview</h2>{canEdit&&<EditToggle editing={overviewEdit} onChange={setOverviewEdit} label="project overview"/>}</header>
-   {overviewEdit&&canEdit?<>
-   <div className="field"><label className="field-label" htmlFor="project-objective">Objective</label>
-    <textarea id="project-objective" className="input" rows={3} defaultValue={project.objective??""}
-     placeholder="What result should this project produce?" disabled={!canEdit}
-     onBlur={e=>{if(e.target.value!==project.objective)save({objective:e.target.value.trim()||null})}}/></div>
-   <div className="field"><label className="field-label" htmlFor="project-description">Description</label>
-    <textarea id="project-description" className="input" rows={3} defaultValue={project.description??""}
-     placeholder="Scientific context, scope and decisions" disabled={!canEdit}
-     onBlur={e=>{if(e.target.value!==project.description)save({description:e.target.value.trim()||null})}}/></div>
-   <div className="project-detail-grid">
-    <div className="field"><label className="field-label" htmlFor="project-phase">Project phase</label>
-     <SelectMenu id="project-phase" value={project.phase||"Planning"} label="Project phase" disabled={!canEdit}
-      options={options(PROJECT_PHASES)} onChange={phase=>{if(phase!==project.phase)save(phasePatch(phase))}}/>
-    </div>
-    <div className="field"><label className="field-label" htmlFor="project-area">Area</label>
-     <SelectMenu id="project-area" value={project.area||"research"} label="Area" disabled={!canEdit}
-      options={AREAS} onChange={area=>{if(area!==project.area)save({area})}}/>
-    </div>
-    <div className="field"><label className="field-label" htmlFor="project-start">Start date</label>
-     <DateInput id="project-start" className="input" type="date" value={project.start_date??""} disabled={!canEdit} onChange={e=>save({start_date:e.target.value||null})}/></div>
-    <div className="field"><label className="field-label" htmlFor="project-target">Target date</label>
-     <DateInput id="project-target" className="input" type="date" value={project.target_date??""} disabled={!canEdit} onChange={e=>save({target_date:e.target.value||null})}/></div>
-   </div>
-   <div className="field field-wide"><label className="field-label" htmlFor="project-output">Output publication</label>
-    <SelectMenu id="project-output" value={project.output_publication_id??""} label="Output publication" disabled={!isOwner} searchable
-     options={outputOptions(tables.publications.rows,project.id)} onChange={id=>{if(id!==(project.output_publication_id??""))save({output_publication_id:id||null})}}/>
-    <span className="muted-note">The paper this project produced.{!isOwner&&" Set by the project owner."}</span></div>
-   <div className="field field-wide"><span className="field-label">Project tags</span>
-    {isOwner?<TagEditor tags={tags.tags} selected={selectedTags} label="Project tags"
-      onToggle={id=>void tags.setFor("project",project.id,selectedTags.includes(id)?selectedTags.filter(x=>x!==id):[...selectedTags,id])}
-      onCreate={async name=>{const tag=await tags.create(name);if(tag)void tags.setFor("project",project.id,[...selectedTags,tag.id])}}/>
-     :<><TagChips ids={selectedTags} byId={tags.byId}/><span className="muted-note">Project tags are managed by the owner.</span></>}
-   </div>
-   </>:<div className="detail-summary">
-   <div><span className="field-label">Objective</span><p>{project.objective||"No objective yet."}</p></div>
-   <div><span className="field-label">Description</span><p>{project.description||"No description yet."}</p></div>
-   <div className="project-detail-grid"><div><span className="field-label">Phase</span><p>{phaseLabel(project.phase)}</p></div>
-   <div><span className="field-label">Area</span><p>{AREAS.find(a=>a.value===(project.area||"research"))?.label}</p></div>
-   <div><span className="field-label">Start date</span><p>{project.start_date?formatDate(project.start_date):"Not set"}</p></div>
-   <div><span className="field-label">Target date</span><p>{project.target_date?formatDate(project.target_date):"Not set"}</p></div></div>
-   <div><span className="field-label">Output publication</span><p>{output?<button className="link-button" onClick={()=>openPublication(output.id)}>{publishedOf(output)?.title??String(output.title)}</button>:"None yet."}</p>{output&&<OutputReference paper={output}/>}</div>
-   <div><span className="field-label">Project tags</span>{selectedTags.length?<TagChips ids={selectedTags} byId={tags.byId}/>:<p>No tags yet.</p>}</div>
-  </div>}
+  <section className="panel project-main-panel" aria-label="Work and publications">
+   <section className="project-block">
+    <header className="project-block-head"><h2>Next up</h2><span className="project-count">{open.length}</span>
+     <button type="button" className="link-button" onClick={()=>onTab("work")}>Work board<ArrowRight aria-hidden/></button></header>
+    {open.length?<ul className="project-rows">{open.slice(0,SHOWN).map(task=>{
+     const late=isLate(task.due_at);
+     return <li key={task.id}><button type="button" className="project-row-title" onClick={()=>onOpenTask(task.id)}>{task.title}</button>
+      <span className={"project-row-meta"+(late?" is-late":"")}>{task.due_at?`${late?"Overdue · ":"Due "}${formatDate(task.due_at)}`:String(task.status??"")}</span></li>;
+    })}</ul>
+    :<p className="project-empty">Nothing open in this project.{canEdit&&<> <button type="button" className="link-button" onClick={onAddWork}>Add work</button></>}</p>}
+    {open.length>SHOWN&&<button type="button" className="link-button project-more" onClick={()=>onTab("work")}>{open.length-SHOWN} more on the work board</button>}
+   </section>
+
+   <section className="project-block">
+    <header className="project-block-head"><h2>Publications</h2><span className="project-count">{papers.length}</span>
+     <button type="button" className="link-button" onClick={()=>onTab("publications")}>All publications<ArrowRight aria-hidden/></button></header>
+    {papers.length?<ul className="project-rows">{papers.map(({p,related})=>{
+     const line=[p.venue,related?"related by tag":null,headline(p.id)].filter(Boolean).join(" · ");
+     return <li key={p.id}><span className="project-row-main"><button type="button" className="project-row-title" onClick={()=>onOpenPaper(p.id)}>{p.title}</button>
+      {line&&<small>{line}</small>}</span>
+      <span className={"badge project-stage"+(p.stage==="Rejected"?" is-neg":"")}>{p.stage}</span></li>;
+    })}</ul>
+    :<p className="project-empty">No publications yet.{canEdit&&<> <button type="button" className="link-button" onClick={onAddPaper}>Add publication</button></>}</p>}
+   </section>
   </section>
 
-  <div className="project-overview-side">
-   <section className="panel">
-    <header className="panel-head"><h2>Project links</h2>{canEdit&&<EditToggle editing={linksEdit} onChange={setLinksEdit} label="project links"/>}</header>
-    <div className="resource-list">
+  <aside className="panel project-side-panel" aria-label="Project details">
+   <section className="project-block project-summary-panel">
+    <header className="project-block-head"><h2>Details</h2>{canEdit&&<EditToggle editing={overviewEdit} onChange={setOverviewEdit} label="project overview"/>}</header>
+    {overviewEdit&&canEdit?<>
+    <div className="field"><label className="field-label" htmlFor="project-objective">Objective</label>
+     <textarea id="project-objective" className="input" rows={3} defaultValue={project.objective??""}
+      placeholder="What result should this project produce?" disabled={!canEdit}
+      onBlur={e=>{if(e.target.value!==project.objective)save({objective:e.target.value.trim()||null})}}/></div>
+    <div className="field"><label className="field-label" htmlFor="project-description">Description</label>
+     <textarea id="project-description" className="input" rows={3} defaultValue={project.description??""}
+      placeholder="Scientific context, scope and decisions" disabled={!canEdit}
+      onBlur={e=>{if(e.target.value!==project.description)save({description:e.target.value.trim()||null})}}/></div>
+    <div className="project-detail-grid">
+     <div className="field"><label className="field-label" htmlFor="project-phase">Project phase</label>
+      <SelectMenu id="project-phase" value={project.phase||"Planning"} label="Project phase" disabled={!canEdit}
+       options={options(PROJECT_PHASES)} onChange={phase=>{if(phase!==project.phase)save(phasePatch(phase))}}/>
+     </div>
+     <div className="field"><label className="field-label" htmlFor="project-area">Area</label>
+      <SelectMenu id="project-area" value={project.area||"research"} label="Area" disabled={!canEdit}
+       options={AREAS} onChange={area=>{if(area!==project.area)save({area})}}/>
+     </div>
+     <div className="field"><label className="field-label" htmlFor="project-start">Start date</label>
+      <DateInput id="project-start" className="input" type="date" value={project.start_date??""} disabled={!canEdit} onChange={e=>save({start_date:e.target.value||null})}/></div>
+     <div className="field"><label className="field-label" htmlFor="project-target">Target date</label>
+      <DateInput id="project-target" className="input" type="date" value={project.target_date??""} disabled={!canEdit} onChange={e=>save({target_date:e.target.value||null})}/></div>
+    </div>
+    <div className="field field-wide"><label className="field-label" htmlFor="project-output">Output publication</label>
+     <SelectMenu id="project-output" value={project.output_publication_id??""} label="Output publication" disabled={!isOwner} searchable
+      options={outputOptions(tables.publications.rows,project.id)} onChange={id=>{if(id!==(project.output_publication_id??""))save({output_publication_id:id||null})}}/>
+     <span className="muted-note">The paper this project produced.{!isOwner&&" Set by the project owner."}</span></div>
+    <div className="field field-wide"><span className="field-label">Project tags</span>
+     {isOwner?<TagEditor tags={tags.tags} selected={selectedTags} label="Project tags"
+       onToggle={id=>void tags.setFor("project",project.id,selectedTags.includes(id)?selectedTags.filter(x=>x!==id):[...selectedTags,id])}
+       onCreate={async name=>{const tag=await tags.create(name);if(tag)void tags.setFor("project",project.id,[...selectedTags,tag.id])}}/>
+      :<><TagChips ids={selectedTags} byId={tags.byId}/><span className="muted-note">Project tags are managed by the owner.</span></>}
+    </div>
+    </>:<div className="detail-summary">
+     {project.objective&&<div className="project-objective"><span className="field-label">Objective</span><p>{project.objective}</p></div>}
+     {(output||selectedTags.length>0)&&<dl className="project-facts-list">
+      {output&&<div><dt>Output publication</dt><dd><button type="button" className="link-button" onClick={()=>openPublication(output.id)}>{publishedOf(output)?.title??String(output.title)}</button><OutputReference paper={output}/></dd></div>}
+      {selectedTags.length>0&&<div><dt>Project tags</dt><dd><TagChips ids={selectedTags} byId={tags.byId}/></dd></div>}
+     </dl>}
+     {canEdit&&missing.length>0&&<button type="button" className="project-add-line" onClick={()=>setOverviewEdit(true)}><Plus aria-hidden/>Add {listOr(missing)}</button>}
+     {!canEdit&&!project.objective&&!output&&!selectedTags.length&&<p className="project-empty">No objective, output publication or tags yet.</p>}
+    </div>}
+   </section>
+
+   <section className="project-block">
+    <header className="project-block-head"><h2>Links</h2>{links.length>0&&<span className="project-count">{links.length}</span>}
+     {canEdit&&(links.length>0||linksEdit)&&<EditToggle editing={linksEdit} onChange={setLinksEdit} label="project links"/>}</header>
+    {links.length>0&&<div className="resource-list">
      {links.map(link=><div className="resource-row" key={link.id}>
       <a href={safeHttp(link.url)??undefined} target="_blank" rel="noopener noreferrer"><ExternalLink/><span>{link.label}</span></a>
       {linksEdit&&isOwner&&<button className="icon-button" onClick={()=>ask({title:"Move project link to Trash?",message:`“${link.label}” can be restored from Trash.`,confirmLabel:"Move to Trash"},()=>projectLinks.remove(link.id).then(()=>{}))} aria-label={`Move ${link.label} to Trash`}><Trash2/></button>}
      </div>)}
-     {!links.length&&<p className="muted-note">Add Drive folders, repositories, protocols or datasets.</p>}
-    </div>
+    </div>}
+    {!links.length&&!linksEdit&&<p className="project-empty">No links yet.{canEdit&&<> <button type="button" className="link-button" title="Drive folders, repositories, protocols or datasets" onClick={()=>setLinksEdit(true)}>Add a link</button></>}</p>}
+    {linksEdit&&canEdit&&!links.length&&<p className="project-empty">Add Drive folders, repositories, protocols or datasets.</p>}
     {linksEdit&&canEdit&&<div className="compact-add-grid">
-     <input className="input input-compact" value={linkLabel} placeholder="Label" aria-label="Link label" onChange={e=>setLinkLabel(e.target.value)}/>
+     <input className="input input-compact" value={linkLabel} placeholder="Label, e.g. Drive folder" aria-label="Link label" onChange={e=>setLinkLabel(e.target.value)}/>
      <input className="input input-compact" type="url" value={linkUrl} placeholder="https://…" aria-label="Link URL" onChange={e=>setLinkUrl(e.target.value)}/>
      <button className="secondary" disabled={!linkLabel.trim()||!safeHttp(linkUrl.trim())} onClick={()=>void addLink()}><Plus/>Add</button>
     </div>}
    </section>
 
-   <section className="panel">
-    <header className="panel-head"><h2>Custom details</h2>{canEdit&&<EditToggle editing={fieldsEdit} onChange={setFieldsEdit} label="custom details"/>}</header>
-    <div className="resource-list">
+   <section className="project-block">
+    <header className="project-block-head"><h2>Custom details</h2>{fields.length>0&&<span className="project-count">{fields.length}</span>}
+     {canEdit&&(fields.length>0||fieldsEdit)&&<EditToggle editing={fieldsEdit} onChange={setFieldsEdit} label="custom details"/>}</header>
+    {fields.length>0&&(fieldsEdit&&canEdit?<div className="resource-list">
      {fields.map(field=><div className="custom-field-row" key={field.id}>
-      {fieldsEdit&&canEdit?<>
       <input className="input input-compact" defaultValue={field.label} aria-label="Custom field name"
        disabled={!canEdit}
        onBlur={e=>{const label=e.target.value.trim();if(label&&label!==field.label)void projectFields.update(field.id,{label})}}/>
@@ -278,10 +357,11 @@ function ProjectOverview({project,canEdit,isOwner}:{project:Project;canEdit:bool
        disabled={!canEdit}
        onBlur={e=>{const value=e.target.value.trim()||null;if(value!==field.value)void projectFields.update(field.id,{value})}}/>
       {isOwner&&<button className="icon-button" onClick={()=>ask({title:"Move custom detail to Trash?",message:`“${field.label}” can be restored from Trash.`,confirmLabel:"Move to Trash"},()=>projectFields.remove(field.id).then(()=>{}))} aria-label={`Move ${field.label} to Trash`}><Trash2/></button>}
-      </>:<><strong>{field.label}</strong><span className="detail-value">{field.value||"—"}</span></>}
      </div>)}
-     {!fields.length&&<p className="muted-note">No custom details yet.</p>}
-    </div>
+    </div>:<dl className="project-facts-list">
+     {fields.map(field=><div key={field.id}><dt>{field.label}</dt><dd className={field.value?undefined:"is-empty"}>{field.value||"Not filled in"}</dd></div>)}
+    </dl>)}
+    {!fields.length&&!fieldsEdit&&<p className="project-empty">No custom details yet.{canEdit&&<> <button type="button" className="link-button" onClick={()=>setFieldsEdit(true)}>Add a detail</button></>}</p>}
     {fieldsEdit&&canEdit&&<div className="compact-add-grid">
      <input className="input input-compact" value={fieldLabel} placeholder="Field name" aria-label="New custom field name" onChange={e=>setFieldLabel(e.target.value)}/>
      <input className="input input-compact" value={fieldValue} placeholder="Value" aria-label="New custom field value" onChange={e=>setFieldValue(e.target.value)}/>
@@ -289,17 +369,17 @@ function ProjectOverview({project,canEdit,isOwner}:{project:Project;canEdit:bool
     </div>}
    </section>
 
-   <section className="panel">
-    <header className="panel-head"><h2>Documents</h2><FileText/></header>
-    {documents.slice(0,5).map(doc=>{
+   <section className="project-block">
+    <header className="project-block-head"><h2>Documents</h2>{documents.length>0&&<span className="project-count">{documents.length}</span>}</header>
+    {documents.length>0&&<div className="resource-list">{documents.slice(0,5).map(doc=>{
      // A document with a Drive link opens it; one without opens its details, where the link can be added.
      const url=safeHttp(String(doc.drive_url??""));
      return url?<a className="resource-button" key={doc.id} href={url} target="_blank" rel="noopener noreferrer" title="Open in a new tab"><span>{doc.title}</span><small>{doc.kind}</small></a>
       :<button className="resource-button" key={doc.id} title="Open document details" onClick={()=>openDrawer("documents",doc.id)}><span>{doc.title}</span><small>{doc.kind}</small></button>;
-    })}
-    {!documents.length&&<p className="muted-note">No project documents yet.</p>}
+    })}</div>}
+    {!documents.length&&<p className="project-empty">No project documents yet. <button type="button" className="link-button" onClick={()=>onTab("files")}>Open files</button></p>}
    </section>
-  </div>
+  </aside>
  </div>{confirmation}</>;
 }
 
@@ -324,7 +404,7 @@ function ProjectBoard({project,stages,tasks,canEdit,onAdd,onOpen,onManage}:{
     return <section className="project-column" key={stage.id||"unsorted"}
      onDragOver={e=>{if(canEdit&&stage.id&&e.dataTransfer.types.includes(TASK_MIME)){e.preventDefault();e.dataTransfer.dropEffect="move"}}}
      onDrop={e=>{if(!canEdit)return;e.preventDefault();const id=e.dataTransfer.getData(TASK_MIME);if(stage.id&&tasks.some(t=>t.id===id))move(id,stage.id)}}>
-     <header className="project-column-head"><span className={"column-name tint-"+(stage.color??"slate")}>{stage.name}</span><b>{rows.length}</b>
+     <header className="project-column-head"><span className={"project-dot tint-"+(stage.color??"slate")} aria-hidden/><span className="column-name">{stage.name}</span><b>{rows.length}</b>
       {canEdit&&stage.id&&<button className="icon-button" onClick={()=>onAdd(stage.id)} aria-label={`Add work to ${stage.name}`}><Plus/></button>}</header>
      <div className="project-task-list">
       {rows.map(task=>{
@@ -336,7 +416,7 @@ function ProjectBoard({project,stages,tasks,canEdit,onAdd,onOpen,onManage}:{
         <button className="project-task-title" onClick={()=>onOpen(task.id)}>{task.title}</button>
         {paper&&<span className="project-task-paper"><FlaskConical/>{paper.title}</span>}
         {assigned&&<span className="project-task-meta"><UserRound/>{assigned.name}{assigned.role?` · ${assigned.role}`:""}</span>}
-        {task.due_at&&<span className="project-task-meta"><CalendarClock/>Due {formatDate(task.due_at,false)}</span>}
+        {task.due_at&&<span className={"project-task-meta"+(isLate(task.due_at,task.status!=="Done")?" is-late":"")}><CalendarClock/>{isLate(task.due_at,task.status!=="Done")?"Overdue · due":"Due"} {formatDate(task.due_at,false)}</span>}
         {task.follow_up_at&&<span className="follow-up-meta"><Send/>Follow up {formatDate(task.follow_up_at,true)}</span>}
         <div className="project-task-actions">
          <SelectMenu className="input input-compact" value={task.stage_id??""} label={`Move ${task.title}`} disabled={!canEdit}
@@ -363,9 +443,9 @@ function ProjectPublications({project,direct,related,canEdit,isOwner,onAdd,onOpe
   const done=nodes.filter(n=>n.status==="Done").length;
   const tagIds=tags.idsFor("publication",paper.id);
   return <article className="project-paper" key={paper.id} onClick={e=>{if(!(e.target as HTMLElement).closest("button,a,input,select,textarea,label"))onOpen(paper.id)}}>
-   <div className="project-paper-head"><span className="badge tone-blue">{paper.stage}</span>
-    {paper.id===project.output_publication_id&&<span className="badge tone-green">Output</span>}
-    {relation==="tag"&&<span className="badge tone-violet">Related by tag</span>}</div>
+   <div className="project-paper-head"><span className={"badge project-stage"+(paper.stage==="Rejected"?" is-neg":"")}>{paper.stage}</span>
+    {paper.id===project.output_publication_id&&<span className="badge project-stage">Output</span>}
+    {relation==="tag"&&<span className="badge project-stage is-quiet">Related by tag</span>}</div>
    <button className="project-paper-title" onClick={()=>onOpen(paper.id)}>{paper.title}</button>
    {paper.venue&&<p className="subtitle">{paper.venue}</p>}
    {tagIds.length>0&&<TagChips ids={tagIds} byId={tags.byId} max={4}/>}
@@ -374,11 +454,12 @@ function ProjectPublications({project,direct,related,canEdit,isOwner,onAdd,onOpe
     {relation==="tag"&&isOwner&&<button className="link-button" onClick={()=>void tables.publications.update(paper.id,{project_id:project.id})}>Link directly</button>}</div>
   </article>;
  };
+ const any=direct.length+related.length>0;
  return <section className="project-workspace">
   <div className="project-section-head"><div><h2>Publications</h2><p className="subtitle">Direct project papers and papers related through shared tags.</p></div>
-   {canEdit&&<button className="primary" onClick={onAdd}><Plus/>New publication</button>}</div>
-  <div className="project-paper-grid">{direct.map(p=>card(p,"project"))}{related.map(p=>card(p,"tag"))}</div>
-  {!direct.length&&!related.length&&<div className="empty-state"><FlaskConical/><p>No publications are linked to this project or its tags.</p>{canEdit&&<button className="primary" onClick={onAdd}>Add publication</button>}</div>}
+   {canEdit&&any&&<button className="primary" onClick={onAdd}><Plus/>New publication</button>}</div>
+  {any&&<div className="project-paper-grid">{direct.map(p=>card(p,"project"))}{related.map(p=>card(p,"tag"))}</div>}
+  {!any&&<p className="project-empty project-empty-line"><FlaskConical aria-hidden/>No publications are linked to this project or its tags.{canEdit&&<> <button className="link-button" onClick={onAdd}>Add publication</button></>}</p>}
  </section>;
 }
 
@@ -388,17 +469,17 @@ function ProjectReads({project,rows,canEdit,isOwner,onAdd,onOpen}:{project:Proje
  const inbox=tables.reads.rows.filter(r=>!r.project_id);
  return <section className="project-workspace">
   <div className="project-section-head"><div><h2>Project Reads</h2><p className="subtitle">Links saved from the web or Telegram for {project.name}.</p></div>
-   {canEdit&&<button className="primary" onClick={onAdd}><Plus/>New Read</button>}</div>
+   {canEdit&&rows.length>0&&<button className="primary" onClick={onAdd}><Plus/>New Read</button>}</div>
   {isOwner&&inbox.length>0&&<div className="assign-read"><SelectMenu value={existing} onChange={setExisting} label="Choose an Inbox read"
    options={[{value:"",label:"Assign an existing Inbox Read…"},...inbox.map(r=>({value:r.id,label:String(r.title||r.url)}))]}/>
    <button className="secondary" disabled={!existing} onClick={async()=>{if(await tables.reads.update(existing,{project_id:project.id}))setExisting("")}}>Assign</button></div>}
-  <div className="project-read-list">
+  {rows.length>0&&<div className="project-read-list">
    {rows.map(read=><article className="project-read" key={read.id} onClick={e=>{if(!(e.target as HTMLElement).closest("a,button"))onOpen(read.id)}}>
     <BookMarked/><button onClick={()=>onOpen(read.id)}>{read.title||read.url}</button>
     <a href={safeHttp(read.url)??undefined} target="_blank" rel="noopener noreferrer" aria-label="Open Read"><ExternalLink/></a>
    </article>)}
-  </div>
-  {!rows.length&&<div className="empty-state"><BookMarked/><p>No Reads assigned to this project yet.</p></div>}
+  </div>}
+  {!rows.length&&<p className="project-empty project-empty-line"><BookMarked aria-hidden/>No Reads assigned to this project yet.{canEdit&&<> <button className="link-button" onClick={onAdd}>New Read</button></>}</p>}
  </section>;
 }
 
@@ -415,8 +496,8 @@ function ProjectPeople({projectId,isOwner,onAdd,onEdit}:{projectId:string;isOwne
   .sort((a,b)=>(counts.get(b.id)??0)-(counts.get(a.id)??0)||a.name.localeCompare(b.name));
  return <section className="project-workspace">
   <div className="project-section-head"><div><h2>Private people directory</h2><p className="subtitle">These are labels and contact details only. No invitation is sent and they cannot see the workspace.</p></div>
-   {isOwner&&<button className="primary" onClick={onAdd}><Plus/>Add person</button>}</div>
-  <div className="people-grid">{ordered.map(person=>{
+   {isOwner&&ordered.length>0&&<button className="primary" onClick={onAdd}><Plus/>Add person</button>}</div>
+  {ordered.length>0&&<div className="people-grid">{ordered.map(person=>{
    const handle=cleanTelegram(person.telegram_handle);
    return <article className="person-card" key={person.id}>
     <div className="person-avatar">{person.name.slice(0,2).toUpperCase()}</div><div className="person-main"><strong>{person.name}</strong>
@@ -425,8 +506,8 @@ function ProjectPeople({projectId,isOwner,onAdd,onEdit}:{projectId:string;isOwne
     <div className="person-actions">{isOwner&&<button className="icon-button" onClick={()=>onEdit(person,membershipByPerson.get(person.id)!.id)} aria-label={`Edit ${person.name}`}><Pencil/></button>}
      {person.email&&<a className="icon-button" href={`mailto:${person.email}`} aria-label={`Email ${person.name}`}><Mail/></a>}
      {handle&&<a className="icon-button" href={`https://t.me/${handle}`} target="_blank" rel="noopener noreferrer" aria-label={`Open Telegram for ${person.name}`}><Send/></a>}</div>
-   </article>})}</div>
-  {!ordered.length&&<div className="empty-state"><Users/><p>{isOwner?"Add someone as a private assignee. They will not receive an account or notification.":"No people are assigned to work in this project yet."}</p></div>}
+   </article>})}</div>}
+  {!ordered.length&&<p className="project-empty project-empty-line"><Users aria-hidden/>{isOwner?<>No people in this project yet. <button className="link-button" onClick={onAdd}>Add person</button></>:"No people are assigned to work in this project yet."}</p>}
  </section>;
 }
 

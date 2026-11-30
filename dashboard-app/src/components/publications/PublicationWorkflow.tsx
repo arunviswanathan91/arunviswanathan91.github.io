@@ -2,7 +2,7 @@ import { EditToggle } from "../ui/EditToggle";
 import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Plus, Trash2 } from "lucide-react";
 import { useData } from "../../lib/store";
-import { formatDate, fromInput, toInput } from "../../lib/format";
+import { formatDate, fromInput, isOverdue, toInput } from "../../lib/format";
 import { SelectMenu } from "../ui/SelectMenu";
 import { useConfirmDialog } from "../ui/ConfirmDialog";
 import { DateInput } from "../ui/DateInput";
@@ -10,8 +10,9 @@ import { DateInput } from "../ui/DateInput";
 const NODE_STATUS=["Pending","In progress","Waiting","Done"] as const;
 
 /** Paper-specific work sequence. The canonical editorial stage remains on the
- * publication itself; these nodes are the custom scientific/submission steps. */
-export function PublicationWorkflow({publicationId,canEdit=true,canDelete=true}:{publicationId:string;canEdit?:boolean;canDelete?:boolean}){
+ * publication itself; these nodes are the custom scientific/submission steps.
+ * `heading={false}` when a surrounding Fold already names the section. */
+export function PublicationWorkflow({publicationId,canEdit=true,canDelete=true,heading=true}:{publicationId:string;canEdit?:boolean;canDelete?:boolean;heading?:boolean}){
  const {userId,people,projectPeople,publicationNodes,tables}=useData();
  const {ask,confirmation}=useConfirmDialog();
  const [editingId,setEditingId]=useState<string|null>(null);
@@ -42,14 +43,14 @@ export function PublicationWorkflow({publicationId,canEdit=true,canDelete=true}:
   status,completed_at:status==="Done"?new Date().toISOString():null,
  });
 
- return <><section className="publication-workflow field-wide" aria-labelledby="publication-workflow-heading">
+ return <><section className={"publication-workflow field-wide"+(heading?"":" is-bare")} {...heading?{"aria-labelledby":`publication-workflow-heading-${publicationId}`}:{"aria-label":"Custom paper nodes"}}>
   <div className="workflow-heading">
-   <div><span className="field-label" id="publication-workflow-heading">Custom paper nodes</span>
+   <div>{heading&&<span className="field-label" id={`publication-workflow-heading-${publicationId}`}>Custom paper nodes</span>}
     <p className="muted-note">Add, assign, date and reorder the work steps specific to this paper.</p></div>
    {canEdit&&<EditToggle editing={editing} onChange={value=>setEditingId(value?publicationId:null)} label="paper steps"/>}
   </div>
   <div className="publication-nodes">
-   {nodes.map((node,index)=><article className={"publication-node node-"+node.status.toLowerCase().replaceAll(" ","-")} key={node.id}>
+   {nodes.map((node,index)=><article className={"publication-node"+(editing?" is-editing":" is-reading")+" node-"+node.status.toLowerCase().replaceAll(" ","-")} key={node.id}>
     {editing?<>
     <div className="publication-node-head">
      <input className="node-title" defaultValue={node.title} aria-label="Step name"
@@ -71,9 +72,17 @@ export function PublicationWorkflow({publicationId,canEdit=true,canDelete=true}:
     <input className="input input-compact node-notes" defaultValue={node.notes??""} placeholder="Notes or expected output" disabled={!canEdit}
      aria-label={`${node.title} notes`} onBlur={e=>{const notes=e.target.value.trim()||null;if(notes!==node.notes)void publicationNodes.update(node.id,{notes})}}/>
     {node.status==="Done"&&<span className="node-done"><Check/>Complete</span>}
-    </>:<div className="detail-summary"><strong>{node.title}</strong><span>{node.status}</span><span>{people.byId.get(node.assignee_id??"")?.name||"Unassigned"}</span><span>{node.due_at?formatDate(node.due_at):"No due date"}</span>{node.notes&&<p>{node.notes}</p>}</div>}
+    </>:<div className="detail-summary paper-step">
+     <span className="paper-step-mark" aria-hidden>{node.status==="Done"&&<Check/>}</span>
+     <strong>{node.title}</strong>
+     <span className="paper-step-meta"><span className="paper-step-status">{node.status}</span>
+      {people.byId.get(node.assignee_id??"")?.name&&<span>{people.byId.get(node.assignee_id??"")!.name}</span>}
+      {node.due_at&&<span className={node.status!=="Done"&&isOverdue(node.due_at)?"is-overdue":undefined}>Due {formatDate(node.due_at)}</span>}</span>
+     {node.notes&&<p>{node.notes}</p>}
+    </div>}
    </article>)}
-   {!nodes.length&&<p className="workflow-empty">No custom steps yet. Examples: analysis, figures, co-author review, preprint and submission.</p>}
+   {!nodes.length&&<p className="workflow-empty">No custom steps yet. Examples: analysis, figures, co-author review, preprint and submission.
+    {canEdit&&!editing&&<> <button type="button" className="link-button" onClick={()=>setEditingId(publicationId)}><Plus aria-hidden/>Add a step</button></>}</p>}
   </div>
   {editing&&<div className="workflow-add">
    <input className="input" value={title} placeholder="Add a custom step…" aria-label="New paper step"

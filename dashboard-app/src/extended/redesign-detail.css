@@ -1,1 +1,367 @@
-/* detail: read-first redesign of the workspace tools. */
+/* ============================================================================
+   Detail pages of the workspace tools, read first: paper, deadline, meeting, trip,
+   experiment, note, protocol and code entries, recipes and protocols on the Bench.
+   Every rule is scoped to "section.detail" (the page container) so list pages, the
+   agenda, budget and habits (which reuse .detail-grid) and table rows (tr.detail)
+   are untouched. Loaded after styles.css and redesign.css; the ":root:root" prefix
+   wins over both. Page files (redesign-paper / -planning / -research.css) load after
+   this one: using the same prefix there is enough to win.
+
+   The page, top to bottom:
+   - .back            a quiet link back to the list
+   - .detail-head     plain text on the page background: large title, meta lines in
+                      text-2, the page actions compact on the right
+   - .detail-grid     main column and a side column (one column below 1100px)
+     .detail-main     one surface; its children are sections split by 1px hairlines
+     .detail-side     no surface: a quiet facts list, label above value, groups split
+                      by hairlines; selects and inputs read as text until hover/focus
+   - .note-props      the same facts, laid out as a row of columns (note, trip, experiment)
+   Opt-in primitives for restructured pages (all under section.detail):
+     .dt-sheet  .dt-heading  .dt-meta  .dt-facts(.row)  .dt-fact  .dt-label  .dt-value
+     .dt-prose  .dt-empty  .dt-add  .dt-quiet
+   ========================================================================= */
+
+:root:root .extension-workspace section.detail {
+  --dt-pad-x: 24px;
+  --dt-pad-y: 20px;
+  --dt-col-gap: 40px;
+  --dt-side: 288px;
+  --dt-title: clamp(1.375rem, 1rem + 1.4vw, 1.875rem);
+  --dt-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b8b8b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  min-width: 0;
+}
+
+/* The page column never grows to the area tabs' full width on a phone (the grid's
+   implicit column otherwise takes their max-content width and the page is cut off). */
+:root:root .page:has(.extension-workspace section.detail) { grid-template-columns: minmax(0, 1fr); }
+
+/* ── Back link ─────────────────────────────────────────────────────────── */
+:root:root .extension-workspace section.detail > .back {
+  display: inline-flex; align-items: center; gap: 4px; margin: 0 0 14px;
+  color: var(--text-2); font-size: var(--f-xs); font-weight: 500; text-decoration: none;
+}
+:root:root .extension-workspace section.detail > .back:hover { color: var(--text); text-decoration: none; }
+
+/* ── Heading block: plain text on the page, no band, no stripe, no card ─── */
+:root:root .extension-workspace section.detail .detail-head {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: 12px 24px; margin: 0 0 28px; padding: 0;
+  background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; position: static;
+}
+:root:root .extension-workspace section.detail .detail-head::before { content: none; display: none; }
+:root:root .extension-workspace section.detail .detail-head.note-head { align-items: center; }
+:root:root .extension-workspace section.detail .detail-head > div:first-child:not(.page-actions) {
+  display: flex; flex-direction: column; gap: 6px; flex: 1 1 340px; min-width: 0;
+}
+
+/* Title: h1, the title field on editable pages, the read-mode titles */
+:root:root .extension-workspace section.detail .detail-head :is(h1, .title-input, .detail-title, .bench-read-title, .paper-h1) {
+  margin: 0; color: var(--text); font-size: var(--dt-title); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em;
+  overflow-wrap: anywhere; text-wrap: balance;
+}
+/* The title field reads as the title; hover hints it is editable, focus shows where you type */
+:root:root .extension-workspace section.detail .detail-head .title-input {
+  min-width: 0; padding: 2px 6px; margin: 0 0 0 -6px;
+  border: 1px solid transparent; border-radius: var(--r-2); background: transparent; box-shadow: none;
+  transition: background-color .15s ease-out, border-color .15s ease-out;
+}
+:root:root .extension-workspace section.detail .detail-head > .title-input { flex: 1 1 280px; width: auto; }
+:root:root .extension-workspace section.detail .detail-head > div .title-input { flex: none; width: calc(100% + 6px); }
+:root:root .extension-workspace section.detail .detail-head .title-input:hover { background: var(--surface-2); }
+:root:root .extension-workspace section.detail .detail-head .title-input:focus {
+  outline: none; background: var(--surface); border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent);
+}
+:root:root .extension-workspace section.detail .detail-head .title-input::placeholder { color: var(--text-3); }
+
+/* Meta lines under the title */
+:root:root .extension-workspace section.detail .detail-head :is(p, .muted) { color: var(--text-2); }
+:root:root .extension-workspace section.detail .detail-head p { margin: 0; font-size: var(--f-sm); line-height: 1.5; max-width: 80ch; }
+:root:root .extension-workspace section.detail .detail-head p a { color: var(--text); }
+/* .dt-meta: one wrapping line of facts under a title (date · venue · project) */
+:root:root .extension-workspace section.detail .dt-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin: 0; color: var(--text-2); font-size: var(--f-sm); line-height: 1.5;
+}
+:root:root .extension-workspace section.detail .dt-meta strong { color: var(--text); font-weight: 600; }
+:root:root .extension-workspace section.detail .detail-head .kicker { margin: 0 0 -2px; color: var(--text-2); font-size: var(--f-xs); font-weight: 500; }
+:root:root .extension-workspace section.detail .detail-head .deadline-headline { gap: 6px 10px; font-size: var(--f-sm); }
+:root:root .extension-workspace section.detail .detail-head .deadline-headline strong { color: var(--text); font-size: var(--f-md); font-weight: 600; }
+/* Identifier links (DOI, arXiv, PubMed): plain quiet links, not pills */
+:root:root .extension-workspace section.detail .id-links { gap: 4px 16px; margin-top: 2px; font-size: var(--f-xs); }
+:root:root .extension-workspace section.detail .id-links:empty { display: none; }
+:root:root .extension-workspace section.detail .id-links a {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0; border-radius: 0; background: none; color: var(--text-2);
+}
+:root:root .extension-workspace section.detail .id-links a:hover { color: var(--text); filter: none; text-decoration: underline; }
+
+/* ── Page actions: compact, on the right ───────────────────────────────── */
+:root:root .extension-workspace section.detail .page-actions { gap: 4px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+:root:root .extension-workspace section.detail .page-actions .citation-export { gap: 4px; }
+:root:root .extension-workspace section.detail .page-actions :is(button, a.button-like):not(.primary):not(.icon) {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: var(--r-2); background: transparent; box-shadow: none;
+  color: var(--text); font-size: var(--f-xs); font-weight: 500; text-decoration: none; white-space: nowrap;
+}
+:root:root .extension-workspace section.detail .page-actions :is(button, a.button-like):not(.primary):not(.icon):hover:not(:disabled) {
+  background: var(--surface-2); border-color: var(--border-strong); text-decoration: none;
+}
+:root:root .extension-workspace section.detail .page-actions button.primary { min-height: 32px; padding: 0 12px; font-size: var(--f-xs); }
+/* One grain thing per page: when the body already carries the primary action (a version
+   editor's Save, "Edit / new version"), the head's primary steps back to a plain button.
+   The reading timer's Start in the side column is a tool, not the page's main action. */
+:root:root .extension-workspace section.detail:has(:is(.detail-main, .detail-side, .library-version, form) button.primary:not(.reading-timer *)) .page-actions button.primary,
+:root:root .extension-workspace section.detail .detail-side .reading-timer button.primary {
+  background: transparent; border: 1px solid var(--border); box-shadow: none; animation: none; filter: none;
+  color: var(--text); font-weight: 500;
+}
+:root:root .extension-workspace section.detail:has(:is(.detail-main, .detail-side, .library-version, form) button.primary:not(.reading-timer *)) .page-actions button.primary:is(:hover, :focus-visible):not(:disabled),
+:root:root .extension-workspace section.detail .detail-side .reading-timer button.primary:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--surface-2); border-color: var(--border-strong); color: var(--text); animation: none; filter: none;
+}
+:root:root .extension-workspace section.detail .page-actions button.icon {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; min-height: 32px; padding: 0; color: var(--text-2); border-radius: var(--r-2);
+}
+:root:root .extension-workspace section.detail .page-actions button.icon:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+:root:root .extension-workspace section.detail .page-actions button.icon.on,
+:root:root .extension-workspace section.detail .page-actions button.icon[aria-pressed="true"] { color: var(--text); background: var(--surface-2); }
+:root:root .extension-workspace section.detail .page-actions button.icon.danger:hover:not(:disabled) { color: var(--danger); background: var(--danger-soft); }
+:root:root .extension-workspace section.detail .page-actions .save-status { margin-right: 6px; color: var(--text-2); font-size: var(--f-xs); }
+:root:root .extension-workspace section.detail .page-actions .save-status.error { color: var(--danger); }
+
+/* ── Notices and link rows between the head and the content ────────────── */
+:root:root .extension-workspace section.detail .notice {
+  margin: 0 0 16px; padding: 9px 12px; border-radius: var(--r-2); background: var(--surface-2); color: var(--text); font-size: var(--f-sm);
+}
+:root:root .extension-workspace section.detail .notice a { color: inherit; }
+:root:root .extension-workspace section.detail .link-row { flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; font-size: var(--f-sm); }
+:root:root .extension-workspace section.detail .link-row:empty { display: none; }
+:root:root .extension-workspace section.detail .link-row a { color: var(--text-2); }
+:root:root .extension-workspace section.detail .link-row a:hover { color: var(--text); }
+/* "Last saved …" under a page */
+:root:root .extension-workspace section.detail > p.small.muted { margin: 12px 0; color: var(--text-2); font-size: var(--f-xs); }
+
+/* ── Layout: main column and side column ──────────────────────────────── */
+:root:root .extension-workspace section.detail .detail-grid {
+  grid-template-columns: minmax(0, 1fr) var(--dt-side); gap: 28px var(--dt-col-gap); align-items: start;
+}
+
+/* The main column is one surface; its sections are split by hairlines, not boxed */
+:root:root .extension-workspace section.detail :is(.detail-main, .dt-sheet) {
+  display: flex; flex-direction: column; gap: 0; min-width: 0;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); box-shadow: none;
+}
+:root:root .extension-workspace section.detail :is(.detail-main, .dt-sheet) > * {
+  margin: 0; padding: var(--dt-pad-y) var(--dt-pad-x); min-width: 0;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+:root:root .extension-workspace section.detail :is(.detail-main, .dt-sheet) > * + * { border-top: 1px solid var(--border); }
+:root:root .extension-workspace section.detail :is(.detail-main, .dt-sheet) > .fold { padding-block: 4px; }
+/* Folds keep their 16px icons here (the workspace resets every svg to its own size) */
+:root:root .extension-workspace section.detail .fold :is(.fold-chev, .fold-icon svg) { width: 16px; height: 16px; }
+
+/* The side column: no surface, a quiet list of facts and small groups split by hairlines */
+:root:root .extension-workspace section.detail .detail-side { gap: 0; min-width: 0; }
+:root:root .extension-workspace section.detail .detail-side > * {
+  margin: 0; padding: 18px 0; min-width: 0;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+:root:root .extension-workspace section.detail .detail-side > :first-child { padding-top: 6px; }
+:root:root .extension-workspace section.detail .detail-side > * + * { border-top: 1px solid var(--border); }
+:root:root .extension-workspace section.detail .detail-side > .fold { padding-block: 2px; }
+
+/* Any other card left on a detail page: a quiet surface without shadow */
+:root:root .extension-workspace section.detail .card { box-shadow: none; border-color: var(--border); }
+
+/* ── Section headings: sentence case, small, semibold ─────────────────── */
+:root:root .extension-workspace section.detail .section-head { min-height: 28px; margin: 0 0 10px; gap: 8px; }
+:root:root .extension-workspace section.detail :is(.section-title, .section-head h2, .section-head h3, .md-label, .dt-heading, .action-items > h3, .abstract > summary) {
+  margin: 0; color: var(--text); font-size: var(--f-sm); font-weight: 600; line-height: 1.4; letter-spacing: 0; text-transform: none;
+}
+:root:root .extension-workspace section.detail .section-title { display: flex; align-items: center; gap: 8px; }
+:root:root .extension-workspace section.detail .section-title svg { color: var(--text-2); }
+/* In the side column a group heading reads as a label, like the facts around it */
+:root:root .extension-workspace section.detail .detail-side :is(h3, .section-head h3, .section-title, .md-label) {
+  display: flex; align-items: center; gap: 6px; margin: 0; color: var(--text-2); font-size: var(--f-xs); font-weight: 500;
+}
+:root:root .extension-workspace section.detail .detail-side > * > h3:first-child { margin-bottom: 8px; }
+
+/* Quiet inline actions in a section head (Add, Task, Literature note, Attach file, Edit).
+   Only plain actions: stateful controls (segmented radios, tabs, toggles) keep their own
+   selected style, so the chosen option stays visible. */
+:root:root .extension-workspace section.detail .section-head :is(button, a.button-like):not(.primary, .icon, .on, .active, [role="radio"], [role="tab"], [aria-pressed], [aria-selected], [role="radiogroup"] *, [role="tablist"] *, .pm-seg *),
+:root:root .extension-workspace section.detail button.dt-add {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 0 8px; margin: 0;
+  border: 0; border-radius: var(--r-2); background: transparent; box-shadow: none;
+  color: var(--text-2); font-size: var(--f-xs); font-weight: 500;
+}
+:root:root .extension-workspace section.detail button.dt-add { margin-left: -8px; }
+:root:root .extension-workspace section.detail .section-head :is(button, a.button-like):not(.primary, .icon, .on, .active, [role="radio"], [role="tab"], [aria-pressed], [aria-selected], [role="radiogroup"] *, [role="tablist"] *, .pm-seg *):hover:not(:disabled),
+:root:root .extension-workspace section.detail button.dt-add:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+:root:root .extension-workspace section.detail .section-head > .row { gap: 4px; }
+
+/* ── Empty states: one quiet line, no icon block ──────────────────────── */
+:root:root .extension-workspace section.detail .empty {
+  flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 10px;
+  min-height: 0; padding: 2px 0; text-align: left; color: var(--text-2); font-size: var(--f-sm);
+}
+:root:root .extension-workspace section.detail .empty .empty-icon { display: none; }
+:root:root .extension-workspace section.detail .empty .empty-action { margin: 0; }
+:root:root .extension-workspace section.detail .empty-state {
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px; padding: 4px 0;
+  border: 0; border-radius: 0; text-align: left; color: var(--text-2); font-size: var(--f-sm);
+}
+:root:root .extension-workspace section.detail .empty-state > svg { display: none; }
+:root:root .extension-workspace section.detail .empty-state p { margin: 0; }
+:root:root .extension-workspace section.detail :is(.detail-main, .dt-sheet, .detail-side) p.muted.small { margin: 0; color: var(--text-2); font-size: var(--f-sm); }
+:root:root .extension-workspace section.detail .dt-empty {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; color: var(--text-2); font-size: var(--f-sm);
+}
+
+/* ── Facts: label above value; controls read as text until hover or focus ─ */
+:root:root .extension-workspace section.detail :is(.side-fields, .dt-facts) { display: flex; flex-direction: column; gap: 14px; }
+:root:root .extension-workspace section.detail :is(.note-props, .dt-facts.row) {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 1fr)); gap: 14px 28px;
+  margin: 0 0 20px; padding: 0 0 20px; border-bottom: 1px solid var(--border);
+}
+:root:root .extension-workspace section.detail :is(.note-props, .dt-facts.row) > :is(.grow, .wide) { grid-column: 1 / -1; }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) :is(.field, .dt-fact) {
+  display: flex; flex-direction: column; gap: 3px; min-width: 0; color: var(--text-2); font-size: var(--f-xs);
+}
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) .field > span:first-child,
+:root:root .extension-workspace section.detail .dt-label { color: var(--text-2); font-size: var(--f-xs); font-weight: 500; line-height: 1.4; }
+:root:root .extension-workspace section.detail .dt-value { color: var(--text); font-size: var(--f-md); line-height: 1.5; overflow-wrap: anywhere; }
+:root:root .extension-workspace section.detail .dt-value.muted { color: var(--text-2); }
+
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) :where(select, input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], .tag-input input)),
+:root:root .extension-workspace section.detail .dt-quiet {
+  width: calc(100% + 8px); max-width: none; min-width: 0; margin: 0 0 0 -8px; padding: 5px 8px;
+  border: 1px solid transparent; border-radius: var(--r-2); background-color: transparent; box-shadow: none;
+  color: var(--text); font-size: var(--f-md); line-height: 1.4;
+  transition: background-color .15s ease-out, border-color .15s ease-out, box-shadow .15s ease-out;
+}
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) select,
+:root:root .extension-workspace section.detail select.dt-quiet {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 26px; text-overflow: ellipsis;
+  background-image: var(--dt-chev); background-repeat: no-repeat; background-position: right 8px center; background-size: 0 0;
+}
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) :where(select, input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], .tag-input input)):hover,
+:root:root .extension-workspace section.detail .dt-quiet:hover { background-color: var(--surface-2); }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) select:is(:hover, :focus),
+:root:root .extension-workspace section.detail select.dt-quiet:is(:hover, :focus) { background-size: 12px 12px; }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) :where(select, input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], .tag-input input)):focus,
+:root:root .extension-workspace section.detail .dt-quiet:focus {
+  outline: none; background-color: var(--surface); border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent);
+}
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) :where(input, select)::placeholder { color: var(--text-3); }
+/* Empty slots read as slots, not as facts: an unset date shows its dd-mm-yyyy mask faint,
+   and a link picker left on its empty option ("No paper", "Not yet") is quiet text-2.
+   React keeps value="" on an empty controlled input. */
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts, .detail-side) input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"])[value=""]:not(:focus) { color: var(--text-3); }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts, .detail-side) select:has(> option[value=""]:checked):not(:focus) { color: var(--text-2); }
+/* On touch screens there is no hover: keep a faint chevron so a select still looks pickable */
+@media (hover: none) {
+  :root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) select,
+  :root:root .extension-workspace section.detail select.dt-quiet { background-size: 12px 12px; }
+}
+/* Dates: the written-out date stays under the field, aligned with the label; the
+   calendar button stays faint until the field is pointed at or focused */
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) .date-words { color: var(--text-2); }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) input::-webkit-calendar-picker-indicator { opacity: .4; cursor: pointer; transition: opacity .15s ease-out; }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) input:is(:hover, :focus)::-webkit-calendar-picker-indicator { opacity: 1; }
+/* Link-to pickers and tags: chips, then a quiet "Add…" that reads as an action */
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) .multi-picker { gap: 4px 6px; }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) .multi-picker select { flex: 1 1 140px; width: auto; color: var(--text-2); }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) .multi-picker .chip + select,
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) .multi-picker .chip ~ select { margin-left: 0; }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) .chip { background: var(--surface-2); color: var(--text); font-size: var(--f-sm); }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) .tag-input {
+  margin-left: -8px; padding: 3px 6px; border-color: transparent; background: transparent; box-shadow: none;
+  transition: background-color .15s ease-out, border-color .15s ease-out;
+}
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) .tag-input:hover { background: var(--surface-2); }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) .tag-input:focus-within {
+  background: var(--surface); border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent);
+}
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) .tag-input input { min-height: 0; padding: 3px 2px; font-size: var(--f-md); }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) .tag-input input::placeholder { color: var(--text-2); }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) .stars { margin-left: -1px; }
+/* Rating in ink, not gold; the unrated stars faint but visible in both themes */
+:root:root .extension-workspace section.detail .stars :is(button, span) { color: color-mix(in srgb, var(--text-3) 55%, transparent); }
+:root:root .extension-workspace section.detail .stars :is(button, span).on { color: var(--text); }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) button.link { color: var(--text-2); font-size: var(--f-xs); }
+:root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts) button.link:hover { color: var(--text); }
+
+/* ── Reading text: ink at a comfortable size, about 70 characters wide ── */
+:root:root .extension-workspace section.detail :is(.markdown, .dt-prose, .detail-subtitle) { max-width: 70ch; }
+:root:root .extension-workspace section.detail :is(.markdown, .dt-prose) { color: var(--text); font-size: var(--f-md); line-height: 1.65; }
+:root:root .extension-workspace section.detail .markdown blockquote { border-left-color: var(--border-strong); }
+:root:root .extension-workspace section.detail .abstract > summary { cursor: pointer; }
+:root:root .extension-workspace section.detail .abstract > summary::marker { color: var(--text-2); }
+:root:root .extension-workspace section.detail .abstract p { max-width: 70ch; margin: 10px 0 0; color: var(--text); font-size: var(--f-md); line-height: 1.65; }
+
+/* Markdown sections: a small Edit / Preview switch; the preview is plain text, not a box */
+:root:root .extension-workspace section.detail .md-editor { gap: 8px; }
+:root:root .extension-workspace section.detail .md-toolbar { min-height: 28px; gap: 8px; }
+:root:root .extension-workspace section.detail .md-modes { gap: 0; padding: 2px; border: 1px solid var(--border); border-radius: var(--r-2); background: transparent; }
+:root:root .extension-workspace section.detail .md-modes button { min-height: 0; padding: 2px 9px; border: 0; border-radius: 6px; background: none; box-shadow: none; color: var(--text-2); font-size: var(--f-2xs); font-weight: 500; }
+:root:root .extension-workspace section.detail .md-modes button:hover:not(:disabled) { color: var(--text); background: none; }
+:root:root .extension-workspace section.detail .md-modes button.on { background: var(--surface-2); color: var(--text); font-weight: 600; box-shadow: none; }
+:root:root .extension-workspace section.detail .md-preview { min-height: 0; padding: 0; border: 0; border-radius: 0; }
+:root:root .extension-workspace section.detail .md-preview > p.muted { margin: 0; color: var(--text-2); font-size: var(--f-sm); }
+
+/* Paper reading notes: plain headed text, no ruled notebook or coloured margin */
+:root:root .extension-workspace section.detail .notebook { background: transparent; }
+:root:root .extension-workspace section.detail .notebook .section-title { padding-left: 0; }
+:root:root .extension-workspace section.detail .reading-notes { padding-left: 0; gap: 18px 32px; }
+:root:root .extension-workspace section.detail .reading-notes .field { gap: 4px; }
+:root:root .extension-workspace section.detail .reading-notes .field > span { color: var(--text-2); font-size: var(--f-xs); font-weight: 600; }
+:root:root .extension-workspace section.detail .reading-notes .field > p { margin: 0; max-width: 70ch; color: var(--text); font-size: var(--f-md); line-height: 1.6; }
+:root:root .extension-workspace section.detail .reading-notes textarea {
+  padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--r-2); background: var(--surface); line-height: 1.55; min-height: 0;
+}
+:root:root .extension-workspace section.detail .reading-notes textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* Badges in a detail page are neutral; only negative states keep the danger colour */
+:root:root .extension-workspace section.detail .badge { background: var(--surface-2); color: var(--text-2); font-weight: 500; }
+:root:root .extension-workspace section.detail .badge:is(.warn, .accent, .pos, .settled, .lent) { background: var(--surface-2); color: var(--text); }
+:root:root .extension-workspace section.detail .badge:is(.danger, .overdue, .borrowed) { background: var(--danger-soft); color: var(--danger); }
+
+/* Lists inside the sheet line up with the section heading; rows keep their hover */
+:root:root .extension-workspace section.detail :is(.detail-main, .dt-sheet) :is(.note-list, .task-list, .paper-list, .meeting-list, .deadline-list) { margin-inline: -6px; }
+:root:root .extension-workspace section.detail :is(.detail-main, .dt-sheet) :is(.note-list, .paper-list, .meeting-list, .deadline-list) li { border-radius: var(--r-2); }
+:root:root .extension-workspace section.detail .file-list li { gap: 8px; padding: 6px 0; }
+:root:root .extension-workspace section.detail .file-list .link { color: var(--text); font-size: var(--f-sm); }
+
+/* Reading timer in the side column */
+:root:root .extension-workspace section.detail .reading-timer { gap: 8px; }
+:root:root .extension-workspace section.detail .reading-clock { font-size: 1.625rem; font-weight: 500; line-height: 1.1; letter-spacing: 0; }
+
+/* ── One column below 1100px: the facts spread into columns ───────────── */
+@media (max-width: 1100px) {
+  :root:root .extension-workspace section.detail .detail-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  :root:root .extension-workspace section.detail .side-fields {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 14px 28px;
+  }
+  :root:root .extension-workspace section.detail .detail-side > :first-child { padding-top: 0; }
+}
+@media (max-width: 640px) {
+  :root:root .extension-workspace section.detail { --dt-pad-x: 16px; --dt-pad-y: 16px; }
+  :root:root .extension-workspace section.detail .detail-head { gap: 12px; margin-bottom: 20px; }
+  :root:root .extension-workspace section.detail .detail-head > div:first-child:not(.page-actions) { flex-basis: 100%; }
+  :root:root .extension-workspace section.detail .detail-head .page-actions { justify-content: flex-start; }
+  :root:root .extension-workspace section.detail .reading-notes { grid-template-columns: minmax(0, 1fr); }
+  :root:root .extension-workspace section.detail .side-fields { grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 14px 20px; }
+  /* a date with a time needs the whole row to show in full */
+  :root:root .extension-workspace section.detail :is(.side-fields, .note-props, .dt-facts.row) > :has(input[type="datetime-local"]) { grid-column: 1 / -1; }
+  :root:root .extension-workspace section.detail :is(.note-props, .dt-facts.row) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 12px 20px; }
+}
+/* Touch screens: keep a finger-sized target for every compact control */
+@media (pointer: coarse) {
+  :root:root .extension-workspace section.detail .page-actions :is(button, a.button-like) { min-height: 40px; }
+  :root:root .extension-workspace section.detail .page-actions button.icon { width: 40px; height: 40px; }
+  :root:root .extension-workspace section.detail .section-head :is(button, a.button-like):not(.primary, .icon, .on, .active, [role="radio"], [role="tab"], [aria-pressed], [aria-selected], [role="radiogroup"] *, [role="tablist"] *, .pm-seg *),
+  :root:root .extension-workspace section.detail button.dt-add { min-height: 40px; }
+  :root:root .extension-workspace section.detail .md-modes button { min-height: 36px; padding: 0 12px; font-size: var(--f-xs); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:root .extension-workspace section.detail :is(.title-input, .dt-quiet, .tag-input, select, input) { transition: none; }
+}
