@@ -27,12 +27,15 @@
 :root:root .project-head .project-title-edit:hover svg,
 :root:root .project-head .project-title-edit:focus-visible svg { opacity: 1; color: var(--text-2); }
 :root:root .project-head .project-title-edit:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+/* Editing is in place: the heading itself becomes the text you type into — same size, same
+   wrap, full width, no form box. It grows with the text (field-sizing) and shows only a caret. */
 :root:root .project-head .project-title-input {
-  width: 100%; max-width: 100%; margin: 0 0 0 -8px; padding: 2px 8px;
+  display: block; box-sizing: border-box; width: 100%; max-width: 100%; margin: 0; padding: 0;
   font: inherit; font-size: var(--f-2xl); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
-  color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-2);
+  color: var(--text); background: transparent; border: 0; outline: none; resize: none;
+  overflow: hidden; overflow-wrap: anywhere; field-sizing: content; min-height: 1lh;
+  caret-color: var(--accent);
 }
-:root:root .project-head .project-title-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: transparent; }
 .project-facts { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; margin: 0; color: var(--text-2); font-size: var(--f-sm); line-height: 1.5; }
 .project-facts > span { white-space: nowrap; }
 /* The dot goes before a fact, so a wrapped line starts "· Target …" and never ends on a dangling dot */
