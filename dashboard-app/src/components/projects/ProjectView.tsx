@@ -54,12 +54,13 @@ const markTabEdges=(nav:HTMLElement)=>{
     semantics and keyboard/touch access both hold. Commits on Enter or blur; Escape cancels. */
 function EditableTitle({value,canEdit,onSave}:{value:string;canEdit:boolean;onSave(name:string):void}){
  const [editing,setEditing]=useState(false);
- const inputRef=useRef<HTMLInputElement>(null);
+ const inputRef=useRef<HTMLTextAreaElement>(null);
  useEffect(()=>{if(editing){const el=inputRef.current;el?.focus();el?.select()}},[editing]);
  if(!canEdit)return <h1 className="project-title">{value}</h1>;
  if(editing){
-  const commit=()=>{const next=inputRef.current?.value.trim()??"";if(next&&next!==value)onSave(next);setEditing(false)};
-  return <h1 className="project-title"><input ref={inputRef} className="project-title-input" defaultValue={value} aria-label="Project name"
+  // A title is one line of prose: collapse any pasted newlines, keep it an in-place edit of the heading.
+  const commit=()=>{const next=(inputRef.current?.value??"").replace(/\s+/g," ").trim();if(next&&next!==value)onSave(next);setEditing(false)};
+  return <h1 className="project-title"><textarea ref={inputRef} className="project-title-input" rows={1} defaultValue={value} aria-label="Project name"
    onBlur={commit} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();commit()}else if(e.key==="Escape"){e.preventDefault();setEditing(false)}}}/></h1>;
  }
  return <h1 className="project-title"><button type="button" className="project-title-edit" title="Rename project" onClick={()=>setEditing(true)}>
