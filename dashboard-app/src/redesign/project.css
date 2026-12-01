@@ -12,6 +12,27 @@
 :root:root .project-head { align-items: flex-start; gap: var(--s-5); }
 .project-head-main { display: grid; gap: 8px; min-width: 0; }
 :root:root .project-head h1 { font-size: var(--f-2xl); line-height: 1.15; letter-spacing: -.01em; overflow-wrap: anywhere; }
+:root:root .project-head h1.project-title { margin: 0; }
+/* Click the title to rename. The whole title is the target (so touch and keyboard reach it);
+   the pencil flows right after the text as a persistent-but-quiet cue, never the only way in. */
+:root:root .project-head .project-title-edit {
+  display: inline; margin: 0; padding: 0; border: 0; border-radius: var(--r-2);
+  font: inherit; color: inherit; text-align: left; cursor: text; overflow-wrap: anywhere;
+}
+:root:root .project-head .project-title-edit svg {
+  width: .58em; height: .58em; margin-left: 10px; vertical-align: -.02em; flex: none;
+  color: var(--text-3); opacity: .5; transition: opacity .15s ease-out, color .15s ease-out;
+}
+:root:root .project-head .project-title-edit:hover > span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+:root:root .project-head .project-title-edit:hover svg,
+:root:root .project-head .project-title-edit:focus-visible svg { opacity: 1; color: var(--text-2); }
+:root:root .project-head .project-title-edit:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+:root:root .project-head .project-title-input {
+  width: 100%; max-width: 100%; margin: 0 0 0 -8px; padding: 2px 8px;
+  font: inherit; font-size: var(--f-2xl); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+  color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-2);
+}
+:root:root .project-head .project-title-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: transparent; }
 .project-facts { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; margin: 0; color: var(--text-2); font-size: var(--f-sm); line-height: 1.5; }
 .project-facts > span { white-space: nowrap; }
 /* The dot goes before a fact, so a wrapped line starts "· Target …" and never ends on a dangling dot */
