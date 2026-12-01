@@ -49,6 +49,23 @@ const markTabEdges=(nav:HTMLElement)=>{
  nav.dataset.fadeEnd=String(more&&nav.scrollLeft<nav.scrollWidth-nav.clientWidth-1);
 };
 
+/** The project heading: a plain <h1> for viewers, click-to-edit for anyone who can edit.
+    The <h1> is kept as the page heading; the edit control is a button inside it, so heading
+    semantics and keyboard/touch access both hold. Commits on Enter or blur; Escape cancels. */
+function EditableTitle({value,canEdit,onSave}:{value:string;canEdit:boolean;onSave(name:string):void}){
+ const [editing,setEditing]=useState(false);
+ const inputRef=useRef<HTMLInputElement>(null);
+ useEffect(()=>{if(editing){const el=inputRef.current;el?.focus();el?.select()}},[editing]);
+ if(!canEdit)return <h1 className="project-title">{value}</h1>;
+ if(editing){
+  const commit=()=>{const next=inputRef.current?.value.trim()??"";if(next&&next!==value)onSave(next);setEditing(false)};
+  return <h1 className="project-title"><input ref={inputRef} className="project-title-input" defaultValue={value} aria-label="Project name"
+   onBlur={commit} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();commit()}else if(e.key==="Escape"){e.preventDefault();setEditing(false)}}}/></h1>;
+ }
+ return <h1 className="project-title"><button type="button" className="project-title-edit" title="Rename project" onClick={()=>setEditing(true)}>
+  <span>{value}</span><Pencil aria-hidden/></button></h1>;
+}
+
 export function ProjectView({projectId,accessRole}:{projectId:string;accessRole?:"editor"|"viewer"}){
  const data=useData(),ui=useUi();
  const project=data.projects.byId.get(projectId)??null;
@@ -124,7 +141,8 @@ export function ProjectView({projectId,accessRole}:{projectId:string;accessRole?
 
  return <div className="project-view">
   <header className="project-head">
-   <div className="project-head-main"><p className="kicker">Scientific project</p><h1>{project.name}</h1>
+   <div className="project-head-main"><p className="kicker">Scientific project</p>
+    <EditableTitle value={project.name} canEdit={canEdit} onSave={name=>void data.projects.update(projectId,{name})}/>
     <p className="project-facts">
      <span className="project-phase">{phaseLabel(project.phase)}</span>
      {area&&<span>{area}</span>}
