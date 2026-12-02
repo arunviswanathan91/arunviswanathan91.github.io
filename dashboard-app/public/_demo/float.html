@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Focus widget · Arun's Workspace</title>
+<style id="font-css">
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans/DMSans-wght.ttf) format("truetype");font-weight:100 1000;font-style:normal}
+</style>
+<style id="widget-css">
+/* tasteskill v2.5 app.css (MIT License, Copyright (c) 2026 Leonxlnx): https://github.com/Leonxlnx/taste-skill. Keep this line in every copy. */
+/* Reduced to the rules this page uses. :root carries the sheet's roles as brand.json records them
+   (Arun's Workspace: DM Sans, neutral ledger greys, the grain only on the bead and the selected option). */
+:root{
+ --ground:#0f0f0f;--surface:#171717;--raised:#222222;--border:#2a2a2a;--rule:#1f1f1f;--control:#4c4c4c;
+ --text:#f2f2f2;--muted:#9a9a9a;--primary:#f2f2f2;--primary-ink:#0a0a0a;--negative:#b0463a;
+ --pill-negative-bg:#2c1a1a;--pill-negative-ink:#e58a80;--focus:#7cc4f2;
+ --desk:#24272d;--app-win:#1b1d21;--app-bar:#202328;--app-line:#2e3238;--away-line:#5a5f66;
+ --shadow-float:0 12px 32px rgba(0,0,0,.38);--shadow-tip:0 6px 18px rgba(0,0,0,.32);
+ --w-bg:rgba(20,20,20,.94);--w-fg:#f4f4f2;--w-dim:#a3a3a3;--w-line:#333333;
+ --scene-ink:#ffffff;--scene-dim:rgba(255,255,255,.34);--scene-line:rgba(255,255,255,.3);--scene-well:rgba(6,12,20,.24);
+ --scene-base:#16324a;--scene-1:#2b5d8a;--scene-2:#4f8a6a;--scene-3:#6b6f4a;
+ --scene-shade-1:rgba(4,10,18,.35);--scene-shade-2:rgba(4,10,18,.05);--scene-shade-3:rgba(4,10,18,.45);--cloud:rgba(255,255,255,.12);
+ --g-1:#8fe0b5;--g-2:#7cc4f2;--g-3:#f7b98a;--g-ink:#0b2e21;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.6 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --font:"DM Sans",system-ui,sans-serif;
+ --fs-title:24px;--fs-section:16px;--fs-body:14px;--fs-small:12px;--fs-2xs:11px;--fs-clock-xl:66px;--fs-clock-l:36px;--fs-clock-m:20px;
+ --radius-card:8px;--radius-control:6px;--radius-pill:999px;--radius-window:18px;--radius-orbit:28px;--radius-ribbon:14px;
+ --gap:16px;--card-pad:20px;--control-height:36px;--hit:44px;
+ --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--t-ui:180ms;--t-open:220ms;
+}
+[data-theme=light]{
+ --ground:#f7f7f6;--surface:#ffffff;--raised:#eeeeee;--border:#e2e2e0;--rule:#f0f0f0;--control:#d4d4d4;
+ --text:#0a0a0a;--muted:#6b6b6b;--primary:#141414;--primary-ink:#ffffff;
+ --pill-negative-bg:#ffedea;--pill-negative-ink:#831c1e;
+ --desk:#e4e6ea;--app-win:#fafafa;--app-bar:#f0f0f0;--app-line:#e2e2e2;--away-line:#9aa0a6;
+ --shadow-float:0 12px 32px rgba(0,0,0,.14);--shadow-tip:0 6px 18px rgba(0,0,0,.12);
+ --w-bg:rgba(255,255,255,.96);--w-fg:#0a0a0a;--w-dim:#6b6b6b;--w-line:#e2e2e0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--text);font:400 var(--fs-body)/1.45 var(--font);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+/* the grain: the one colour, on the bead and the selected option only */
+@property --gx{syntax:'<percentage>';inherits:true;initial-value:0%}
+@property --gy{syntax:'<percentage>';inherits:true;initial-value:0%}
+.grain-fill{background-color:var(--g-2);background-image:var(--grain),radial-gradient(110% 150% at var(--gx) var(--gy),var(--g-1),transparent 70%),radial-gradient(110% 150% at 100% 100%,var(--g-3),transparent 70%);
+ background-size:220px 220px,100% 100%,100% 100%;background-blend-mode:soft-light,normal,normal;color:var(--g-ink);animation:grain-turn 18s ease-in-out infinite}
+@keyframes grain-turn{0%{--gx:0%;--gy:0%}33%{--gx:80%;--gy:10%}66%{--gx:100%;--gy:90%}100%{--gx:0%;--gy:0%}}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.solid{fill:currentColor;stroke:none}
+.pause-i,.is-running .play-i{display:none}
+.is-running .pause-i{display:block}
+/* a press sinks the control a little and springs back */
+.press{transition:scale .35s var(--spring)}
+.press:active{scale:.92;transition-duration:80ms}
+
+/* ===================== Resting markers ===================== */
+/* Each marker is a 44px hit box; the drawn marker sits inside it at its own size.
+   Phase is told by the ring's gaps (focus none, short break one, long break two), never by a hue. */
+.mk{--mk-bg:var(--surface);position:absolute;display:grid;place-items:center;width:var(--hit);height:var(--hit);padding:0;margin:0;border:0;background:none;color:var(--text);cursor:pointer;touch-action:none;user-select:none}
+.mk.static{position:relative;cursor:default}
+.mk:focus-visible{outline:none}
+.mk:focus-visible .mk-face{outline:2px solid var(--focus);outline-offset:3px}
+.mk-face{position:relative;display:block;opacity:.55;transition:opacity var(--t-ui) var(--ease)}
+.mk.awake .mk-face,.mk:focus-visible .mk-face,.mk.static .mk-face,.mk.is-open .mk-face{opacity:1}
+.mk.gliding{transition:left 200ms var(--ease),top 200ms var(--ease)}
+.mk .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.mk .trk{fill:none;stroke:var(--control);stroke-width:1.5}
+.mk .arc{fill:none;stroke:var(--text);stroke-width:1.5;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0)*100)}
+.mk .gap{fill:none;stroke:var(--mk-bg);stroke-width:4;stroke-dasharray:0 100}
+.mk[data-phase=short] .gap{stroke-dasharray:7 93;stroke-dashoffset:3.5}
+.mk[data-phase=long] .gap{stroke-dasharray:7 43 7 43;stroke-dashoffset:3.5}
+.mk .bead{position:absolute;left:50%;top:50%;border-radius:var(--radius-pill);transition:transform var(--t-ui) var(--ease),opacity var(--t-ui)}
+.mk:not(.is-running) .bead{opacity:.4;filter:saturate(.2)}
+.mk.is-running[data-phase=focus]:not(.static) .bead{animation:breathe 6s ease-in-out infinite,grain-turn 18s ease-in-out infinite}
+@keyframes breathe{0%,100%{scale:.94}50%{scale:1.03}}
+.mk.hop .bead,.w.hop .hopper{animation:hop .9s var(--spring)}
+@keyframes hop{0%{translate:0 0}30%{translate:0 -5px}55%{translate:0 0}75%{translate:0 -1.5px}100%{translate:0 0}}
+.mk .eq{display:inline-flex;align-items:flex-end;gap:1px;height:5px}
+.mk .eq i{width:1.5px;height:40%;border-radius:1px;background:var(--text)}
+.mk .eq i:nth-child(2){height:100%}.mk .eq i:nth-child(3){height:65%}
+.mk:not(.sound-on) .eq{display:none}
+.mk.sound-on.is-running:not(.static) .eq i{animation:eq 1.1s ease-in-out infinite}
+.mk.sound-on.is-running:not(.static) .eq i:nth-child(2){animation-delay:-.4s;animation-duration:.9s}
+.mk.sound-on.is-running:not(.static) .eq i:nth-child(3){animation-delay:-.7s;animation-duration:1.3s}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+
+/* A · Dot: a 32px disc, the ring at its edge, the grain bead in the middle, three ticks under it when sound plays */
+.mk-dot .mk-face{width:32px;height:32px;border-radius:var(--radius-pill);background:var(--mk-bg)}
+.mk-dot .bead{width:12px;height:12px;margin:-6px 0 0 -6px}
+.mk-dot.sound-on .bead{transform:translateY(-2.5px)}
+.mk-dot .eq{position:absolute;left:50%;bottom:5px;height:6px;transform:translateX(-50%)}
+.mk-dot .eq i{width:2px}
+
+/* B · Edge tab: a 6px sliver on a side edge; the fill rises with the session and the bead rides its top.
+   Hovered, it opens to 22px and shows the minutes left. */
+.mk-tab{width:var(--hit);height:64px;justify-items:end}
+.mk-tab.on-left{justify-items:start}
+.mk-tab .mk-face{display:flex;height:64px;align-items:stretch}
+.mk-tab.on-left .mk-face{flex-direction:row-reverse}
+.mk-tab .tab-open{width:0;overflow:hidden;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--mk-bg);border-radius:var(--radius-control) 0 0 var(--radius-control);transition:width var(--t-ui) var(--ease),opacity var(--t-ui) var(--ease)}
+.mk-tab.on-left .tab-open{border-radius:0 var(--radius-control) var(--radius-control) 0}
+.mk-tab.awake .tab-open,.mk-tab:focus-visible .tab-open,.mk-tab.is-open .tab-open{width:16px;opacity:1}
+.mk-tab .mins{font-size:var(--fs-2xs);line-height:1}
+.mk-tab .tab-track{position:relative;width:6px;border-radius:var(--radius-pill);background:var(--control);overflow:hidden}
+.mk-tab[data-phase=short] .tab-track{-webkit-mask-image:linear-gradient(#000 0 calc(50% - 2px),transparent 0 calc(50% + 2px),#000 0);mask-image:linear-gradient(#000 0 calc(50% - 2px),transparent 0 calc(50% + 2px),#000 0)}
+.mk-tab[data-phase=long] .tab-track{-webkit-mask-image:linear-gradient(#000 0 calc(33.3% - 2px),transparent 0 calc(33.3% + 2px),#000 0 calc(66.6% - 2px),transparent 0 calc(66.6% + 2px),#000 0);mask-image:linear-gradient(#000 0 calc(33.3% - 2px),transparent 0 calc(33.3% + 2px),#000 0 calc(66.6% - 2px),transparent 0 calc(66.6% + 2px),#000 0)}
+.mk-tab .tab-fill{position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0)*100%);background:var(--text)}
+.mk-tab .bead{left:0;top:auto;bottom:calc(var(--p,0)*100% - 3px);width:6px;height:6px}
+.mk-tab:not(.is-running) .tab-fill{opacity:.45}
+
+/* C · Capsule: a 50 × 28 pill: a small ring with its bead, the minutes left, the ticks */
+.mk-capsule{width:58px}
+.mk-capsule .mk-face{display:flex;align-items:center;gap:3px;width:50px;height:28px;padding:0 5px;border-radius:var(--radius-pill);background:var(--mk-bg);box-shadow:inset 0 0 0 1px var(--border)}
+.mk-capsule .mini{position:relative;flex:none;width:16px;height:16px}
+.mk-capsule .bead{width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+.mk-capsule .mins{width:13px;text-align:right;font-size:var(--fs-small);line-height:1}
+.mk-capsule .eq{height:9px}
+
+/* ===================== Expanded widgets ===================== */
+.w{position:absolute;box-shadow:var(--shadow-float)}
+.w svg{display:block}
+.w .eq{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
+.w .eq i{width:2px;height:30%;border-radius:2px;background:currentColor;opacity:.8}
+.w.sound-on.is-running .eq i{animation:eq 1.1s ease-in-out infinite}
+.w.sound-on.is-running .eq i:nth-child(2){animation-delay:-.4s;animation-duration:.9s}
+.w.sound-on.is-running .eq i:nth-child(3){animation-delay:-.7s;animation-duration:1.3s}
+.w:not(.sound-on) .eq{opacity:.35}
+/* 44px hit boxes; the visible control is drawn inside by a transparent border */
+.w .hit{border:4px solid transparent;background-clip:padding-box}
+.collapse{width:var(--hit);height:var(--hit);display:grid;place-items:center;border:0;background:none;color:inherit;opacity:.75;border-radius:var(--radius-pill)}
+.collapse:hover{opacity:1}
+
+/* Window: the Focus page in miniature */
+.w-window{width:340px;height:214px;overflow:hidden;border-radius:var(--radius-window);color:var(--scene-ink);isolation:isolate;background:var(--scene-base);display:grid;grid-template-rows:auto 1fr auto auto;padding:6px 10px 10px 16px}
+.w-window .scene{position:absolute;inset:-20%;z-index:-2;transition:filter 2s var(--ease);animation:drift 40s ease-in-out infinite alternate;
+ background:radial-gradient(45% 55% at 20% 30%,var(--scene-1),transparent 70%),radial-gradient(50% 60% at 80% 70%,var(--scene-2),transparent 70%),radial-gradient(60% 60% at 60% 10%,var(--scene-3),transparent 70%),var(--scene-base)}
+.w-window[data-phase=short] .scene{filter:hue-rotate(-120deg) saturate(.9) brightness(1.08)}
+.w-window[data-phase=long] .scene{filter:hue-rotate(60deg) saturate(.8)}
+@keyframes drift{0%{transform:translate(-3%,-2%) scale(1.02)}100%{transform:translate(3%,2%) scale(1.08) rotate(1deg)}}
+.w-window .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--scene-shade-1),var(--scene-shade-2) 50%,var(--scene-shade-3))}
+.w-window .shade::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:220px 220px;mix-blend-mode:soft-light;opacity:.45}
+.w-window .cloud{position:absolute;z-index:-1;top:20%;width:90px;height:26px;border-radius:var(--radius-pill);background:var(--cloud);filter:blur(6px);animation:float-x 26s linear infinite}
+.w-window .cloud.c2{top:62%;width:120px;animation-duration:38s;animation-delay:-14s;opacity:.7}
+@keyframes float-x{from{left:-130px}to{left:110%}}
+.w-window .top{display:flex;align-items:center;gap:10px;font-size:var(--fs-small);font-weight:600}
+.w-window .top .dots{margin-left:auto;display:flex;gap:4px}
+.w-window .dots i{width:6px;height:6px;border-radius:var(--radius-pill);background:var(--scene-dim)}
+.w-window .dots i.on{background:var(--scene-ink)}
+.w-window .time{align-self:center;justify-self:center;font-size:var(--fs-clock-xl);font-weight:200;letter-spacing:-.05em;line-height:1}
+.w-window .prog{height:3px;border-radius:var(--radius-pill);background:var(--scene-dim);overflow:hidden;margin:0 6px 6px 0}
+.w-window .prog i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--scene-ink)}
+.w-window .row{display:flex;align-items:center;gap:2px}
+.w-window .main{display:inline-flex;align-items:center;gap:6px;height:var(--hit);padding:0 16px;border-radius:var(--radius-pill);font-weight:600;font-size:var(--fs-small)}
+.w-window .ghost{width:var(--hit);height:var(--hit);border-radius:var(--radius-pill);background-color:var(--scene-well);box-shadow:inset 0 0 0 1px var(--scene-line);display:grid;place-items:center;color:var(--scene-ink)}
+.w-window .mix{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:var(--hit);padding:0 12px;border-radius:var(--radius-pill);background-color:var(--scene-well);box-shadow:inset 0 0 0 1px var(--scene-line);font-size:var(--fs-small);max-width:136px;color:var(--scene-ink)}
+.w-window .mix span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Orbit: a round dial; a little moon rides the edge as the session goes */
+.w-orbit{width:232px;height:262px;border-radius:var(--radius-orbit);background:var(--w-bg);color:var(--w-fg);box-shadow:var(--shadow-float),inset 0 0 0 1px var(--w-line);display:grid;justify-items:center;align-content:center;gap:10px;padding:12px}
+.w-orbit .collapse{position:absolute;top:2px;right:2px;color:var(--w-dim)}
+.w-orbit .dial{position:relative;width:176px;height:176px;border:0;padding:0;border-radius:var(--radius-pill);background:none}
+.w-orbit .dial svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.w-orbit .track{fill:none;stroke:var(--w-line);stroke-width:8}
+.w-orbit .arc{fill:none;stroke:url(#orbit-grain);stroke-width:8;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0)*100)}
+.w-orbit .moon-arm{position:absolute;inset:0;transform:rotate(calc(var(--p,0)*360deg))}
+.w-orbit .moon{position:absolute;left:50%;top:0;width:18px;height:18px;margin:-1px 0 0 -9px;border-radius:var(--radius-pill);box-shadow:0 0 0 3px var(--w-bg)}
+.w-orbit:not(.is-running) .moon{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.w-orbit .face{position:absolute;inset:22px;border-radius:var(--radius-pill);display:grid;place-content:center;justify-items:center;gap:2px}
+.w-orbit .face .time{font-size:var(--fs-clock-l);font-weight:300;letter-spacing:-.03em;line-height:1}
+.w-orbit .face small{font-size:var(--fs-small);color:var(--w-dim)}
+.w-orbit .sounds{display:flex;gap:2px}
+.w-orbit .sounds button{width:var(--hit);height:var(--hit);border-radius:var(--radius-pill);display:grid;place-items:center;border:3px solid transparent;background-clip:padding-box}
+.w-orbit .sounds button:not(.grain-fill){background-color:transparent;box-shadow:inset 0 0 0 1px var(--w-line);color:var(--w-dim)}
+
+/* Ribbon: one quiet line for the top edge of the screen; the line itself fills as time passes */
+.w-ribbon{width:470px;height:52px;border-radius:var(--radius-ribbon);background:var(--w-bg);color:var(--w-fg);box-shadow:var(--shadow-float),inset 0 0 0 1px var(--w-line);overflow:hidden;display:flex;align-items:center;gap:6px;padding:0 4px 0 14px;isolation:isolate}
+.w-ribbon .wash{position:absolute;inset:0 auto 0 0;z-index:-1;width:calc(var(--p,0)*100%);opacity:.3}
+.w-ribbon .dot{width:10px;height:10px;border-radius:var(--radius-pill);flex:none}
+.w-ribbon .phase{font-weight:600;font-size:var(--fs-small);white-space:nowrap}
+.w-ribbon .time{font-size:var(--fs-clock-m);font-weight:300;letter-spacing:-.02em;width:58px}
+.w-ribbon .mix{display:inline-flex;align-items:center;gap:7px;font-size:var(--fs-small);color:var(--w-dim);min-width:0;flex:1;white-space:nowrap;overflow:hidden}
+.w-ribbon .mix span{overflow:hidden;text-overflow:ellipsis}
+.w-ribbon button{flex:none;width:var(--hit);height:var(--hit);border-radius:var(--radius-ribbon);display:grid;place-items:center;color:var(--w-dim);border:5px solid transparent;background-clip:padding-box}
+.w-ribbon button:not(.grain-fill){background-color:transparent}
+.w-ribbon button:not(.grain-fill):hover{background-color:var(--w-line);color:var(--w-fg)}
+.w-ribbon .collapse{opacity:1}
+
+/* the floating window (Picture-in-Picture): the marker or the widget sits in the middle */
+body.pip{display:grid;place-items:center;min-height:100vh;overflow:hidden}
+body.pip .mk{position:relative;left:auto!important;top:auto!important}
+body.pip .mk .mk-face{opacity:1}
+body.pip .w{position:relative;left:auto!important;top:auto!important;box-shadow:none}
+
+@media (prefers-reduced-motion:reduce){
+ .mk *,.w *,.w,.grain-fill,.mk-face,.mk.gliding{animation:none!important;transition:none!important}
+}
+</style>
+<style>
+/* ---- the demo page ----
+   Grid: a centred 1100px column, 12 columns of 77px with 16px gutters: 12 × 77 + 11 × 16 = 1100.
+   Resting takes span 4 each: 3 × 356 + 2 × 16 = 1100. Widget view: Window 6 + Orbit 6 (2 × 542 + 16 = 1100),
+   Ribbon spans 12. The note spans 8: 8 × 77 + 7 × 16 = 728. One gap, 16px, both ways. */
+.topbar{border-bottom:1px solid var(--border)}
+.topbar-in,.strip-in,.canvas{max-width:1100px;margin:0 auto}
+.topbar-in{display:flex;align-items:center;gap:24px;min-height:48px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:var(--hit);color:var(--text);text-decoration:none;font-weight:600;white-space:nowrap}
+.brand .mark{display:grid;place-items:center;width:24px;height:24px;border-radius:var(--radius-control);font-size:var(--fs-2xs);font-weight:700}
+.brand .scope{color:var(--muted);font-weight:400}
+.tabs{display:flex;align-self:stretch}
+.tabs a{display:flex;align-items:center;min-height:48px;padding:0 12px;color:var(--muted);text-decoration:none;box-shadow:inset 0 -2px 0 transparent;transition:box-shadow var(--t-ui) var(--ease),color var(--t-ui)}
+.tabs a[aria-current=page]{color:var(--text);box-shadow:inset 0 -2px 0 var(--text)}
+.back{margin-left:auto;display:inline-flex;align-items:center;min-height:var(--hit);color:var(--muted);text-decoration:none;white-space:nowrap}
+.back:hover,.tabs a:hover{color:var(--text)}
+
+.strip{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:1px solid var(--border)}
+.strip-in{display:flex;align-items:center;gap:12px;min-height:52px}
+.strip-label{font-size:var(--fs-small);color:var(--muted);white-space:nowrap}
+.strip .push{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:6px;height:var(--hit);padding:0 14px;border:4px solid transparent;background-clip:padding-box;border-radius:var(--radius-pill);font-size:var(--fs-small);font-weight:500;white-space:nowrap;flex:none}
+.btn.primary{background-color:var(--primary);color:var(--primary-ink)}
+.btn.secondary{background-color:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px var(--control)}
+.btn.secondary[aria-pressed=false]{color:var(--muted)}
+.btn:disabled{cursor:not-allowed;color:var(--muted);box-shadow:inset 0 0 0 1px var(--border)}
+.seg{position:relative;display:inline-flex;flex:none}
+.seg::before{content:"";position:absolute;inset:4px 0;border-radius:var(--radius-pill);background:var(--raised)}
+.seg-ind{position:absolute;top:8px;bottom:8px;left:0;width:0;border-radius:var(--radius-pill);background-color:var(--surface);box-shadow:inset 0 0 0 1px var(--border);transition:left var(--t-ui) var(--ease),width var(--t-ui) var(--ease)}
+.seg.grain .seg-ind{box-shadow:none;background-color:var(--g-2)}
+.seg button{position:relative;height:var(--hit);padding:0 14px;border:0;background:none;color:var(--muted);font-size:var(--fs-small);font-weight:500;white-space:nowrap}
+.seg button[aria-pressed=true]{color:var(--text)}
+.seg.grain button[aria-pressed=true]{color:var(--g-ink)}
+
+.canvas{padding:32px 0 48px}
+.title-row h1{margin:0;font-size:var(--fs-title);font-weight:400;line-height:1.25}
+.title-row p{margin:4px 0 0;color:var(--muted)}
+.title-row .notice{font-size:var(--fs-small)}
+.title-row{margin-bottom:24px}
+.takes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.opens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.opens .wide{grid-column:1 / -1}
+.card{display:grid;gap:12px;align-content:start;padding:var(--card-pad);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card)}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card-h h2{margin:0;font-size:var(--fs-section);font-weight:500;line-height:1.3}
+.card-h .meta{margin:2px 0 0;font-size:var(--fs-small);color:var(--muted)}
+.card-h .btn{margin-top:-4px}
+.cap{margin:0;font-size:var(--fs-small);color:var(--muted)}
+.err{margin:0;display:flex;align-items:center;gap:8px;font-size:var(--fs-small);color:var(--pill-negative-ink);background:var(--pill-negative-bg);border-radius:var(--radius-control);padding:0 4px 0 10px}
+.err button{min-height:var(--hit);border:0;background:none;color:var(--text);text-decoration:underline;padding:0 8px}
+
+/* the pretend laptop screen: two app windows, the marker resting on top */
+.desk{position:relative;height:300px;border-radius:var(--radius-control);background:var(--desk);overflow:hidden}
+.desk.short{height:240px}
+.app{position:absolute;border-radius:var(--radius-control);background:var(--app-win);overflow:hidden}
+.app::before{content:"";display:block;height:18px;background:var(--app-bar)}
+.app i{display:block;height:7px;margin:10px 12px 0;border-radius:var(--radius-pill);background:var(--app-line)}
+.app.a{left:6%;top:9%;width:60%;height:74%}
+.app.b{left:44%;top:26%;width:48%;height:62%}
+.desk.away::after{content:"Floating in its own window";position:absolute;inset:12px;display:grid;place-items:center;border:1px dashed var(--away-line);border-radius:var(--radius-control);color:var(--muted);font-size:var(--fs-small)}
+
+.states table{width:100%;border-collapse:collapse}
+.states th,.states td{padding:0;font-weight:400}
+.states thead th{font-size:var(--fs-small);color:var(--muted);height:32px;text-align:center}
+.states thead th:first-child{text-align:left}
+.states tbody th{text-align:left;color:var(--text);width:22%}
+.states tbody tr{border-top:1px solid var(--rule)}
+.states td{height:76px;text-align:center}
+.states td .cell{display:inline-grid;place-items:center}
+.states td .lbl{display:none}
+.note{max-width:728px;margin-top:var(--gap);padding:16px var(--card-pad);border:1px solid var(--border);border-radius:var(--radius-card);color:var(--muted)}
+.note h2{margin:0 0 4px;font-size:var(--fs-body);font-weight:500;color:var(--text)}
+.note p{margin:0}
+.view-gap{height:var(--gap)}
+
+#float-layer{position:absolute;left:0;top:0;width:100%;height:0;z-index:40;overflow:visible}
+html{overflow-x:clip;overflow-anchor:none}
+#tip{position:fixed;z-index:60;pointer-events:none;padding:6px 10px;border-radius:var(--radius-control);background:var(--raised);color:var(--text);font-size:var(--fs-small);white-space:nowrap;box-shadow:var(--shadow-tip)}
+#tip b{font-weight:500}
+
+@media (max-width:1148px){.topbar-in,.strip-in,.canvas{padding-left:24px;padding-right:24px}}
+@media (max-width:1100px){.takes{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}}
+@media (max-width:760px){.opens{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+ .topbar-in,.strip-in,.canvas{padding-left:16px;padding-right:16px}
+ .topbar-in{flex-wrap:wrap;gap:0 12px}
+ .tabs{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+ .back{margin-left:auto}
+ .strip{overflow-x:auto;scrollbar-width:none}
+ .strip-in{width:max-content;max-width:none}
+ .strip .push{margin-left:0}
+ .strip-in > *{order:3}
+ .strip-in > .primary{order:0}
+ .strip-in > [data-act=sound]{order:1}
+ .strip-in > .opens-label,.strip-in > [data-seg=opens]{order:2}
+ .strip{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+ .takes{grid-template-columns:minmax(0,1fr)}
+ .canvas{padding-top:20px}
+ .title-row h1{font-size:var(--fs-clock-m)}
+ .desk{height:240px}
+ .states thead{display:none}
+ .states table,.states tbody,.states tr,.states th,.states td{display:block;width:100%}
+ .states tbody tr{padding:8px 0}
+ .states tbody th{padding:4px 0;font-weight:500}
+ .states td{height:auto;display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:10px 0}
+ .states td .lbl{display:block;color:var(--muted);font-size:var(--fs-small)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+ <linearGradient id="orbit-grain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fe0b5"/><stop offset=".5" stop-color="#7cc4f2"/><stop offset="1" stop-color="#f7b98a"/></linearGradient>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+ <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+ <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></symbol>
+ <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a5 5 0 1 1 9.6-2.4A3.5 3.5 0 1 1 17 19H8"/><path d="M9 21l1-2M13 21l1-2"/></symbol>
+ <symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 2v3M12 2v3"/></symbol>
+ <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2.5-3 4.5-3 7 0s4.5 3 7 0 4.5-3 6 0"/><path d="M2 17c2.5-3 4.5-3 7 0s4.5 3 7 0 4.5-3 6 0"/></symbol>
+</defs></svg>
+
+<header class="topbar">
+ <div class="topbar-in">
+  <a class="brand" href="/dashboard/"><span class="mark grain-fill" aria-hidden="true">AV</span><span>Arun's Workspace</span><span class="scope">Focus widget</span></a>
+  <nav class="tabs" aria-label="Views"><a href="#/rest" data-view-link="rest">Resting widget</a><a href="#/open" data-view-link="open">Widget on click</a></nav>
+  <a class="back" href="/dashboard/#/tools/focus">Back to Focus</a>
+ </div>
+</header>
+
+<div class="strip" role="toolbar" aria-label="Timer and widget settings">
+ <div class="strip-in">
+  <button type="button" class="btn primary press" data-act="toggle"><svg class="ic solid play-i"><use href="#i-play"/></svg><svg class="ic pause-i"><use href="#i-pause"/></svg><span data-k="verb">Pause</span></button>
+  <button type="button" class="btn secondary press" data-act="sound" aria-pressed="true"><svg class="ic"><use href="#i-sound"/></svg><span data-k="mix">Chai stop</span></button>
+  <span class="strip-label">Speed</span>
+  <div class="seg" role="group" aria-label="Speed" data-seg="speed"><span class="seg-ind"></span><button type="button" data-val="1">Real</button><button type="button" data-val="30">30×</button><button type="button" data-val="120">120×</button></div>
+  <span class="strip-label opens-label">Opens as</span>
+  <div class="seg grain" role="group" aria-label="Opens as" data-seg="opens"><span class="seg-ind grain-fill"></span><button type="button" data-val="window">Window</button><button type="button" data-val="orbit">Orbit</button><button type="button" data-val="ribbon">Ribbon</button></div>
+  <div class="seg push" role="group" aria-label="Theme" data-seg="theme"><span class="seg-ind"></span><button type="button" data-val="dark">Dark</button><button type="button" data-val="light">Light</button></div>
+ </div>
+</div>
+
+<main class="canvas" id="view"></main>
+
+<template id="view-rest">
+ <div class="title-row">
+  <h1>Resting widget</h1>
+  <p data-k="finding">Three ways to rest at the screen's edge.</p>
+  <p class="notice">Sample data: one Pomodoro, shared by every marker and widget.</p>
+ </div>
+ <div class="takes">
+  <article class="card take" data-take="dot">
+   <div class="card-h"><div><h2>Dot</h2><p class="meta num" data-k="size"></p></div><button type="button" class="btn secondary press" data-pop>Float it</button></div>
+   <div class="desk" data-stage><div class="app a"><i></i><i style="width:70%"></i><i style="width:50%"></i></div><div class="app b"><i></i><i style="width:60%"></i></div></div>
+   <p class="cap">Hover for the time left. Click to open as <span data-k="opens-name">Orbit</span>.</p>
+   <p class="err" hidden>Couldn't open the floating window.<button type="button" data-retry>Retry</button></p>
+  </article>
+  <article class="card take" data-take="tab">
+   <div class="card-h"><div><h2>Edge tab</h2><p class="meta num" data-k="size"></p></div><button type="button" class="btn secondary press" data-pop>Float it</button></div>
+   <div class="desk" data-stage><div class="app a"><i></i><i style="width:70%"></i><i style="width:50%"></i></div><div class="app b"><i></i><i style="width:60%"></i></div></div>
+   <p class="cap">Hover to see the minutes. Click to open as <span data-k="opens-name">Orbit</span>.</p>
+   <p class="err" hidden>Couldn't open the floating window.<button type="button" data-retry>Retry</button></p>
+  </article>
+  <article class="card take" data-take="capsule">
+   <div class="card-h"><div><h2>Capsule</h2><p class="meta num" data-k="size"></p></div><button type="button" class="btn secondary press" data-pop>Float it</button></div>
+   <div class="desk" data-stage><div class="app a"><i></i><i style="width:70%"></i><i style="width:50%"></i></div><div class="app b"><i></i><i style="width:60%"></i></div></div>
+   <p class="cap">Minutes left without hovering. Click to open as <span data-k="opens-name">Orbit</span>.</p>
+   <p class="err" hidden>Couldn't open the floating window.<button type="button" data-retry>Retry</button></p>
+  </article>
+ </div>
+ <div class="view-gap"></div>
+ <section class="card states" aria-labelledby="states-h">
+  <div class="card-h"><h2 id="states-h">States</h2></div>
+  <table>
+   <thead><tr><th scope="col">Marker</th><th scope="col">Focus</th><th scope="col">Short break</th><th scope="col">Long break</th><th scope="col">Paused</th><th scope="col">Silence</th></tr></thead>
+   <tbody data-states></tbody>
+  </table>
+ </section>
+ <aside class="note">
+  <h2>On the laptop</h2>
+  <p>Works in Chrome or Edge, best from the installed app. It opens with one click, never on its own, and the floating window keeps a thin browser strip with close and back to app. The sound here is pretend.</p>
+ </aside>
+</template>
+
+<template id="view-open">
+ <div class="title-row">
+  <h1>Widget on click</h1>
+  <p>The same timer at three sizes; choose the one a click opens.</p>
+  <p class="notice">Sample data: one Pomodoro, shared by every marker and widget.</p>
+ </div>
+ <div class="opens">
+  <article class="card" data-widget="window">
+   <div class="card-h"><div><h2>Window</h2><p class="meta num" data-k="wsize"></p></div><button type="button" class="btn secondary press" data-use>Use this</button></div>
+   <div class="desk short" data-stage></div>
+   <p class="cap">The Focus scene, the clock and the sound. Click the dot.</p>
+  </article>
+  <article class="card" data-widget="orbit">
+   <div class="card-h"><div><h2>Orbit</h2><p class="meta num" data-k="wsize"></p></div><button type="button" class="btn secondary press" data-use>Use this</button></div>
+   <div class="desk short" data-stage></div>
+   <p class="cap">A round dial and the three sounds. Click the dot.</p>
+  </article>
+  <article class="card wide" data-widget="ribbon">
+   <div class="card-h"><div><h2>Ribbon</h2><p class="meta num" data-k="wsize"></p></div><button type="button" class="btn secondary press" data-use>Use this</button></div>
+   <div class="desk short" data-stage></div>
+   <p class="cap">One line for the top of the screen. Click the dot.</p>
+  </article>
+ </div>
+</template>
+
+<!-- the expanded widgets live here when closed; opening one moves it to the float layer or the floating window -->
+<div id="widget-store" hidden>
+ <div class="w w-window" data-w="window" role="dialog" aria-label="Focus widget, Window">
+  <div class="scene"></div><div class="shade"></div><i class="cloud"></i><i class="cloud c2"></i>
+  <div class="top"><span data-k="phase">Focus</span><span class="dots" data-k="dots"><i></i><i></i><i></i><i></i></span><button type="button" class="collapse press" data-act="collapse" aria-label="Collapse"><svg class="ic"><use href="#i-collapse"/></svg></button></div>
+  <div class="time num hopper" data-k="time">12:20</div>
+  <div class="prog"><i></i></div>
+  <div class="row">
+   <button type="button" class="main hit grain-fill press" data-act="toggle"><svg class="ic solid play-i"><use href="#i-play"/></svg><svg class="ic pause-i"><use href="#i-pause"/></svg><span data-k="verb">Pause</span></button>
+   <button type="button" class="ghost hit press" data-act="skip" aria-label="Skip to the next phase"><svg class="ic"><use href="#i-skip"/></svg></button>
+   <button type="button" class="mix hit press" data-act="sound" aria-label="Sound on or off"><span class="eq"><i></i><i></i><i></i></span><span data-k="mix">Chai stop</span></button>
+  </div>
+ </div>
+ <div class="w w-orbit" data-w="orbit" role="dialog" aria-label="Focus widget, Orbit">
+  <button type="button" class="collapse press" data-act="collapse" aria-label="Collapse"><svg class="ic"><use href="#i-collapse"/></svg></button>
+  <button type="button" class="dial press hopper" data-act="toggle" aria-label="Start or pause">
+   <svg viewBox="0 0 176 176"><circle class="track" cx="88" cy="88" r="80"/><circle class="arc" cx="88" cy="88" r="80" pathLength="100"/></svg>
+   <span class="moon-arm"><span class="moon grain-fill"></span></span>
+   <span class="face"><span class="time num" data-k="time">12:20</span><small data-k="phase">Focus</small></span>
+  </button>
+  <div class="sounds">
+   <button type="button" class="press" data-act="mix" data-mix="Rain on the roof" aria-label="Rain on the roof"><svg class="ic"><use href="#i-rain"/></svg></button>
+   <button type="button" class="press" data-act="mix" data-mix="Chai stop" aria-label="Chai stop"><svg class="ic"><use href="#i-cafe"/></svg></button>
+   <button type="button" class="press" data-act="mix" data-mix="Kovalam waves" aria-label="Kovalam waves"><svg class="ic"><use href="#i-wave"/></svg></button>
+   <button type="button" class="press" data-act="sound" aria-label="Sound on or off"><svg class="ic"><use href="#i-sound"/></svg></button>
+  </div>
+ </div>
+ <div class="w w-ribbon" data-w="ribbon" role="dialog" aria-label="Focus widget, Ribbon">
+  <span class="wash grain-fill"></span>
+  <span class="dot grain-fill hopper"></span>
+  <span class="phase" data-k="phase">Focus</span>
+  <span class="time num" data-k="time">12:20</span>
+  <span class="mix"><span class="eq"><i></i><i></i><i></i></span><span data-k="mix">Chai stop</span></span>
+  <button type="button" class="press" data-act="sound" aria-label="Sound on or off"><svg class="ic"><use href="#i-sound"/></svg></button>
+  <button type="button" class="press" data-act="skip" aria-label="Skip to the next phase"><svg class="ic"><use href="#i-skip"/></svg></button>
+  <button type="button" class="press grain-fill" data-act="toggle" aria-label="Start or pause"><svg class="ic solid play-i"><use href="#i-play"/></svg><svg class="ic pause-i"><use href="#i-pause"/></svg></button>
+  <button type="button" class="collapse press" data-act="collapse" aria-label="Collapse"><svg class="ic"><use href="#i-collapse"/></svg></button>
+ </div>
+</div>
+
+<div id="float-layer"></div>
+<div id="tip" role="tooltip" hidden></div>
+
+<script src="float-data.js"></script>
+<script src="float.js"></script>
+</body>
+</html>
