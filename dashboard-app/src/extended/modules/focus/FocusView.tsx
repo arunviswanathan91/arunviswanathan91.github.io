@@ -16,28 +16,15 @@ import { changePomo, changePomoSettings, pomoSnapshot, skip, usePomodoro } from 
 import { BUILT_IN_PRESETS, MOODS, SOUND_BY_ID, sameMix } from "./sounds.ts";
 import { Grain } from "./Grain.tsx";
 import { Scene } from "./Scene.tsx";
+import { startAmbience, startStopPomo } from "./focusActions.ts";
+import { canFloat, openFloat, useIsFloating } from "./float/FloatWindow.tsx";
+import { floatPrefs } from "./float/floatState.ts";
+import { PictureInPicture2 } from "lucide-react";
 import "./focus.css";
 
 const PHASES: Phase[] = ["focus", "short", "long"];
 
-/** Start the background the Pomodoro is set to play. Called from the Start tap. */
-function startAmbience(s: PomoSettings) {
-  if (s.ambience === "none") return;
-  const m = mixerState();
-  if (s.ambience === "current") { if (!m.playing) play(); return; }
-  const preset = [...BUILT_IN_PRESETS, ...m.presets].find((p) => p.id === s.ambience);
-  if (!preset) return;
-  if (!sameMix(m.mix, preset.mix)) loadMix(preset.mix, true);
-  else if (!m.playing) play();
-}
-
-function onStartStop() {
-  unlockMixerAudio();
-  changePomo((p, s, now) => {
-    if (p.status !== "running" && p.phase === "focus") startAmbience(s);
-    return togglePomo(p, now);
-  });
-}
+const onStartStop = startStopPomo;
 
 export function FocusView() {
   const { pomo, settings } = usePomodoro();
@@ -80,6 +67,7 @@ export function FocusView() {
             <h1>Pomodoro</h1>
           </div>
           <div className="fx-hero-tools">
+            {canFloat() && <FloatButton />}
             <button type="button" className="fx-icon" onClick={() => setZen(true)} aria-label="Full screen" title="Full screen"><Maximize2 size={18} /></button>
             <button type="button" className="fx-icon" aria-expanded={showSettings} onClick={() => setShowSettings((v) => !v)} aria-label="Pomodoro settings" title="Settings"><Settings2 size={18} /></button>
           </div>
@@ -343,5 +331,16 @@ function Zen({ onClose }: { onClose(): void }) {
       <button type="button" className="fx-main-btn" onClick={onStartStop}>{pomo.status === "running" ? <><Pause size={22} /> Pause</> : <><Play size={22} /> {pomo.status === "paused" ? "Resume" : "Start"}</>}</button>
       <div className="fx-zen-exit"><SlideToExit onExit={onClose} label="Slide to leave" /></div>
     </div>
+  );
+}
+
+/** Floats the focus widget over other apps (Chrome and Edge on a computer). */
+function FloatButton() {
+  const floating = useIsFloating();
+  return (
+    <button type="button" className="fx-icon" disabled={floating} onClick={() => void openFloat(floatPrefs().rest).catch(() => {})}
+      aria-label={floating ? "The widget is floating" : "Float over other apps"} title={floating ? "The widget is floating" : "Float over other apps"}>
+      <PictureInPicture2 size={18} />
+    </button>
   );
 }

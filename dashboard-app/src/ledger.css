@@ -121,6 +121,9 @@
 }
 /* 44px hit areas: controls keep their drawn size; the box around them is at least 44px */
 :root:root :is(.topbar, .page) :is(button, a.chip-button, .icon-button):not(.fold-toggle) { min-height: 44px; }
+/* ...except the small round controls drawn at a fixed size (play, remove, steppers, swatches): stretched
+   to 44px tall they turn oval. They keep their circle; the ::before box below still gives a 44px target. */
+:root:root :is(.topbar, .page) :is(.fx-play-sm, .fx-preset-x, .home-timer-cycles button, .rb-swatches button, .fx-dock-sound button):not(.fold-toggle) { min-height: 0; }
 :root:root :is(.topbar) .icon-button { min-width: 44px; }
 :root:root .page :is(a, button):not(.fold-toggle):not(.task-project) { position: relative; }
 :root:root .page :is(a, button):not(.fold-toggle):not(.task-project)::before { content: ""; position: absolute; inset: 50% 50%; min-width: 44px; min-height: 44px; transform: translate(-50%, -50%); }
@@ -138,3 +141,9 @@
 @media (prefers-reduced-motion: reduce) {
   :root:root :is(button, a.chip-button, .area-tabs a, [role="tab"], [role="menuitemradio"]):active:not(:disabled) { scale: none; }
 }
+
+/* Focus full screen: the page's own layer would trap it under the top bar, so it lets go while the
+   full-screen view is open, and the slide-to-leave control keeps its place at the foot of the screen. */
+:root:root .extension-workspace .fx-page:has(> .fx-zen) { isolation: auto; }
+:root:root .extension-workspace .fx-zen { z-index: 1000; }
+:root:root .extension-workspace .fx-zen > .fx-zen-exit { position: absolute; }

@@ -4,87 +4,73 @@
     {
       "id": "font-dm-sans",
       "kind": "font",
-      "status": "ready",
-      "purpose": "DM Sans variable font (opsz and wght axes, covering weights 400, 500 and 700): the interface face for every view, including tabular figures",
+      "status": "existing",
+      "purpose": "Interface and numbers face for the whole demo: control strip, card titles, tooltips, minute counts",
       "requirements": [
-        "Load with @font-face from /dashboard/fonts/dm-sans/DMSans-wght.ttf with font-weight 100 1000 and font-display swap, replacing the Google Fonts stylesheet link in index.html",
-        "Verify document.fonts.check for '400 14px \"DM Sans\"', '500 14px \"DM Sans\"' and '700 14px \"DM Sans\"' after document.fonts.ready",
-        "Verify that font-variant-numeric: tabular-nums changes digit widths",
-        "SIL Open Font License 1.1; licence file at dashboard-app/public/fonts/dm-sans/OFL.txt"
+        "Variable weight axis covers 300, 400, 500, 600",
+        "Verified TrueType magic bytes 00 01 00 00",
+        "SIL Open Font License in dm-sans/OFL.txt",
+        "Build loads it via @font-face with an absolute URL so the Picture-in-Picture window also resolves it, and verifies document.fonts.check('400 14px \"DM Sans\"')"
       ],
       "role": "font",
       "sectionIds": [
         "shell",
-        "greeting",
-        "day-thread",
-        "kpi-strip",
-        "alert-line",
-        "today",
-        "deadlines",
-        "meetings",
-        "habits",
-        "projects",
-        "money",
-        "reading",
-        "notes",
-        "timers",
-        "publications-board",
-        "opportunities-review",
-        "budget",
-        "paper-detail",
-        "projects-list",
-        "soundscapes"
+        "finding",
+        "take-dot",
+        "take-tab",
+        "take-capsule",
+        "states-legend",
+        "limits-note",
+        "open-view"
       ],
       "source": {
-        "kind": "external",
-        "reference": "https://github.com/google/fonts/tree/main/ofl/dmsans",
-        "license": "SIL Open Font License 1.1, Copyright 2014 The DM Sans Project Authors; OFL.txt saved alongside",
-        "contentType": "application/octet-stream"
+        "kind": "project",
+        "reference": "dashboard-app/public/fonts/dm-sans/DMSans-wght.ttf",
+        "license": "SIL Open Font License 1.1 (from github.com/google/fonts ofl/dmsans)",
+        "contentType": "font/ttf"
       },
       "destination": "dashboard-app/public/fonts/dm-sans/DMSans-wght.ttf"
     },
     {
       "id": "font-dm-sans-italic",
       "kind": "font",
-      "status": "ready",
-      "purpose": "DM Sans italic variable font, for the existing italic text in notes, blockquotes and markdown",
+      "status": "existing",
+      "purpose": "Italic companion of DM Sans, loaded only if Build sets any italic text",
       "requirements": [
-        "Load as font-style italic of the 'DM Sans' family from /dashboard/fonts/dm-sans/DMSans-Italic-wght.ttf with weight range 100 1000",
-        "SIL Open Font License 1.1; OFL.txt alongside"
+        "Verified TrueType magic bytes 00 01 00 00",
+        "Same OFL licence file"
       ],
       "role": "font",
       "sectionIds": [
-        "notes",
-        "paper-detail"
+        "limits-note"
       ],
       "source": {
-        "kind": "external",
-        "reference": "https://github.com/google/fonts/tree/main/ofl/dmsans",
-        "license": "SIL Open Font License 1.1, Copyright 2014 The DM Sans Project Authors; OFL.txt saved alongside",
-        "contentType": "application/octet-stream"
+        "kind": "project",
+        "reference": "dashboard-app/public/fonts/dm-sans/DMSans-Italic-wght.ttf",
+        "license": "SIL Open Font License 1.1 (from github.com/google/fonts ofl/dmsans)",
+        "contentType": "font/ttf"
       },
       "destination": "dashboard-app/public/fonts/dm-sans/DMSans-Italic-wght.ttf"
     },
     {
       "id": "font-instrument-serif",
       "kind": "font",
-      "status": "ready",
-      "purpose": "Instrument Serif Regular 400, used only for the Home greeting h1",
+      "status": "existing",
+      "purpose": "The one serif heading allowed by the brand, for the demo's h1 only",
       "requirements": [
-        "Load with @font-face as 'Instrument Serif' at weight 400 from /dashboard/fonts/instrument-serif/InstrumentSerif-Regular.ttf with font-display swap",
-        "Apply only to the Home greeting h1",
-        "Verify document.fonts.check('400 24px \"Instrument Serif\"') after document.fonts.ready",
-        "SIL Open Font License 1.1; licence file at dashboard-app/public/fonts/instrument-serif/OFL.txt"
+        "Weight 400 only",
+        "Verified TrueType magic bytes 00 01 00 00",
+        "SIL Open Font License in instrument-serif/OFL.txt"
       ],
       "role": "font",
       "sectionIds": [
-        "greeting"
+        "finding"
       ],
       "source": {
-        "kind": "external",
-        "reference": "https://github.com/google/fonts/tree/main/ofl/instrumentserif",
-        "license": "SIL Open Font License 1.1, Copyright 2022 The Instrument Serif Project Authors; OFL.txt saved alongside",
-        "contentType": "application/octet-stream"
+        "kind": "project",
+        "reference": "dashboard-app/public/fonts/instrument-serif/InstrumentSerif-Regular.ttf",
+        "license": "SIL Open Font License 1.1 (from github.com/google/fonts ofl/instrumentserif)",
+        "contentType": "font/ttf"
       },
       "destination": "dashboard-app/public/fonts/instrument-serif/InstrumentSerif-Regular.ttf"
     }
