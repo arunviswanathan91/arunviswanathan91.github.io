@@ -1,0 +1,29 @@
+/* The companion window is transparent: only the marker or the widget is drawn. */
+html, body, #root { margin: 0; height: 100%; background: transparent !important; overflow: hidden; }
+body { font-family: "DM Sans", system-ui, sans-serif; color: var(--text); user-select: none; }
+
+.cp-rest { height: 100%; display: grid; place-items: center end; outline: none; cursor: pointer; }
+.cp-rest.on-left { place-items: center start; }
+.cp-rest.cp-dot, .cp-rest.cp-capsule { place-items: center; }
+.cp-rest .fw-hitbox { pointer-events: none; padding: 0; }
+.cp-rest .fw-face { opacity: .55; transition: opacity .16s ease-out; }
+.cp-rest.awake .fw-face, .cp-rest:focus-visible .fw-face { opacity: 1; }
+.cp-rest:focus-visible .fw-face { outline: 2px solid var(--focus); outline-offset: 3px; }
+/* the edge tab opens to show the minutes on hover, flush against the screen edge */
+.cp-rest.awake .fw-tab-open { width: 16px; opacity: 1; }
+.cp-rest.on-left .fw-mk-tab .fw-face { flex-direction: row-reverse; }
+.cp-rest.on-left .fw-tab-open { border-radius: 0 var(--r-1) var(--r-1) 0; }
+
+.cp-open { height: 100%; display: grid; place-items: center; align-content: center; gap: 8px; }
+.cp-open .fw-w { box-shadow: 0 6px 16px rgba(0, 0, 0, .28); }
+.cp-launch { min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--r-full); background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); font: inherit; font-size: 12px; cursor: pointer; }
+
+.cp-signin { box-sizing: border-box; height: 100%; display: grid; align-content: start; gap: 12px; padding: 0 24px 24px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); user-select: text; }
+.cp-drag { display: flex; align-items: center; gap: 10px; height: 48px; margin: 0 -24px; padding: 0 24px; font-weight: 600; cursor: grab; border-bottom: 1px solid var(--border); }
+.cp-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-1); font-size: 11px; font-weight: 700; }
+.cp-signin h1 { margin: 8px 0 0; font-size: 20px; font-weight: 500; }
+.cp-signin p { margin: 0; color: var(--text-2); font-size: 13px; }
+.cp-signin label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; }
+.cp-signin .primary { min-height: 40px; }
+.cp-signin small { min-height: 18px; color: var(--text-2); }
+.cp-signin .grain-fill { background-color: var(--g-2); background-image: var(--grain-url); background-size: 220px 220px; color: var(--g-ink); }

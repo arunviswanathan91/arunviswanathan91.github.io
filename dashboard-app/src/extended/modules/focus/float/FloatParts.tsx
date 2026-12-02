@@ -2,8 +2,8 @@ import { createContext, useContext, type ButtonHTMLAttributes, type CSSPropertie
 import { Coffee, CloudRain, Minimize2, Pause, Play, SkipForward, Volume2, VolumeX, Waves } from "lucide-react";
 import { clock } from "../pomodoro.ts";
 import { skip } from "../pomoStore.ts";
-import { loadMix, mixerState, pause, play, unlockMixerAudio, useMixer } from "../mixer.ts";
-import { BUILT_IN_PRESETS, sameMix } from "../sounds.ts";
+import { loadMix, mixerState, pause, play, unlockMixerAudio } from "../mixer.ts";
+import { BUILT_IN_PRESETS } from "../sounds.ts";
 import { startStopPomo } from "../focusActions.ts";
 import type { FloatView, OpenKind, RestKind } from "./floatState.ts";
 
@@ -68,6 +68,22 @@ export function toggleSound() {
   else if (Object.keys(m.mix).length) play();
   else loadMix(BUILT_IN_PRESETS[0].mix, true);
 }
+/** What the widget's controls do. In the app they act on the Pomodoro and mixer here; the desktop
+ *  companion swaps in actions that send the same requests to the app over its live channel. */
+export interface FloatActions { toggle(): void; skip(): void; sound(): void; mix(presetId: string): void }
+export const LOCAL_ACTIONS: FloatActions = {
+  toggle: startStopPomo,
+  skip,
+  sound: toggleSound,
+  mix: (id) => {
+    const p = BUILT_IN_PRESETS.find((x) => x.id === id) ?? mixerState().presets.find((x) => x.id === id);
+    if (!p) return;
+    unlockMixerAudio();
+    if (mixerState().playing && presetIdOf(mixerState().mix) === id) pause(); else loadMix(p.mix, true);
+  },
+};
+export const ActionsContext = createContext<FloatActions>(LOCAL_ACTIONS);
+const presetIdOf = (mix: Record<string, number>) => BUILT_IN_PRESETS.find((p) => JSON.stringify(Object.entries(p.mix).sort()) === JSON.stringify(Object.entries(mix).sort()))?.id ?? null;
 const QUICK = ["p-monsoon", "p-deep", "p-cafe"].map((id) => BUILT_IN_PRESETS.find((p) => p.id === id)!);
 const QUICK_ICON: Record<string, ReactNode> = { "p-monsoon": <CloudRain size={16} />, "p-deep": <Waves size={16} />, "p-cafe": <Coffee size={16} /> };
 
@@ -78,6 +94,7 @@ const Collapse = ({ onCollapse }: { onCollapse?: () => void }) =>
 
 export function WindowWidget({ v, onCollapse }: { v: FloatView; onCollapse?: () => void }) {
   const s = markerState(v);
+  const act = useContext(ActionsContext);
   return (
     <div className={`fw-w fw-window${s.className}`} data-phase={s["data-phase"]} style={s.style} role="group" aria-label="Focus widget">
       <div className="fw-scene" aria-hidden /><div className="fw-shade" aria-hidden /><i className="fw-cloud" aria-hidden /><i className="fw-cloud c2" aria-hidden />
@@ -85,9 +102,9 @@ export function WindowWidget({ v, onCollapse }: { v: FloatView; onCollapse?: () 
       <div className="fw-time">{clock(v.leftMs)}</div>
       <div className="fw-prog"><i /></div>
       <div className="fw-row">
-        <Btn className="fw-main fw-hit grain-fill fw-press" onClick={startStopPomo}><PlayPause v={v} />{verb(v)}</Btn>
-        <Btn className="fw-ghost fw-hit fw-press" onClick={skip} aria-label="Skip to the next phase"><SkipForward size={16} /></Btn>
-        <Btn className="fw-mix fw-hit fw-press" onClick={toggleSound} aria-pressed={v.sound} aria-label={v.sound ? `Pause sound, ${v.mixName}` : "Play sound"}><Eq /><span>{v.mixName}</span></Btn>
+        <Btn className="fw-main fw-hit grain-fill fw-press" onClick={act.toggle}><PlayPause v={v} />{verb(v)}</Btn>
+        <Btn className="fw-ghost fw-hit fw-press" onClick={act.skip} aria-label="Skip to the next phase"><SkipForward size={16} /></Btn>
+        <Btn className="fw-mix fw-hit fw-press" onClick={act.sound} aria-pressed={v.sound} aria-label={v.sound ? `Pause sound, ${v.mixName}` : "Play sound"}><Eq /><span>{v.mixName}</span></Btn>
       </div>
     </div>
   );
@@ -95,11 +112,11 @@ export function WindowWidget({ v, onCollapse }: { v: FloatView; onCollapse?: () 
 
 export function OrbitWidget({ v, onCollapse }: { v: FloatView; onCollapse?: () => void }) {
   const s = markerState(v);
-  const mixer = useMixer();
+  const act = useContext(ActionsContext);
   return (
     <div className={`fw-w fw-orbit${s.className}`} data-phase={s["data-phase"]} style={s.style} role="group" aria-label="Focus widget">
       <Collapse onCollapse={onCollapse} />
-      <Btn className="fw-dial fw-press" onClick={startStopPomo} aria-label={`${verb(v)} the timer`}>
+      <Btn className="fw-dial fw-press" onClick={act.toggle} aria-label={`${verb(v)} the timer`}>
         <svg viewBox="0 0 176 176" aria-hidden><defs><linearGradient id="fw-orbit-grain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--g-1)" /><stop offset=".5" stopColor="var(--g-2)" /><stop offset="1" stopColor="var(--g-3)" /></linearGradient></defs>
           <circle className="track" cx="88" cy="88" r="80" /><circle className="arc" cx="88" cy="88" r="80" pathLength={100} /></svg>
         <span className="fw-moon-arm" aria-hidden><span className="fw-moon grain-fill" /></span>
@@ -107,11 +124,11 @@ export function OrbitWidget({ v, onCollapse }: { v: FloatView; onCollapse?: () =
       </Btn>
       <div className="fw-sounds">
         {QUICK.map((p) => {
-          const on = mixer.playing && sameMix(mixer.mix, p.mix);
+          const on = v.sound && v.presetId === p.id;
           return <Btn key={p.id} className={`fw-press${on ? " grain-fill" : ""}`} aria-pressed={on} aria-label={p.label} title={p.label}
-            onClick={() => { unlockMixerAudio(); if (on) pause(); else loadMix(p.mix, true); }}>{QUICK_ICON[p.id]}</Btn>;
+            onClick={() => act.mix(p.id)}>{QUICK_ICON[p.id]}</Btn>;
         })}
-        <Btn className="fw-press" onClick={toggleSound} aria-pressed={v.sound} aria-label={v.sound ? "Pause sound" : "Play sound"}>{v.sound ? <Volume2 size={16} /> : <VolumeX size={16} />}</Btn>
+        <Btn className="fw-press" onClick={act.sound} aria-pressed={v.sound} aria-label={v.sound ? "Pause sound" : "Play sound"}>{v.sound ? <Volume2 size={16} /> : <VolumeX size={16} />}</Btn>
       </div>
     </div>
   );
@@ -119,6 +136,7 @@ export function OrbitWidget({ v, onCollapse }: { v: FloatView; onCollapse?: () =
 
 export function RibbonWidget({ v, onCollapse }: { v: FloatView; onCollapse?: () => void }) {
   const s = markerState(v);
+  const act = useContext(ActionsContext);
   return (
     <div className={`fw-w fw-ribbon${s.className}`} data-phase={s["data-phase"]} style={s.style} role="group" aria-label="Focus widget">
       <span className="fw-wash grain-fill" aria-hidden />
@@ -126,9 +144,9 @@ export function RibbonWidget({ v, onCollapse }: { v: FloatView; onCollapse?: () 
       <span className="fw-phase">{v.phaseWord}</span>
       <span className="fw-time">{clock(v.leftMs)}</span>
       <span className="fw-rmix"><Eq /><span>{v.mixName}</span></span>
-      <Btn className="fw-press" onClick={toggleSound} aria-pressed={v.sound} aria-label={v.sound ? "Pause sound" : "Play sound"}>{v.sound ? <Volume2 size={16} /> : <VolumeX size={16} />}</Btn>
-      <Btn className="fw-press" onClick={skip} aria-label="Skip to the next phase"><SkipForward size={16} /></Btn>
-      <Btn className="fw-press grain-fill" onClick={startStopPomo} aria-label={`${verb(v)} the timer`}><PlayPause v={v} /></Btn>
+      <Btn className="fw-press" onClick={act.sound} aria-pressed={v.sound} aria-label={v.sound ? "Pause sound" : "Play sound"}>{v.sound ? <Volume2 size={16} /> : <VolumeX size={16} />}</Btn>
+      <Btn className="fw-press" onClick={act.skip} aria-label="Skip to the next phase"><SkipForward size={16} /></Btn>
+      <Btn className="fw-press grain-fill" onClick={act.toggle} aria-label={`${verb(v)} the timer`}><PlayPause v={v} /></Btn>
       <Collapse onCollapse={onCollapse} />
     </div>
   );
