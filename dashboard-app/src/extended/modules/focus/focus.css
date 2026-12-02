@@ -297,20 +297,25 @@
 .fx-dock {
   position: fixed; z-index: 31; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom));
   display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: color-mix(in srgb, var(--fx-bg) 88%, transparent);
-  border: 1px solid var(--fx-line); box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.45); backdrop-filter: blur(12px); color: var(--fx-text);
+  border: 1px solid var(--fx-line); box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--fx-text);
   max-width: calc(100vw - 24px);
+  /* Keep the bar on its own compositor layer so scrolling content behind it doesn't drag it into
+     per-frame repaints. The blur is dropped on phones below (where it flickers on fast scroll). */
+  will-change: transform; transform: translateX(-50%) translateZ(0);
 }
 .fx-dock a { color: inherit; text-decoration: none; }
-.fx-dock-pomo { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border-radius: 999px; background: color-mix(in srgb, var(--fx-accent) 16%, transparent); }
+.fx-dock-pomo { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border-radius: 999px; background: color-mix(in srgb, var(--fx-accent) 16%, transparent); }
 .fx-dock-pomo strong { font-variant-numeric: tabular-nums; }
 .fx-dock-label { font-size: 0.8rem; color: var(--fx-dim); }
 .fx-dock-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fx-accent); animation: fx-blink 2s ease-in-out infinite; }
 .fx-dock-dot[data-paused] { animation: none; opacity: 0.4; }
 @keyframes fx-blink { 50% { opacity: 0.35; } }
-.fx-dock-sound { display: inline-flex; align-items: center; gap: 4px; padding-left: 10px; }
-.fx-dock-mix { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; max-width: 150px; }
+.fx-dock-sound { display: inline-flex; align-items: center; gap: 4px; padding-left: 10px; min-width: 0; }
+.fx-dock-mix { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; min-width: 0; max-width: 150px; }
 .fx-dock-mix span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fx-dock-sound button { display: grid; place-items: center; width: 38px; height: 38px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--fx-text); color: var(--fx-bg) !important; }
+/* flex:none so the round button never gets squeezed into an oval when the bar is tight on a phone;
+   the mix name truncates instead (it has min-width:0 and an ellipsis). */
+.fx-dock-sound button { flex: none; display: grid; place-items: center; width: 38px; height: 38px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--fx-text); color: var(--fx-bg) !important; }
 @media print { .fx-dock { display: none !important; } }
 
 @media (max-width: 600px) {
@@ -326,8 +331,16 @@
 @media (prefers-reduced-motion: reduce) {
   .fx-page *, .fx-zen *, .fx-dock * { animation: none !important; transition: none !important; }
 }
-/* On a phone the Bench timer chip sits bottom right: keep the dock above it. */
-@media (max-width: 600px) { .fx-dock { bottom: calc(66px + env(safe-area-inset-bottom)); } }
+/* On a phone the Bench timer chip sits bottom right: keep the dock above it.
+   Also drop backdrop-filter here: re-blurring the page behind a fixed bar every frame is what
+   makes the dock flicker and stall on fast mobile scroll. A solid pill reads the same and is cheap. */
+@media (max-width: 600px) {
+  .fx-dock {
+    bottom: calc(66px + env(safe-area-inset-bottom));
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    background: var(--fx-bg);
+  }
+}
 
 /* Phone: the four rhythms in one row; the background row wraps. */
 @media (max-width: 600px) {

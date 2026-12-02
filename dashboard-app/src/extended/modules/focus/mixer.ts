@@ -16,6 +16,9 @@ const FADE = 0.6;
 interface Saved { mix: Mix; master: number; presets: Preset[] }
 export interface MixerState extends Saved {
   playing: boolean;
+  /** A mix was playing before the last reload: the browser won't auto-start it, so the dock
+   *  stays visible for one-tap resume until the next play/pause clears this. */
+  resumable: boolean;
   /** Multiplier set by the Pomodoro on breaks (1 = full). */
   duck: number;
   /** When the sleep timer stops the sound (ms since epoch). */
@@ -34,11 +37,18 @@ function readSaved(): Saved {
   return { mix: cleanMix(raw.mix), master: Number.isFinite(master) ? Math.min(1, Math.max(0, master)) : 0.8, presets };
 }
 
-let state: MixerState = { ...readSaved(), playing: false, duck: 1, sleepAt: null, loading: [], failed: {} };
+const saved0 = readSaved();
+let state: MixerState = {
+  ...saved0, playing: false,
+  resumable: load<{ playing?: boolean }>(KEY, {}).playing === true && Object.keys(saved0.mix).length > 0,
+  duck: 1, sleepAt: null, loading: [], failed: {},
+};
 const listeners = new Set<() => void>();
 function set(patch: Partial<MixerState>, persist = false) {
+  // Any explicit play/pause ends the "resume after reload" hint.
+  if ("playing" in patch) patch = { resumable: false, ...patch };
   state = { ...state, ...patch };
-  if (persist) save(KEY, { mix: state.mix, master: state.master, presets: state.presets });
+  if (persist) save(KEY, { mix: state.mix, master: state.master, presets: state.presets, playing: state.playing });
   listeners.forEach((fn) => fn());
   sync();
 }
@@ -308,9 +318,9 @@ function wake() {
 export function play() {
   if (!Object.keys(state.mix).length) return;
   wake();
-  set({ playing: true, failed: {} });
+  set({ playing: true, failed: {} }, true);
 }
-export function pause() { set({ playing: false }); }
+export function pause() { set({ playing: false }, true); }
 export function togglePlay() { if (state.playing) pause(); else play(); }
 
 /** Add a sound to the mix (and start playing), or take it out. */
