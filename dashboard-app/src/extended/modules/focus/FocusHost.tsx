@@ -7,7 +7,11 @@ import { PHASE_LABEL, clock, remaining } from "./pomodoro.ts";
 import { tickPomo, usePomodoro } from "./pomoStore.ts";
 import { SOUND_BY_ID } from "./sounds.ts";
 import { FloatPortal, canFloat, openFloat, useIsFloating } from "./float/FloatWindow.tsx";
-import { floatPrefs } from "./float/floatState.ts";
+import { floatPrefs, mixLabel, presetIdOf, useFloatPrefs } from "./float/floatState.ts";
+import { LOCAL_ACTIONS } from "./float/FloatParts.tsx";
+import { useCompanionBridge } from "./float/companionSync.ts";
+import { supabase } from "../../../lib/supabase";
+import { useData } from "../../../lib/store";
 import "./focus.css";
 
 /**
@@ -21,6 +25,16 @@ export function FocusHost() {
   const running = pomo.status === "running";
   const now = useNow(running, 1000);
   const floating = useIsFloating();
+
+  // The desktop companion (desktop-companion/) shows this timer and sound and sends its taps here.
+  const { userId } = useData();
+  const prefs = useFloatPrefs();
+  const realtime = supabase && typeof (supabase as { channel?: unknown }).channel === "function" ? supabase : null;
+  useCompanionBridge(realtime, userId, {
+    phase: pomo.phase, status: pomo.status, endsAt: pomo.endsAt, remainingMs: pomo.remainingMs, totalMs: pomo.totalMs,
+    done: pomo.done, rounds: settings.rounds, sound: mixer.playing && Object.keys(mixer.mix).length > 0,
+    mixName: mixLabel(mixer), presetId: presetIdOf(mixer), prefs,
+  }, LOCAL_ACTIONS);
 
   useEffect(() => {
     if (!running) return;

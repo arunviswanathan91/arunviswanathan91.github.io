@@ -63,10 +63,18 @@ export interface FloatView {
   /** Sound is playing right now. */
   sound: boolean;
   mixName: string;
+  /** The built-in or saved mix playing now, if it is one. */
+  presetId: string | null;
+  /** The desktop companion cannot reach the app: the timer shown is the last one it heard. */
+  offline?: boolean;
   phaseWord: string;
   /** Focus sessions done since the last long break, and how many make a round. */
   done: number;
   rounds: number;
+}
+
+export function presetIdOf(m: MixerState): string | null {
+  return [...m.presets, ...BUILT_IN_PRESETS].find((p) => sameMix(p.mix, m.mix))?.id ?? null;
 }
 
 export function mixLabel(m: MixerState): string {
@@ -87,7 +95,7 @@ export function useFloatView(): FloatView {
   const sound = mixer.playing && Object.keys(mixer.mix).length > 0;
   return {
     phase: pomo.phase, running, idle: pomo.status === "idle", p: progress(pomo, now), leftMs,
-    mins: Math.ceil(leftMs / 60_000), sound, mixName: sound ? mixLabel(mixer) : "Silence",
+    mins: Math.ceil(leftMs / 60_000), sound, mixName: sound ? mixLabel(mixer) : "Silence", presetId: presetIdOf(mixer),
     phaseWord: pomo.status === "paused" ? "Paused" : pomo.status === "idle" ? `${PHASE_LABEL[pomo.phase]}, not started` : PHASE_LABEL[pomo.phase],
     done: pomo.done, rounds: settings.rounds,
   };
@@ -98,7 +106,7 @@ export function stillView(phase: Phase, opts: { running?: boolean; sound?: boole
   const p = opts.p ?? 0.5;
   return {
     phase, running: opts.running ?? true, idle: false, p, leftMs: (opts.mins ?? 12) * 60_000, mins: opts.mins ?? 12,
-    sound: opts.sound ?? true, mixName: opts.sound === false ? "Silence" : "Chai stop",
+    sound: opts.sound ?? true, mixName: opts.sound === false ? "Silence" : "Chai stop", presetId: "p-chai",
     phaseWord: opts.running === false ? "Paused" : PHASE_LABEL[phase], done: 1, rounds: 4,
   };
 }
