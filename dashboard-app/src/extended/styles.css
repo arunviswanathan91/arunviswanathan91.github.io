@@ -196,6 +196,11 @@
 .extension-workspace label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
 .extension-workspace .grid-2 > * { min-width: 0; }
 .extension-workspace .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+/* Due date keeps its box; an optional time sits beside it, wrapping below only when cramped,
+   so neither the date nor the grid is squeezed. */
+.extension-workspace .due-datetime { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.extension-workspace .due-datetime .date-field { flex: 1 1 140px; min-width: 128px; }
+.extension-workspace .due-datetime > input[type="time"] { flex: 0 0 auto; width: auto; }
 .extension-workspace .form-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 4px; }
 .extension-workspace .form-actions .danger-btn { margin-right: auto; }
 .extension-workspace fieldset.recurrence { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 0; display: flex; flex-direction: column; gap: 8px; background: var(--surface-2); }

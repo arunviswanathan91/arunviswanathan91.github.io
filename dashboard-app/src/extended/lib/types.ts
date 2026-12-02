@@ -38,6 +38,8 @@ export interface Task {
   status: TaskStatus;
   priority: Priority;
   due_date: string | null;
+  /** Optional time of day for the due date ("HH:MM[:SS]"); null means no particular time. */
+  due_time: string | null;
   project_id: string | null;
   meeting_id: string | null;
   deadline_id: string | null;

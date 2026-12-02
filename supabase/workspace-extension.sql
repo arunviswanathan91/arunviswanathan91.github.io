@@ -451,7 +451,11 @@ create or replace view public.ws_tasks with(security_invoker=true) as
 select t.id,t.user_id,t.title,t.notes as description,
  case when t.cancelled then 'cancelled' when t.status='Done' then 'done' when t.status in ('In progress','Review') then 'in_progress' else 'todo' end as status,
  lower(t.priority) as priority,(t.due_at at time zone coalesce((select timezone from public.profiles where id=t.user_id),'Asia/Kolkata'))::date as due_date,
- t.project_id,t.meeting_id,t.deadline_id,ws_private.row_tags('task',t.id) as tags,t.recurrence,t.series_id,t.previous_id,t.completed_at,t.created_at,t.updated_at
+ t.project_id,t.meeting_id,t.deadline_id,ws_private.row_tags('task',t.id) as tags,t.recurrence,t.series_id,t.previous_id,t.completed_at,t.created_at,t.updated_at,
+ -- Optional time of day, read back from due_at. Local midnight means "no time set" (an all-day task).
+ case when (t.due_at at time zone coalesce((select timezone from public.profiles where id=t.user_id),'Asia/Kolkata'))::time = time '00:00'
+  then null::time
+  else (t.due_at at time zone coalesce((select timezone from public.profiles where id=t.user_id),'Asia/Kolkata'))::time end as due_time
  from public.tasks t where t.deleted_at is null;
 grant select,insert,update,delete on public.ws_projects,public.ws_tasks to authenticated;
 revoke all on public.ws_projects,public.ws_tasks from anon;
@@ -495,11 +499,11 @@ begin
  end if;
  if TG_OP='INSERT' then
   insert into public.tasks(id,user_id,title,notes,status,stage_id,priority,due_at,project_id,meeting_id,deadline_id,recurrence,cancelled)
-  values(coalesce(new.id,gen_random_uuid()),auth.uid(),new.title,new.description,target_status,target_stage,initcap(coalesce(new.priority,'medium')),new.due_date::timestamp at time zone zone,new.project_id,new.meeting_id,new.deadline_id,new.recurrence,coalesce(new.status='cancelled',false)) returning id into new.id;
+  values(coalesce(new.id,gen_random_uuid()),auth.uid(),new.title,new.description,target_status,target_stage,initcap(coalesce(new.priority,'medium')),(new.due_date + coalesce(new.due_time,time '00:00')) at time zone zone,new.project_id,new.meeting_id,new.deadline_id,new.recurrence,coalesce(new.status='cancelled',false)) returning id into new.id;
  else
   -- Do not touch stage/project columns for ordinary edits: the legacy trigger derives status from them.
   update public.tasks set title=new.title,notes=new.description,
-   priority=initcap(new.priority),due_at=case when new.due_date is distinct from old.due_date then new.due_date::timestamp at time zone zone else due_at end,
+   priority=initcap(new.priority),due_at=case when new.due_date is distinct from old.due_date or new.due_time is distinct from old.due_time then (new.due_date + coalesce(new.due_time,time '00:00')) at time zone zone else due_at end,
    meeting_id=new.meeting_id,deadline_id=new.deadline_id,recurrence=new.recurrence,cancelled=new.status='cancelled' where id=old.id;
   if transition then update public.tasks set project_id=new.project_id,stage_id=target_stage,status=target_status where id=old.id; end if;
  end if;
