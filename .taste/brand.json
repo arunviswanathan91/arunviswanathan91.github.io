@@ -1,280 +1,267 @@
 {
   "version": 1,
   "foundation": {
-    "strategy": "extend",
+    "strategy": "preserve",
     "existingAssets": [
-      "dashboard-app/src/styles.css (DM Sans interface face; token names --bg, --surface, --surface-2, --surface-3, --border, --border-strong, --text, --text-2, --text-3, --danger, still tinted toward green)",
-      "dashboard-app/src/grain.css (grain tokens --g-1 #8fe0b5, --g-2 #7cc4f2, --g-3 #f7b98a, --g-ink #0b2e21, --grain-url, grain-drift, ink accent #141815 / #e7ece9, gliding sidebar bar)",
-      "dashboard-app/src/screens.css (grain fill recipe on .area-tabs a.on, area tabs, page grid fix)",
-      "dashboard-app/public/icons/favicon.svg and favicon-96.png (round grain mark)",
-      "dashboard-app/src/components/ui/Fold.tsx and src/fold.css (read-first collapsible section)",
-      "dashboard-app/src/redesign/*.css and src/extended/redesign-*.css (per-area redesign layers in progress)",
-      "dashboard-app/src/lib/areas.ts and src/components/AreaTabs.tsx (area grouping and tabs)",
-      "demo/demo.js, demo/demo.css, demo/app.css (approved redesign reference)"
+      "dashboard-app/src/grain.css",
+      "dashboard-app/src/ledger.css",
+      "dashboard-app/src/fonts.css",
+      "dashboard-app/public/fonts/dm-sans/DMSans-wght.ttf",
+      "dashboard-app/public/fonts/instrument-serif/InstrumentSerif-Regular.ttf",
+      "dashboard-app/public/icons/favicon.svg",
+      "dashboard-app/public/_demo/float.html"
     ],
     "assetActions": [
       {
-        "asset": "DM Sans interface typeface",
+        "asset": "src/grain.css grain gradient (#8fe0b5, #7cc4f2, #f7b98a, noise, ink #0b2e21)",
         "action": "protect",
-        "reason": "It is the existing brand face across every screen. Under the precedence rule it replaces the sheet's Geist, and the sheet's sizes and weights apply to it."
+        "reason": "The owner's approved signature; the only fill allowed on the primary or selected item, here the marker's phase core"
       },
       {
-        "asset": "Grain tokens and the grain fill recipe",
-        "action": "protect",
-        "reason": "The agreed signature of the redesign: the only colour fill, kept for the one primary action and the selected item."
-      },
-      {
-        "asset": "Round grain favicon / AV mark",
+        "asset": "src/ledger.css neutral tokens",
         "action": "preserve",
-        "reason": "It is the product's mark in the shell and the browser tab. It is drawn from the product's grain, not a black square."
+        "reason": "Approved achromatic remap: no green, red only for negative, data hue only for the now marker"
       },
       {
-        "asset": "Green-tinted neutral tokens in styles.css (--bg #f5f6f5, --surface-2 #eef0ee, --surface-3 #e4e7e4, --border #e0e4e0, --border-strong #c9cfca, --text-2 #5b655f, --text-3 #818b85; dark #0e1211, #161b19, #1c2220, #252c29)",
+        "asset": "DM Sans and Instrument Serif local fonts",
+        "action": "preserve",
+        "reason": "Locked brand faces; DM Sans replaces the sheet's Geist, Instrument Serif stays limited to the demo heading"
+      },
+      {
+        "asset": "public/_demo/float.html widgets B Window, C Orbit, D Ribbon",
         "action": "evolve",
-        "reason": "These are the 'green tinge' the owner rejected. Remap them to the achromatic values below while keeping the token names, so every screen inherits the fix."
+        "reason": "They become the expanded states; Pebble is retired from the choices"
       },
       {
-        "asset": "Success greens (--success, --pos), green habit ticks, green progress gradients, green chip outlines",
+        "asset": "Pebble widget in float.html",
         "action": "retire",
-        "reason": "The owner asked for no green. Positive and done read in ink; the sign or the word carries the meaning."
+        "reason": "The user excluded it"
       },
       {
-        "asset": "Coloured stage, priority, category and project pills (amber, red fills, purple, tone-* and tint-* classes)",
-        "action": "retire",
-        "reason": "They become the neutral pill pair. Danger text is reserved for urgent, overdue and rejected; project identity shrinks to a 6px dot."
-      },
-      {
-        "asset": "Fold component and the per-area redesign style files",
+        "asset": "AV monogram in the grain (favicon, sidebar)",
         "action": "preserve",
-        "reason": "They are the read-first building blocks already in use; the remaining areas reuse them."
+        "reason": "Existing product mark; reused for the demo header and the floating window title"
       }
     ],
     "lockedDecisions": [
-      "No green anywhere, in chrome or data, in light or dark",
-      "The chrome is achromatic ink on true-neutral surfaces",
-      "The grain (g-1 #8fe0b5, g-2 #7cc4f2, g-3 #f7b98a, g-ink #0b2e21 label) is the only colour fill, used on the screen's one primary action and on selected tabs, chips and the current item",
-      "Ink accent: #141815 in light, #e7ece9 in dark",
-      "Danger red only for overdue, urgent, rejected and negative values",
-      "DM Sans is the interface face",
-      "Sentence-case labels, no tracked uppercase",
-      "Every existing control and data point stays; secondary detail sits one click away in a Fold",
-      "Light and dark both first class; no sideways page scroll at 390px"
+      "DM Sans for the whole interface; Instrument Serif only for one heading",
+      "No green as a state colour; grain only on the primary or selected item; red only for negative states",
+      "Data hue #2f6f9f reserved for the now marker",
+      "Neutral grounds light #f7f7f6, dark #0f0f0f; surface #171717 dark, border #2a2a2a dark",
+      "Resting marker must be small (about 28 to 48px, or a slim edge tab) and never cover significant screen area",
+      "Pebble excluded; Window, Orbit and Ribbon all stay built and selectable",
+      "prefers-reduced-motion shows state statically",
+      "Demo stays in public/_demo and is not committed"
     ],
     "assumptions": [
-      "The primary button keeps the grain fill instead of the sheet's near-black, because the grain primary is an existing brand lock already shipped across the app; it stays the single coloured control per screen",
-      "The one chart hue is the grain blue deepened to #2F6F9F (about 5.6:1 on white) in place of the sheet's #1d5fbf, so data colour and brand stay one family",
-      "The sheet's positive green and its pale positive and warning pills are neutralised, because the owner rejected green and amber",
-      "Instrument Serif stays for the Home greeting only, as the brief asks for a serif greeting; it is set at the sheet's title size, so it is not a display face",
-      "The sheet's icon rail matches the app's existing folded sidebar (one icon per area); the labelled sidebar stays available when unfolded"
+      "The sheet's Geist and Geist Mono yield to the existing DM Sans brand face; DM Sans has no true tabular figures, so countdowns get a fixed-width slot to avoid jitter",
+      "Dark is the default theme for the floating marker because it sits over other apps; light is provided",
+      "Phase is told apart by shape and motion, not hue: focus a full ring, short break a ring with a gap and a soft cup glyph, long break a ring with two gaps; paused is a still, dimmed core",
+      "The grain is the marker's core because the marker is the selected, primary item of the widget"
     ]
   },
   "creativeDirection": {
-    "summary": "Achromatic ledger, research edition. Its face: the one chart hue on the main data element. The grain blue, deepened to #2F6F9F, marks only what is happening now (today's spend on the budget track, the current period's column, the now-line on the day thread), while every other mark, money figure and count is ink on true-neutral paper.",
+    "summary": "Achromatic ledger with the workspace's own face: a neutral, ink-and-grey chrome where the only colour is the grain bead of the current focus session, a small living thing resting at the edge of the screen.",
     "traits": [
       {
-        "quality": "Read-first: facts as plain text, figures in ink at regular weight, detail one click away",
-        "boundary": "not a wall of inputs and dashes"
+        "quality": "Quiet at rest",
+        "boundary": "not invisible: state readable in one glance"
       },
       {
-        "quality": "Achromatic chrome: true greys with no hue drift",
-        "boundary": "not sage, mint or teal-tinted surfaces"
+        "quality": "Playful in small doses",
+        "boundary": "not bouncy or attention-seeking while you work"
       },
       {
-        "quality": "Ledger-precise: tabular figures, right-aligned money, honest zeros in grey",
-        "boundary": "not count-up numbers or decorative KPIs"
-      },
-      {
-        "quality": "One quiet glow: the grain on the single primary and the selected item",
-        "boundary": "not grain on cards, tags or headers"
+        "quality": "Exact about time",
+        "boundary": "not a decorative clock"
       }
     ],
-    "productiveTension": "A researcher's whole life (bench, papers, money, habits) packed into one tool that still reads like a printed ledger: dense in content, silent in chrome, with colour spent only on what is now and what is wrong.",
+    "productiveTension": "Always present yet never in the way: the marker earns its place by being nearly nothing until you look at it.",
     "signatureDevice": {
-      "description": "The now marker: a single 1px line and figure in the data hue that marks the present across the product. It is the now-line on Home's day thread, today's spend on the budget plan track, the current step of a publication's stepper and the deadline nearest today. It is the product's own object (a researcher's day measured against the clock), and the only hue in the data.",
+      "description": "The grain bead: a tiny sphere of the workspace grain held in a hairline progress ring, breathing once every six seconds while a focus session runs, sitting still when paused, with three hairline equaliser ticks beside it only when a soundscape plays.",
       "status": "candidate",
       "invariants": [
-        "Only the present takes #2F6F9F; everything before it is ink and everything after it is grey",
-        "At most one data-hue mark per block",
-        "The marker is a 1px line or a 2px-thick fill, never a large area",
-        "It always carries its value or time as a small label in ink",
-        "It is never green, never decorative, and never used for chrome"
+        "Only the bead carries colour (the grain); everything around it is ink or grey",
+        "The ring shows session progress clockwise from the top",
+        "Phase is encoded by the ring's gaps and the motion, never by a new hue",
+        "Equaliser ticks appear only when sound plays",
+        "At rest it never exceeds 48px in its longest side, except the edge tab which stays 6px thick"
       ]
     },
-    "restraint": "Under 1% coloured pixels on any screen: the grain on one primary and the selected tab or chip, the data hue on the now marker, and danger red on the failing fact only. Everything else is ink, two greys and hairlines. No shadows at rest, no tinted cards, no icons in tinted squares, no bold except money.",
+    "restraint": "One coloured element per marker; no shadows at rest; no text larger than 12px on the resting marker; expansion only on click.",
     "avoid": [
-      "Any green or teal, including success ticks and progress bars",
-      "Tinted cards, KPI tiles or panel bands",
-      "Amber, purple or red-filled tags",
-      "Bold numbers other than money",
-      "Gradients outside the grain fill",
-      "Charts without a y-scale",
-      "Grey pills as the only control for a screen's main job"
+      "Green or teal state colours",
+      "Badges or notification dots",
+      "Persistent labels on the resting marker",
+      "Glow halos",
+      "Continuous spinning",
+      "Brand-coloured chrome"
     ]
   },
   "colorPalette": [
     {
       "name": "ground",
-      "value": "#F7F7F6",
-      "usage": "Page ground in light, achromatic within 1 level of the sheet's #f8f8f8 (remaps the greenish --bg #f5f6f5). Dark: #0F0F0F."
+      "value": "#0F0F0F",
+      "usage": "Dark ground (existing ledger); the pretend desktop sits on its own tinted backdrop. Light ground #F7F7F6"
     },
     {
       "name": "surface",
-      "value": "#FFFFFF",
-      "usage": "Cards and panels. Dark: #171717."
+      "value": "#171717",
+      "usage": "Marker shell and expanded widget body in dark; #FFFFFF in light"
     },
     {
       "name": "raised",
-      "value": "#EEEEEE",
-      "usage": "Row hover, neutral pill fills, date blocks, tracks, the secondary grey pill. Remaps --surface-2. Dark: #222222."
+      "value": "#222222",
+      "usage": "Hover fill for icon buttons and the tooltip in dark; #EEEEEE in light"
     },
     {
       "name": "border",
-      "value": "#E6E6E6",
-      "usage": "1px card and panel edges. Remaps --border #e0e4e0. Dark: #2A2A2A."
+      "value": "#2A2A2A",
+      "usage": "Hairline edge of the marker and tooltip in dark; #E2E2E0 in light"
     },
     {
       "name": "rule",
-      "value": "#F0F0F0",
-      "usage": "Row separators inside cards, Fold dividers, chart gridlines. Dark: #202020."
+      "value": "#1F1F1F",
+      "usage": "Dividers inside the settings strip; #F0F0F0 in light"
     },
     {
       "name": "control",
-      "value": "#D4D4D4",
-      "usage": "Input, checkbox and outlined-button borders; border-strong on hover. Remaps --border-strong #c9cfca. Dark: #444444."
+      "value": "#4C4C4C",
+      "usage": "Outline of secondary controls and the ring track in dark; #D4D4D4 in light"
     },
     {
       "name": "text",
-      "value": "#0A0A0A",
-      "usage": "Ink: titles, values, money, High priority, done ticks, positive amounts. Dark: #EDEDED."
+      "value": "#F2F2F2",
+      "usage": "Time and labels in dark (15:1 on #171717); #0A0A0A in light"
     },
     {
       "name": "muted",
-      "value": "#6B6B6B",
-      "usage": "Labels, meta, captions, zero values, Low and Medium priority. About 5.3:1 on white and 4.9:1 on #F7F7F6. Remaps --text-2 #5b655f. Dark: #A8A8A8 (secondary) with #8F8F8F for meta."
+      "value": "#9A9A9A",
+      "usage": "Phase words, tooltip meta in dark (6.4:1 on #171717); #6B6B6B in light (5.3:1 on white)"
     },
     {
       "name": "accent",
-      "value": "#141815",
-      "usage": "Ink accent (existing lock): links on hover, focus-adjacent emphasis, the near-black secondary emphasis. Dark: #E7ECE9."
+      "value": "#F2F2F2",
+      "usage": "Primary action is ink: inverted white pill in dark, near-black #141414 in light; the grain stays the selected bead"
     },
     {
       "name": "positive",
-      "value": "#0A0A0A",
-      "usage": "Positive values and done states in ink, as the owner rejected green. A small up triangle in ink may mark a gain."
+      "value": "#F2F2F2",
+      "usage": "No green: a completed session is signalled by the bead's hop and ink text"
     },
     {
       "name": "negative",
       "value": "#B0463A",
-      "usage": "Overdue, urgent, rejected, over budget, negative money; text and small marks only. About 5.3:1 on white. Dark: #E0806F."
+      "usage": "Only for a failed float (browser lacks support) or an error"
     },
     {
       "name": "warning",
-      "value": "#0A0A0A",
-      "usage": "Due-soon notices in ink with a clock icon, keeping the no-amber rule; escalates to negative once overdue."
+      "value": "#92400E",
+      "usage": "Notice text for the support note in light; unused in dark"
     },
     {
       "name": "chart-1",
-      "value": "#0A0A0A",
-      "usage": "The main series up to now, and spent bars, in ink."
+      "value": "#F2F2F2",
+      "usage": "Progress ring stroke in dark (ink); #0A0A0A in light"
     },
     {
       "name": "chart-2",
-      "value": "#8A8A8A",
-      "usage": "Comparison series, plan, remaining and future, in grey."
+      "value": "#4C4C4C",
+      "usage": "Ring track"
     },
     {
       "name": "chart-3",
       "value": "#2F6F9F",
-      "usage": "The one data hue: the now marker on the main data element (today's point, the current period, the now-line). The grain blue g-2 deepened for contrast, under 1% of pixels. Dark: #6FA8D8."
+      "usage": "Data hue, reserved for the now marker; not used on the floating marker"
     },
     {
       "name": "pill-positive-bg",
-      "value": "#EEEEEE",
-      "usage": "Neutralised: done, accepted and published statuses use the neutral pill. Dark: #222222."
+      "value": "#222222",
+      "usage": "Neutral pill for the selected chooser option in dark, since green is banned"
     },
     {
       "name": "pill-positive-ink",
-      "value": "#0A0A0A",
-      "usage": "Ink on the neutral pill for positive statuses. Dark: #EDEDED."
+      "value": "#F2F2F2",
+      "usage": "Ink on that pill"
     },
     {
       "name": "pill-negative-bg",
-      "value": "#FBEAE7",
-      "usage": "Only for an explicit failing status pill (Rejected, Desk rejected, Over budget). Priority never uses it. Dark: #3A201C."
+      "value": "#2C1A1A",
+      "usage": "Unsupported-browser note background"
     },
     {
       "name": "pill-negative-ink",
-      "value": "#8A2A20",
-      "usage": "Text on the negative pill, about 7.5:1. Dark: #F0A091."
+      "value": "#E58A80",
+      "usage": "Text on it, 5.6:1"
     },
     {
       "name": "pill-warning-bg",
-      "value": "#EEEEEE",
-      "usage": "Neutralised: due-soon pills use the neutral fill."
+      "value": "#FFFBEB",
+      "usage": "Light-theme notice"
     },
     {
       "name": "pill-warning-ink",
-      "value": "#0A0A0A",
-      "usage": "Ink on due-soon pills."
+      "value": "#92400E",
+      "usage": "Light-theme notice text"
     },
     {
       "name": "pill-neutral-bg",
-      "value": "#EEEEEE",
-      "usage": "Every tag, category, stage and project chip, with a 1px #E6E6E6 border. Dark: #222222 with #2A2A2A."
+      "value": "#222222",
+      "usage": "Phase chip in the tooltip; #EEEEEE in light"
     },
     {
       "name": "pill-neutral-ink",
-      "value": "#3D3D3D",
-      "usage": "Text on neutral pills, about 10:1. Dark: #CFCFCF."
+      "value": "#D6D6D6",
+      "usage": "Phase chip text; #3D3D3D in light"
     },
     {
       "name": "grain-1",
       "value": "#8FE0B5",
-      "usage": "Grain stop 1, only inside the animated grain fill (always mixed with g-2 and g-3 under film grain, never a flat mint)."
+      "usage": "Grain stop, only inside the bead and the selected chooser option"
     },
     {
       "name": "grain-2",
       "value": "#7CC4F2",
-      "usage": "Grain base for the one primary action and selected tabs and chips."
+      "usage": "Grain base"
     },
     {
       "name": "grain-3",
       "value": "#F7B98A",
-      "usage": "Grain stop 3."
+      "usage": "Grain stop"
     },
     {
       "name": "grain-ink",
       "value": "#0B2E21",
-      "usage": "Label ink on grain fills, about 9:1 on the grain."
+      "usage": "Ink on grain"
     }
   ],
   "typefaces": [
     {
       "family": "DM Sans",
-      "source": "Google Fonts",
+      "source": "Google Fonts (local file in public/fonts)",
       "roles": [
         "interface",
-        "figures with tabular-nums",
-        "labels"
+        "numbers"
       ],
       "weights": [
+        300,
         400,
         500,
-        700
+        600
       ]
     },
     {
       "family": "Instrument Serif",
-      "source": "Google Fonts",
+      "source": "Google Fonts (local file in public/fonts)",
       "roles": [
-        "Home greeting h1 only"
+        "demo page heading only"
       ],
       "weights": [
         400
       ]
     }
   ],
-  "interfaceDirection": "Shell: the icon rail (the app's folded sidebar, about 64px) on the page ground with a 1px edge. It holds the round grain AV mark at the top, then one 16px outline icon per area (Home; Planning, Research, Bench; Money, Personal, Workflows) on a 40px pitch, with 20px hairlines between groups, and Trash, theme and Settings pushed to the bottom. The active area shows only the icon's grain outline plus the 3px gliding grain bar at the rail edge, with no fill. Every icon has a tooltip and an accessible name. Unfolded, the labelled sidebar uses the same marks. There is no top bar beyond the quiet breadcrumb and the Search & commands button. The current area's pages run as tabs along the top of the canvas (grain fill on the open tab).\n\nDensity is sparse to medium:\n- 44px one-line rows, 56px two-line rows\n- 24px card padding and one 12px gap everywhere\n- 36px controls\n- body 14px, labels 12px, card titles 16/500, page title 24/500, KPIs 30/400, money 700 only\n\nThe one label style is 12px sentence case in muted. Status pills are neutral (#EEEEEE fill, 1px border, #3D3D3D text); only failing states use the negative pair (#FBEAE7 / #8A2A20). Priority is plain text: High in ink, Urgent in negative, Low and Medium in muted.\n\nControl states:\n- Hover: the border goes to control and the fill to raised.\n- Focus: a 2px #3F8FD0 ring with a 2px offset.\n- Pressed: translateY(1px).\n- Selected: the grain fill with g-ink text.\n- Disabled: 40% opacity with a reason.\n\nSecondary detail lives in Folds: title, count and one-line summary when closed. Empty states are one line plus an inline add. On a phone the rail becomes a 48px top bar with a full-screen menu sheet, area tabs scroll inside their row, and margins are 16px.",
+  "interfaceDirection": "Demo page in the open-plane shell: a sticky control strip (speed, theme, which widget a click opens) then cards on the ground, each holding a pretend laptop desktop. Resting takes: a 32px grain bead with hairline ring; a 6px edge tab that hugs a screen edge and grows to 22px on hover; a 44x28 capsule with bead and minute count. All rest at 55% opacity, 100% on hover. Hover reveals a 12px tooltip: phase, remaining time, sound. Click expands into Window, Orbit or Ribbon anchored at the marker; Escape or the collapse button returns to rest and to the same spot. Labels 12px sentence case grey; controls 36px; radii 6px control, 8px card, pill 999px; one 12px gap. Chooser is a segmented control whose selected option takes the grain; others are neutral outlines. Focus rings 2px #7CC4F2 offset 2px.",
   "designTokens": {
     "typeScale": {
       "display": "24px",
@@ -288,7 +275,8 @@
     "radius": {
       "scale": [
         "6px",
-        "8px"
+        "8px",
+        "16px"
       ],
       "pill": "999px"
     },
@@ -298,54 +286,54 @@
       "stack": "12px"
     },
     "buttons": {
-      "primary": "Grain fill (existing brand lock in place of near-black): g-2 base with g-1 and g-3 radial stops under film grain, slow drift, g-ink #0B2E21 label at 14/500, 36px tall, 6px radius on tight surfaces or 999px in pill rows, no border, no shadow; hover brightness +4%; exactly one per screen (Add task, + Transaction, Shortlist).",
-      "secondary": "Surface fill #FFFFFF (dark #171717) with a 1px #D4D4D4 control border, ink label at 14/500, 36px tall, 6px radius; hover fills raised #EEEEEE and the border goes to ink at 40%."
+      "primary": "Inverted ink pill: #F2F2F2 fill with #0A0A0A label in dark, #141414 fill with white label in light, 36px tall, 500 weight",
+      "secondary": "Surface fill with a 1px control border (#4C4C4C dark, #D4D4D4 light), ink label, 36px tall"
     },
-    "surfaces": "White 8px cards on a #F7F7F6 ground (dark: #171717 on #0F0F0F), each with one 1px #E6E6E6 edge and no shadow. Inside a card there is one layer only: rows and Fold sections split by 1px #F0F0F0 rules, never cards in cards or tinted bands. KPIs sit in one card split by 1px dividers. Only floating layers cast a shadow (menus, popovers, the command palette, the swipe card's lift while dragging): 0 8px 24px rgba(0,0,0,.12)."
+    "surfaces": "Neutral ground, surfaces one step lighter with a 1px hairline; no shadow at rest. Only the expanded floating widget and the tooltip cast a faint shadow, because they float."
   },
   "imageDirection": {
-    "summary": "The product shows almost no imagery. Its objects are text and small marks: people as initials on pale tints of their own hue in meeting and participant rows, projects as 6px colour dots, papers as title, authors and venue, and real uploaded files (PDFs, figures, statements) as file rows with a type icon. Soundscapes keeps its drifting colour scene behind the player, as the one existing illustrative field.",
+    "summary": "No imagery. The only visuals are the grain bead, hairline rings, outline icons (play, pause, skip, sound, cup for break) and the pretend desktop's neutral app windows.",
     "subjects": [
-      "Participant initials on pale tints at least 60 degrees apart",
-      "Project identity dots (6px)",
-      "File rows for uploaded PDFs and images with type icon, name and size",
-      "The existing Soundscapes and Pomodoro scene field"
+      "Grain bead",
+      "Progress ring",
+      "Equaliser ticks",
+      "Pretend desktop windows as grey blocks"
     ],
-    "treatment": "16px outline icons at 1.5px stroke in muted grey, no containers. Initials at 11px/500 on 20-24px circles. File thumbnails only where the file itself is an image, at 40px with an 6px radius and a 1px border.",
+    "treatment": "Flat, hairline, outline icons 14 to 16px at 1.5 to 2px stroke; the grain uses the existing noise texture",
     "avoid": [
-      "Stock photography",
-      "Illustration or decorative art",
-      "Icons in tinted circles or squares",
-      "Coloured category badges",
+      "Stock photos",
+      "Illustrations",
+      "Icons in tinted circles",
       "Emoji"
     ]
   },
   "motionDirection": {
-    "summary": "Feedback only, on one shared timing of 180ms with cubic-bezier(.22,1,.36,1). Nothing performs an entrance; the grain drifts slowly on the one primary and the selected item and freezes under reduced motion.",
+    "summary": "Feedback and state only: the marker breathes while focus runs, ticks the equaliser while sound plays, and expands or collapses on click. Nothing makes an entrance.",
     "principles": [
-      "Fold disclosure: on clicking a section head, the body opens by grid-row from 0fr to 1fr and the chevron turns; affects only that section and its summary line; 200-280ms; strong ease-out; instant under reduced motion",
-      "Task and habit check: on ticking a box, the ink tick draws and the row title fades to muted with a strikethrough; affects the row and the counts that include it; 160-200ms; ease-out; instant under reduced motion",
-      "Tab and nav selection: on choosing an area tab or rail item, the grain fill or gliding bar moves to the new item; affects the old and new items only; 180-220ms; strong ease-out; jumps under reduced motion",
-      "Swipe review: on dragging the opportunity card, it follows the pointer and then exits left or right, or expands upward on a vertical drag, with the next card settling in place; affects the current card and the deck; 180-250ms; ease-out with no bounce; replaced by instant state changes under reduced motion",
-      "Now marker: on each minute tick, the 1px data-hue line slides to the new time; affects the day thread and whether an event counts as current; 200-250ms; ease-out; jumps under reduced motion",
-      "Menus, popovers and composers: on open, they scale from 98% and fade in, and focus moves inside; Escape closes them and returns focus to the trigger; 150-200ms; strong ease-out"
+      "Show a focus session is running; while running; the bead scales 0.94 to 1.03; 6000ms loop; sine ease-in-out; still when paused",
+      "Show sound is playing; while sound and timer run; three equaliser ticks; 900 to 1300ms staggered loops; ease-in-out",
+      "Reveal state on hover; pointer enters the marker; opacity 55% to 100% and tooltip appears; 160ms; strong ease-out",
+      "Expand to the chosen widget; click on the marker; marker morphs from its own position into Window, Orbit or Ribbon; 220ms; ease-out cubic-bezier(.22,1,.36,1)",
+      "Collapse back; Escape or collapse button; widget shrinks into the marker at the same spot, focus returns to the marker; 180ms; ease-out",
+      "Acknowledge a press; pointer down on any control; scale to 0.92 then spring back; 80ms down, 350ms up; spring overshoot",
+      "Mark a session end; phase changes; the bead does one small hop; 900ms; spring then settle",
+      "Snap to an edge; drag release; marker glides to the nearest edge; 200ms; ease-out"
     ],
     "avoid": [
-      "Entrance or stagger reveals",
+      "Entrance animations on load",
+      "Continuous spinning",
       "Count-up numbers",
-      "Bouncy or spring easing",
-      "Perpetual motion beyond the slow grain drift",
-      "Animating tags or chips"
+      "Pulsing halos when paused",
+      "Any motion when reduced motion is set; states shown statically"
     ]
   },
   "voice": {
-    "summary": "A researcher's own bench and desk words, short and specific. Labels name the thing: 'Due today', '2 overdue', 'Submitted to Bioinformatics, 3 days', 'Not submitted yet', 'Passage HEK293T', 'EMI ₹5,450.25 · Laptop loan in 5 days', 'Spent ₹17,415.50 of ₹23,500.00', 'Reading 30 minutes left'. Empty states say what is absent and offer the next step: 'No reading notes yet. Add notes', 'Nothing due today.', 'No meetings this week. Add one'. Fold summaries are one line of facts: '3 files · 2 PDFs', '4 steps · last edited 27 Nov'.",
+    "summary": "Plain, calm, the words of focus work: Focus, Short break, Long break, Paused, Playing Chai stop, Silence, 12 min left, Session 2 of 4, Opens as Orbit.",
     "avoid": [
-      "Welcome back",
-      "Generic nouns: Items, Records, Entries, Data",
-      "Exclamation marks and emoji",
-      "Instructions about the interface ('This page shows...')",
-      "Tracked uppercase labels"
+      "Exclamation marks",
+      "Productivity slogans",
+      "Generic nouns like Item or Status",
+      "Emoji"
     ]
   }
 }
