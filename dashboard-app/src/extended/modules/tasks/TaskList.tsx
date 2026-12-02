@@ -41,7 +41,7 @@ export function TaskList({ tasks, projects, showProject = true, empty = "No task
                 <span className="task-meta">
                   {t.due_date && (
                     <span className={overdue ? "neg" : t.due_date === now ? "accent" : ""}>
-                      <CalendarClock size={12} /> {fmtDate(t.due_date, { day: "numeric", month: "short" })}{open ? ` · ${relDay(t.due_date, now)}` : ""}
+                      <CalendarClock size={12} /> {fmtDate(t.due_date, { day: "numeric", month: "short" })}{t.due_time ? ` ${t.due_time.slice(0, 5)}` : ""}{open ? ` · ${relDay(t.due_date, now)}` : ""}
                     </span>
                   )}
                   {t.priority !== "medium" && <Badge tone={priorityTone(t.priority)}><Flag size={11} /> {PRIORITY[t.priority]}</Badge>}

@@ -38,6 +38,7 @@ export function TaskForm({ task, preset, onDone }: { task?: Task; preset?: TaskP
   const [status, setStatus] = useState<TaskStatus>(task?.status ?? "todo");
   const [priority, setPriority] = useState<Priority>(task?.priority ?? "medium");
   const [due, setDue] = useState(task?.due_date ?? preset?.due_date ?? "");
+  const [time, setTime] = useState(task?.due_time?.slice(0, 5) ?? "");
   const [projectId, setProjectId] = useState<string | null>(task?.project_id ?? preset?.project_id ?? null);
   const [deadlineId, setDeadlineId] = useState<string | null>(task?.deadline_id ?? preset?.deadline_id ?? null);
   // undefined: not chosen here yet, so an existing task keeps the experiment it has.
@@ -62,6 +63,7 @@ export function TaskForm({ task, preset, onDone }: { task?: Task; preset?: TaskP
       status,
       priority,
       due_date: due || null,
+      due_time: due && time ? time : null,
       project_id: projectId,
       deadline_id: deadlineId,
       tags,
@@ -101,7 +103,10 @@ export function TaskForm({ task, preset, onDone }: { task?: Task; preset?: TaskP
       </Field>
       <div className="grid-2">
         <Field label="Due date">
-          <DateInput type="date" value={due} onChange={(e) => setDue(e.target.value)} />
+          <div className="due-datetime">
+            <DateInput type="date" value={due} onChange={(e) => { setDue(e.target.value); if (!e.target.value) setTime(""); }} />
+            <input type="time" aria-label="Due time (optional)" title="Time (optional)" value={time} disabled={!due} onChange={(e) => setTime(e.target.value)} />
+          </div>
         </Field>
         <Field label="Priority">
           <select value={priority} onChange={(e) => setPriority(e.target.value as Priority)}>
