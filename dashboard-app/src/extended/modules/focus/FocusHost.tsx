@@ -42,7 +42,7 @@ export function FocusHost() {
   const here = route.path[0];
   const showPomo = pomo.status !== "idle" && here !== "focus" && here !== "sounds";
   const mixCount = Object.keys(mixer.mix).length;
-  const showSound = mixCount > 0 && (mixer.playing || pomo.status !== "idle") && here !== "sounds" && here !== "focus";
+  const showSound = mixCount > 0 && (mixer.playing || mixer.resumable || pomo.status !== "idle") && here !== "sounds" && here !== "focus";
   if (!showPomo && !showSound) return null;
   const names = Object.keys(mixer.mix).map((id) => SOUND_BY_ID.get(id)?.title).filter(Boolean);
   return (
