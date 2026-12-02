@@ -1,0 +1,179 @@
+/* The floating focus widget: resting markers (Dot, Edge tab, Capsule), the widgets a click opens
+   (Window, Orbit, Ribbon), the always-on-top window, and the Settings chooser.
+   Neutral ink and greys from the app's tokens; the grain only on the bead and the selected item. */
+
+:is(.fw-mk, .fw-w, .fw-set) .grain-fill {
+  background-color: var(--g-2);
+  background-image: var(--grain-url),
+    radial-gradient(110% 150% at var(--gx1) var(--gy1), var(--g-1) 0%, transparent 70%),
+    radial-gradient(110% 150% at var(--gx2) var(--gy2), var(--g-3) 0%, transparent 70%);
+  background-size: 220px 220px, 100% 100%, 100% 100%;
+  background-blend-mode: soft-light, normal, normal;
+  color: var(--g-ink);
+  animation: grain-drift 22s ease-in-out infinite alternate;
+}
+.fw-press { transition: scale .35s cubic-bezier(.34, 1.56, .64, 1); }
+.fw-press:active { scale: .92; transition-duration: 80ms; }
+
+/* ---------- the always-on-top window ---------- */
+.fw-body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text); overflow: hidden; }
+.fw-root { display: grid; place-items: center; }
+.fw-hitbox { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 6px; border: 0; border-radius: var(--r-2); background: none; color: var(--text); cursor: pointer; }
+.fw-hitbox:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fw-body .fw-w { box-shadow: none; }
+
+/* ---------- resting markers ---------- */
+.fw-mk { --mk-bg: var(--surface); position: relative; display: inline-grid; place-items: center; color: var(--text); }
+.fw-face { position: relative; display: block; }
+.fw-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.fw-ring .trk { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+.fw-ring .arc { fill: none; stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0) * 100); }
+.fw-ring .gap { fill: none; stroke: var(--mk-bg); stroke-width: 4; stroke-dasharray: 0 100; }
+.fw-mk[data-phase="short"] .gap { stroke-dasharray: 7 93; stroke-dashoffset: 3.5; }
+.fw-mk[data-phase="long"] .gap { stroke-dasharray: 7 43 7 43; stroke-dashoffset: 3.5; }
+.fw-bead { position: absolute; left: 50%; top: 50%; border-radius: var(--r-full); transition: transform .18s ease-out, opacity .18s; }
+.fw-mk:not(.is-running) .fw-bead { opacity: .4; filter: saturate(.2); }
+.fw-mk.is-running[data-phase="focus"]:not(.still) .fw-bead { animation: fw-breathe 6s ease-in-out infinite, grain-drift 22s ease-in-out infinite alternate; }
+@keyframes fw-breathe { 0%, 100% { scale: .94; } 50% { scale: 1.03; } }
+.fw-eq { display: inline-flex; align-items: flex-end; gap: 1px; height: 5px; }
+.fw-eq i { width: 1.5px; height: 40%; border-radius: 1px; background: var(--text); }
+.fw-eq i:nth-child(2) { height: 100%; } .fw-eq i:nth-child(3) { height: 65%; }
+.fw-mk:not(.sound-on) .fw-eq { display: none; }
+.fw-mk.sound-on.is-running:not(.still) .fw-eq i, .fw-w.sound-on.is-running .fw-eq i { animation: fw-eq 1.1s ease-in-out infinite; }
+:is(.fw-mk, .fw-w).sound-on.is-running:not(.still) .fw-eq i:nth-child(2) { animation-delay: -.4s; animation-duration: .9s; }
+:is(.fw-mk, .fw-w).sound-on.is-running:not(.still) .fw-eq i:nth-child(3) { animation-delay: -.7s; animation-duration: 1.3s; }
+@keyframes fw-eq { 0%, 100% { height: 30%; } 50% { height: 100%; } }
+
+/* Dot: a 32px disc, the ring at its edge, the bead in the middle, ticks under it when sound plays */
+.fw-mk-dot .fw-face { width: 32px; height: 32px; border-radius: var(--r-full); background: var(--mk-bg); }
+.fw-mk-dot .fw-bead { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+.fw-mk-dot.sound-on .fw-bead { transform: translateY(-2.5px); }
+.fw-mk-dot .fw-eq { position: absolute; left: 50%; bottom: 5px; height: 6px; transform: translateX(-50%); }
+.fw-mk-dot .fw-eq i { width: 2px; }
+
+/* Edge tab: a 6px sliver; the fill rises with the session and the bead rides its top. Gaps mark breaks. */
+.fw-mk-tab .fw-face { display: flex; height: 64px; align-items: stretch; }
+.fw-tab-open { width: 0; overflow: hidden; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: var(--mk-bg); border-radius: var(--r-1) 0 0 var(--r-1); transition: width .18s ease-out, opacity .18s ease-out; }
+.fw-hitbox:is(:hover, :focus-visible) .fw-tab-open { width: 16px; opacity: 1; }
+.fw-mk-tab .fw-mins { font-size: 11px; line-height: 1; }
+.fw-tab-track { position: relative; width: 6px; border-radius: var(--r-full); background: var(--border-strong); overflow: hidden; }
+.fw-mk-tab[data-phase="short"] .fw-tab-track { -webkit-mask-image: linear-gradient(#000 0 calc(50% - 2px), transparent 0 calc(50% + 2px), #000 0); mask-image: linear-gradient(#000 0 calc(50% - 2px), transparent 0 calc(50% + 2px), #000 0); }
+.fw-mk-tab[data-phase="long"] .fw-tab-track { -webkit-mask-image: linear-gradient(#000 0 calc(33.3% - 2px), transparent 0 calc(33.3% + 2px), #000 0 calc(66.6% - 2px), transparent 0 calc(66.6% + 2px), #000 0); mask-image: linear-gradient(#000 0 calc(33.3% - 2px), transparent 0 calc(33.3% + 2px), #000 0 calc(66.6% - 2px), transparent 0 calc(66.6% + 2px), #000 0); }
+.fw-tab-fill { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--p, 0) * 100%); background: var(--text); }
+.fw-mk-tab .fw-bead { left: 0; top: auto; bottom: calc(var(--p, 0) * 100% - 3px); width: 6px; height: 6px; }
+.fw-mk-tab:not(.is-running) .fw-tab-fill { opacity: .45; }
+
+/* Capsule: a 50 × 28 pill: a small ring with its bead, the minutes left, the ticks */
+.fw-mk-capsule .fw-face { display: flex; align-items: center; gap: 3px; width: 50px; height: 28px; padding: 0 5px; border-radius: var(--r-full); background: var(--mk-bg); box-shadow: inset 0 0 0 1px var(--border); }
+.fw-mini { position: relative; flex: none; width: 16px; height: 16px; }
+.fw-mk-capsule .fw-bead { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; }
+.fw-mk-capsule .fw-mins { width: 13px; text-align: right; font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
+.fw-mk-capsule .fw-eq { height: 9px; }
+
+/* ---------- widgets ---------- */
+.fw-w { position: relative; font-variant-numeric: tabular-nums; }
+.fw-w button { font: inherit; color: inherit; cursor: pointer; }
+.fw-w .fw-eq { gap: 2px; height: 11px; }
+.fw-w .fw-eq i { width: 2px; background: currentColor; opacity: .8; }
+.fw-w:not(.sound-on) .fw-eq { opacity: .35; }
+.fw-hit { border: 4px solid transparent; background-clip: padding-box; }
+.fw-collapse { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--r-full); background: none; opacity: .8; }
+.fw-collapse:hover { opacity: 1; }
+.fw-w :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Window: the Focus page in miniature */
+.fw-window { width: 340px; height: 214px; overflow: hidden; border-radius: 18px; color: #fff; isolation: isolate; background: #16324a; display: grid; grid-template-rows: auto 1fr auto auto; padding: 6px 10px 10px 16px; }
+.fw-scene { position: absolute; inset: -20%; z-index: -2; transition: filter 2s ease; animation: fw-drift 40s ease-in-out infinite alternate;
+  background: radial-gradient(45% 55% at 20% 30%, #2b5d8a, transparent 70%), radial-gradient(50% 60% at 80% 70%, #4f8a6a, transparent 70%), radial-gradient(60% 60% at 60% 10%, #6b6f4a, transparent 70%), #16324a; }
+.fw-window[data-phase="short"] .fw-scene { filter: hue-rotate(-120deg) saturate(.9) brightness(1.08); }
+.fw-window[data-phase="long"] .fw-scene { filter: hue-rotate(60deg) saturate(.8); }
+@keyframes fw-drift { 0% { transform: translate(-3%, -2%) scale(1.02); } 100% { transform: translate(3%, 2%) scale(1.08) rotate(1deg); } }
+.fw-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 10, 18, .35), rgba(4, 10, 18, .05) 50%, rgba(4, 10, 18, .45)); }
+.fw-shade::after { content: ""; position: absolute; inset: 0; background: var(--grain-url); background-size: 220px 220px; mix-blend-mode: soft-light; opacity: .45; }
+.fw-cloud { position: absolute; z-index: -1; top: 20%; width: 90px; height: 26px; border-radius: var(--r-full); background: rgba(255, 255, 255, .12); filter: blur(6px); animation: fw-cloud 26s linear infinite; }
+.fw-cloud.c2 { top: 62%; width: 120px; animation-duration: 38s; animation-delay: -14s; opacity: .7; }
+@keyframes fw-cloud { from { left: -130px; } to { left: 110%; } }
+.fw-top { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; }
+.fw-dots { margin-left: auto; display: flex; gap: 4px; }
+.fw-dots i { width: 6px; height: 6px; border-radius: var(--r-full); background: rgba(255, 255, 255, .34); }
+.fw-dots i.on { background: #fff; }
+.fw-window .fw-time { align-self: center; justify-self: center; font-size: 66px; font-weight: 200; letter-spacing: -.05em; line-height: 1; }
+.fw-prog { height: 3px; border-radius: var(--r-full); background: rgba(255, 255, 255, .34); overflow: hidden; margin: 0 6px 6px 0; }
+.fw-prog i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: #fff; }
+.fw-row { display: flex; align-items: center; gap: 2px; }
+.fw-main { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: var(--r-full); font-weight: 600; font-size: 12px; }
+.fw-ghost { width: 44px; height: 44px; border-radius: var(--r-full); background-color: rgba(6, 12, 20, .24); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); display: grid; place-items: center; color: #fff; }
+.fw-mix { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: var(--r-full); background-color: rgba(6, 12, 20, .24); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); font-size: 12px; max-width: 140px; color: #fff; }
+.fw-mix span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Orbit: a round dial; a little moon rides the edge as the session goes */
+.fw-orbit { width: 232px; height: 262px; border-radius: 28px; background: var(--surface); color: var(--text); box-shadow: 0 12px 32px rgba(0, 0, 0, .3), inset 0 0 0 1px var(--border); display: grid; justify-items: center; align-content: center; gap: 10px; padding: 12px; }
+.fw-orbit .fw-collapse { position: absolute; top: 2px; right: 2px; color: var(--text-2); }
+.fw-dial { position: relative; width: 176px; height: 176px; border: 0; padding: 0; border-radius: var(--r-full); background: none; }
+.fw-dial svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.fw-dial .track { fill: none; stroke: var(--border); stroke-width: 8; }
+.fw-dial .arc { fill: none; stroke: url(#fw-orbit-grain); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0) * 100); }
+.fw-moon-arm { position: absolute; inset: 0; transform: rotate(calc(var(--p, 0) * 360deg)); }
+.fw-moon { position: absolute; left: 50%; top: 0; width: 18px; height: 18px; margin: -1px 0 0 -9px; border-radius: var(--r-full); box-shadow: 0 0 0 3px var(--surface); }
+.fw-orbit:not(.is-running) .fw-moon { animation: fw-bob 3.2s ease-in-out infinite; }
+@keyframes fw-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+.fw-face-o { position: absolute; inset: 22px; border-radius: var(--r-full); display: grid; place-content: center; justify-items: center; gap: 2px; }
+.fw-face-o .fw-time { font-size: 36px; font-weight: 300; letter-spacing: -.03em; line-height: 1; }
+.fw-face-o small { font-size: 12px; color: var(--text-2); }
+.fw-sounds { display: flex; gap: 2px; }
+.fw-sounds .fw-btn { width: 44px; height: 44px; border-radius: var(--r-full); display: grid; place-items: center; border: 3px solid transparent; background-clip: padding-box; }
+.fw-sounds .fw-btn:not(.grain-fill) { background-color: transparent; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-2); }
+
+/* Ribbon: one quiet line; the line itself fills as time passes */
+.fw-ribbon { width: 470px; height: 52px; border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: 0 12px 32px rgba(0, 0, 0, .3), inset 0 0 0 1px var(--border); overflow: hidden; display: flex; align-items: center; gap: 6px; padding: 0 4px 0 14px; isolation: isolate; }
+.fw-wash { position: absolute; inset: 0 auto 0 0; z-index: -1; width: calc(var(--p, 0) * 100%); opacity: .3; }
+.fw-rdot { width: 10px; height: 10px; border-radius: var(--r-full); flex: none; }
+.fw-phase { font-weight: 600; font-size: 12px; white-space: nowrap; }
+.fw-ribbon .fw-time { font-size: 20px; font-weight: 300; letter-spacing: -.02em; width: 58px; }
+.fw-rmix { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-2); min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; }
+.fw-rmix span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.fw-ribbon .fw-btn { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: var(--text-2); border: 5px solid transparent; background-clip: padding-box; }
+.fw-ribbon .fw-btn:not(.grain-fill) { background-color: transparent; }
+.fw-ribbon .fw-btn:not(.grain-fill):hover { background-color: var(--surface-2); color: var(--text); }
+
+/* ---------- Settings: choose the resting look and the widget, as in the demo ---------- */
+.fw-set { grid-column: 1 / -1; }
+.fw-set-label { margin: var(--s-2) 0 0; font-size: 12px; font-weight: 500; color: var(--text-2); }
+.fw-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+.fw-choice { display: grid; gap: 8px; align-content: start; padding: 10px; text-align: left; border: 1px solid var(--border); border-radius: var(--r-2); background: var(--surface); color: var(--text); cursor: pointer; min-height: 44px; font: inherit; }
+.fw-choice:hover { border-color: var(--border-strong); }
+.fw-choice[aria-checked="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.fw-choice-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 500; }
+.fw-choice-meta { font-size: 12px; color: var(--text-2); }
+.fw-pick { flex: none; display: inline-grid; place-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-full); font-size: 11px; font-weight: 600; }
+.fw-desk { position: relative; height: 140px; border-radius: var(--r-1); background: var(--surface-2); overflow: hidden; }
+.fw-desk::before, .fw-desk::after { content: ""; position: absolute; border-radius: var(--r-1); background: var(--surface); box-shadow: inset 0 14px 0 var(--border); }
+.fw-desk::before { left: 7%; top: 12%; width: 58%; height: 70%; }
+.fw-desk::after { left: 44%; top: 30%; width: 48%; height: 58%; }
+.fw-desk .fw-mk { position: absolute; z-index: 1; }
+.fw-desk[data-kind="dot"] .fw-mk { right: 10px; top: 10px; }
+.fw-desk[data-kind="tab"] .fw-mk { right: 0; top: calc(50% - 32px); }
+.fw-desk[data-kind="capsule"] .fw-mk { left: 10px; bottom: 10px; }
+.fw-desk.widget { height: 140px; }
+.fw-desk.widget::before, .fw-desk.widget::after { display: none; }
+.fw-scale { position: absolute; z-index: 1; left: 50%; top: 50%; transform-origin: center; }
+.fw-scale .fw-w { box-shadow: none; }
+.fw-states { width: 100%; border-collapse: collapse; }
+.fw-states th, .fw-states td { padding: 0; font-weight: 400; }
+.fw-states thead th { font-size: 12px; color: var(--text-2); height: 32px; text-align: center; }
+.fw-states thead th:first-child, .fw-states tbody th { text-align: left; }
+.fw-states tbody tr { border-top: 1px solid var(--border); }
+.fw-states td { height: 84px; text-align: center; }
+.fw-states .lbl { display: none; }
+.fw-set-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2); }
+@media (max-width: 760px) {
+  .fw-choices { grid-template-columns: minmax(0, 1fr); }
+  .fw-states thead { display: none; }
+  .fw-states, .fw-states tbody, .fw-states tr, .fw-states th, .fw-states td { display: block; width: 100%; }
+  .fw-states td { height: auto; min-height: 84px; display: flex; align-items: center; justify-content: space-between; }
+  .fw-states .lbl { display: block; font-size: 12px; color: var(--text-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.fw-mk, .fw-w, .fw-set) *, :is(.fw-mk, .fw-w, .fw-set) .grain-fill { animation: none !important; transition: none !important; }
+}

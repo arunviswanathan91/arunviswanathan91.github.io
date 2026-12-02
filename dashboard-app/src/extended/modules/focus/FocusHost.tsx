@@ -1,11 +1,13 @@
 import { useEffect } from "react";
-import { Headphones, Pause, Play } from "lucide-react";
+import { Headphones, Pause, Play, PictureInPicture2 } from "lucide-react";
 import { href, useRoute } from "../../lib/route.ts";
 import { useNow } from "../bench/timers/store.ts";
 import { pause, play, setDuck, useMixer } from "./mixer.ts";
 import { PHASE_LABEL, clock, remaining } from "./pomodoro.ts";
 import { tickPomo, usePomodoro } from "./pomoStore.ts";
 import { SOUND_BY_ID } from "./sounds.ts";
+import { FloatPortal, canFloat, openFloat, useIsFloating } from "./float/FloatWindow.tsx";
+import { floatPrefs } from "./float/floatState.ts";
 import "./focus.css";
 
 /**
@@ -18,6 +20,7 @@ export function FocusHost() {
   const route = useRoute();
   const running = pomo.status === "running";
   const now = useNow(running, 1000);
+  const floating = useIsFloating();
 
   useEffect(() => {
     if (!running) return;
@@ -43,9 +46,11 @@ export function FocusHost() {
   const showPomo = pomo.status !== "idle" && here !== "focus" && here !== "sounds";
   const mixCount = Object.keys(mixer.mix).length;
   const showSound = mixCount > 0 && (mixer.playing || mixer.resumable || pomo.status !== "idle") && here !== "sounds" && here !== "focus";
-  if (!showPomo && !showSound) return null;
+  if (!showPomo && !showSound) return <FloatPortal />;
   const names = Object.keys(mixer.mix).map((id) => SOUND_BY_ID.get(id)?.title).filter(Boolean);
   return (
+    <>
+    <FloatPortal />
     <div className="fx-dock" role="region" aria-label="Focus and sound">
       {showPomo && (
         <a className="fx-dock-pomo" href={href("focus")} data-phase={pomo.phase} aria-label={`${PHASE_LABEL[pomo.phase]}: ${clock(remaining(pomo, now))} left. Open Focus`}>
@@ -62,6 +67,12 @@ export function FocusHost() {
           </button>
         </span>
       )}
+      {canFloat() && !floating && (
+        <span className="fx-dock-sound">
+          <button type="button" onClick={() => void openFloat(floatPrefs().rest).catch(() => {})} aria-label="Float the focus widget over other apps" title="Float over other apps"><PictureInPicture2 size={16} /></button>
+        </span>
+      )}
     </div>
+    </>
   );
 }

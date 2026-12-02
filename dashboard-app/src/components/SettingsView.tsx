@@ -10,6 +10,7 @@ import { useConfirmDialog } from "./ui/ConfirmDialog";
 import { saveSettings } from "../extended/lib/settings";
 import { BriefingSetting } from "../extended/modules/alerts/BriefingSetting";
 import { BackupPanel, PreferencesPanel, MenuPanel } from "./settings/WorkspacePanels";
+import { FloatSettingsPanel } from "../extended/modules/focus/float/FloatSettings";
 
 const CODE_CHARS="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const generateCode=()=>{
@@ -72,7 +73,7 @@ export function SettingsView(){
 
  return <div className="entity-view">
   <div className="view-head">
-   <div><p className="kicker">Workspace</p><h1>Settings</h1><p className="subtitle">Profile, Telegram, money, menu, backups, projects and tags.</p></div>
+   <div><p className="kicker">Workspace</p><h1>Settings</h1><p className="subtitle">Profile, Telegram, money, the focus widget, menu, backups, projects and tags.</p></div>
   </div>
 
   <div className="settings-grid">
@@ -114,6 +115,7 @@ export function SettingsView(){
    </section>
 
    <PreferencesPanel/>
+   <FloatSettingsPanel/>
    <BackupPanel/>
    <MenuPanel/>
 

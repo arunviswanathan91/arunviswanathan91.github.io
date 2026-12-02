@@ -1,51 +1,51 @@
 {
-  "originalRequest": "continue this please",
-  "subject": "Arun's Workspace (dashboard-app): continue the agreed read-first, no-green redesign of the personal research OS, starting with the Home screen and including the board cards, detail pages, Budget, Opportunities swipe card, tags, project cards and Soundscapes controls",
+  "originalRequest": "all googd but ther emust be a hidden behaviour and any of these except the pebble one cna be used but this will be activ emenaing after the mouse click behaviour this opens but the residual residing behaviousr msut be seperate because all tehse can hide signficaicn tpart of screen so ther must be a behaviour that is non disturbing ot user and it cna residie in the screen once clicked it cna show any of these let the user decide that so develop all three. show me the rsting behaviour first then we cn decide which one to use fo rthe click once that resting icon msut show focus or music playing or short break but clcikign on it opens up ribbon windwo or the orbit so make that resting behaviour small enough that no disturbances is occuting",
+  "subject": "Resting (collapsed) state of the floating focus widget for Arun's Workspace desktop web app: a tiny always-on-top marker that shows the current Pomodoro phase and whether a soundscape is playing, and expands on click into the Window, Orbit or Ribbon widget",
   "pageType": "dashboard",
-  "scope": "Continue the redesign already in progress on the existing app. Finish the Home screen rework (no green tinge, neutral read-first cards, the day thread), complete the read-first pass that was interrupted (Paper, Deadline, Meeting, Trip, Experiment, Note and Library detail pages, plus the outstanding fixes on board cards, Budget, the project page and the shared detail look), and apply the queued polish (neutral tags app-wide, project list cards, the Soundscapes sleep timer control, and the Opportunities swipe buttons without doubled icons). All existing data and actions are kept.",
-  "primaryGoal": "A calm, read-first workspace with ink on true-neutral surfaces: no green anywhere, the grain only on the primary or selected item, red only for negative states, and cards that put their key facts first",
-  "audience": "The workspace owner, a single cancer-biology researcher who uses the app many times a day on desktop and phone, in light and dark themes",
-  "offer": "One place to see what is due, what is next and how work, money and habits stand, readable in seconds and quick to act on",
-  "primaryAction": "Act on today's items from Home: tick a task, open a deadline or meeting, start a timer, or add something with the quick-add buttons",
-  "creativeControl": "High within the agreed demo language and the brand system already set; the owner wants it finished in one pass, not step by step",
+  "scope": "Focused interface demo, not a full page: several takes on the resting marker, shown over a pretend laptop desktop, each expanding on click into the user-chosen active widget (Window, Orbit or Ribbon). Pebble is excluded. Extends the existing demo at dashboard-app/public/_demo/float.html",
+  "primaryGoal": "Let the user compare resting-state designs that stay visible on screen without disturbing work, then pick one, plus a setting for which active widget a click opens",
+  "audience": "The workspace owner (a researcher) using the installed web app on a laptop while working in other apps",
+  "offer": "An always-available focus and sound companion that takes almost no screen space at rest and opens into a fuller control only on click",
+  "primaryAction": "Click the resting marker to expand it into the chosen active widget; click again or press collapse to return to rest",
+  "creativeControl": "Designer chooses the resting-marker variants and motion within the brand; the user later picks the resting design and which active widget a click opens",
   "requiredContent": [
-    "Home greeting: 'Good afternoon, Arun' as a serif h1, the date and one finding line (due today, overdue, next deadline, next meeting), and quick-add buttons (Add task as the single grain primary; Project, Paper, Note, Meeting, Deadline, Expense, Habit check-in as neutral pills)",
-    "Home day thread: an hour ruler 07:00-23:00 with today's events as neutral blocks, a 1px ink now-line, and the current or next event in the grain",
-    "Home KPI strip: Tasks today, Deadlines this week, Habits today and Budget left in one divided panel; figures in ink at regular weight; overdue in danger text",
-    "Home alert line: EMI due, card minimum due, overdue tasks, near deadlines and open habit as neutral chips; overdue in danger text only",
-    "Home cards (Today, Upcoming deadlines, Upcoming meetings, Habits today, Active projects, Money, Reading, Recent notes, Timers): one hairline surface each, a sentence-case title with a count and 'View all', hairline-separated rows, priority as text, project as a neutral pill with a colour dot, ink ticks and ink progress tracks, one-line empty states",
-    "Board cards (Publications, Tasks, Documents, Jobs, Reminders, Reads, Opportunities): fixed-width columns, read-first cards with the submission controls behind an Update disclosure, neutral stage names and pills",
-    "Detail pages (Paper, Deadline, Meeting, Trip, Experiment, Note, Library, publication workspace, project page, item drawer): plain heading, facts list side column, Fold sections with counts, compact empty states, every control kept",
-    "Budget: the demo's structure with KPIs, plan-track rows per category, bills and a transactions list; positives in ink, negatives in danger",
-    "Opportunities swipe card: soft grain glow behind it, all sections folded to a one-line summary, swipe up or Expand to open everything, swipe down or Collapse to close; Dismiss and Shortlist with one label and one quiet arrow-key hint each",
-    "Tags everywhere: neutral pills with a 1px border; High in ink, Urgent and overdue in danger text, project identity only as a 6px dot",
-    "Projects list cards: no coloured top border; title first, status and area quiet, one line of facts",
-    "Soundscapes sleep timer: an on-theme pill with a menu (Off, 15, 30, 45, 60, 90 min) replacing the native select, showing remaining time when set"
+    "Resting marker takes (about three variants): very small (roughly 28 to 48 px, or a slim edge tab), semi-transparent until hovered, showing state at a glance: Focus, Short break, Long break, paused, and sound playing or silent",
+    "State language: focus, short break and long break distinguished by shape or motion plus a tiny label or tooltip, not by new hues; a music-playing cue such as tiny equaliser bars or a slow pulse; progress hint such as a thin ring",
+    "Hover behaviour: reveals the remaining time and the phase in a small tooltip without expanding",
+    "Click behaviour: expands smoothly into the active widget and collapses back to the same spot; Escape or a collapse button returns to rest",
+    "Active widget chooser: a setting with three choices (B Window, C Orbit, D Ribbon) so the user decides what the click opens; all three remain built",
+    "Placement: the marker can sit at a screen edge or corner and be dragged; it snaps to edges and fades further when the pointer is away",
+    "Pretend desktop stage per take, like the current demo, so the user sees how little it covers",
+    "Shared live Pomodoro and sound state across all takes, with speed controls (real, 30x, 120x) to see phase changes",
+    "Real always-on-top mode via Document Picture-in-Picture: Float it opens the resting marker in its own window, sized to the marker, and expands that window on click",
+    "Short note explaining limits: needs Chrome or Edge on a laptop, one click to open, and a thin browser strip on the floating window"
   ],
   "constraints": [
-    "No green tinge anywhere: remap the greenish neutral tokens to true neutrals; no green accents, borders, fills, ticks, progress bars or text",
-    "The grain only on the primary or selected item; danger red only for overdue, urgent or negative values",
-    "Keep every existing data point, link, button, checkbox, timer, keyboard shortcut and quick action",
-    "Light and dark themes; 390px and 1440px with no sideways page scroll",
-    "Useful transitions only (hover, check, fold, swipe, now-marker), with reduced-motion fallbacks",
-    "Work on the redesign-complete branch; do not edit the root personal site; the user pushes"
+    "Pebble variant is excluded from the active choices",
+    "Resting state must be small and non-disturbing; it must never cover significant screen area",
+    "Show the resting behaviour first; the active widget choice is left to the user via a setting",
+    "Desktop installed web app (Chrome or Edge); Document Picture-in-Picture window keeps a browser strip and needs a user gesture to open",
+    "No green as a state colour; grain gradient only on the primary or selected item; red only for negative states",
+    "Respect prefers-reduced-motion: no breathing or pulsing, state shown statically",
+    "Demo lives in dashboard-app/public/_demo and is not committed"
   ],
   "brandInputs": [
-    "DM Sans interface typeface (dashboard-app/src/styles.css)",
-    "Grain tokens --g-1 #8fe0b5, --g-2 #7cc4f2, --g-3 #f7b98a, --g-ink #0b2e21 and the grain fill recipe (dashboard-app/src/grain.css, screens.css .area-tabs a.on)",
-    "Accent redefined as ink: #141815 in light, #e7ece9 in dark (grain.css)",
-    "Brand system from the previous run: true-neutral ground #F7F7F6, surface #FFFFFF, raised #F2F2F1, border #E6E6E4, text #161716, muted #5F605D, negative #B0463A; dark #0F0F0F, #171717, #2A2A2A; Instrument Serif for the Home greeting only",
-    "Shared Fold component (dashboard-app/src/components/ui/Fold.tsx) and the per-area style files under src/redesign/ and src/extended/redesign-*.css",
-    "Demo reference: demo/demo.js and demo/demo.css"
+    "Typography: DM Sans for UI and numbers, Instrument Serif only for display headings (local fonts in dashboard-app/public/fonts)",
+    "Grain gradient: mint #8fe0b5, blue #7cc4f2, peach #f7b98a with a fractal-noise texture, ink #0b2e21 on grain (src/grain.css)",
+    "Neutral grounds: light #f7f7f6, dark #0f0f0f, surface #171717, border #2a2a2a (src/ledger.css)",
+    "Data hue #2f6f9f reserved for the now marker",
+    "Existing widgets B Window, C Orbit, D Ribbon in public/_demo/float.html define the active states and their calm-playful motion (breathing, hop at session end, spring press)"
   ],
   "assumptions": [
-    "'Continue this' means resume the interrupted redesign and finish everything queued, with the Home screen brief and blueprint from the previous step as the next build",
-    "The background workflow stopped before finishing; completed areas are reused and only unfinished parts are rebuilt",
-    "The green tinge comes from greenish neutral tokens and leftover success colours, so the fix is global, not only on Home",
-    "'Rework the credits' from an earlier request means the project cards"
+    "Hidden behaviour means a collapsed resting state that is always present but minimal, expanding only on click",
+    "Three resting takes will be shown, for example a tiny dot with progress ring, a slim edge tab, and a small pill that shows only an icon and a minute count",
+    "State is conveyed with shape, motion and tiny labels; the grain is used for the active phase indicator because it is the selected item",
+    "The expanded window opens from the marker's position and collapses back to it",
+    "Sound in the demo stays simulated with an equaliser cue"
   ],
   "unresolved": [
-    "Whether the Home alert chip row should merge into the KPI strip (default: keep it as a separate quiet row)"
+    "Which resting take the user prefers",
+    "Which active widget (Window, Orbit or Ribbon) becomes the default on click"
   ],
   "explicitAnswers": []
 }
