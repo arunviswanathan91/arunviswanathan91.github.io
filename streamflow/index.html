@@ -24,6 +24,7 @@
   setTimeout(function () { if (!window.__sf) document.documentElement.classList.remove('motion'); }, 2500);
 </script>
 <script src="streamflow.js" defer></script>
+<script src="panel.js" defer></script>
 </head>
 <body>
 
@@ -45,6 +46,7 @@
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
     <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
   </defs>
 </svg>
@@ -360,6 +362,53 @@
   </div>
 </section>
 
+<!-- ============ DEMO 05: PANEL BUILDER ============ -->
+<section id="demo_panel" class="open" aria-labelledby="pb-title">
+  <div class="wrap">
+    <div class="split-head">
+      <div data-reveal>
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__mark" aria-hidden="true"></span>Demo 05 · Panel builder</p>
+        <h2 id="pb-title" class="h2">Plan the panel before you stain.</h2>
+      </div>
+      <div class="split-head__aside" data-reveal>
+        <p class="muted">Set how strongly each antigen is expressed. The Panel Builder gives the dimmest antigens the brightest fluorochromes, puts one fluorochrome on each detector of your cytometer, and keeps dyes that spill into each other apart on cells that carry both markers.</p>
+        <p class="pb-status"><span class="tag tag--dev">In development</span></p>
+      </div>
+    </div>
+
+    <div class="pb" id="pb">
+      <article class="step-card pb-card pb-card--sheet" aria-labelledby="pb-sheet-label">
+        <div class="pb-card__head">
+          <p class="mono-label step-card__label" id="pb-sheet-label">01 Panel · human T cells</p>
+          <p class="sim-pill">Browser simulation · Schematic spectra</p>
+        </div>
+        <table class="pb-table">
+          <thead><tr><th scope="col">Antigen</th><th scope="col">Expression</th><th scope="col">Fluorochrome</th><th scope="col" class="pb-col-det">Detector</th></tr></thead>
+          <tbody id="pb-rows"></tbody>
+        </table>
+        <div class="step-card__btns pb-actions">
+          <button type="button" class="btn btn--accent btn--sm" id="pb-suggest"><svg class="ico" aria-hidden="true"><use href="#i-wand"/></svg>Suggest fluorochromes</button>
+          <button type="button" class="text-btn" id="pb-reset"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>Clear</button>
+        </div>
+      </article>
+
+      <article class="step-card pb-card pb-card--cyt" aria-labelledby="pb-cyt-label">
+        <p class="mono-label step-card__label" id="pb-cyt-label">02 Cytometer · 4 lasers, 11 detectors</p>
+        <div class="pb-cyt" id="pb-cyt"></div>
+        <dl class="pb-checks" id="pb-checks"></dl>
+      </article>
+
+      <article class="step-card pb-card pb-card--spec" aria-labelledby="pb-spec-label">
+        <p class="mono-label step-card__label" id="pb-spec-label">03 Panel spectra on this cytometer</p>
+        <canvas id="pb-spec" role="img" aria-label="Emission of each chosen fluorochrome, one row per laser, over the detector filter bands. Dashed curves are dyes also excited by that laser."></canvas>
+        <p class="step-card__cap">One row per laser. Shaded bands are the detector filters; a dashed curve is a fluorochrome that this laser also excites, which is where spillover comes from.</p>
+      </article>
+    </div>
+    <p class="sr-only" aria-live="polite" id="pb-live"></p>
+    <p class="small muted footnote" data-reveal>Spectra here are schematic, drawn from each fluorochrome's published excitation and emission peaks, with brightness rounded to five classes. The Panel Builder works from the StreamFLOW dye database, lets you edit the cytometer's lasers and filters, lists the antibody products sold for each antigen with their RRIDs, and exports an order list. It is in development and not yet in a release.</p>
+  </div>
+</section>
+
 <!-- ============ FEATURE INDEX ============ -->
 <section id="feature_index" class="panel" aria-labelledby="fi-title">
   <div class="wrap">
@@ -465,7 +514,7 @@
         <p class="eyebrow eyebrow--light"><span class="eyebrow__mark" aria-hidden="true"></span>The app</p>
         <h2 id="app-title" class="h2">The real program, on real data.</h2>
       </div>
-      <p class="muted split-head__aside" data-reveal>Every picture below was taken from StreamFLOW itself, on the open-access 17-colour PBMC spectral dataset from RepOD, on 11 Dec 2026. Nothing is mocked up. Select a picture to see it full size.</p>
+      <p class="muted split-head__aside" data-reveal>Every picture below was taken from StreamFLOW itself on 11 Dec 2026, on the open-access 17-colour PBMC spectral dataset from RepOD unless its caption says otherwise. Nothing is mocked up. Select a picture to see it full size.</p>
     </div>
 
     <figure class="app-shot app-shot--wide" data-reveal>
@@ -520,7 +569,7 @@
       <div class="roadmap__col" data-reveal>
         <h3 class="h3">Next</h3>
         <ul>
-          <li><strong>New screens, tried first as demos</strong><span>QC cleaning, ask-first agent changes, the Image Wall, the plate view, layout undo and named layouts, the range gate.</span></li>
+          <li><strong>New screens, tried first as demos</strong><span>The Panel Builder, QC cleaning, ask-first agent changes, the Image Wall, the plate view, layout undo and named layouts, the range gate.</span></li>
           <li><strong>More ways to map and cluster</strong><span>TriMap, EmbedSOM and X-Shift in the pickers.</span></li>
         </ul>
       </div>
@@ -594,8 +643,8 @@
           <p class="small muted">Windows SmartScreen may say "Windows protected your PC". Choose More info, then Run anyway. SHA256SUMS.txt sits next to each download, so you can check the file first.</p>
         </div>
         <div data-reveal>
-          <h3 class="h3">Three screens are placeholders</h3>
-          <p class="small muted">Longitudinal, 3D Scatter and Plugins are not built yet. Everything else on this page is in the current release.</p>
+          <h3 class="h3">Three screens are not yet available</h3>
+          <p class="small muted">Longitudinal, 3D Scatter and Plugins appear in the app but are not built in the current release. The feature index above describes the current release; anything tagged In development or In testing is not in it.</p>
         </div>
       </div>
       <a class="text-link text-link--light limits__link" href="https://github.com/arunviswanathan91/StreamFlow/releases" data-reveal>Check the release files <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>

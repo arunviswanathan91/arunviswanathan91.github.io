@@ -7,7 +7,7 @@ html { scrollbar-color: var(--control) transparent; caret-color: var(--accent-te
 /* ---------- Page head: a short dark panel under the nav ---------- */
 .ref-head { margin-top: calc(var(--gutter) + var(--nav-h) + 30px); padding-block: clamp(3rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem); }
 .ref-head__title { max-width: 18ch; margin-bottom: 1.25rem; }
-.ref-head__lead { color: var(--muted); max-width: 60ch; }
+.ref-head__lead { color: var(--muted); max-width: 52ch; }
 .ref-head .meta-row { margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.25rem; border-top: 1px solid #3D434B; }
 .ref-head .meta-row a { color: inherit; }
 
@@ -47,7 +47,7 @@ html { scrollbar-color: var(--control) transparent; caret-color: var(--accent-te
 .ref-body h2 { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 1.25rem; max-width: 24ch; text-wrap: balance; }
 .ref-body h3 { font-size: 1.3125rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; margin: 2.5rem 0 .75rem; text-wrap: balance; }
 .ref-body h4 { font-family: var(--mono); font-size: var(--fs-label); font-weight: 400; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 1.75rem 0 .6rem; }
-.ref-body p, .ref-body ul, .ref-body ol, .ref-body dl { max-width: 68ch; }
+.ref-body p, .ref-body ul, .ref-body ol, .ref-body dl { max-width: 52ch; }
 .ref-body p + p { margin-top: 1rem; }
 .ref-body .lead { font-size: 1.1875rem; line-height: 1.5; color: var(--muted); margin-bottom: 1.5rem; }
 .ref-body a:not(.btn):not(.text-link) { color: var(--accent-text); text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -98,7 +98,7 @@ table.data tbody th { font-weight: 500; }
 table.data .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.data td.muted { color: var(--muted); }
 table.data tbody tr.is-group th { font-family: var(--mono); font-size: .75rem; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--surface-alt); }
-.table-note { font-size: var(--fs-label); color: var(--muted); max-width: 80ch; }
+.table-note { font-size: var(--fs-label); color: var(--muted); max-width: 54ch; }
 
 /* figures: a few big numbers that summarise a section, in the landing page's figure style */
 .ref-figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 1.75rem 0 .5rem; }
@@ -107,7 +107,7 @@ table.data tbody tr.is-group th { font-family: var(--mono); font-size: .75rem; f
 .ref-figures .l { margin-top: .5rem; font-size: var(--fs-small); color: var(--muted); max-width: 22ch; }
 
 /* a note that limits a claim */
-.limit { margin: 1.5rem 0; padding: 1rem 1.25rem; border: 1px solid var(--divider); border-radius: var(--r-sm); background: var(--surface-alt); font-size: var(--fs-small); max-width: 68ch; }
+.limit { margin: 1.5rem 0; padding: 1rem 1.25rem; border: 1px solid var(--divider); border-radius: var(--r-sm); background: var(--surface-alt); font-size: var(--fs-small); max-width: 56ch; }
 .limit strong { font-weight: 600; }
 
 /* roadmap rows (used on the overview page too) */
@@ -127,7 +127,7 @@ table.data tbody tr.is-group th { font-family: var(--mono); font-size: .75rem; f
 .chart { margin: 1.75rem 0 1rem; border: 1px solid var(--divider); border-radius: var(--r-md); background: var(--surface); padding: 1.25rem 1.25rem .75rem; }
 .chart__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .75rem 1.5rem; margin-bottom: .75rem; }
 .chart__title { font-size: 1.0625rem; font-weight: 500; line-height: 1.35; max-width: 52ch; }
-.chart__sub { font-size: var(--fs-label); color: var(--muted); margin-top: .25rem; max-width: 70ch; }
+.chart__sub { font-size: var(--fs-label); color: var(--muted); margin-top: .25rem; max-width: 54ch; }
 .chart__sets { background: var(--surface-alt); border-color: var(--divider); }
 .chart__sets button { color: var(--muted); }
 .chart__sets button:hover { color: var(--text); }
@@ -151,7 +151,7 @@ table.data tbody tr.is-group th { font-family: var(--mono); font-size: .75rem; f
 .chart .mark { cursor: default; outline: none; }
 .chart .mark:hover .hit, .chart .mark:focus-visible .hit { fill: color-mix(in srgb, var(--text) 5%, transparent); }
 .chart .mark:focus-visible .dot, .chart .mark:focus-visible .bar { stroke: var(--focus); stroke-width: 2.5; }
-.chart__note { font-size: var(--fs-label); color: var(--muted); margin-top: .5rem; max-width: 80ch; }
+.chart__note { font-size: var(--fs-label); color: var(--muted); margin-top: .5rem; max-width: 54ch; }
 .chart details { margin-top: .75rem; border-top: 1px solid var(--divider); padding-top: .5rem; }
 .chart summary { cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .chart summary:hover { color: var(--text); }
@@ -177,7 +177,7 @@ table.data tbody tr.is-group th { font-family: var(--mono); font-size: .75rem; f
 /* ---------- Screenshots of the app ---------- */
 .shot { margin: 1.75rem 0 1rem; }
 .shot img { width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--divider); background: var(--well); }
-.shot figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .75rem; font-size: var(--fs-small); color: var(--muted); max-width: 80ch; }
+.shot figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .75rem; font-size: var(--fs-small); color: var(--muted); max-width: 60ch; }
 
 @media (max-width: 1024px) {
   .ref { display: block; }
