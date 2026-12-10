@@ -534,6 +534,23 @@ a { color: var(--accent); }
 }
 .awards-list li { margin-bottom: 0.5rem; }
 
+/* ---------- Resource card ---------- */
+
+.resource-card {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.resource-card:hover,
+.resource-card:focus-visible { border-color: var(--accent-soft); transform: translateY(-2px); }
+.resource-title { display: block; font-weight: 600; color: var(--accent); }
+.resource-desc { display: block; margin-top: 0.3rem; font-size: 0.9rem; color: var(--text-muted); }
+
 /* ---------- CV ---------- */
 
 .btn-cv {
