@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamFLOW | Flow-cytometry analysis for Windows</title>
+<meta name="description" content="StreamFLOW is an open-source flow-cytometry analysis program for Windows, written in Rust and shipped as one executable. It covers gating, compensation, spectral unmixing, discovery and analysis modules. This page has four browser demos on synthetic data.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StreamFLOW | Flow-cytometry analysis for Windows">
+<meta property="og:description" content="StreamFLOW is an open-source flow-cytometry analysis program for Windows, written in Rust and shipped as one executable. It covers gating, compensation, spectral unmixing, discovery and analysis modules. This page has four browser demos on synthetic data.">
+<meta property="og:url" content="https://arunviswanathan91.github.io/streamflow/">
+<meta property="og:image" content="https://arunviswanathan91.github.io/streamflow/streamflow-icon.png">
+<link rel="canonical" href="https://arunviswanathan91.github.io/streamflow/">
+<link rel="icon" type="image/png" href="streamflow-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="streamflow.css">
+<script>
+  document.documentElement.classList.add('js');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+  // Failsafe: if the page script never runs, drop the hidden pre-reveal state so nothing stays invisible.
+  setTimeout(function () { if (!window.__sf) document.documentElement.classList.remove('motion'); }, 2500);
+</script>
+<script src="streamflow.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="i-git-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Navigation: sits over the hero panel, becomes a compact dark pill once the hero has scrolled away -->
+<header class="nav" id="nav" data-state="top">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top" aria-label="StreamFLOW, back to top">
+      <img src="streamflow-icon.png" alt="" width="28" height="28">
+      <span>StreamFLOW</span>
+    </a>
+    <nav class="nav__links" aria-label="Page">
+      <a href="#demo_gating" data-spy="demo_gating">Demos</a>
+      <a href="#feature_index" data-spy="feature_index">Features</a>
+      <a href="#validation" data-spy="validation">Validation</a>
+      <a href="#download" data-spy="download">Download</a>
+      <a href="#faq" data-spy="faq">FAQ</a>
+    </nav>
+    <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases">
+      <span class="nav__cta-label">Download for Windows</span>
+      <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+    </a>
+    <a class="nav__cta-icon" href="https://github.com/arunviswanathan91/StreamFlow/releases" aria-label="Download for Windows">
+      <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+    </a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
+      <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet__head">
+    <span class="nav__brand"><img src="streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></span>
+    <button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <nav class="sheet__links" aria-label="Page">
+    <a href="#demo_gating">Demos</a>
+    <a href="#feature_index">Features</a>
+    <a href="#validation">Validation</a>
+    <a href="#download">Download</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section id="top" class="panel hero" aria-labelledby="hero-title">
+  <div class="hero__plot" aria-hidden="true">
+    <canvas id="hero-canvas"></canvas>
+  </div>
+  <div class="hero__fade" aria-hidden="true"></div>
+  <p class="sim-pill hero__sim" data-rise>Browser simulation · Synthetic data</p>
+
+  <div class="hero__content">
+    <p class="eyebrow" data-rise><span class="eyebrow__mark" aria-hidden="true"></span>StreamFLOW · Open source</p>
+    <h1 id="hero-title" class="display hero__title">
+      <span class="line" data-rise>Flow cytometry</span>
+      <span class="line" data-rise>analysis as one native</span>
+      <span class="line" data-rise>Windows program.</span>
+    </h1>
+    <p class="hero__sub" data-rise>Gating, compensation, spectral unmixing, clustering and analysis modules, written in Rust and tested against established reference implementations.</p>
+  </div>
+
+  <div class="hero__foot">
+    <ul class="meta-row" data-rise>
+      <li>+ Rust · Single .exe</li>
+      <li>+ Apache 2.0</li>
+      <li>+ Windows 10 / 11 · 64-bit</li>
+    </ul>
+    <div class="hero__statement" data-rise>
+      <p class="h3">No installer, no Java, no Python. Download one file and double-click it.</p>
+      <div class="btn-row">
+        <a class="btn btn--accent" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <a class="btn btn--light" href="#demo_gating">Try the demos <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section id="why_streamflow" class="open why" aria-labelledby="why-title">
+  <div class="wrap">
+    <p class="dot-label" data-reveal><span aria-hidden="true"></span>Why it exists</p>
+    <div class="why__grid">
+      <h2 id="why-title" class="h2 why__title" data-reveal>Match the FlowJo workflow where it counts. Improve on it where it doesn't.</h2>
+      <div class="why__side">
+        <figure class="why__tile" data-reveal>
+          <img src="streamflow-icon.png" alt="StreamFLOW application icon" width="96" height="96">
+          <figcaption class="mono-label">+ StreamFLOW-&lt;version&gt;-win-x64.exe</figcaption>
+        </figure>
+        <p class="small muted" data-reveal>Undo that works. Gate statistics that update while you draw. A real before and after preview for compensation. Analysis modules you interact with instead of static images.</p>
+      </div>
+    </div>
+    <ul class="rule-row" data-reveal>
+      <li>No installer</li>
+      <li>No Java</li>
+      <li>No Python</li>
+      <li>No Visual C++ redistributable</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ DEMO 01 GATING ============ -->
+<section id="demo_gating" class="panel demo-gating" aria-labelledby="gating-title">
+  <div class="wrap">
+    <div class="split-head">
+      <div data-reveal>
+        <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Demo 01 · Gating</p>
+        <h2 id="gating-title" class="h2">Draw a gate. Watch the numbers move with it.</h2>
+      </div>
+      <p class="muted split-head__aside" data-reveal>Gate statistics update while you drag a handle, and undo steps back through every edit. Pick a gate tool with the arrows, then draw on the plot.</p>
+    </div>
+
+    <div class="gating" data-demo="gating" data-reveal>
+      <div class="gating__active">
+        <div class="plot-well gating__well">
+          <canvas id="gating-canvas" tabindex="0" role="img" aria-label="Synthetic FSC-A by SSC-A plot with an editable gate" aria-describedby="gating-hint gating-kbd"></canvas>
+          <p class="sim-pill plot-well__pill">Browser simulation · Synthetic data</p>
+          <p class="mono-label plot-well__tool" id="gating-tool-name">Rectangle gate</p>
+        </div>
+        <div class="statsbar">
+          <dl class="statsbar__stats">
+            <div><dt>Events in gate</dt><dd id="gating-count">0</dd></div>
+            <div><dt>% of parent</dt><dd id="gating-pct">0.0%</dd></div>
+          </dl>
+          <div class="statsbar__actions">
+            <button class="icon-btn" type="button" id="gating-undo" aria-label="Undo"><svg class="ico" aria-hidden="true"><use href="#i-undo"/></svg></button>
+            <button class="icon-btn" type="button" id="gating-redo" aria-label="Redo"><svg class="ico" aria-hidden="true"><use href="#i-redo"/></svg></button>
+          </div>
+        </div>
+        <p class="sr-only" aria-live="polite" id="gating-live"></p>
+        <p class="sr-only" id="gating-kbd">With the plot focused, arrow keys move the gate, Shift with arrows moves it further, Alt with arrows resizes it, and Control Z undoes.</p>
+      </div>
+      <div class="gating__previews">
+        <button class="preview" type="button" data-tool="ellipse"><canvas aria-hidden="true"></canvas><span class="mono-label">Ellipse</span></button>
+        <button class="preview" type="button" data-tool="polygon"><canvas aria-hidden="true"></canvas><span class="mono-label">Polygon</span></button>
+      </div>
+    </div>
+
+    <div class="carousel-ctrl" data-reveal>
+      <div class="dots" role="group" aria-label="Gate tool">
+        <button type="button" class="dot" data-tool="rectangle" aria-label="Rectangle gate" aria-pressed="true"></button>
+        <button type="button" class="dot" data-tool="ellipse" aria-label="Ellipse gate" aria-pressed="false"></button>
+        <button type="button" class="dot" data-tool="polygon" aria-label="Polygon gate" aria-pressed="false"></button>
+      </div>
+      <p class="small muted carousel-ctrl__hint" id="gating-hint">Drag on the plot to draw. Drag the gate to move it, or a handle to resize it.</p>
+      <div class="arrows">
+        <button type="button" class="round-btn" id="gating-prev" aria-label="Previous gate tool"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+        <button type="button" class="round-btn" id="gating-next" aria-label="Next gate tool"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </div>
+    <p class="small muted footnote" data-reveal>The app also has interval and quadrant gates, Boolean And, Or and Not, and a gating tree of any depth.</p>
+  </div>
+</section>
+
+<!-- ============ DEMO 02 AXIS SCALES ============ -->
+<section id="demo_axis_scales" class="open" aria-labelledby="axis-title">
+  <div class="wrap">
+    <div class="divided-head">
+      <h2 id="axis-title" class="h2" data-reveal>One population, five axis scales.</h2>
+      <span class="divided-head__rule" aria-hidden="true"></span>
+      <div data-reveal>
+        <p class="square-tag"><span aria-hidden="true"></span>Demo 02</p>
+        <p class="small muted">Compensated data can go below zero. Switch the transform and see how each one treats the spread around the dim population. In the app, the Logicle transform is tested against FlowUtils.</p>
+      </div>
+    </div>
+    <hr class="rule">
+
+    <div class="axis-card" data-demo="axis" data-reveal="scale">
+      <div class="axis-card__plots">
+        <canvas id="axis-hist" role="img" aria-label="Synthetic histogram of a compensated channel"></canvas>
+        <canvas id="axis-2d" role="img" aria-label="Synthetic pseudocolour plot of the same channel against a second marker"></canvas>
+      </div>
+      <p class="sim-pill axis-card__pill">Browser simulation · Synthetic data</p>
+      <div class="seg axis-card__seg" role="radiogroup" aria-label="Axis scale" id="axis-seg">
+        <button type="button" role="radio" aria-checked="false" data-scale="linear">Linear</button>
+        <button type="button" role="radio" aria-checked="false" data-scale="log">Log</button>
+        <button type="button" role="radio" aria-checked="true" data-scale="logicle">Logicle</button>
+        <button type="button" role="radio" aria-checked="false" data-scale="arcsinh">ArcSinh</button>
+        <button type="button" role="radio" aria-checked="false" data-scale="biex">FlowJo Biex</button>
+      </div>
+      <div class="caption-bar">
+        <span>(02) Axis scales</span>
+        <span class="caption-bar__rule" aria-hidden="true"></span>
+        <span class="caption-bar__names" aria-hidden="true">
+          <span data-name="linear">Linear</span> · <span data-name="log">Log</span> · <span data-name="logicle">Logicle</span> · <span data-name="arcsinh">ArcSinh</span> · <span data-name="biex">FlowJo Biex</span>
+        </span>
+        <span class="caption-bar__active" id="axis-active">Logicle</span>
+      </div>
+    </div>
+    <p class="small muted axis-note" id="axis-note" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ============ DEMO 03 COMPENSATION ============ -->
+<section id="demo_compensation" class="panel" aria-labelledby="comp-title">
+  <div class="wrap">
+    <div class="mosaic" data-demo="comp">
+      <div class="tile tile--plot tile--before" data-reveal>
+        <canvas id="comp-before" role="img" aria-label="Synthetic uncompensated two-channel plot"></canvas>
+        <p class="mono-label tile__tag">Before</p>
+        <p class="sim-pill tile__pill">Browser simulation · Synthetic data</p>
+      </div>
+
+      <div class="tile tile--text tile--control" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Demo 03 · Compensation</p>
+        <h2 id="comp-title" class="h3">See compensation before you commit to it.</h2>
+        <p class="small muted">Drag the spillover value and compare the plot before and after compensation. In the app, the before and after view works on any channel pair.</p>
+        <div class="slider">
+          <label for="comp-slider" class="mono-label">Spillover <span id="comp-pair-label">FL1 into FL2</span></label>
+          <div class="slider__row">
+            <input type="range" id="comp-slider" min="0" max="40" step="0.5" value="5">
+            <output id="comp-out" for="comp-slider" class="mono">5.0%</output>
+          </div>
+        </div>
+      </div>
+
+      <div class="tile tile--plot tile--after" data-reveal>
+        <canvas id="comp-after" role="img" aria-label="Synthetic compensated two-channel plot"></canvas>
+        <p class="mono-label tile__tag">After</p>
+        <div class="chan-list" role="radiogroup" aria-label="Channel pair" id="comp-pairs">
+          <button type="button" role="radio" aria-checked="true" data-pair="0">FL1 · FL2</button>
+          <button type="button" role="radio" aria-checked="false" data-pair="1">FL2 · FL3</button>
+          <button type="button" role="radio" aria-checked="false" data-pair="2">FL3 · FL4</button>
+        </div>
+      </div>
+
+      <div class="tile tile--text tile--sources" data-reveal>
+        <ul class="icon-list">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-database"/></svg><p><strong>Embedded matrix</strong>Read from the FCS file.</p></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-sheet"/></svg><p><strong>CSV import</strong>Bring a matrix you already have.</p></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-wand"/></svg><p><strong>Guided wizard</strong>Build one from single-stain controls with medians, slope or refined regression.</p></li>
+        </ul>
+      </div>
+
+      <div class="tile tile--text tile--matrix" data-reveal>
+        <p class="mono-label">Spillover matrix</p>
+        <table class="matrix" id="comp-matrix">
+          <caption class="sr-only">Synthetic spillover matrix. Rows are source channels, columns are detectors.</caption>
+          <thead><tr><td></td><th scope="col">FL1</th><th scope="col">FL2</th><th scope="col">FL3</th><th scope="col">FL4</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="tile tile--text tile--stat" data-reveal>
+        <p class="stat-num">3</p>
+        <p class="small muted">spectral unmixing solvers: OLS, WLS and NNLS, with per-cell autofluorescence.</p>
+      </div>
+    </div>
+    <p class="small muted footnote" id="comp-hint" data-reveal>Drag the slider until the FL1-positive population in the After plot sits level. The synthetic data was generated with a known spillover, so there is a right answer.</p>
+    <p class="sr-only" aria-live="polite" id="comp-live"></p>
+  </div>
+</section>
+
+<!-- ============ DEMO 04 DISCOVERY ============ -->
+<section id="demo_discovery" class="open" aria-labelledby="disc-title">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__mark" aria-hidden="true"></span>Demo 04 · Discovery</p>
+    <div class="link-head">
+      <h2 id="disc-title" class="h2" data-reveal>From an embedding to a population in your gating tree.</h2>
+      <a class="text-link" href="#feature_index" data-reveal>See all features <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+
+    <div class="track" data-demo="discovery" id="disc-track">
+      <article class="step-card" data-reveal="slide">
+        <p class="mono-label step-card__label">01 Embed</p>
+        <p class="sim-pill step-card__pill">Browser simulation · Synthetic data</p>
+        <canvas id="disc-map" tabindex="0" role="img" aria-label="Synthetic embedding. Click a cluster, or use the arrow keys, to select it."></canvas>
+        <p class="step-card__cap">Pick a cluster on the map.</p>
+      </article>
+      <article class="step-card" data-reveal="slide">
+        <p class="mono-label step-card__label">02 Cluster</p>
+        <canvas id="disc-methods" role="img" aria-label="The same embedding coloured by the selected clustering method"></canvas>
+        <div class="seg seg--small" role="radiogroup" aria-label="Clustering method" id="disc-seg">
+          <button type="button" role="radio" aria-checked="true" data-method="flowsom">FlowSOM</button>
+          <button type="button" role="radio" aria-checked="false" data-method="phenograph">PhenoGraph</button>
+          <button type="button" role="radio" aria-checked="false" data-method="kmeans">k-means</button>
+        </div>
+        <p class="step-card__cap">Compare FlowSOM, PhenoGraph and k-means labels.</p>
+      </article>
+      <article class="step-card">
+        <p class="mono-label step-card__label">03 Name</p>
+        <div class="markers" id="disc-markers"></div>
+        <p class="mono-pill" id="disc-name">Select a cluster</p>
+        <p class="step-card__cap">The cluster is named from its marker profile.</p>
+      </article>
+      <article class="step-card">
+        <p class="mono-label step-card__label">04 Approve</p>
+        <ul class="tree" id="disc-tree">
+          <li>All events
+            <ul><li>Live singlets<ul id="disc-tree-children"></ul></li></ul>
+          </li>
+        </ul>
+        <div class="step-card__btns">
+          <button type="button" class="btn btn--accent btn--sm" id="disc-approve" disabled>Approve</button>
+          <button type="button" class="text-btn" id="disc-reset"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
+        </div>
+        <p class="step-card__cap">The cluster becomes a population in the gating tree.</p>
+      </article>
+    </div>
+    <p class="sr-only" aria-live="polite" id="disc-live"></p>
+    <p class="small muted footnote" data-reveal>The layout here is simulated. The app computes UMAP and t-SNE natively and is tested against umap-learn and openTSNE.</p>
+  </div>
+</section>
+
+<!-- ============ FEATURE INDEX ============ -->
+<section id="feature_index" class="panel" aria-labelledby="fi-title">
+  <div class="wrap">
+    <div class="split-head split-head--top">
+      <div data-reveal>
+        <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Feature index</p>
+        <h2 id="fi-title" class="h2">Everything in the program, by area.</h2>
+      </div>
+      <p class="muted split-head__aside" data-reveal>The full list from the project README, grouped the way the app is laid out. Select an area to see what it covers.</p>
+    </div>
+    <hr class="rule rule--dark">
+
+    <div class="fi" id="fi">
+      <button class="fi__row" type="button" aria-expanded="true" aria-controls="fi-1" data-reveal><span>Gating</span><sup>[01]</sup><svg class="ico fi__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <div class="fi__detail" id="fi-1" role="region" aria-label="Gating">
+        <div class="fi__detail-in">
+          <h3 class="h3">Gating</h3>
+          <ul class="plus-list">
+            <li>Pseudocolour, dot, contour, density, zebra and histogram plots.</li>
+            <li>Rectangle, ellipse, polygon, interval and quadrant gates. Boolean And, Or and Not.</li>
+            <li>Move and resize with handles, a gating tree of any depth, detachable windows, and undo and redo.</li>
+            <li>Groups apply a gate to every sample in a group, keep them in sync, or release one sample to edit on its own.</li>
+            <li>FMO reference lines per channel, and a compare strip with the same population across every sample on shared axes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="fi__row" type="button" aria-expanded="false" aria-controls="fi-2" data-reveal><span>Compensation</span><sup>[02]</sup><svg class="ico fi__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <div class="fi__detail" id="fi-2" role="region" aria-label="Compensation" hidden>
+        <div class="fi__detail-in">
+          <h3 class="h3">Compensation</h3>
+          <ul class="plus-list">
+            <li>Use the matrix embedded in the file, or import one from CSV.</li>
+            <li>Compute one from single-stain controls in a guided wizard, using medians, slope or refined regression.</li>
+            <li>A per-control scatter gate and a before and after view on any channel pair.</li>
+            <li>Spreading and similarity tables.</li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="fi__row" type="button" aria-expanded="false" aria-controls="fi-3" data-reveal><span>Spectral unmixing</span><sup>[03]</sup><svg class="ico fi__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <div class="fi__detail" id="fi-3" role="region" aria-label="Spectral unmixing" hidden>
+        <div class="fi__detail-in">
+          <h3 class="h3">Spectral unmixing</h3>
+          <ul class="plus-list">
+            <li>Signatures from controls.</li>
+            <li>OLS, WLS and NNLS unmixing.</li>
+            <li>Per-cell autofluorescence.</li>
+            <li>Signature quality checks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="fi__row" type="button" aria-expanded="false" aria-controls="fi-4" data-reveal><span>Discovery</span><sup>[04]</sup><svg class="ico fi__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <div class="fi__detail" id="fi-4" role="region" aria-label="Discovery" hidden>
+        <div class="fi__detail-in">
+          <h3 class="h3">Discovery</h3>
+          <ul class="plus-list">
+            <li>UMAP and t-SNE embeddings.</li>
+            <li>FlowSOM, PhenoGraph and k-means clustering.</li>
+            <li>Cluster naming by marker.</li>
+            <li>Approve a cluster and it becomes a population in the gating tree.</li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="fi__row" type="button" aria-expanded="false" aria-controls="fi-5" data-reveal><span>Analysis modules</span><sup>[05]</sup><svg class="ico fi__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <div class="fi__detail" id="fi-5" role="region" aria-label="Analysis modules" hidden>
+        <div class="fi__detail-in">
+          <h3 class="h3">Analysis modules</h3>
+          <ul class="plus-list">
+            <li>Statistics.</li>
+            <li>Cell Cycle (Watson and Dean-Jett-Fox).</li>
+            <li>Proliferation and Apoptosis.</li>
+            <li>Stats Comparison (Mann-Whitney, Wilcoxon, Kruskal-Wallis, Dunn).</li>
+            <li>Kinetic and Cross-Sample.</li>
+            <li>Classifier (PCA and random forest).</li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="fi__row" type="button" aria-expanded="false" aria-controls="fi-6" data-reveal><span>Export and interop</span><sup>[06]</sup><svg class="ico fi__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <div class="fi__detail" id="fi-6" role="region" aria-label="Export and interop" hidden>
+        <div class="fi__detail-in">
+          <h3 class="h3">Export and interop</h3>
+          <ul class="plus-list">
+            <li>Plots as PDF, SVG or PNG at a chosen DPI.</li>
+            <li>A Layout editor with drag-and-drop tiles, overlays and batch PDF.</li>
+            <li>Plot pages as PowerPoint, statistics as CSV or Excel, and gated events as FCS.</li>
+            <li>Reads FCS files, imports FlowJo .wsp workspaces, exports GatingML 2.0 and saves .sfw workspaces.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALIDATION ============ -->
+<section id="validation" class="open" aria-labelledby="val-title">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__mark" aria-hidden="true"></span>Validation</p>
+    <h2 id="val-title" class="h2 val__title" data-reveal>Checked number for number against reference implementations.</h2>
+    <div class="figures">
+      <div class="figure" data-reveal>
+        <p class="figure__num">9</p><span class="figure__rule" aria-hidden="true"></span>
+        <p class="h3">Reference projects</p>
+        <p class="small muted">Where exact equality isn't possible, results are compared with agreement metrics.</p>
+      </div>
+      <div class="figure" data-reveal>
+        <p class="figure__num">5</p><span class="figure__rule" aria-hidden="true"></span>
+        <p class="h3">Axis scales</p>
+        <p class="small muted">Linear, Log, Logicle, ArcSinh and FlowJo Biex.</p>
+      </div>
+      <div class="figure" data-reveal>
+        <p class="figure__num">8</p><span class="figure__rule" aria-hidden="true"></span>
+        <p class="h3">Analysis modules</p>
+        <p class="small muted">From Statistics to the PCA and random forest Classifier.</p>
+      </div>
+      <div class="figure" data-reveal>
+        <p class="figure__num">1</p><span class="figure__rule" aria-hidden="true"></span>
+        <p class="h3">Executable</p>
+        <p class="small muted">The reader, statistics, transforms, compensation, gating, clustering and embeddings are native Rust.</p>
+      </div>
+    </div>
+    <hr class="rule">
+    <ul class="ref-list" data-reveal>
+      <li>+ FlowKit: gates, compensation, GatingML, FlowJo workspaces</li>
+      <li>+ FlowUtils: Logicle and other transforms</li>
+      <li>+ FlowIO: FCS parsing</li>
+      <li>+ NumPy / SciPy: linear algebra, fitting, peaks, tests</li>
+      <li>+ scikit-learn: PCA, random forest, trustworthiness</li>
+      <li>+ umap-learn: UMAP</li>
+      <li>+ openTSNE: t-SNE</li>
+      <li>+ PhenoGraph: graph clustering</li>
+      <li>+ FlowSOM (Python): self-organising maps</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ KNOWN LIMITS ============ -->
+<section id="known_limits" class="panel" aria-labelledby="limits-title">
+  <div class="wrap">
+    <hr class="rule rule--dark rule--draw" data-reveal>
+    <div class="limits">
+      <p class="mono-label muted limits__label" data-reveal aria-hidden="true">(Before you download)</p>
+      <h2 id="limits-title" class="sr-only">Before you download</h2>
+      <div class="limits__items">
+        <div data-reveal>
+          <h3 class="h3">Windows 10 and 11, 64-bit</h3>
+          <p class="small muted">StreamFLOW is a native Windows program that needs OpenGL 2.0 or newer. On some virtual machines and remote desktop sessions without a working graphics driver, it exits at start without opening a window.</p>
+        </div>
+        <div data-reveal>
+          <h3 class="h3">The executable is not code-signed</h3>
+          <p class="small muted">Windows SmartScreen may say "Windows protected your PC". Choose More info, then Run anyway. SHA256SUMS.txt sits next to each download, so you can check the file first.</p>
+        </div>
+        <div data-reveal>
+          <h3 class="h3">Three screens are placeholders</h3>
+          <p class="small muted">Longitudinal, 3D Scatter and Plugins are not built yet. Everything else on this page is in the current release.</p>
+        </div>
+      </div>
+      <a class="text-link text-link--light limits__link" href="https://github.com/arunviswanathan91/StreamFlow/releases" data-reveal>Check the release files <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section id="download" class="open" aria-labelledby="dl-title">
+  <div class="wrap">
+    <div class="dl-head">
+      <div data-reveal>
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__mark" aria-hidden="true"></span>Get StreamFLOW</p>
+        <h2 id="dl-title" class="h2">Run it, read it, or trace how it was checked.</h2>
+      </div>
+      <ul class="platforms" data-reveal aria-label="Supported platform">
+        <li>Windows 10</li><li>Windows 11</li><li>64-bit</li>
+      </ul>
+    </div>
+
+    <div class="cards">
+      <article class="card card--primary" data-reveal>
+        <p class="mono-label card__label"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Run it <span class="card__tag">Recommended</span></p>
+        <h3 class="h3">Download the .exe</h3>
+        <p class="small muted">StreamFLOW-&lt;version&gt;-win-x64.exe from GitHub Releases. Double-click it, and nothing else needs installing.</p>
+        <ul class="checks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Single executable</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Reads FCS files</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Imports FlowJo .wsp workspaces</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Exports GatingML 2.0</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Saves .sfw workspaces</li>
+        </ul>
+        <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </article>
+      <article class="card" data-reveal>
+        <p class="mono-label card__label"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>Read it</p>
+        <h3 class="h3">Source on GitHub</h3>
+        <p class="small muted">Rust, with an egui interface. Licensed under Apache 2.0.</p>
+        <ul class="checks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Native FCS reader and transforms</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Gating, compensation and unmixing</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Clustering and embeddings</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Tests pinned to reference implementations</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Apache License 2.0</li>
+        </ul>
+        <a class="btn btn--outline btn--block" href="https://github.com/arunviswanathan91/StreamFlow">View source on GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </article>
+      <article class="card" data-reveal>
+        <p class="mono-label card__label"><svg class="ico" aria-hidden="true"><use href="#i-git-branch"/></svg>Trace it</p>
+        <h3 class="h3">Legacy reference</h3>
+        <p class="small muted">The original JavaFX app and its Python engine stay in the repository as the source the Rust port was checked against. Releases don't include them.</p>
+        <ul class="checks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Java 21 and Maven</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Python engine: FlowKit, NumPy, SciPy, scikit-learn</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>JSON line protocol</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Kept for reference only</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Not needed to run StreamFLOW</li>
+        </ul>
+        <a class="text-link card__textlink" href="https://github.com/arunviswanathan91/StreamFlow/tree/HEAD/app">Browse the legacy app <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section id="final_cta" class="panel final" aria-labelledby="final-title">
+  <div class="wrap final__in">
+    <p class="eyebrow" data-reveal><span class="eyebrow__mark" aria-hidden="true"></span>StreamFLOW</p>
+    <h2 id="final-title" class="h1 final__title">
+      <span class="line" data-reveal>One file, from gating to export.</span>
+      <span class="line final__muted" data-reveal>Download StreamFLOW, double-click it and open your first FCS file.</span>
+    </h2>
+    <a class="btn btn--accent btn--xl final__btn" href="https://github.com/arunviswanathan91/StreamFlow/releases" data-reveal="pop">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="open" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div class="faq__head">
+      <p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__mark" aria-hidden="true"></span>FAQ</p>
+      <h2 id="faq-title" class="h2" data-reveal>Before you run it</h2>
+      <p class="muted" data-reveal>Short answers, taken from the project README.</p>
+    </div>
+    <div class="faq__list">
+      <details open data-reveal>
+        <summary>Windows says it protected my PC. Is that expected?<span class="faq__icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq__a"><p>Yes. The executable is not code-signed, so SmartScreen can show "Windows protected your PC". Choose More info, then Run anyway.</p></div>
+      </details>
+      <details data-reveal>
+        <summary>The program closes as soon as I start it.<span class="faq__icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq__a"><p>StreamFLOW needs OpenGL 2.0 or newer. Without a working graphics driver, which happens on some virtual machines and remote desktop sessions, it exits at start without showing a window. Try it on the physical machine.</p></div>
+      </details>
+      <details data-reveal>
+        <summary>How do I check the download?<span class="faq__icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq__a"><p>Each release has a SHA256SUMS.txt file next to the executable. Compare the checksum of your download with the one listed there.</p></div>
+      </details>
+      <details data-reveal>
+        <summary>Can I bring my FlowJo work across?<span class="faq__icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq__a"><p>StreamFLOW imports FlowJo .wsp workspaces, reads FCS files, exports GatingML 2.0, and saves its own .sfw workspaces.</p></div>
+      </details>
+      <details data-reveal>
+        <summary>Do I need Java or Python installed?<span class="faq__icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq__a"><p>No. The release is a single executable. The older JavaFX app and Python engine stay in the repository for reference only and aren't part of the release.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer" class="panel footer" aria-labelledby="footer-title">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__lead" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Open source</p>
+        <h2 id="footer-title" class="h3">StreamFLOW is open source under Apache 2.0.</h2>
+        <div class="btn-row">
+          <a class="btn btn--light" href="https://github.com/arunviswanathan91/StreamFlow">View source on GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="btn btn--accent" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </div>
+      <nav class="footer__cols" aria-label="Footer" data-reveal>
+        <div>
+          <p class="mono-label">Page</p>
+          <ul>
+            <li><a href="#demo_gating">Demos</a></li>
+            <li><a href="#feature_index">Features</a></li>
+            <li><a href="#validation">Validation</a></li>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mono-label">Project</p>
+          <ul>
+            <li><a href="https://github.com/arunviswanathan91/StreamFlow">Source</a></li>
+            <li><a href="https://github.com/arunviswanathan91/StreamFlow/releases">Releases</a></li>
+            <li><a href="https://github.com/arunviswanathan91/StreamFlow/blob/HEAD/LICENSE">License</a></li>
+            <li><a href="https://github.com/arunviswanathan91/StreamFlow/tree/HEAD/app">Legacy app</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="wordmark" aria-hidden="true" data-reveal="mark">StreamFLOW</p>
+    <div class="footer__bottom">
+      <p class="mono-label">© 2026 Arun Geetha Viswanathan</p>
+      <a class="mono-label" href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
