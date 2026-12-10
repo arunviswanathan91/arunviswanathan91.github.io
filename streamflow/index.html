@@ -457,6 +457,84 @@
   </div>
 </section>
 
+<!-- ============ THE APP ============ -->
+<section id="the_app" class="open" aria-labelledby="app-title">
+  <div class="wrap">
+    <div class="split-head">
+      <div data-reveal>
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__mark" aria-hidden="true"></span>The app</p>
+        <h2 id="app-title" class="h2">The real program, on real data.</h2>
+      </div>
+      <p class="muted split-head__aside" data-reveal>Every picture below was taken from StreamFLOW itself, on the open-access 17-colour PBMC spectral dataset from RepOD, on 11 Dec 2026. Nothing is mocked up. Select a picture to see it full size.</p>
+    </div>
+
+    <figure class="app-shot app-shot--wide" data-reveal>
+      <a href="shots/workstation.webp"><img src="shots/workstation.webp" width="1860" height="1012" loading="lazy" alt="The StreamFLOW Workstation: the gating tree from All Events through Lymphocytes, Single cells, Live and T cells to the CD4 and CD8 quadrant populations with their counts, beside two plots of the sample."></a>
+      <figcaption><span class="tag tag--released">Released</span> The Workstation: the gating tree with counts and percentages, and the plots of the open populations.</figcaption>
+    </figure>
+
+    <div class="app-shots">
+      <figure class="app-shot app-shot--wide" data-reveal>
+        <a href="shots/gating-strategy.webp"><img src="shots/gating-strategy.webp" width="2000" height="1059" loading="lazy" alt="A gating strategy figure in five panels: lymphocytes on forward and side scatter, single cells, live cells on the viability dye, CD3 T cells, and a CD4 against CD8 quadrant with 55.0% CD4+ and 37.9% CD8+."></a>
+        <figcaption><span class="tag tag--released">Released</span> A gating strategy figure, drawn by the app from the tree: T cells are 85.5% of live lymphocytes, 55.0% of them CD4+ and 37.9% CD8+.</figcaption>
+      </figure>
+      <figure class="app-shot" data-reveal>
+        <a href="shots/compensation.webp"><img src="shots/compensation.webp" width="930" height="525" loading="lazy" alt="The Compensation screen: a 24 by 24 spillover matrix editor, a residual-correlation check with before and after plots, and the applied matrix."></a>
+        <figcaption><span class="tag tag--released">Released</span> Compensation: the matrix editor and a check of each detector pair before and after.</figcaption>
+      </figure>
+      <figure class="app-shot" data-reveal>
+        <a href="shots/map.webp"><img src="shots/map.webp" width="930" height="525" loading="lazy" alt="A UMAP of 15,000 live lymphocytes coloured by their hand-drawn gates: CD4 T cells, CD8 T cells, double-negative T cells and non-T cells each form their own island."></a>
+        <figcaption><span class="tag tag--released">Released</span> A UMAP of live lymphocytes on 12 markers, coloured by the hand-drawn gates: each gate lands on its own island.</figcaption>
+      </figure>
+      <figure class="app-shot" data-reveal>
+        <a href="shots/qc.webp"><img src="shots/qc.webp" width="1860" height="1051" loading="lazy" alt="The QC cleaning screen: StreamFLOW QC removed 28% of a run, and the flow-rate chart shades the unstable start, a middle stretch and a burst at the end."></a>
+        <figcaption><span class="tag tag--dev">In development</span> QC over time: StreamFLOW QC finds the unstable stretches of a run and shades them on its flow rate.</figcaption>
+      </figure>
+      <figure class="app-shot" data-reveal>
+        <a href="shots/imagewall.webp"><img src="shots/imagewall.webp" width="1860" height="1051" loading="lazy" alt="The Image Wall: a scatter plot beside a grid of per-event cell images, one event ringed in orange on the plot."></a>
+        <figcaption><span class="tag tag--dev">In testing</span> The Image Wall for imaging cytometry: each event's picture beside its plot. Shown on synthetic test images; no real imaging data yet.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section id="roadmap" class="panel" aria-labelledby="road-title">
+  <div class="wrap">
+    <div class="split-head split-head--top">
+      <div data-reveal>
+        <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Roadmap</p>
+        <h2 id="road-title" class="h2">What comes next.</h2>
+      </div>
+      <p class="muted split-head__aside" data-reveal>Only plans that are agreed. Dates are not promised; the <a href="scorecard/" style="color:inherit">Scorecard</a> shows where the tests stand.</p>
+    </div>
+    <hr class="rule rule--dark">
+    <div class="roadmap">
+      <div class="roadmap__col" data-reveal>
+        <h3 class="h3">Now</h3>
+        <ul>
+          <li><strong>Every test passing</strong><span>The development branch is held back until its full test suite passes.</span></li>
+          <li><strong>The next release</strong><span>The agent connection (MCP), FlowJo workspace export, gating templates and the compensation check, already on GitHub.</span></li>
+        </ul>
+      </div>
+      <div class="roadmap__col" data-reveal>
+        <h3 class="h3">Next</h3>
+        <ul>
+          <li><strong>New screens, tried first as demos</strong><span>QC cleaning, ask-first agent changes, the Image Wall, the plate view, layout undo and named layouts, the range gate.</span></li>
+          <li><strong>More ways to map and cluster</strong><span>TriMap, EmbedSOM and X-Shift in the pickers.</span></li>
+        </ul>
+      </div>
+      <div class="roadmap__col" data-reveal>
+        <h3 class="h3">Then</h3>
+        <ul>
+          <li><strong>Methods: match, then go beyond</strong><span>Each method held to its reference implementation first, then improved where the tests show room.</span></li>
+          <li><strong>A graded agent benchmark</strong><span>AI agents scored against expert gating on open data, with every run published.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ VALIDATION ============ -->
 <section id="validation" class="open" aria-labelledby="val-title">
   <div class="wrap">

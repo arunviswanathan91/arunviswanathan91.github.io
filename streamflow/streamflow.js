@@ -289,7 +289,7 @@
     // Scroll-spy: which page link is current.
     const spy = {
       demo_gating: 'demo_gating', demo_axis_scales: 'demo_gating', demo_compensation: 'demo_gating', demo_discovery: 'demo_gating',
-      feature_index: 'feature_index', validation: 'validation', known_limits: 'validation', download: 'download', faq: 'faq'
+      feature_index: 'feature_index', the_app: 'feature_index', roadmap: 'feature_index', validation: 'validation', known_limits: 'validation', download: 'download', faq: 'faq'
     };
     const links = $$('[data-spy]');
     const setActive = id => links.forEach(a => { if (a.dataset.spy === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
