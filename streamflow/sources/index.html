@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources | StreamFLOW</title>
+<meta name="description" content="Every open project StreamFLOW relates to: code ported with its notice, methods written from their papers, libraries it is checked against, the public data it is tested on, and the standards it follows.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sources | StreamFLOW">
+<meta property="og:description" content="An interactive map of the open projects StreamFLOW was built from and checked against.">
+<meta property="og:url" content="https://arunviswanathan91.github.io/streamflow/sources/">
+<meta property="og:image" content="https://arunviswanathan91.github.io/streamflow/streamflow-icon.png">
+<link rel="canonical" href="https://arunviswanathan91.github.io/streamflow/sources/">
+<link rel="icon" type="image/png" href="../streamflow-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../streamflow.css">
+<link rel="stylesheet" href="../ref.css">
+<script src="../ref.js" defer></script>
+<script src="../sources.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav" data-state="compact">
+  <div class="nav__inner">
+    <a class="nav__brand" href="../" aria-label="StreamFLOW overview"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a>
+    <nav class="nav__links" aria-label="Site">
+      <a href="../">Overview</a><a href="../methods/">Methods</a><a href="../scorecard/">Scorecard</a><a href="./" aria-current="true">Sources</a><a href="../docs/">Docs</a>
+    </nav>
+    <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases"><span class="nav__cta-label">Download for Windows</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    <a class="nav__cta-icon" href="https://github.com/arunviswanathan91/StreamFlow/releases" aria-label="Download for Windows"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet__head">
+    <span class="nav__brand"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></span>
+    <button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <nav class="sheet__links" aria-label="Site"><a href="../">Overview</a><a href="../methods/">Methods</a><a href="../scorecard/">Scorecard</a><a href="./">Sources</a><a href="../docs/">Docs</a></nav>
+  <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+</div>
+
+<main id="main">
+
+<section class="panel ref-head" aria-labelledby="page-title">
+  <div class="wrap">
+    <h1 id="page-title" class="h1 ref-head__title">Sources</h1>
+    <p class="ref-head__lead">StreamFLOW stands on open work. This map shows each project it relates to and how: code ported with its licence notice kept, methods written from their papers, libraries it is checked against, the public data it is tested on, and the standards it follows. Commercial products are not included.</p>
+    <nav class="seg ref-tabs" aria-label="StreamFLOW pages"><a href="../">Overview</a><a href="../methods/">Methods</a><a href="../scorecard/">Scorecard</a><a href="./" aria-current="page">Sources</a><a href="../docs/">Docs</a></nav>
+    <ul class="meta-row"><li>+ Updated 11 Dec 2026</li><li>+ Apache 2.0</li><li>+ GPL code is never copied</li></ul>
+  </div>
+</section>
+
+<div class="wrap" style="padding-block: clamp(3rem, 6vw, 5rem) var(--section)">
+
+  <div class="src-bar">
+    <div class="seg seg--small chart__sets" role="radiogroup" aria-label="Show relation">
+      <button type="button" role="radio" aria-checked="true" data-filter="all">All</button>
+      <button type="button" role="radio" aria-checked="false" data-filter="ported">Ported</button>
+      <button type="button" role="radio" aria-checked="false" data-filter="paper">From the paper</button>
+      <button type="button" role="radio" aria-checked="false" data-filter="reference">Checked against</button>
+      <button type="button" role="radio" aria-checked="false" data-filter="data">Test data</button>
+      <button type="button" role="radio" aria-checked="false" data-filter="standard">Standards</button>
+    </div>
+    <ul class="src-legend" aria-label="Legend">
+      <li><span class="sw sw--solid sw--accent" aria-hidden="true"></span>Ported, notice kept</li>
+      <li><span class="sw sw--ring" aria-hidden="true"></span><span class="ln ln--dash" aria-hidden="true"></span>Written from the paper</li>
+      <li><span class="sw sw--solid" aria-hidden="true"></span><span class="ln ln--dot" aria-hidden="true"></span>Checked against</li>
+      <li><span class="sw sw--solid" aria-hidden="true"></span>Test data</li>
+      <li><span class="sw sw--ring" aria-hidden="true"></span>Standard</li>
+    </ul>
+  </div>
+
+  <div class="src-graph">
+    <div class="src-graph__canvas">
+      <canvas id="sources-canvas" tabindex="0" role="img" aria-label="Network of the projects StreamFLOW relates to. Use the arrow keys to step through them, or use the table below." aria-describedby="sources-hint"></canvas>
+    </div>
+    <aside class="src-detail" id="sources-detail" aria-live="polite"></aside>
+  </div>
+  <p class="mono-label src-graph__hint" id="sources-hint">Drag a project · select it for details · arrow keys step through</p>
+  <p class="sr-only" aria-live="polite" id="sources-live"></p>
+
+  <h2 class="h3" style="margin: clamp(3rem,6vw,4.5rem) 0 1rem">Every project, as a table</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Projects StreamFLOW relates to">
+    <table class="data" id="sources-table">
+      <thead><tr><th scope="col">Project</th><th scope="col">Relation</th><th scope="col">Used for</th><th scope="col">Licence</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="table-note">Licences are given where the project's licence is recorded in StreamFLOW's own notices or source headers; otherwise follow the project link. Code under GPL, LGPL or AGPL licences is read, if at all, only to understand a method, and is never copied.</p>
+</div>
+
+<script id="sources-data" type="application/json">{
+  "relations": {
+    "ported": {"label": "Ported, notice kept"},
+    "paper": {"label": "Written from the paper"},
+    "reference": {"label": "Checked against"},
+    "data": {"label": "Test data"},
+    "standard": {"label": "Standard followed"}
+  },
+  "nodes": [
+    {"id":"sklearn","name":"scikit-learn","rel":"ported","area":"Gaussian and Bayesian mixtures; reference for PCA, random forest, HDBSCAN and embedding quality","licence":"BSD-3-Clause","what":"The Gaussian and Bayesian mixture fits follow scikit-learn step for step, and its outputs are the reference for several other methods.","how":"Mixtures ported; PCA, classifier and HDBSCAN checked against it","url":"https://scikit-learn.org"},
+    {"id":"skimage","name":"scikit-image","rel":"ported","area":"Automatic thresholds: Otsu, Yen, triangle, Li, isodata","licence":"BSD","what":"The threshold methods were ported from scikit-image 0.26 and are checked against it to 1e-9 or one histogram bin.","url":"https://scikit-image.org"},
+    {"id":"flowgrid","name":"FlowGrid","rel":"ported","area":"Density-grid clustering","licence":"MIT","what":"Ported with its notice; StreamFLOW's partitions are identical to the original's."},
+    {"id":"gatemeclass","name":"GateMeClass","rel":"ported","area":"Cell types from a marker table","licence":"MIT","what":"Ported from the MIT-licensed code with its notice; the mixture fit underneath is StreamFLOW's own.","url":"https://doi.org/10.1093/bioinformatics/btae322","urlLabel":"Paper"},
+    {"id":"dafi","name":"DAFi","rel":"ported","area":"Refining a drawn gate by clustering","licence":"MIT","what":"Ported from the MIT-licensed program with its notice.","url":"https://doi.org/10.1002/cyto.a.23371","urlLabel":"Paper"},
+    {"id":"cycadas","name":"CyCadas","rel":"ported","area":"Marker thresholds for automatic gating","licence":"MIT","what":"Ported with its notice; thresholds agree with CyCadas' own estimate to 1e-8."},
+
+    {"id":"flowkit","name":"FlowKit","rel":"reference","area":"Gates, compensation, GatingML, FlowJo workspaces, FlowJo Biex","licence":"BSD-3-Clause","what":"The main reference for gating and compensation. The FlowJo Biex table is built the way FlowKit builds it.","how":"Exact gate counts; compensation to 1e-9","url":"https://github.com/whitews/FlowKit"},
+    {"id":"flowutils","name":"FlowUtils","rel":"reference","area":"Logicle and Hyperlog transforms","what":"Logicle and Hyperlog values are compared with FlowUtils for several parameter sets.","how":"≤ 1e-9","url":"https://github.com/whitews/FlowUtils"},
+    {"id":"flowio","name":"FlowIO","rel":"reference","area":"Reading FCS files","what":"The event values of 209 real files are bit-identical to FlowIO's.","url":"https://github.com/whitews/FlowIO"},
+    {"id":"numpy","name":"NumPy","rel":"reference","area":"Descriptive statistics, histograms, linear algebra","what":"Reference values for statistics and for several analysis methods.","url":"https://numpy.org"},
+    {"id":"scipy","name":"SciPy","rel":"reference","area":"Rank tests, curve fitting, peaks, non-negative least squares","what":"Rank tests reproduce SciPy 1.18 p values to a relative 1e-9.","url":"https://scipy.org"},
+    {"id":"statsmodels","name":"statsmodels","rel":"reference","area":"Parametric tests, multiple-testing correction, GLMs","what":"Reference values for the parametric family in development.","url":"https://www.statsmodels.org"},
+    {"id":"umap","name":"umap-learn","rel":"reference","area":"UMAP","what":"The fuzzy neighbour graph is compared edge for edge; the embedding by neighbourhood preservation.","url":"https://github.com/lmcinnes/umap"},
+    {"id":"opentsne","name":"openTSNE","rel":"reference","area":"t-SNE","what":"Trustworthiness and KL divergence are held to openTSNE's.","url":"https://github.com/pavlin-policar/openTSNE"},
+    {"id":"phenograph","name":"PhenoGraph","rel":"reference","area":"Graph clustering","what":"Jaccard edge weights match the phenograph package to 1e-6.","url":"https://github.com/dpeerlab/PhenoGraph"},
+    {"id":"leidenalg","name":"leidenalg","rel":"reference","area":"Leiden clustering","what":"Partition quality and agreement are compared with leidenalg, run as a separate program.","url":"https://github.com/vtraag/leidenalg"},
+    {"id":"networkx","name":"NetworkX","rel":"reference","area":"Modularity","what":"Louvain modularity is checked against NetworkX on a standard network.","url":"https://networkx.org"},
+    {"id":"flowsompy","name":"FlowSOM (Python)","rel":"reference","area":"FlowSOM clustering","what":"Agreement with the known populations is held to the Python implementation's.","url":"https://github.com/saeyslab/FlowSOM_Python"},
+
+    {"id":"peacoqc","name":"PeacoQC","rel":"paper","area":"QC over time","licence":"GPL-3","what":"Written from the paper; the R package is only run as a program to compare results.","how":"Isolation-tree step identical on 13 of 13 files","url":"https://bioconductor.org/packages/PeacoQC"},
+    {"id":"flowai","name":"flowAI","rel":"paper","area":"QC over time","licence":"GPL","what":"Written from the paper; compared with the R package run as a program.","url":"https://bioconductor.org/packages/flowAI"},
+    {"id":"flowcut","name":"flowCut","rel":"paper","area":"QC over time","licence":"Artistic-2.0","what":"Written from the paper and its documented arguments.","url":"https://bioconductor.org/packages/flowCut"},
+    {"id":"flowclean","name":"flowClean","rel":"paper","area":"QC over time","licence":"Artistic-2.0","what":"Written from the paper and its documented arguments.","url":"https://bioconductor.org/packages/flowClean"},
+    {"id":"flowpeaks","name":"flowPeaks","rel":"paper","area":"Automatic gating by density peaks","what":"Written from the paper; agreement within 0.05 ARI of the R package.","url":"https://bioconductor.org/packages/flowPeaks"},
+    {"id":"immunoclust","name":"immunoClust","rel":"paper","area":"t-mixture clustering across samples","what":"Written from the paper, without reading its code.","url":"https://bioconductor.org/packages/immunoClust"},
+    {"id":"flowlearn","name":"flowLearn","rel":"paper","area":"Transferring thresholds between samples","licence":"Non-commercial","what":"Its licence does not allow reuse, so the code was never downloaded; the method was written from the paper."},
+    {"id":"cytonorm","name":"CytoNorm","rel":"paper","area":"Batch normalisation","what":"Quantile normalisation written from the CytoNorm papers."},
+    {"id":"logicle","name":"Logicle","rel":"paper","area":"Axis scale","what":"Parks, Roederer and Moore, Cytometry A 2006.","url":"https://doi.org/10.1002/cyto.a.20258","urlLabel":"Paper"},
+    {"id":"novo","name":"Generalised unmixing","rel":"paper","area":"Spectral unmixing (OLS, WLS, NNLS)","what":"Novo, Grégori and Rajwa, Cytometry A 2013.","url":"https://doi.org/10.1002/cyto.a.22272","urlLabel":"Paper"},
+    {"id":"truols","name":"TRU-OLS","rel":"paper","area":"Unmixing with only the dyes present","what":"Kmet and Novo, Cytometry A 2025.","url":"https://doi.org/10.1002/cyto.a.24957","urlLabel":"Paper"},
+
+    {"id":"repod","name":"Open spectral PBMC data","rel":"data","area":"The 209-file validation","what":"Open-access spectral and conventional PBMC files with expert gating, hosted on RepOD.","url":"https://repod.icm.edu.pl"},
+    {"id":"figshare","name":"Spectral runs on Figshare","rel":"data","area":"QC benchmark hosts","what":"Public spectral runs used as hosts for the planted-fault QC benchmark.","url":"https://doi.org/10.6084/m9.figshare.25057739","urlLabel":"Dataset"},
+    {"id":"flowkitdata","name":"FlowKit example data","rel":"data","area":"QC benchmark and gating tests","what":"The 8-colour example files distributed with FlowKit."},
+
+    {"id":"fcs","name":"FCS 3.1","rel":"standard","area":"Reading and writing files","what":"The ISAC data file standard for flow cytometry."},
+    {"id":"gatingml","name":"Gating-ML 2.0","rel":"standard","area":"Gates and transforms","what":"The ISAC standard for gates; StreamFLOW follows its edge rule and exports only what it can express exactly."},
+    {"id":"miflowcyt","name":"MIFlowCyt","rel":"standard","area":"The Analysis Log","what":"The minimum information checklist, cited with every generated methods text.","url":"https://doi.org/10.1002/cyto.a.20623","urlLabel":"Paper"}
+  ]
+}</script>
+<script>
+  // the table is filled from the same data, before the graph script runs
+  (function () {
+    const d = JSON.parse(document.getElementById('sources-data').textContent);
+    const tb = document.querySelector('#sources-table tbody');
+    d.nodes.forEach(n => {
+      const tr = document.createElement('tr'); tr.dataset.rel = n.rel;
+      tr.innerHTML = `<th scope="row"><button type="button" class="text-btn src-row-btn" data-node="${n.id}">${n.name}</button></th><td>${d.relations[n.rel].label}</td><td>${n.area}</td><td class="muted">${n.licence || '—'}</td>`;
+      tb.appendChild(tr);
+    });
+  })();
+</script>
+
+</main>
+
+<footer id="footer" class="panel footer" aria-labelledby="footer-title">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__lead">
+        <h2 id="footer-title" class="h3">StreamFLOW is open source under Apache 2.0.</h2>
+        <div class="btn-row">
+          <a class="btn btn--light" href="https://github.com/arunviswanathan91/StreamFlow">View source on GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="btn btn--accent" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </div>
+      <nav class="footer__cols" aria-label="Footer">
+        <div><p class="mono-label">Pages</p><ul><li><a href="../">Overview</a></li><li><a href="../methods/">Methods</a></li><li><a href="../scorecard/">Scorecard</a></li><li><a href="./">Sources</a></li><li><a href="../docs/">Docs</a></li></ul></div>
+        <div><p class="mono-label">Project</p><ul><li><a href="https://github.com/arunviswanathan91/StreamFlow">Source</a></li><li><a href="https://github.com/arunviswanathan91/StreamFlow/releases">Releases</a></li><li><a href="https://github.com/arunviswanathan91/StreamFlow/blob/HEAD/LICENSE">License</a></li></ul></div>
+      </nav>
+    </div>
+    <p class="wordmark" aria-hidden="true">StreamFLOW</p>
+    <div class="footer__bottom"><p class="mono-label">© 2026 Arun Geetha Viswanathan</p><a class="mono-label" href="#main">Back to top</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
