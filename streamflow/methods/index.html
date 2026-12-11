@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods | StreamFLOW</title>
+<meta name="description" content="How StreamFLOW computes what it reports: scales, compensation, spectral unmixing, gating, statistics, embeddings, clustering, annotation, QC over time and the analysis modules. Formulas, defaults, references and the test behind each.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Methods | StreamFLOW">
+<meta property="og:description" content="Formulas, defaults, references and the test behind every method in StreamFLOW.">
+<meta property="og:url" content="https://arunviswanathan91.github.io/streamflow/methods/">
+<meta property="og:image" content="https://arunviswanathan91.github.io/streamflow/streamflow-icon.png">
+<link rel="canonical" href="https://arunviswanathan91.github.io/streamflow/methods/">
+<link rel="icon" type="image/png" href="../streamflow-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../streamflow.css">
+<link rel="stylesheet" href="../ref.css">
+<script src="../ref.js" defer></script>
+<script src="../charts.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav" data-state="compact">
+  <div class="nav__inner">
+    <a class="nav__brand" href="../" aria-label="StreamFLOW overview"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a>
+    <nav class="nav__links" aria-label="Site">
+      <a href="../">Overview</a>
+      <a href="./" aria-current="true">Methods</a>
+      <a href="../scorecard/">Scorecard</a>
+      <a href="../sources/">Sources</a>
+      <a href="../docs/">Docs</a>
+    </nav>
+    <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases"><span class="nav__cta-label">Download for Windows</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    <a class="nav__cta-icon" href="https://github.com/arunviswanathan91/StreamFlow/releases" aria-label="Download for Windows"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet__head">
+    <span class="nav__brand"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></span>
+    <button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <nav class="sheet__links" aria-label="Site"><a href="../">Overview</a><a href="./">Methods</a><a href="../scorecard/">Scorecard</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a></nav>
+  <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+</div>
+
+<main id="main">
+
+<section class="panel ref-head" aria-labelledby="page-title">
+  <div class="wrap">
+    <h1 id="page-title" class="h1 ref-head__title">Methods</h1>
+    <p class="ref-head__lead">What StreamFLOW computes, and how. For each method: what it is for, the formula, the defaults, the paper it follows, and the test that holds it to a reference. The numbers those tests produced are on the <a href="../scorecard/" style="color:inherit">Scorecard</a>.</p>
+    <nav class="seg ref-tabs" aria-label="StreamFLOW pages"><a href="../">Overview</a><a href="./" aria-current="page">Methods</a><a href="../scorecard/">Scorecard</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a></nav>
+    <ul class="meta-row">
+      <li>+ Updated 11 Dec 2026</li>
+      <li>+ Read from the source code</li>
+      <li>+ Every default as shipped</li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap ref">
+  <aside class="toc" aria-label="On this page">
+    <div class="toc__in">
+      <p class="mono-label">On this page</p>
+      <ol>
+        <li><a href="#principles">Principles</a></li>
+        <li><a href="#data">Reading data and scales</a>
+          <ol><li><a href="#fcs">FCS files</a></li><li><a href="#logicle">Logicle</a></li><li><a href="#other-scales">Other scales</a></li></ol>
+        </li>
+        <li><a href="#comp">Compensation and unmixing</a>
+          <ol><li><a href="#spillover">Spillover from controls</a></li><li><a href="#compensate">Compensating</a></li><li><a href="#unmix">Spectral unmixing</a></li></ol>
+        </li>
+        <li><a href="#gating">Gating</a></li>
+        <li><a href="#stats">Statistics and tests</a></li>
+        <li><a href="#discovery">Embeddings and clustering</a>
+          <ol><li><a href="#umap">UMAP</a></li><li><a href="#tsne">t-SNE</a></li><li><a href="#flowsom">FlowSOM</a></li><li><a href="#graph">PhenoGraph and Leiden</a></li></ol>
+        </li>
+        <li><a href="#annotation">Annotation and automatic gating</a></li>
+        <li><a href="#qc">QC over time</a></li>
+        <li><a href="#modules">Analysis modules</a></li>
+        <li><a href="#references">References</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <div class="ref-body">
+
+    <section id="principles" aria-labelledby="h-principles">
+      <h2 id="h-principles">Principles that hold for every method</h2>
+      <h3>Same input, same seed, same answer</h3>
+      <p>Anything random that feeds a reported number draws from one seeded generator (xoshiro256**, seeded through SplitMix64). The same seed gives the same stream on every machine and every run, so a reported cluster, embedding or subsample can be reproduced exactly. Subsamples are drawn without modulo bias and kept in file order.</p>
+      <h3>No silent substitution</h3>
+      <p>When a method cannot run, StreamFLOW says so and stops. It does not switch to a different method and report the result under the first one's name. Every clustering result records the method that was requested and the method that ran; the two are always equal, and a test fails if they are not. A method that would be too slow for the number of events refuses with advice, rather than running something else.</p>
+      <h3>Written from the paper, checked against the reference</h3>
+      <p>Each method is written from its published description. Where a reference implementation exists, StreamFLOW's output is compared with it on the same input, to a stated tolerance. Some small permissively licensed tools were ported with their notices kept; GPL-licensed code is never copied. The <a href="../sources/">Sources</a> page maps every project StreamFLOW relates to.</p>
+      <h3>Statistics conventions</h3>
+      <ul class="bullets">
+        <li><span>Standard deviation is the population SD (divide by n).</span></li>
+        <li><span>Percentiles are type 7, the default of R and NumPy: h = (n − 1)·p/100.</span></li>
+        <li><span>The geometric mean leaves out values ≤ 0 and reports how many it left out.</span></li>
+      </ul>
+    </section>
+
+    <section id="data" aria-labelledby="h-data">
+      <h2 id="h-data">Reading data and scales</h2>
+      <h3 id="fcs">FCS files <span class="tag tag--released">Released</span></h3>
+      <p>StreamFLOW reads FCS 2.0, 3.0 and 3.1 list-mode files (3.2 with mixed data types in development) and writes FCS 3.1. The decoding follows FlowIO and FlowKit, so the same file gives the same numbers:</p>
+      <ul class="bullets">
+        <li><span>The Time parameter is multiplied by <code>$TIMESTEP</code>, so time is in seconds.</span></li>
+        <li><span>Integer data are masked to the power-of-two range in <code>$PnR</code>.</span></li>
+        <li><span>Log-amplified integer channels are decoded to linear values; float data are never decoded.</span></li>
+      </ul>
+      <div class="formula">value = 10^(decades · x / $PnR) · log0     <span class="formula__note">log-amplified integer channel, with log0 = 0 read as 1, as FlowIO and FlowKit do</span></div>
+      <dl class="facts">
+        <dt>Tested against</dt><dd>FlowIO: 209 real files bit-identical. Corrupted and truncated files never crash the reader.</dd>
+        <dt>Writing</dt><dd>FCS 3.1, float32 little-endian; what is written reads back exactly.</dd>
+      </dl>
+
+      <h3 id="logicle">Logicle <span class="tag tag--released">Released</span></h3>
+      <p>Compensated and unmixed data go below zero. A log axis cannot show them; Logicle is linear near zero and logarithmic further out, so negative spread stays visible without piling up on the axis.</p>
+      <div class="formula">x(s) = a·e^(b·s) − c·e^(−d·s) − f     <span class="formula__note">the inverse, antisymmetric about x1; StreamFLOW solves the forward direction exactly by bracketed Newton, not from a lookup table</span></div>
+      <dl class="facts">
+        <dt>Parameters</dt><dd>T (top of scale), W (linear width, decades), M (decades), A (extra negative decades), with 2W ≤ M and −W ≤ A ≤ M − 2W.</dd>
+        <dt>Defaults</dt><dd>T 262,144 · W 0.5 · M 4.5 · A 0</dd>
+        <dt>Automatic width</dt><dd>W = (M − log10(T/|r|)) / 2, where r is the 5th percentile of the negative values <span class="tag tag--dev">In development</span></dd>
+        <dt>Reference</dt><dd>Parks, Roederer &amp; Moore, Cytometry A 2006</dd>
+        <dt>Tested against</dt><dd>FlowUtils, four parameter sets, ≤ 1e-9</dd>
+      </dl>
+
+      <h3 id="other-scales">Other scales</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Axis scales">
+        <table class="data">
+          <thead><tr><th scope="col">Scale</th><th scope="col">Formula</th><th scope="col">Defaults</th><th scope="col">Checked against</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ArcSinh</th><td><code>y = asinh(x / cofactor)</code>, no log10 rescaling</td><td>cofactor 150; 5 for mass cytometry</td><td>FlowKit, &lt; 1e-13</td></tr>
+            <tr><th scope="row">Log</th><td><code>y = log10(x / T) / M + 1</code>, x &gt; 0</td><td>T 262,144 · M 4.5</td><td>FlowKit, &lt; 1e-12</td></tr>
+            <tr><th scope="row">FlowJo Biex</th><td>4,097-point table of <code>x(t) = min·(e^(Pt) − S·e^(−Nt) − c)</code>, as FlowKit builds it</td><td>neg 0 · width −10 · pos 4.41854 · max 262,144</td><td>FlowKit, 5 sets</td></tr>
+            <tr><th scope="row">Hyperlog <span class="tag tag--dev">In development</span></th><td>Gating-ML 2.0 form, defined by its inverse <code>EH(y) = a·e^(by) + c·y − f</code></td><td>as Logicle</td><td>FlowUtils 1.2, &lt; 1e-9</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="comp" aria-labelledby="h-comp">
+      <h2 id="h-comp">Compensation and spectral unmixing</h2>
+      <p>Each dye spills light into detectors other than its own. Compensation removes that spill using a matrix measured from single-stain controls. The whole path, from controls to compensated data:</p>
+      <figure class="chart" id="flow-comp">
+        <figcaption class="chart__title">From single-stain controls to compensated data</figcaption>
+        <div class="chart__plot"></div>
+        <script type="application/json" data-chart>{"kind":"flow","nodes":[
+          {"t":"Single-stain controls","tag":"input","d":"One tube per dye, plus an unstained tube if there is one.","href":"#spillover"},
+          {"t":"Gate the cells","d":"A scatter gate per control removes debris before anything is measured.","href":"#spillover"},
+          {"t":"Split positive and negative","d":"Otsu's threshold on asinh(x/150) of the dye's own detector; with an unstained tube, its 99.5th percentile.","href":"#spillover"},
+          {"t":"Spillover matrix","key":true,"d":"Medians or a robust slope, per detector pair.","href":"#spillover"},
+          {"t":"Check every control","d":"The stained population must lie flat against every other detector; a residual check flags tilts.","href":"#spillover"},
+          {"t":"Compensate","key":true,"d":"compensated = raw · S⁻¹, on every event.","href":"#compensate"},
+          {"t":"Gate on Comp- channels","tag":"result","d":"Gates drawn after compensation use the compensated channels.","href":"#gating"}]}</script>
+        <p class="chart__note">Select a step to read how it is done.</p>
+      </figure>
+
+      <h3 id="spillover">Spillover from single-stain controls <span class="tag tag--released">Released</span></h3>
+      <p>For each control, the events are split into a positive and a negative population on the dye's own detector. Spillover into another detector is how far that detector moves between the two populations, relative to how far the dye's own detector moves.</p>
+      <div class="formula">S[i][j] = (median⁺ⱼ − median⁻ⱼ) / (median⁺ᵢ − median⁻ᵢ)     <span class="formula__note">medians method (the default): i is the dye's own detector, j any other detector</span></div>
+      <dl class="facts">
+        <dt>Split</dt><dd>Otsu's threshold on asinh(x/150). If more than 30% of events land positive, Otsu runs again on the positives, and the bright part is kept when its median is more than 4× the dim part's and it holds at least 100 events.</dd>
+        <dt>Unstained tube</dt><dd>When present, the positive cut is its 99.5th percentile.</dd>
+        <dt>Saturation</dt><dd>Events at ≥ 99.9% of a channel's range are left out.</dd>
+        <dt>Slope method</dt><dd>A Sievers-weighted Theil–Sen slope through the medians of quantile bins. It needs no negative population.</dd>
+        <dt>Tested</dt><dd>On synthetic controls made with a known spillover, the medians method recovers that spillover.</dd>
+      </dl>
+
+      <h3 id="compensate">Compensating <span class="tag tag--released">Released</span></h3>
+      <div class="formula">compensated = raw · S⁻¹     <span class="formula__note">S has dyes as rows and detectors as columns; inverted by Gauss–Jordan with partial pivoting, and a singular matrix is refused</span></div>
+      <p>An optional non-negative mode solves Sᵀx = y with x ≥ 0 for each event. It is off by default because forcing values to be non-negative biases dim populations.</p>
+      <dl class="facts">
+        <dt>Tested against</dt><dd>FlowKit on real events (≤ 1e-9 relative); the non-negative mode against SciPy nnls (≤ 1e-8)</dd>
+      </dl>
+
+      <h3 id="unmix">Spectral unmixing <span class="tag tag--released">Released</span></h3>
+      <p>A spectral cytometer measures each dye across many more detectors than there are dyes. Unmixing finds each event's dye abundances from its whole spectrum, by least squares against the dyes' reference spectra (signatures).</p>
+      <div class="formula">W = (M·Ω⁻¹·Mᵀ)⁻¹ · M·Ω⁻¹          abundances = W · y     <span class="formula__note">weighted least squares; Ω = diag(per-detector mean) models Poisson noise. Ordinary least squares is Ω = I; NNLS adds abundances ≥ 0 (Lawson–Hanson, per event)</span></div>
+      <dl class="facts">
+        <dt>Autofluorescence</dt><dd>Per cell: each event takes the autofluorescence spectrum from a library that leaves it the lowest residual.</dd>
+        <dt>Signature checks</dt><dd>Cosine similarity between signatures, and a collinearity index from the inverse Gram matrix.</dd>
+        <dt>Reference</dt><dd>Novo, Grégori &amp; Rajwa, Cytometry A 2013</dd>
+        <dt>Tested against</dt><dd>The earlier Python engine: matrices, abundances and residuals ≤ 1e-9; per-cell autofluorescence ≤ 1e-8</dd>
+        <dt>Also <span class="tag tag--dev">In development</span></dt><dd>Unmixing each event with only the dyes present on it (TRU-OLS; Kmet &amp; Novo 2025); a reference-control check that flags over- or under-compensation (secondary stain index below −1; Olsman et al. 2026); virtual FMO controls from the spillover-spreading model (Nguyen et al. 2013).</dd>
+      </dl>
+    </section>
+
+    <section id="gating" aria-labelledby="h-gating">
+      <h2 id="h-gating">Gating <span class="tag tag--released">Released</span></h2>
+      <p>A gate decides, for every event, in or out. Edges follow the GatingML 2.0 rule that FlowJo also uses: a range includes its minimum and excludes its maximum.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Gate types">
+        <table class="data">
+          <thead><tr><th scope="col">Gate</th><th scope="col">Rule</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rectangle, interval</th><td>min ≤ v &lt; max on each axis</td></tr>
+            <tr><th scope="row">Ellipse</th><td>Optionally rotated; a degenerate ellipse contains nothing</td></tr>
+            <tr><th scope="row">Polygon</th><td>Even–odd ray casting</td></tr>
+            <tr><th scope="row">Quadrant</th><td>Five-point form, so the four regions need not meet at right angles</td></tr>
+            <tr><th scope="row">Boolean</th><td>And, Or and Not over event bitmasks, word by word</td></tr>
+            <tr><th scope="row">Curly quadrant <span class="tag tag--dev">In development</span></th><td>Divider p₂ = a·√p₁ + b, for data that fan out</td></tr>
+            <tr><th scope="row">Percentile, tethered <span class="tag tag--dev">In development</span></th><td>Edges placed at type-7 percentiles of the parent, recomputed per sample</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The gating tree is evaluated iteratively, so nesting depth never matters. A gate that cannot be evaluated on a sample (a missing channel) gives an empty population and a warning, never a crash.</p>
+      <dl class="facts">
+        <dt>Tested against</dt><dd>FlowKit: every gate type and Boolean, exact event counts. FlowJo workspaces: imported gates reproduce FlowJo's saved counts; 180 populations within one event on real files.</dd>
+        <dt>Automatic thresholds <span class="tag">In source</span></dt><dd>Otsu, Yen, triangle, Li and isodata, ported from scikit-image 0.26 and checked against it.</dd>
+      </dl>
+    </section>
+
+    <section id="stats" aria-labelledby="h-stats">
+      <h2 id="h-stats">Statistics and tests</h2>
+      <h3>Descriptive statistics <span class="tag tag--released">Released</span></h3>
+      <div class="formula">rSD = (P84.13 − P15.87) / 2          rCV = 100 · rSD / median     <span class="formula__note">robust SD and CV from type-7 percentiles; for a normal distribution rSD equals the SD</span></div>
+      <p>The mode is the peak of a 256-bin histogram smoothed three times. An empty population gives 0, not an error.</p>
+      <h3>Comparing groups <span class="tag tag--released">Released</span></h3>
+      <ul class="bullets">
+        <li><span>Two groups: Mann–Whitney U, two-sided. Exact when a group has 8 or fewer values and there are no ties; otherwise the normal approximation with tie and continuity corrections.</span></li>
+        <li><span>Paired: Wilcoxon signed-rank, zeros dropped. Exact without ties; with ties and 13 or fewer pairs, a deterministic sign-flip permutation; normal approximation above 50 pairs.</span></li>
+        <li><span>Three or more groups: Kruskal–Wallis with tie correction, then Dunn's test with Bonferroni correction when p &lt; 0.05.</span></li>
+      </ul>
+      <dl class="facts">
+        <dt>Tested against</dt><dd>SciPy 1.18 with its defaults: p values to a relative 1e-9 (Dunn's test 6e-6)</dd>
+        <dt>In development</dt><dd>Welch, Student and paired t tests, ANOVA, Welch ANOVA, repeated-measures ANOVA, Friedman; corrections Bonferroni, Holm, Benjamini–Hochberg and Benjamini–Yekutieli as R's p.adjust; Clopper–Pearson and Garwood intervals, Hedges' g, Hodges–Lehmann, a seeded bootstrap. Pinned to SciPy 1.18 and statsmodels 0.14.</dd>
+      </dl>
+    </section>
+
+    <section id="discovery" aria-labelledby="h-discovery">
+      <h2 id="h-discovery">Embeddings and clustering</h2>
+      <p>Discovery finds populations without drawing every gate by hand. The cells are cleaned by gating first, then embedded and clustered on their markers, never on the embedding's coordinates.</p>
+      <figure class="chart" id="flow-disc">
+        <figcaption class="chart__title">From clean cells to a population in the gating tree</figcaption>
+        <div class="chart__plot"></div>
+        <script type="application/json" data-chart>{"kind":"flow","nodes":[
+          {"t":"Gate clean cells","tag":"input","d":"Cells, single cells, live, and a lineage gate such as CD45+.","href":"#gating"},
+          {"t":"Embed on markers","d":"UMAP or t-SNE, for looking at the data.","href":"#umap"},
+          {"t":"Cluster on markers","key":true,"d":"FlowSOM, PhenoGraph, Leiden or k-means, on the marker values themselves.","href":"#flowsom"},
+          {"t":"Describe clusters","d":"Marker medians and scores per cluster.","href":"#flowsom"},
+          {"t":"Name by rules","d":"For example Treg = CD4+ CD25+ CD127−, with thresholds from FMO controls or valleys.","href":"#annotation"},
+          {"t":"Approve as populations","key":true,"tag":"result","d":"Each approved cluster becomes a population in every sample's gating tree.","href":"#flowsom"}]}</script>
+        <p class="chart__note">Select a step to read how it is done.</p>
+      </figure>
+
+      <h3 id="umap">UMAP <span class="tag tag--released">Released</span></h3>
+      <div class="formula">Σⱼ exp(−(dᵢⱼ − ρᵢ)/σᵢ) = log₂ k          q = 1 / (1 + a·d^(2b))     <span class="formula__note">fuzzy k-nearest-neighbour graph, symmetrised by fuzzy union a + b − ab; spectral start; SGD with negative sampling</span></div>
+      <dl class="facts">
+        <dt>Defaults</dt><dd>15 neighbours · min_dist 0.1 · spread 1 · 5 negative samples · learning rate 1 · seed 42</dd>
+        <dt>Reference</dt><dd>McInnes, Healy &amp; Melville 2018</dd>
+        <dt>Tested against</dt><dd>umap-learn: the fuzzy graph edge for edge (ρ &lt; 1e-5, weights &lt; 1e-4); neighbourhood preservation within 0.02 of umap-learn</dd>
+        <dt>In development</dt><dd>densMAP (λ = 2 over the last 30% of epochs), PaCMAP, TriMap, EmbedSOM</dd>
+      </dl>
+
+      <h3 id="tsne">t-SNE <span class="tag tag--released">Released</span></h3>
+      <p>Barnes–Hut t-SNE with a PCA start and the learning rate n / exaggeration recommended for cytometry-sized data.</p>
+      <dl class="facts">
+        <dt>Defaults</dt><dd>Perplexity 30 · 750 iterations, the first 250 with exaggeration 12 · θ 0.5 · seed 42</dd>
+        <dt>References</dt><dd>van der Maaten &amp; Hinton 2008; Belkina et al. 2019</dd>
+        <dt>Tested against</dt><dd>openTSNE: trustworthiness at least openTSNE's − 0.02, KL divergence at most 1.15 × openTSNE's</dd>
+      </dl>
+
+      <h3 id="flowsom">FlowSOM <span class="tag tag--released">Released</span></h3>
+      <p>A self-organising map on the markers, then consensus metaclustering of the map's nodes into the requested number of clusters.</p>
+      <dl class="facts">
+        <dt>Defaults</dt><dd>10 × 10 grid (6 × 6 under 2,000 events) · 10 passes · learning rate 0.05 → 0.01 · 8 metaclusters · consensus over 100 repetitions of 90% of nodes</dd>
+        <dt>Automatic k <span class="tag tag--dev">In development</span></dt><dd>Chooses k from 2 to 20 by the lowest proportion of ambiguous clustering (PAC)</dd>
+        <dt>Reference</dt><dd>Van Gassen et al., Cytometry A 2015</dd>
+        <dt>Tested against</dt><dd>FlowSOM (Python): agreement with the known populations within 0.05 ARI of Python's, and above 0.75 ARI with Python's own clusters</dd>
+      </dl>
+
+      <h3 id="graph">PhenoGraph and Leiden</h3>
+      <div class="formula">wᵢⱼ = s / (2k − s)     <span class="formula__note">Jaccard weight of two events that share s of their k nearest neighbours; then seeded Louvain (PhenoGraph) or Leiden communities</span></div>
+      <dl class="facts">
+        <dt>PhenoGraph <span class="tag tag--released">Released</span></dt><dd>k 30, minimum cluster size 10, 5 runs. Edge weights match the phenograph package to 1e-6. (Levine et al., Cell 2015)</dd>
+        <dt>Leiden <span class="tag tag--dev">In development</span></dt><dd>Modularity, resolution 1. Matches leidenalg: quality at least 99.5% of its, ARI ≥ 0.99 on planted partitions, communities always connected. (Traag et al. 2019)</dd>
+        <dt>Also</dt><dd>k-means++ with 5 starts <span class="tag tag--released">Released</span>; HDBSCAN matching scikit-learn 1.9, a Bayesian Gaussian mixture, FlowGrid, flowPeaks and X-Shift <span class="tag tag--dev">In development</span></dd>
+      </dl>
+    </section>
+
+    <section id="annotation" aria-labelledby="h-annotation">
+      <h2 id="h-annotation">Annotation and automatic gating <span class="tag tag--dev">In development</span></h2>
+      <p>These methods name or gate cells from a description of what they should look like, instead of a hand-drawn gate.</p>
+      <h3>Cell types from a marker table</h3>
+      <p>Each cell type is a row of marker signs: + positive, − negative, m dim, * either. Each marker is split into negative and positive (or three classes when a row asks for m) by a one-dimensional Gaussian mixture; a marker that does not split everywhere is tried again inside each group the other markers make. Each event then takes the type whose row its signature matches; events no row fits stay unassigned.</p>
+      <dl class="facts">
+        <dt>Defaults</dt><dd>Equal variances · both classes must hold events · 50 events to split a group · mixtures fitted on at most 20,000 events per group · seed 1</dd>
+        <dt>Follows</dt><dd>GateMeClass (Caligola et al., Bioinformatics 2024), ported from its MIT-licensed code with its notice; the mixture fit is StreamFLOW's own</dd>
+        <dt>Tested</dt><dd>On synthetic lymphocytes, more than 97% of events get their true type. Not yet compared with the R package's output.</dd>
+      </dl>
+      <h3>Other methods</h3>
+      <ul class="bullets">
+        <li><span>DAFi: clusters whose centres fall inside a drawn gate are kept whole, so a gate drawn too tight recovers its population (Lee et al., Cytometry A 2018).</span></li>
+        <li><span>Gaussian and t mixtures: EM following scikit-learn's GaussianMixture step for step; the t mixture by ECM (Peel &amp; McLachlan 2000); model choice by BIC or ICL.</span></li>
+        <li><span>flowPeaks, immunoClust and CyCadas-style thresholds for automatic gating; threshold transfer between samples after flowLearn (Lux et al. 2018).</span></li>
+      </ul>
+      <p class="limit"><strong>Not yet ready for reported results.</strong> Some of these methods still fail their tests on the development branch; see <a href="../scorecard/#open">open failures</a>.</p>
+    </section>
+
+    <section id="qc" aria-labelledby="h-qc">
+      <h2 id="h-qc">QC over time <span class="tag tag--dev">In development</span></h2>
+      <p>During acquisition, a clog, a bubble, a gain change or a failing laser leaves a stretch of the run where the data are wrong. QC over time finds that stretch and removes it, while leaving slow drift reported rather than removed.</p>
+      <figure class="chart" id="flow-qc">
+        <figcaption class="chart__title">How StreamFLOW QC scores a run</figcaption>
+        <div class="chart__plot"></div>
+        <script type="application/json" data-chart>{"kind":"flow","nodes":[
+          {"t":"The run, in time order","tag":"input","d":"All events of one acquisition."},
+          {"t":"Equal-count bins","d":"About 200 bins of 150 to 2,000 events each."},
+          {"t":"Features per bin","d":"Event rate, levels, population shares, negative spread, stream stability, gain and laser power."},
+          {"t":"Baseline","d":"A LOWESS trend over 40% of the run: slow drift belongs to the baseline."},
+          {"t":"Find changes","key":true,"d":"Optimal partitioning for short faults; a jump-preserving fit for lasting changes of state."},
+          {"t":"Remove or report","key":true,"tag":"result","d":"Faults beyond the effect sizes are removed; drift is reported, not removed."}]}</script>
+      </figure>
+      <p>A gain step is detected from physics rather than from shape: a detector's gain multiplies every signal in its channel, which stretches each population's spread by the same factor. It is measured within groups of events fixed in scatter, so a change of composition does not read as a gain change.</p>
+      <dl class="facts">
+        <dt>Defaults</dt><dd>200 bins · 8 populations · effect sizes: rate ln 1.25, level 0.15, share ln 1.3 · seed 1</dd>
+        <dt>Method</dt><dd>StreamFLOW's own, not a port</dd>
+        <dt>Also available</dt><dd>flowAI (Monaco et al. 2016), flowCut (Meskas et al. 2023), flowClean (Fletez-Brant et al. 2016) and PeacoQC (Emmaneel et al. 2022), written from their papers</dd>
+        <dt>Scored</dt><dd>On planted faults and odd/even repeatability; see the <a href="../scorecard/#qc">Scorecard</a></dd>
+      </dl>
+    </section>
+
+    <section id="modules" aria-labelledby="h-modules">
+      <h2 id="h-modules">Analysis modules</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Analysis modules">
+        <table class="data">
+          <thead><tr><th scope="col">Module</th><th scope="col">Model</th><th scope="col">Tested</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cell cycle</th><td>G1 and G2 Gaussians at μ and 2μ, S phase a rectangle broadened by erf. Watson (G2 σ = 2 × G1 σ) or Dean–Jett–Fox (free G2 σ).</td><td>Real PI file: phases within 1 point, μ within 1%</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">Proliferation</th><td>Equal-σ Gaussians one log₁₀2 apart; precursor frequency Pₘ = Nₘ / 2ᵐ before division and proliferation indices</td><td>Closed-form data: indices within 0.01</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">Apoptosis</th><td>Valleys of Savitzky–Golay-smoothed histograms set the quadrants</td><td>Real Annexin/PI files: quadrants within 0.011 points</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">Classifier</th><td>Standardised markers, then a seeded random forest: 200 trees, Gini, √p features per split</td><td>Out-of-bag accuracy within 0.08 of scikit-learn over 20 seeds</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">Dose response</th><td>f = c + (d − c) / (1 + (x/e)^b)^g, four or five parameters; EC50 with a delta-method interval and Z′</td><td>SciPy curve_fit</td><td><span class="tag tag--dev">In development</span></td></tr>
+            <tr><th scope="row">Titration</th><td>Stain index SI = (median⁺ − median⁻) / (2 · rSD⁻); SI(c) = SImax · c / (K + c), saturation c₉₀ = 9K</td><td>Unit tests</td><td><span class="tag tag--dev">In development</span></td></tr>
+            <tr><th scope="row">Kinetics</th><td>The stimulus is the longest pause in acquisition; baseline, peak, time to peak, half-maximum time, area and % responding</td><td>Unit tests</td><td><span class="tag tag--dev">In development</span></td></tr>
+            <tr><th scope="row">Batch normalisation</th><td>99 quantiles per marker mapped to the goal by a monotone (Fritsch–Carlson) spline; earth mover's distance before and after</td><td>NumPy/SciPy, ≤ 1e-9</td><td><span class="tag tag--dev">In development</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="references" aria-labelledby="h-refs">
+      <h2 id="h-refs">References</h2>
+      <p>The Analysis Log in the app writes a methods paragraph for the steps actually run, citing only these when they were used.</p>
+      <ol class="steps">
+        <li>Parks DR, Roederer M, Moore WA. A new "Logicle" display method avoids deceptive effects of logarithmic scaling for low signals and compensated data. Cytometry A 2006;69(6):541–51. <a href="https://doi.org/10.1002/cyto.a.20258">doi:10.1002/cyto.a.20258</a></li>
+        <li>Novo D, Grégori G, Rajwa B. Generalized unmixing model for multispectral flow cytometry utilizing nonsquare compensation matrices. Cytometry A 2013;83(5):508–20. <a href="https://doi.org/10.1002/cyto.a.22272">doi:10.1002/cyto.a.22272</a></li>
+        <li>McInnes L, Healy J, Melville J. UMAP: Uniform Manifold Approximation and Projection for dimension reduction. arXiv:1802.03426 (2018).</li>
+        <li>Narayan A, Berger B, Cho H. Assessing single-cell transcriptomic variability through density-preserving data visualization. Nat Biotechnol 2021;39(6):765–774. <a href="https://doi.org/10.1038/s41587-020-00801-7">doi:10.1038/s41587-020-00801-7</a></li>
+        <li>van der Maaten L, Hinton G. Visualizing data using t-SNE. J Mach Learn Res 2008;9:2579–2605.</li>
+        <li>Belkina AC, Ciccolella CO, Anno R, Halpert R, Spidlen J, Snyder-Cappione JE. Automated optimized parameters for T-distributed stochastic neighbor embedding improve visualization and analysis of large datasets. Nat Commun 2019;10(1):5415. <a href="https://doi.org/10.1038/s41467-019-13055-y">doi:10.1038/s41467-019-13055-y</a></li>
+        <li>Van Gassen S, Callebaut B, Van Helden MJ, et al. FlowSOM: Using self-organizing maps for visualization and interpretation of cytometry data. Cytometry A 2015;87(7):636–45. <a href="https://doi.org/10.1002/cyto.a.22625">doi:10.1002/cyto.a.22625</a></li>
+        <li>Levine JH, Simonds EF, Bendall SC, et al. Data-driven phenotypic dissection of AML reveals progenitor-like cells that correlate with prognosis. Cell 2015;162(1):184–97. <a href="https://doi.org/10.1016/j.cell.2015.05.047">doi:10.1016/j.cell.2015.05.047</a></li>
+        <li>Traag VA, Waltman L, van Eck NJ. From Louvain to Leiden: guaranteeing well-connected communities. Sci Rep 2019;9(1):5233. <a href="https://doi.org/10.1038/s41598-019-41695-z">doi:10.1038/s41598-019-41695-z</a></li>
+        <li>Diggins KE, Greenplate AR, Leelatian N, Wogsland CE, Irish JM. Characterizing cell subsets using marker enrichment modeling. Nat Methods 2017;14(3):275–278. <a href="https://doi.org/10.1038/nmeth.4149">doi:10.1038/nmeth.4149</a></li>
+        <li>Caligola S, Giacobazzi L, Canè S, et al. GateMeClass: Gate Mining and Classification of cytometry data. Bioinformatics 2024;40(5):btae322. <a href="https://doi.org/10.1093/bioinformatics/btae322">doi:10.1093/bioinformatics/btae322</a></li>
+        <li>Lee AJ, Chang I, Burel JG, et al. DAFi: A directed recursive data filtering and clustering approach for improving and interpreting data clustering identification of cell populations from polychromatic flow cytometry data. Cytometry A 2018;93(6):597–610. <a href="https://doi.org/10.1002/cyto.a.23371">doi:10.1002/cyto.a.23371</a></li>
+        <li>Kmet and Novo (TRU-OLS unmixing). Cytometry A 2025;107(9):573–586. <a href="https://doi.org/10.1002/cyto.a.24957">doi:10.1002/cyto.a.24957</a></li>
+        <li>Olsman et al. (reference-control compensation check). Cytometry A 2026;109(2):124–134. <a href="https://doi.org/10.1002/cyto.a.70016">doi:10.1002/cyto.a.70016</a></li>
+        <li>Nguyen R, Perfetto S, Mahnke YD, Chattopadhyay P, Roederer M. Quantifying spillover spreading for comparing instrument performance and aiding in multicolor panel design. Cytometry A 2013. <a href="https://doi.org/10.1002/cyto.a.22251">doi:10.1002/cyto.a.22251</a></li>
+        <li>Lee JA, Spidlen J, Boyce K, et al. MIFlowCyt: the minimum information about a Flow Cytometry Experiment. Cytometry A 2008;73(10):926–30. <a href="https://doi.org/10.1002/cyto.a.20623">doi:10.1002/cyto.a.20623</a></li>
+      </ol>
+      <p class="table-note">Methods described above whose papers are not yet in this list (QC methods, cell-cycle models, normalisation and others) are cited in the source code next to their implementation; this list will grow to include them.</p>
+    </section>
+
+  </div>
+</div>
+
+</main>
+
+<footer id="footer" class="panel footer" aria-labelledby="footer-title">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__lead">
+        <h2 id="footer-title" class="h3">StreamFLOW is open source under Apache 2.0.</h2>
+        <div class="btn-row">
+          <a class="btn btn--light" href="https://github.com/arunviswanathan91/StreamFlow">View source on GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="btn btn--accent" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </div>
+      <nav class="footer__cols" aria-label="Footer">
+        <div><p class="mono-label">Pages</p><ul><li><a href="../">Overview</a></li><li><a href="./">Methods</a></li><li><a href="../scorecard/">Scorecard</a></li><li><a href="../sources/">Sources</a></li><li><a href="../docs/">Docs</a></li></ul></div>
+        <div><p class="mono-label">Project</p><ul><li><a href="https://github.com/arunviswanathan91/StreamFlow">Source</a></li><li><a href="https://github.com/arunviswanathan91/StreamFlow/releases">Releases</a></li><li><a href="https://github.com/arunviswanathan91/StreamFlow/blob/HEAD/LICENSE">License</a></li></ul></div>
+      </nav>
+    </div>
+    <p class="wordmark" aria-hidden="true">StreamFLOW</p>
+    <div class="footer__bottom"><p class="mono-label">© 2026 Arun Geetha Viswanathan</p><a class="mono-label" href="#main">Back to top</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

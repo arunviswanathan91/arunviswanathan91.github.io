@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scorecard | StreamFLOW</title>
+<meta name="description" content="How StreamFLOW is tested: agreement with reference implementations, a 209-file real-data validation, a QC-over-time benchmark, and the test suite, with dates, versions and what still fails.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scorecard | StreamFLOW">
+<meta property="og:description" content="Every reference comparison and benchmark for StreamFLOW, with numbers, dates, versions and open failures.">
+<meta property="og:url" content="https://arunviswanathan91.github.io/streamflow/scorecard/">
+<meta property="og:image" content="https://arunviswanathan91.github.io/streamflow/streamflow-icon.png">
+<link rel="canonical" href="https://arunviswanathan91.github.io/streamflow/scorecard/">
+<link rel="icon" type="image/png" href="../streamflow-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../streamflow.css">
+<link rel="stylesheet" href="../ref.css">
+<script src="../ref.js" defer></script>
+<script src="../charts.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav" data-state="compact">
+  <div class="nav__inner">
+    <a class="nav__brand" href="../" aria-label="StreamFLOW overview">
+      <img src="../streamflow-icon.png" alt="" width="28" height="28">
+      <span>StreamFLOW</span>
+    </a>
+    <nav class="nav__links" aria-label="Site">
+      <a href="../">Overview</a>
+      <a href="../methods/">Methods</a>
+      <a href="./" aria-current="true">Scorecard</a>
+      <a href="../sources/">Sources</a>
+      <a href="../docs/">Docs</a>
+    </nav>
+    <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases">
+      <span class="nav__cta-label">Download for Windows</span>
+      <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+    </a>
+    <a class="nav__cta-icon" href="https://github.com/arunviswanathan91/StreamFlow/releases" aria-label="Download for Windows"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet__head">
+    <span class="nav__brand"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></span>
+    <button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <nav class="sheet__links" aria-label="Site">
+    <a href="../">Overview</a><a href="../methods/">Methods</a><a href="./">Scorecard</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a>
+  </nav>
+  <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+</div>
+
+<main id="main">
+
+<section class="panel ref-head" aria-labelledby="page-title">
+  <div class="wrap">
+    <h1 id="page-title" class="h1 ref-head__title">Scorecard</h1>
+    <p class="ref-head__lead">How StreamFLOW is checked, and what the checks found. Each number says what it was measured against, on which version, and when. Failures are listed with the passes.</p>
+    <nav class="seg ref-tabs" aria-label="StreamFLOW pages">
+      <a href="../">Overview</a><a href="../methods/">Methods</a><a href="./" aria-current="page">Scorecard</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a>
+    </nav>
+    <ul class="meta-row">
+      <li>+ Updated 11 Dec 2026</li>
+      <li>+ Released: v0.2.0 (28 Nov 2026)</li>
+      <li>+ Development branch: nightly, 10–11 Dec 2026</li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap ref">
+  <aside class="toc" aria-label="On this page">
+    <div class="toc__in">
+      <p class="mono-label">On this page</p>
+      <ol>
+        <li><a href="#reading">How to read it</a></li>
+        <li><a href="#references">Reference agreement</a></li>
+        <li><a href="#real-data">Real-data validation</a>
+          <ol>
+            <li><a href="#parsing">Reading and gating</a></li>
+            <li><a href="#clustering">Clustering</a></li>
+            <li><a href="#agent">Agent gating</a></li>
+          </ol>
+        </li>
+        <li><a href="#qc">QC over time</a>
+          <ol>
+            <li><a href="#qc-injected">Planted faults</a></li>
+            <li><a href="#qc-splithalf">Repeatability</a></li>
+            <li><a href="#qc-r">Agreement with R</a></li>
+          </ol>
+        </li>
+        <li><a href="#suite">Test suite</a></li>
+        <li><a href="#open">Open failures</a></li>
+        <li><a href="#limits">What this cannot show</a></li>
+        <li><a href="#reproduce">Reproduce it</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <div class="ref-body">
+
+    <section id="reading" aria-labelledby="h-reading">
+      <h2 id="h-reading">How to read it</h2>
+      <p class="lead">StreamFLOW is checked in three ways: against established reference implementations on the same input, against real files whose answer is known, and against a benchmark where faults were planted on purpose.</p>
+      <p>Each result carries a tag for where the code is today:</p>
+      <ul class="bullets">
+        <li><span><span class="tag tag--released"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Released</span> in the v0.2.0 download.</span></li>
+        <li><span><span class="tag">In source</span> on the main branch on GitHub, in the next release.</span></li>
+        <li><span><span class="tag tag--dev">In development</span> on the development branch, not yet published. Shown because it is tested; it is not in any download.</span></li>
+      </ul>
+      <p>A tolerance such as ≤ 1e-9 is the largest difference the test allows from the reference. Where a test measured a smaller difference, both are given.</p>
+    </section>
+
+    <section id="references" aria-labelledby="h-references">
+      <h2 id="h-references">Agreement with reference implementations</h2>
+      <p>The same input goes through StreamFLOW and through the reference library; the outputs are compared number for number. The reference values are generated by scripts kept in the repository (<code>rust/tools/gen_*.py</code>), so anyone can regenerate them.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Reference agreement table">
+        <table class="data">
+          <caption>Reference agreement, by area</caption>
+          <thead><tr><th scope="col">Area</th><th scope="col">Checked against</th><th scope="col">Measure</th><th scope="col">Result</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr class="is-group"><th colspan="5" scope="colgroup">Reading and scales</th></tr>
+            <tr><th scope="row">FCS reading</th><td>FlowIO</td><td>Every event value, 209 real files</td><td class="num">209 / 209 bit-identical</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">Logicle</th><td>FlowUtils</td><td>4 parameter sets</td><td class="num">≤ 1e-9 (measured 1.3e-15)</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">FlowJo Biex</th><td>FlowKit</td><td>5 parameter sets, both directions</td><td class="num">≤ 1e-9 / ≤ 1e-6</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">ArcSinh, Log</th><td>FlowKit, FlowUtils</td><td>Transform values</td><td class="num">&lt; 1e-13, &lt; 1e-12</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">Hyperlog</th><td>FlowUtils 1.2</td><td>Both directions</td><td class="num">&lt; 1e-9</td><td><span class="tag tag--dev">In development</span></td></tr>
+            <tr class="is-group"><th colspan="5" scope="colgroup">Compensation and unmixing</th></tr>
+            <tr><th scope="row">Compensation</th><td>FlowKit</td><td>Real events, relative difference</td><td class="num">≤ 1e-9</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">Non-negative compensation</th><td>SciPy nnls</td><td>Per-event solution</td><td class="num">≤ 1e-8</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">Spectral unmixing (OLS, WLS, NNLS)</th><td>The legacy Python engine</td><td>Unmixing matrix, abundances, residuals</td><td class="num">≤ 1e-9</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">Per-cell autofluorescence</th><td>The legacy Python engine</td><td>Chosen spectrum and abundances</td><td class="num">≤ 1e-8</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr class="is-group"><th colspan="5" scope="colgroup">Gating and workspaces</th></tr>
+            <tr><th scope="row">Every gate type and Boolean</th><td>FlowKit</td><td>Event counts, GatingML half-open edges</td><td class="num">Exact</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">FlowJo workspace import</th><td>FlowKit</td><td>180 populations on real files</td><td class="num">Within 1 event</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">FlowJo workspace export</th><td>FlowKit re-import</td><td>45 populations</td><td class="num">40 identical, 5 differ by 1 event</td><td><span class="tag">In source</span></td></tr>
+            <tr><th scope="row">GatingML 2.0 import</th><td>FlowKit</td><td>12 gating files</td><td class="num">12 / 12 identical counts</td><td><span class="tag tag--dev">In development</span></td></tr>
+            <tr><th scope="row">Automatic thresholds (Otsu, Yen, triangle, Li, isodata)</th><td>scikit-image 0.26</td><td>Threshold value</td><td class="num">≤ 1e-9 or one bin</td><td><span class="tag">In source</span></td></tr>
+            <tr class="is-group"><th colspan="5" scope="colgroup">Statistics</th></tr>
+            <tr><th scope="row">Descriptive statistics</th><td>NumPy, SciPy</td><td>Median, MAD, percentiles, mean, SD</td><td class="num">≤ 5.7e-13</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">Rank tests (Mann-Whitney, Wilcoxon, Kruskal-Wallis, Dunn)</th><td>SciPy 1.18</td><td>p values, relative</td><td class="num">&lt; 1e-9 (Dunn 6e-6)</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">t tests, ANOVA, multiple-testing correction</th><td>SciPy 1.18, statsmodels 0.14</td><td>Statistics and p values</td><td class="num">Reference values pinned</td><td><span class="tag tag--dev">In development</span></td></tr>
+            <tr><th scope="row">Dose response (4PL, 5PL)</th><td>SciPy curve_fit</td><td>Fitted parameters</td><td class="num">Reference values pinned</td><td><span class="tag tag--dev">In development</span></td></tr>
+            <tr class="is-group"><th colspan="5" scope="colgroup">Discovery</th></tr>
+            <tr><th scope="row">PCA</th><td>scikit-learn</td><td>Scores and loadings</td><td class="num">&lt; 1e-8</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">UMAP</th><td>umap-learn</td><td>Fuzzy graph edge for edge; trustworthiness</td><td class="num">ρ &lt; 1e-5; within 0.02</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">t-SNE</th><td>openTSNE</td><td>Trustworthiness; KL divergence</td><td class="num">≥ ref − 0.02; ≤ 1.15 × ref</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">FlowSOM</th><td>FlowSOM (Python)</td><td>ARI to the known populations; ARI to Python</td><td class="num">&gt; ref − 0.05; &gt; 0.75</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">PhenoGraph</th><td>phenograph package</td><td>Jaccard edge weights</td><td class="num">&lt; 1e-6</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">Random forest classifier</th><td>scikit-learn</td><td>Out-of-bag accuracy over 20 seeds</td><td class="num">Within 0.08</td><td><span class="tag tag--released">Released</span></td></tr>
+            <tr><th scope="row">Bayesian Gaussian mixture</th><td>scikit-learn</td><td>Fit from the same start</td><td class="num">1e-13</td><td><span class="tag">In source</span></td></tr>
+            <tr><th scope="row">FlowGrid</th><td>FlowGrid (original)</td><td>Cluster partition</td><td class="num">Identical</td><td><span class="tag">In source</span></td></tr>
+            <tr><th scope="row">Leiden</th><td>leidenalg</td><td>Quality; ARI on planted partitions</td><td class="num">≥ 0.995 ×; ≥ 0.99</td><td><span class="tag tag--dev">In development</span></td></tr>
+            <tr><th scope="row">HDBSCAN</th><td>scikit-learn 1.9</td><td>Labels, probabilities, outlier scores</td><td class="num">≤ 1e-9</td><td><span class="tag tag--dev">In development</span></td></tr>
+            <tr><th scope="row">Gaussian mixture</th><td>scikit-learn GaussianMixture</td><td>Each EM step</td><td class="num">1e-5 to 1e-7</td><td><span class="tag tag--dev">In development</span></td></tr>
+            <tr><th scope="row">Batch normalisation (quantile spline)</th><td>NumPy, SciPy</td><td>Normalised values</td><td class="num">≤ 1e-9</td><td><span class="tag tag--dev">In development</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Sources: the reference tests in <code>rust/crates/*/tests</code> and the validation report of 6 Dec 2026. The methods behind each row are on the <a href="../methods/">Methods</a> page.</p>
+    </section>
+
+    <section id="real-data" aria-labelledby="h-real">
+      <h2 id="h-real">Real-data validation: 209 files</h2>
+      <p class="lead">On 6 Dec 2026, StreamFLOW was run on 209 public FCS files holding 44.3 million events: 206 from a spectral cytometer and 3 from a conventional one. The files and their expert gating are open access.</p>
+      <div class="ref-figures">
+        <div><p class="n">209/209</p><p class="l">files read bit-identical to FlowIO</p></div>
+        <div><p class="n">1.8×</p><p class="l">faster: 6.4 s against 11.4 s for all 209 files</p></div>
+        <div><p class="n">0.999989</p><p class="l">lowest F1 of gate membership against FlowKit</p></div>
+        <div><p class="n">2</p><p class="l">defects found and fixed: one crash, one slow path</p></div>
+      </div>
+
+      <h3 id="parsing">Reading and gating</h3>
+      <p>Across 118 population × sample comparisons over polygon, rectangle, ellipse, quadrant and Boolean gates, there were no false positives and 23 false negatives. 95 of the 118 comparisons are identical. All 23 differences are the same two events at a boundary of the Time parameter, which StreamFLOW stores in single precision; that is listed as an open item.</p>
+
+      <h3 id="clustering">Clustering</h3>
+      <p>Clustering has no single right answer, so StreamFLOW is compared with the reference library and with the reference library run again with another seed. When StreamFLOW agrees with the reference about as well as the reference agrees with itself, it is doing the same job. All runs used the same 9,000 × 8 event matrix.</p>
+      <figure class="chart" id="chart-ari">
+        <div class="chart__head">
+          <div>
+            <figcaption class="chart__title">Agreement (ARI) with the reference library, against the reference's own seed-to-seed agreement</figcaption>
+            <p class="chart__sub">9,000 events × 8 markers · validation of 6 Dec 2026 · ARI 1 = identical partitions</p>
+          </div>
+        </div>
+        <div class="chart__plot"></div>
+        <script type="application/json" data-chart>{"kind":"pairs","ours":"StreamFLOW vs reference","base":"Reference vs itself, other seed","min":0.4,"max":0.9,"rows":[{"k":"k-means","a":0.783,"b":0.783},{"k":"FlowSOM","a":0.682,"b":0.719},{"k":"Leiden","a":0.712,"b":0.587},{"k":"PhenoGraph","a":0.540,"b":0.606,"note":"Slightly below the seed-to-seed value; marked for a larger test."}]}</script>
+        <p class="chart__note">PhenoGraph agrees a little less with the reference (0.54) than the reference agrees with itself (0.61). It still finds the same number of communities; a larger test is planned.</p>
+        <details>
+          <summary>Show the numbers</summary>
+          <div class="table-wrap"><table class="data"><thead><tr><th scope="col">Method</th><th scope="col" class="num">StreamFLOW vs reference</th><th scope="col" class="num">Reference vs itself</th></tr></thead>
+          <tbody><tr><th scope="row">k-means</th><td class="num">0.783</td><td class="num">0.783</td></tr><tr><th scope="row">FlowSOM</th><td class="num">0.682</td><td class="num">0.719</td></tr><tr><th scope="row">Leiden</th><td class="num">0.712</td><td class="num">0.587</td></tr><tr><th scope="row">PhenoGraph</th><td class="num">0.540</td><td class="num">0.606</td></tr></tbody></table></div>
+        </details>
+      </figure>
+
+      <h3 id="agent">Agent gating against an expert</h3>
+      <p>An AI agent driving StreamFLOW through its tool interface gated the same files without seeing the expert's gates. Its gates agreed with the expert's at F1 0.85 to 0.96 per gate. The lowest score came from the live/dead gate, where the agent cut at a different valley of the viability dye than the expert did.</p>
+    </section>
+
+    <section id="qc" aria-labelledby="h-qc">
+      <h2 id="h-qc">QC over time: a planted-fault benchmark</h2>
+      <p class="lead">A QC method should remove the stretch of a run where something went wrong, and leave the rest. To score that, real stable runs were copied and a known fault was planted in each copy: a clog, a gain step, a laser drop, a drift. The method is scored on each copy against the same method on the untouched run.</p>
+      <p>A file is <strong>handled well</strong> when at least 80% of the planted fault is removed and at most 5% of the good events are lost. For a harmless change, it is handled well when at most 5% more is removed.</p>
+
+      <h3 id="qc-injected">Planted faults</h3>
+      <figure class="chart" id="chart-qc" data-set="0">
+        <div class="chart__head">
+          <div>
+            <figcaption class="chart__title">Files handled well, by QC method</figcaption>
+            <p class="chart__sub" data-set-caption></p>
+          </div>
+          <div class="seg seg--small chart__sets" role="radiogroup" aria-label="Benchmark set">
+            <button type="button" role="radio" aria-checked="true">240 files</button>
+            <button type="button" role="radio" aria-checked="false">320 files</button>
+            <button type="button" role="radio" aria-checked="false">118 synthetic</button>
+          </div>
+        </div>
+        <div class="chart__plot"></div>
+        <script type="application/json" data-chart>{"kind":"bars","sets":[
+          {"caption":"240 copies of 12 public spectral and 8-colour runs, 11 kinds of fault","max":240,"unit":"files","rows":[
+            {"k":"StreamFLOW QC","v":225,"ours":true,"note":"v5 candidate, scored once"},{"k":"flowAI, our rules","v":195},{"k":"PeacoQC (R)","v":163},{"k":"PeacoQC, our port","v":154},{"k":"flowAI (R)","v":105},{"k":"flowCut (R)","v":82},{"k":"flowClean (R)","v":15}]},
+          {"caption":"320 copies of 16 stained runs from two conventional cytometers, held out","max":320,"unit":"files","rows":[
+            {"k":"StreamFLOW QC","v":262,"ours":true,"note":"v5 candidate, scored once"},{"k":"flowAI, our rules","v":253},{"k":"PeacoQC (R)","v":169},{"k":"PeacoQC, our port","v":163},{"k":"flowAI (R)","v":136},{"k":"flowCut (R)","v":113},{"k":"flowClean (R)","v":47}]},
+          {"caption":"118 simulated runs with known faults","max":118,"unit":"files","rows":[
+            {"k":"StreamFLOW QC","v":99,"ours":true,"note":"v5 candidate"},{"k":"flowAI, our rules","v":102},{"k":"PeacoQC (R)","v":80},{"k":"PeacoQC, our port","v":78},{"k":"flowCut (R)","v":48},{"k":"flowClean (R)","v":35},{"k":"flowAI (R)","v":3}]}
+        ]}</script>
+        <p class="chart__note">The held-out sets were scored once, at a milestone, and never used for tuning. The faults come from our own generator, so these scores measure those faults only. The shipped default (v5f) matches v5 on every development set but has not been re-scored on the held-out sets. flowClean in R was skipped on panels of more than 12 dyes.</p>
+        <details>
+          <summary>Show the numbers</summary>
+          <div class="table-wrap"><table class="data"><thead><tr><th scope="col">Method</th><th scope="col" class="num">240 files</th><th scope="col" class="num">320 files</th><th scope="col" class="num">118 synthetic</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">StreamFLOW QC (v5 candidate)</th><td class="num">225</td><td class="num">262</td><td class="num">99</td></tr>
+            <tr><th scope="row">flowAI, our rules</th><td class="num">195</td><td class="num">253</td><td class="num">102</td></tr>
+            <tr><th scope="row">PeacoQC (R)</th><td class="num">163</td><td class="num">169</td><td class="num">80</td></tr>
+            <tr><th scope="row">PeacoQC, our port</th><td class="num">154</td><td class="num">163</td><td class="num">78</td></tr>
+            <tr><th scope="row">flowAI (R)</th><td class="num">105</td><td class="num">136</td><td class="num">3</td></tr>
+            <tr><th scope="row">flowCut (R)</th><td class="num">82</td><td class="num">113</td><td class="num">48</td></tr>
+            <tr><th scope="row">flowClean (R)</th><td class="num">15</td><td class="num">47</td><td class="num">35</td></tr>
+          </tbody></table></div>
+        </details>
+      </figure>
+
+      <h3 id="qc-splithalf">Repeatability without planted faults</h3>
+      <p>A planted-fault score only measures the faults we know how to plant. A second test needs no generator: split each of 40 real runs into odd and even events, run QC on both halves, and compare. A real problem shows in both halves; noise shows in one. The less a method removes from only one half, the less of what it removes is noise.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Split-half repeatability">
+        <table class="data">
+          <caption>Odd/even split of 40 real runs</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col" class="num">Removed, mean</th><th scope="col" class="num">Removed from one half only</th><th scope="col" class="num">Overlap of the halves (Jaccard)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">StreamFLOW QC (v5 candidate)</th><td class="num">1.8%</td><td class="num">1.47%</td><td class="num">0.471</td></tr>
+            <tr><th scope="row">flowAI, our port</th><td class="num">19.7%</td><td class="num">4.23%</td><td class="num">0.685</td></tr>
+            <tr><th scope="row">PeacoQC, our port</th><td class="num">4.8%</td><td class="num">6.09%</td><td class="num">0.259</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">The R packages were not run in this test. A high overlap with a large removal (flowAI) means the method removes a lot consistently, not that what it removes is a fault.</p>
+
+      <h3 id="qc-r">Agreement of our ports with the R packages</h3>
+      <p>The comparison methods were written from their papers, not from their code, and then checked against the R packages run as programs on 13 files.</p>
+      <ul class="bullets">
+        <li><span>PeacoQC: the isolation-tree step is identical on 13 of 13 files (kappa 1.000); the full method reaches kappa ≥ 0.95 on 9 of 13.</span></li>
+        <li><span>flowCut: the removal masks agree on 8 of 13 files.</span></li>
+        <li><span>flowAI: kappa 0.99 below about 262,000 events. Above that, the R package splits a run in half regardless of the data, which the port does not copy.</span></li>
+      </ul>
+    </section>
+
+    <section id="suite" aria-labelledby="h-suite">
+      <h2 id="h-suite">The test suite</h2>
+      <p>Every change runs the whole suite. Tests on real files read a folder of public FCS files kept outside the repository; without it they are skipped, so a run without that folder proves less than it seems.</p>
+      <figure class="chart" id="chart-suite">
+        <div class="chart__head">
+          <div>
+            <figcaption class="chart__title">Passing tests per full run</figcaption>
+            <p class="chart__sub">Development branch · one point per recorded full run</p>
+          </div>
+        </div>
+        <div class="chart__plot"></div>
+        <script type="application/json" data-chart>{"kind":"line","unit":"tests","points":[
+          {"x":"29 Nov","y":475},{"x":"2 Dec","y":524},{"x":"6 Dec","y":790},{"x":"7 Dec","y":894},{"x":"8 Dec","y":959},{"x":"10 Dec","y":1086,"note":"0 failing"},{"x":"10 Dec, late","y":1144,"note":"13 failing, 9 ignored, after merging new work"},{"x":"11 Dec","y":1154,"note":"3 failing, 9 ignored"}]}</script>
+        <details>
+          <summary>Show the numbers</summary>
+          <div class="table-wrap"><table class="data"><thead><tr><th scope="col">Run</th><th scope="col" class="num">Passing</th><th scope="col" class="num">Failing</th></tr></thead>
+          <tbody><tr><th scope="row">29 Nov 2026</th><td class="num">475</td><td class="num">–</td></tr><tr><th scope="row">2 Dec 2026</th><td class="num">524</td><td class="num">–</td></tr><tr><th scope="row">6 Dec 2026</th><td class="num">790</td><td class="num">–</td></tr><tr><th scope="row">7 Dec 2026</th><td class="num">894</td><td class="num">–</td></tr><tr><th scope="row">8 Dec 2026</th><td class="num">959</td><td class="num">–</td></tr><tr><th scope="row">10 Dec 2026</th><td class="num">1,086</td><td class="num">0</td></tr><tr><th scope="row">10 Dec 2026, late</th><td class="num">1,144</td><td class="num">13</td></tr><tr><th scope="row">11 Dec 2026</th><td class="num">1,154</td><td class="num">3</td></tr></tbody></table></div>
+        </details>
+      </figure>
+    </section>
+
+    <section id="open" aria-labelledby="h-open">
+      <h2 id="h-open">Open failures</h2>
+      <p>After new work was merged on 10 Dec 2026, 13 tests failed, all in code that is in development and not in any download. On 11 Dec 2026, 10 of them pass. Until the remaining three pass, the methods they cover are not ready for reported results.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Open failures">
+        <table class="data" id="open-table">
+          <caption>Failing tests, 11 Dec 2026</caption>
+          <thead><tr><th scope="col">Area</th><th scope="col" class="num">Failing</th><th scope="col">What fails</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">immunoClust meta-clustering</th><td class="num">2</td><td>Finds 2 meta-clusters where the R package finds 4</td><td><span class="tag tag--fail">Open</span></td></tr>
+            <tr><th scope="row">t mixture</th><td class="num">1</td><td>Matches an independent ECM fit exactly; fails only a check that it labels one test dataset at least as well as a Gaussian mixture (ARI 0.9499 against 0.9500)</td><td><span class="tag tag--fail">Open</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="limits" aria-labelledby="h-limits">
+      <h2 id="h-limits">What these numbers cannot show</h2>
+      <ul class="bullets">
+        <li><span>Agreement with a reference shows StreamFLOW computes what the reference computes. If the reference is wrong, both are.</span></li>
+        <li><span>Spectral unmixing is checked against the earlier engine, not against raw spectral data with a known answer: no such public data were found.</span></li>
+        <li><span>The QC benchmark's planted faults come from our own generator. The odd/even test is there because of that.</span></li>
+        <li><span>FlowJo workspace export is checked by FlowKit re-importing it, not by opening it in FlowJo.</span></li>
+        <li><span>Clustering is compared with seed-to-seed variation of the reference, on one dataset; a larger study is planned.</span></li>
+      </ul>
+    </section>
+
+    <section id="reproduce" aria-labelledby="h-repro">
+      <h2 id="h-repro">Reproduce it</h2>
+      <p>Clone the repository, point the tests at a folder of FCS files, and run the suite:</p>
+      <pre class="cmd">git clone https://github.com/arunviswanathan91/StreamFlow
+cd StreamFlow/rust
+set STREAMFLOW_TEST_ASSETS=C:\path\to\test-assets
+cargo test --release --workspace</pre>
+      <p>The reference values are regenerated with the Python scripts in <code>rust/tools/</code> (FlowKit, FlowUtils, NumPy, SciPy, scikit-learn, umap-learn, openTSNE). The benchmark harnesses for QC and the 209-file validation will be published with the next release.</p>
+    </section>
+
+  </div>
+</div>
+
+</main>
+
+<footer id="footer" class="panel footer" aria-labelledby="footer-title">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__lead">
+        <h2 id="footer-title" class="h3">StreamFLOW is open source under Apache 2.0.</h2>
+        <div class="btn-row">
+          <a class="btn btn--light" href="https://github.com/arunviswanathan91/StreamFlow">View source on GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="btn btn--accent" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </div>
+      <nav class="footer__cols" aria-label="Footer">
+        <div>
+          <p class="mono-label">Pages</p>
+          <ul>
+            <li><a href="../">Overview</a></li>
+            <li><a href="../methods/">Methods</a></li>
+            <li><a href="./">Scorecard</a></li>
+            <li><a href="../sources/">Sources</a></li>
+            <li><a href="../docs/">Docs</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mono-label">Project</p>
+          <ul>
+            <li><a href="https://github.com/arunviswanathan91/StreamFlow">Source</a></li>
+            <li><a href="https://github.com/arunviswanathan91/StreamFlow/releases">Releases</a></li>
+            <li><a href="https://github.com/arunviswanathan91/StreamFlow/blob/HEAD/LICENSE">License</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="wordmark" aria-hidden="true">StreamFLOW</p>
+    <div class="footer__bottom">
+      <p class="mono-label">© 2026 Arun Geetha Viswanathan</p>
+      <a class="mono-label" href="#main">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

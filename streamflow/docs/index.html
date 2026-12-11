@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs | StreamFLOW</title>
+<meta name="description" content="How to use StreamFLOW: install it, open files, gate, compensate, unmix, compare groups, find populations, check QC, and let an AI agent drive it.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Docs | StreamFLOW">
+<meta property="og:description" content="How to use StreamFLOW, step by step.">
+<meta property="og:url" content="https://arunviswanathan91.github.io/streamflow/docs/">
+<meta property="og:image" content="https://arunviswanathan91.github.io/streamflow/streamflow-icon.png">
+<link rel="canonical" href="https://arunviswanathan91.github.io/streamflow/docs/">
+<link rel="icon" type="image/png" href="../streamflow-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../streamflow.css">
+<link rel="stylesheet" href="../ref.css">
+<script src="../ref.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav" data-state="compact">
+  <div class="nav__inner">
+    <a class="nav__brand" href="../" aria-label="StreamFLOW overview"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a>
+    <nav class="nav__links" aria-label="Site">
+      <a href="../">Overview</a>
+      <a href="../methods/">Methods</a>
+      <a href="../scorecard/">Scorecard</a>
+      <a href="../sources/">Sources</a>
+      <a href="./" aria-current="true">Docs</a>
+    </nav>
+    <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases"><span class="nav__cta-label">Download for Windows</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    <a class="nav__cta-icon" href="https://github.com/arunviswanathan91/StreamFlow/releases" aria-label="Download for Windows"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet__head">
+    <span class="nav__brand"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></span>
+    <button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <nav class="sheet__links" aria-label="Site"><a href="../">Overview</a><a href="../methods/">Methods</a><a href="../scorecard/">Scorecard</a><a href="../sources/">Sources</a><a href="./">Docs</a></nav>
+  <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+</div>
+
+<main id="main">
+
+<section class="panel ref-head" aria-labelledby="page-title">
+  <div class="wrap">
+    <h1 id="page-title" class="h1 ref-head__title">Docs</h1>
+    <p class="ref-head__lead">How to use StreamFLOW, from installing it to a finished table of statistics. Each part is tagged Released (in the v0.2.0 download), In source (on GitHub, in the next release) or In development (being tested, not yet published). How each calculation works is on <a href="../methods/" style="color:inherit">Methods</a>.</p>
+    <nav class="seg ref-tabs" aria-label="StreamFLOW pages"><a href="../">Overview</a><a href="../methods/">Methods</a><a href="../scorecard/">Scorecard</a><a href="../sources/">Sources</a><a href="./" aria-current="page">Docs</a></nav>
+    <ul class="meta-row"><li>+ Updated 11 Dec 2026</li><li>+ Written for v0.2.0</li><li>+ Windows</li></ul>
+  </div>
+</section>
+
+<div class="wrap ref">
+  <aside class="toc" aria-label="On this page">
+    <div class="toc__in">
+      <p class="mono-label">On this page</p>
+      <ol>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#concepts">How a workspace is organised</a></li>
+        <li><a href="#open">Open files</a></li>
+        <li><a href="#gate">Gate</a></li>
+        <li><a href="#comp">Compensate</a></li>
+        <li><a href="#spectral">Unmix spectral data</a></li>
+        <li><a href="#stats">Statistics and figures</a></li>
+        <li><a href="#discover">Find populations</a></li>
+        <li><a href="#qc">QC over time</a></li>
+        <li><a href="#modules">Analysis modules</a></li>
+        <li><a href="#agent">Let an AI agent drive it</a></li>
+        <li><a href="#save">Save and report</a></li>
+        <li><a href="#keys">Keys</a></li>
+        <li><a href="#help">When something goes wrong</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <div class="ref-body">
+
+    <section id="install" aria-labelledby="h-install">
+      <h2 id="h-install">Install <span class="tag tag--released">Released</span></h2>
+      <ol class="steps">
+        <li>Download the StreamFLOW program from the <a href="https://github.com/arunviswanathan91/StreamFlow/releases">releases page</a>. It is one file.</li>
+        <li>Double-click it. There is no installer, and nothing else (no Java, no Python, no R) needs to be installed.</li>
+      </ol>
+      <p>StreamFLOW is free and open source under Apache 2.0. It runs on Windows; other systems are not yet built.</p>
+    </section>
+
+    <section id="concepts" aria-labelledby="h-concepts">
+      <h2 id="h-concepts">How a workspace is organised</h2>
+      <dl class="facts">
+        <dt>Workspace</dt><dd>One experiment: its files, gates, compensation, groups and results, saved together. Keep one experiment per workspace.</dd>
+        <dt>Sample</dt><dd>One loaded FCS file. Samples are numbered from 0 in the order they were opened.</dd>
+        <dt>Population</dt><dd>The events inside a gate. Each sample has a gating tree, which starts at All Events; a population is named by its path, such as Lymphocytes ▸ Single cells ▸ CD3+. Trees can nest to any depth.</dd>
+        <dt>Axes</dt><dd>Scatter and Time are shown on a linear axis, fluorescence on a Logicle (biexponential) axis. Gate coordinates are always the channel's own data values, whatever the scale.</dd>
+      </dl>
+    </section>
+
+    <section id="open" aria-labelledby="h-open">
+      <h2 id="h-open">Open files <span class="tag tag--released">Released</span></h2>
+      <p>Open FCS 2.0, 3.0 or 3.1 files, or drop them on the window. Each file becomes a sample. A FlowJo workspace (.wsp) can be imported with its gates; imported gates reproduce FlowJo's saved counts.</p>
+      <p>Name the panel's markers once (for example CD4 on BV421-A); the names follow the channels through plots, tables and cluster names.</p>
+    </section>
+
+    <section id="gate" aria-labelledby="h-gate">
+      <h2 id="h-gate">Gate <span class="tag tag--released">Released</span></h2>
+      <p>The usual order for immunophenotyping:</p>
+      <ol class="steps">
+        <li>Cells: FSC-A against SSC-A, leaving out debris.</li>
+        <li>Single cells: FSC-A against FSC-H, keeping the diagonal.</li>
+        <li>Live cells: the viability dye's negative population.</li>
+        <li>Lineage markers, such as CD3+, then CD4+ and CD8+ inside it.</li>
+      </ol>
+      <p>Draw rectangles, ellipses, polygons, intervals and quadrants on a plot, and combine populations with And, Or and Not. Double-click a population at any depth to open it in its own graph window.</p>
+      <p>To put the same gates on other samples, apply them to the samples you choose, then open a few of those samples to check the gates still sit on their populations. Every gating change is one undo step.</p>
+    </section>
+
+    <section id="comp" aria-labelledby="h-comp">
+      <h2 id="h-comp">Compensate <span class="tag tag--released">Released</span></h2>
+      <ol class="steps">
+        <li>Open the single-stain controls with the samples and pick them in the compensation wizard.</li>
+        <li>Gate the cells on one control and apply that gate to all the controls.</li>
+        <li>Compute the spillover matrix from that population.</li>
+        <li>Check every control: its stained population must lie flat against every other detector. Fix a tilt by editing that spillover value, then check again.</li>
+        <li>Apply the matrix to the samples. Gates drawn after this use the Comp- channels.</li>
+      </ol>
+    </section>
+
+    <section id="spectral" aria-labelledby="h-spectral">
+      <h2 id="h-spectral">Unmix spectral data <span class="tag tag--released">Released</span></h2>
+      <p>Spectral files are unmixed against the dyes' reference spectra by ordinary, weighted or non-negative least squares, with an optional autofluorescence spectrum chosen per cell.</p>
+    </section>
+
+    <section id="stats" aria-labelledby="h-stats">
+      <h2 id="h-stats">Statistics and figures <span class="tag tag--released">Released</span></h2>
+      <p>Choose populations and statistics (count, frequency of parent or of total, median, mean, geometric mean, robust SD and CV, percentiles) and export the table. Put samples into groups to compare them: two groups with Mann–Whitney or Wilcoxon, three or more with Kruskal–Wallis and Dunn's test. Summary figures (bar, box, dot, paired, stacked composition) carry the test on them.</p>
+    </section>
+
+    <section id="discover" aria-labelledby="h-discover">
+      <h2 id="h-discover">Find populations without drawing every gate <span class="tag tag--released">Released</span></h2>
+      <ol class="steps">
+        <li>Gate clean cells first: cells, single cells, live, and a lineage gate such as CD45+.</li>
+        <li>Make a map (UMAP or t-SNE) of that population on the markers of interest.</li>
+        <li>Cluster on the markers (FlowSOM, PhenoGraph or k-means), never on the map's coordinates.</li>
+        <li>Read each cluster's description (marker medians and scores) and colour the map by cluster, marker or gated population.</li>
+        <li>Name clusters by rules, such as Treg = CD4+ CD25+ CD127−, with thresholds from FMO controls or valleys.</li>
+        <li>Approve the clusters: each becomes a real population in every sample, ready for statistics.</li>
+      </ol>
+      <p>Leiden, HDBSCAN, automatic gating and annotation from a marker table are <span class="tag tag--dev">In development</span>.</p>
+    </section>
+
+    <section id="qc" aria-labelledby="h-qc">
+      <h2 id="h-qc">QC over time <span class="tag tag--dev">In development</span></h2>
+      <p>QC over time looks along each run for stretches where the data went wrong (a clog, a bubble, a gain change) and removes them, while slow drift is reported instead of removed. A report shows what was removed and why. It is in the development branch and not yet in a release; its scores are on the <a href="../scorecard/#qc">Scorecard</a>.</p>
+    </section>
+
+    <section id="modules" aria-labelledby="h-modules">
+      <h2 id="h-modules">Analysis modules</h2>
+      <dl class="facts">
+        <dt>Cell cycle <span class="tag tag--released">Released</span></dt><dd>G1, S and G2/M from a DNA dye, by the Watson or Dean–Jett–Fox model.</dd>
+        <dt>Proliferation <span class="tag tag--released">Released</span></dt><dd>Division peaks of a dilution dye, with precursor frequency and proliferation indices.</dd>
+        <dt>Apoptosis <span class="tag tag--released">Released</span></dt><dd>Annexin V against a viability dye, with quadrants placed at the valleys.</dd>
+        <dt>Classifier <span class="tag tag--released">Released</span></dt><dd>A random forest that sorts samples by their populations.</dd>
+        <dt>Kinetics, cross-sample <span class="tag tag--released">Released</span></dt><dd>Responses over acquisition time, and one statistic compared across every sample.</dd>
+        <dt>In development</dt><dd>Dose response, titration, batch normalisation, plate view and the Image Wall for imaging cytometry.</dd>
+      </dl>
+    </section>
+
+    <section id="agent" aria-labelledby="h-agent">
+      <h2 id="h-agent">Let an AI agent drive it <span class="tag">In source</span></h2>
+      <p>This is on the main branch and comes in the next release. StreamFLOW has no chat of its own. Instead, an AI app you already use can drive the open StreamFLOW window through the Model Context Protocol (MCP): it gates, compensates and reports through the same commands you use, and you watch each change happen.</p>
+      <ol class="steps">
+        <li>Open View ▸ Connect an AI agent (F2) and follow the steps for your AI app.</li>
+        <li>Choose whether the agent's changes apply at once or wait for you to accept them <span class="tag tag--dev">In development</span>.</li>
+        <li>Every agent change is one undo step, and the Activity panel lists each command it ran.</li>
+      </ol>
+      <p>Every number an agent reports comes from StreamFLOW's own commands, not from the model's estimate. An agent can save only into folders you allow (by default Documents\StreamFLOW) and never overwrites a file it did not write without asking.</p>
+    </section>
+
+    <section id="save" aria-labelledby="h-save">
+      <h2 id="h-save">Save and report <span class="tag tag--released">Released</span></h2>
+      <p>Save the workspace to keep the files' gates, compensation and results together. The Analysis Log records every step, including each agent command, and writes a methods paragraph that cites the papers of the methods actually used. Figures and tables go out one by one or in a batch, as PDF, SVG, PNG, PPTX, CSV, XLSX or FCS, and gates as Gating-ML. Export to a FlowJo workspace is <span class="tag">In source</span>.</p>
+    </section>
+
+    <section id="keys" aria-labelledby="h-keys">
+      <h2 id="h-keys">Keys</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Keys">
+        <table class="data">
+          <thead><tr><th scope="col">Key</th><th scope="col">Does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>Ctrl+Z</code></th><td>Undo the last change, yours or an agent's</td></tr>
+            <tr><th scope="row"><code>F2</code></th><td>Connect an AI agent (next release)</td></tr>
+            <tr><th scope="row">Double-click a population</th><td>Open it in its own graph window</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="help" aria-labelledby="h-help">
+      <h2 id="h-help">When something goes wrong</h2>
+      <ul class="bullets">
+        <li><span>A file that will not open: StreamFLOW says why (for example a truncated file) rather than crashing. Please report it with the message.</span></li>
+        <li><span>A method that cannot run on the data says so and stops; it never switches to another method quietly.</span></li>
+        <li><span>Report problems and ask questions on <a href="https://github.com/arunviswanathan91/StreamFlow/issues">GitHub issues</a>.</span></li>
+      </ul>
+      <p class="limit"><strong>These docs grow with the app.</strong> Parts marked In development describe the development branch and may change before release.</p>
+    </section>
+
+  </div>
+</div>
+
+</main>
+
+<footer id="footer" class="panel footer" aria-labelledby="footer-title">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__lead">
+        <h2 id="footer-title" class="h3">StreamFLOW is open source under Apache 2.0.</h2>
+        <div class="btn-row">
+          <a class="btn btn--light" href="https://github.com/arunviswanathan91/StreamFlow">View source on GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="btn btn--accent" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </div>
+      <nav class="footer__cols" aria-label="Footer">
+        <div><p class="mono-label">Pages</p><ul><li><a href="../">Overview</a></li><li><a href="../methods/">Methods</a></li><li><a href="../scorecard/">Scorecard</a></li><li><a href="../sources/">Sources</a></li><li><a href="./">Docs</a></li></ul></div>
+        <div><p class="mono-label">Project</p><ul><li><a href="https://github.com/arunviswanathan91/StreamFlow">Source</a></li><li><a href="https://github.com/arunviswanathan91/StreamFlow/releases">Releases</a></li><li><a href="https://github.com/arunviswanathan91/StreamFlow/blob/HEAD/LICENSE">License</a></li></ul></div>
+      </nav>
+    </div>
+    <p class="wordmark" aria-hidden="true">StreamFLOW</p>
+    <div class="footer__bottom"><p class="mono-label">© 2026 Arun Geetha Viswanathan</p><a class="mono-label" href="#main">Back to top</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

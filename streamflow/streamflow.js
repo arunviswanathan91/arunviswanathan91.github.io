@@ -288,8 +288,8 @@
 
     // Scroll-spy: which page link is current.
     const spy = {
-      demo_gating: 'demo_gating', demo_axis_scales: 'demo_gating', demo_compensation: 'demo_gating', demo_discovery: 'demo_gating',
-      feature_index: 'feature_index', validation: 'validation', known_limits: 'validation', download: 'download', faq: 'faq'
+      demo_gating: 'demo_gating', demo_axis_scales: 'demo_gating', demo_compensation: 'demo_gating', demo_discovery: 'demo_gating', demo_panel: 'demo_gating',
+      feature_index: 'feature_index', the_app: 'feature_index', roadmap: 'feature_index', validation: 'validation', known_limits: 'validation', download: 'download', faq: 'faq'
     };
     const links = $$('[data-spy]');
     const setActive = id => links.forEach(a => { if (a.dataset.spy === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
@@ -399,8 +399,12 @@
       xs[i] = 0.25 + 0.75 * (p[0] + p[2] * z1);
       ys[i] = p[1] + p[3] * (p[4] * z1 + Math.sqrt(1 - p[4] * p[4]) * z2);
     }
-    let progress = motionOK() ? 0 : 1;
-    let D = null, key = '';
+    // The hero's one authored moment: the plot acquires its events in the order a cytometer records them,
+    // with a running count, then the gate draws itself round one population. The events were generated in
+    // random population order, so the first k of them are a fair sample of the whole run at every frame.
+    const ACQ_MS = 950, GATE_MS = 480, GATE_AT = 0.82 * ACQ_MS, AFTER_HEADLINE = 220;
+    let shown = motionOK() ? 0 : N, gateT = motionOK() ? 0 : 1;
+    let D = null, key = '', binned = -1;
     const holder = {};
     function draw() {
       const s = setup(cv);
@@ -408,9 +412,11 @@
       const { ctx, w, h } = s;
       const A = { x: 28, y: 0, w: w - 44, h: h - 30 };
       const cols = Math.max(1, Math.round(A.w / 2)), rows = Math.max(1, Math.round(A.h / 2));
-      if (key !== cols + 'x' + rows) { D = binDensity(xs, ys, N, cols, rows); key = cols + 'x' + rows; }
+      if (key !== cols + 'x' + rows || binned !== shown) {
+        D = binDensity(xs, ys, shown, cols, rows); key = cols + 'x' + rows; binned = shown;
+      }
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(paintDensity(D, holder, 1 - ease(progress)), A.x, A.y, A.w, A.h);
+      if (shown > 0) ctx.drawImage(paintDensity(D, holder), A.x, A.y, A.w, A.h);
       ctx.strokeStyle = C.axis;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -420,26 +426,37 @@
       ctx.stroke();
       ctx.font = `11px ${MONO}`;
       ctx.fillStyle = C.label;
-      ctx.textAlign = 'right';
       ctx.textBaseline = 'top';
+      ctx.textAlign = 'right';
       ctx.fillText('FL1-A', A.x + A.w, A.y + A.h + 9);
-      if (progress >= 1) {
-        // A gate drawn around one population, as it would appear in the app.
+      // The running count sits with the axis label, clear of the fade on the plot's left edge.
+      ctx.fillText(`${shown.toLocaleString('en-GB')} EVENTS ·`, A.x + A.w - ctx.measureText('FL1-A').width - 8, A.y + A.h + 9);
+      if (gateT > 0) {
+        // A gate drawn around one population, as it would appear in the app. A dark underlay keeps the
+        // teal line readable where it crosses the teal and cyan edge of the population.
+        ctx.beginPath();
+        ctx.ellipse(A.x + 0.73 * A.w, A.y + (1 - 0.66) * A.h, 0.115 * A.w, 0.17 * A.h, -0.5, -Math.PI / 2, -Math.PI / 2 + ease(gateT) * Math.PI * 2);
+        ctx.strokeStyle = 'rgba(3, 6, 11, .85)';
+        ctx.lineWidth = 4;
+        ctx.stroke();
         ctx.strokeStyle = C.accent;
         ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.ellipse(A.x + 0.73 * A.w, A.y + (1 - 0.66) * A.h, 0.115 * A.w, 0.17 * A.h, -0.5, 0, Math.PI * 2);
         ctx.stroke();
       }
     }
     watch(cv, draw);
     heroBloom = () => {
-      if (!motionOK()) { progress = 1; schedule(draw); return; }
-      const t0 = performance.now();
+      if (!motionOK()) { shown = N; gateT = 1; schedule(draw); return; }
+      // Starts once the headline has landed, so the two entrances do not compete.
+      const t0 = performance.now() + AFTER_HEADLINE;
       const step = now => {
-        progress = clamp((now - t0) / 800, 0, 1);
+        const t = Math.max(0, now - t0);
+        // A gentle settle (sine ease-out): the density saturates on its own, so a steeper curve would stall.
+        shown = Math.round(N * Math.sin(clamp(t / ACQ_MS, 0, 1) * Math.PI / 2));
+        // The gate begins while the last events arrive, so there is no pause before it.
+        gateT = clamp((t - GATE_AT) / GATE_MS, 0, 1);
         draw();
-        if (progress < 1) requestAnimationFrame(step);
+        if (gateT < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
     };
@@ -1280,7 +1297,7 @@
       ctx.fillText(`${list.length} clusters`, w - 10, 8);
     }
 
-    markersEl.innerHTML = MK.map(m => `<div class="marker"><span>${m}</span><span class="marker__bar"><i></i></span><span class="marker__val">0.00</span></div>`).join('');
+    markersEl.innerHTML = MK.map(m => `<div class="marker"><span>${m}</span><span class="marker__bar"><i></i></span><span class="marker__val">–</span></div>`).join('');
     const bars = $$('.marker__bar i', markersEl), valsEl = $$('.marker__val', markersEl);
     function syncPanel() {
       const o = sel >= 0 ? info[method][sel] : null;
@@ -1288,7 +1305,7 @@
         const v = o ? o.mean[j] : 0;
         b.style.transform = `scaleX(${v.toFixed(3)})`;
         b.style.backgroundColor = cmap(v);
-        valsEl[j].textContent = v.toFixed(2);
+        valsEl[j].textContent = o ? v.toFixed(2) : '–';
       });
       nameEl.textContent = o ? o.name : 'Select a cluster';
       approveBtn.disabled = !o;
