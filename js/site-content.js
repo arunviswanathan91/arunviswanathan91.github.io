@@ -10,12 +10,13 @@
   var PREVIEW_KEY = "site-content:preview";
   var config = window.SITE_CONFIG || {};
 
+  // Shown in this order after "Email", as plain text links.
   var LINKS = [
-    ["orcid", "orcid", "ORCID profile"],
-    ["scholar", "scholar", "Google Scholar profile"],
-    ["researchgate", "researchgate", "ResearchGate profile"],
-    ["github", "github", "GitHub profile"],
-    ["linkedin", "linkedin", "LinkedIn profile"]
+    ["scholar", "Google Scholar"],
+    ["orcid", "ORCID"],
+    ["github", "GitHub"],
+    ["linkedin", "LinkedIn"],
+    ["researchgate", "ResearchGate"]
   ];
 
   /* ---------- Small DOM helpers (text only: nothing published is treated as HTML) ---------- */
@@ -44,16 +45,6 @@
       parent.appendChild(i % 2 ? el("strong", "", part) : document.createTextNode(part));
     });
   }
-  function icon(name) {
-    var ns = "http://www.w3.org/2000/svg";
-    var svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("class", "icon");
-    svg.setAttribute("aria-hidden", "true");
-    var use = document.createElementNS(ns, "use");
-    use.setAttribute("href", "assets/img/icons.svg#" + name);
-    svg.appendChild(use);
-    return svg;
-  }
   function each(name, fn) {
     Array.prototype.forEach.call(document.querySelectorAll('[data-site="' + name + '"]'), fn);
   }
@@ -61,15 +52,12 @@
     var v = str(value);
     if (v) each(name, function (node) { node.textContent = v; });
   }
-  /** Replace a list's items, number them for the staggered entrance, and hide the
-   *  list with its heading when there is nothing to show. */
+  /** Replace a list's items, and hide the list with its heading when there is
+   *  nothing to show. */
   function setList(name, items) {
     each(name, function (list) {
       list.textContent = "";
-      items.forEach(function (item, i) {
-        item.style.setProperty("--i", i);
-        list.appendChild(item);
-      });
+      items.forEach(function (item) { list.appendChild(item); });
       list.hidden = !items.length;
     });
     each(name + "-head", function (head) { head.hidden = !items.length; });
@@ -94,6 +82,17 @@
     add(p, span("pub-venue", item.venue));
     add(p, span("pub-badge", item.badge));
     li.appendChild(p);
+    var image = safeUrl(item.image);
+    if (image && !/^mailto:/i.test(image)) {
+      var img = el("img", "pub-thumb");
+      img.src = image;
+      img.alt = "Figure from: " + str(item.title);
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", function () { img.remove(); li.classList.remove("has-thumb"); });
+      li.classList.add("has-thumb");
+      li.appendChild(img);
+    }
     return li;
   }
   function presentation(item) {
@@ -113,6 +112,14 @@
     add(li, span("tl-role", item.role));
     add(li, span("tl-org", item.org));
     add(li, span("tl-date", item.date));
+    return li;
+  }
+  /** An award line, with its year (the last one in the text) in the date column. */
+  function award(text) {
+    var years = text.match(/\b(?:19|20)\d{2}\b/g);
+    var li = el("li");
+    li.appendChild(el("span", "pub-year", years ? years[years.length - 1] : ""));
+    li.appendChild(el("p", "pub-text", text));
     return li;
   }
   function has(key) { return function (item) { return item && str(item[key]); }; }
@@ -141,17 +148,14 @@
     if (c.links && typeof c.links === "object") {
       each("links", function (list) {
         list.textContent = "";
-        var entries = emails.length ? [["mailto:" + emails[0], "envelope", "Email"]] : [];
+        var entries = emails.length ? [["mailto:" + emails[0], "Email"]] : [];
         LINKS.forEach(function (def) {
           var url = safeUrl(c.links[def[0]]);
-          if (url) entries.push([url, def[1], def[2]]);
+          if (url) entries.push([url, def[1]]);
         });
         entries.forEach(function (entry) {
           var li = el("li");
-          var a = link(entry[0], "");
-          a.setAttribute("aria-label", entry[2]);
-          a.appendChild(icon(entry[1]));
-          li.appendChild(a);
+          li.appendChild(link(entry[0], entry[1]));
           list.appendChild(li);
         });
       });
@@ -164,19 +168,18 @@
     }
 
     if (Array.isArray(c.interests)) {
-      setList("interests", c.interests.map(str).filter(Boolean).map(function (t) { return el("li", "tag", t); }));
+      setList("interests", c.interests.map(str).filter(Boolean).map(function (t) { return el("li", "", t); }));
     }
     if (Array.isArray(c.publications)) setList("publications", c.publications.filter(has("title")).map(publication));
     if (Array.isArray(c.presentations)) setList("presentations", c.presentations.filter(has("title")).map(presentation));
     if (Array.isArray(c.awards)) {
-      setList("awards", c.awards.map(str).filter(Boolean).map(function (t) { return el("li", "", t); }));
+      setList("awards", c.awards.map(str).filter(Boolean).map(award));
     }
     if (Array.isArray(c.experience)) setList("experience", c.experience.filter(has("role")).map(timelineEntry));
     if (Array.isArray(c.education)) setList("education", c.education.filter(has("role")).map(timelineEntry));
 
     var cv = safeUrl(c.cv_url);
-    var cvButton = document.getElementById("cv-button");
-    if (cv && cvButton) cvButton.href = cv;
+    if (cv) Array.prototype.forEach.call(document.querySelectorAll("[data-cv]"), function (a) { a.href = cv; });
     var photoUrl = safeUrl(c.photo_url);
     var photo = document.getElementById("profile-photo");
     if (photoUrl && photo && photo.src !== photoUrl) photo.src = photoUrl;
@@ -190,7 +193,7 @@
       try { apply(JSON.parse(draft)); } catch (e) { /* unreadable draft: show the page as it is */ }
       var note = el("div", "", "Preview: these changes are not published yet");
       note.setAttribute("role", "status");
-      note.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1000;padding:8px 16px;border-radius:999px;background:#1d3557;color:#fff;font:500 14px/1.3 Inter,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center";
+      note.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1000;padding:8px 16px;border-radius:999px;background:#1b1b1b;color:#fff;font:500 14px/1.3 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center";
       document.body.appendChild(note);
       window.addEventListener("storage", function (e) {
         if (e.key !== PREVIEW_KEY || !e.newValue) return;

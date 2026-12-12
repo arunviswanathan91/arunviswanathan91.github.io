@@ -145,7 +145,7 @@ function Editor({ row, uid }: { row: Row | null; uid: string }) {
           <Lines label="Interests" value={draft.interests} onChange={(interests) => set({ interests })} />
         </Card>
 
-        <Card title="Publications" hint="Shown in this order. Wrap your name in **two stars** to make it bold.">
+        <Card title="Publications" hint="Shown in this order. Wrap your name in **two stars** to make it bold. Each entry can have an image (a figure or graphical abstract) shown beside it.">
           <PublicationLookup onFound={(p) => set({ publications: [p, ...draft.publications] })} />
           <PublicationPicker existing={draft.publications.map((p) => ({ link: p.url, title: p.title }))}
             onPick={(rows) => set({ publications: [...rows.filter((p) => !isListed(p, draft.publications.map((x) => ({ link: x.url, title: x.title })))).map(siteFromOwn), ...draft.publications] })} />
@@ -154,7 +154,11 @@ function Editor({ row, uid }: { row: Row | null; uid: string }) {
           )}
           <Rows items={draft.publications} blank={BLANK_PUBLICATION} noun="publication" onChange={(publications) => set({ publications })}
             summary={(p) => [p.year, p.title].filter(Boolean).join(" · ")}
-            fields={[["title", "Title", { area: true }], ["authors", "Authors", { placeholder: "Smith J, **Viswanathan A**, Lee K." }], ["venue", "Journal, volume, pages"], ["year", "Year"], ["url", "Link (optional)", { placeholder: "https://…" }], ["badge", "Badge (optional)", { placeholder: "Preprint" }]]} />
+            fields={[["title", "Title", { area: true }], ["authors", "Authors", { placeholder: "Smith J, **Viswanathan A**, Lee K." }], ["venue", "Journal, volume, pages"], ["year", "Year"], ["url", "Link (optional)", { placeholder: "https://…" }], ["badge", "Badge (optional)", { placeholder: "Preprint" }]]}
+            extra={(p, update) => (
+              <FilePick label="Image (optional)" accept="image/jpeg,image/png,image/webp" kind="figure" uid={uid} url={p.image}
+                onChange={(image) => update({ image })} onError={setError} />
+            )} />
         </Card>
 
         <Card title="Conference presentations">
@@ -213,6 +217,7 @@ const siteFromOwn = (p: OwnPublication): SitePublication => ({
   year: publishedOf(p)?.year ? String(publishedOf(p)!.year) : "", authors: publishedOf(p)?.authors.join(", ") ?? "",
   title: publishedOf(p)?.title ?? p.title ?? "", venue: publishedOf(p)?.journal ?? p.venue ?? "", url: (publishedOf(p) && publishedLink(publishedOf(p)!)) || publicationLink(p),
   badge: p.stage === "Published" ? "" : p.stage === "Accepted" ? "Accepted" : p.stage === "Under Review" || p.stage === "Revision Requested" ? "Under review" : "In preparation",
+  image: "",
 });
 
 const yearOf = (p: SitePublication) => Number(p.year.match(/\d{4}/)?.[0] ?? 0);
@@ -221,7 +226,8 @@ const yearOf = (p: SitePublication) => Number(p.year.match(/\d{4}/)?.[0] ?? 0);
 async function pruneFiles(uid: string, c: SiteContent) {
   const store = sb().storage.from(BUCKET);
   const { data } = await store.list(uid);
-  const stale = (data ?? []).map((f) => `${uid}/${f.name}`).filter((path) => !c.cv_url.includes(path) && !c.photo_url.includes(path));
+  const inUse = JSON.stringify(c); // the CV, the photo and every publication image
+  const stale = (data ?? []).map((f) => `${uid}/${f.name}`).filter((path) => !inUse.includes(path));
   if (stale.length) await store.remove(stale);
 }
 
@@ -256,8 +262,10 @@ function Lines({ label, value, onChange, rows }: { label: string; value: string[
 type FieldDef<T> = [keyof T & string, string, { area?: boolean; placeholder?: string }?];
 
 /** Entries with several fields each: reorder, edit in place, add and delete. */
-function Rows<T extends object>({ items, blank, fields, summary, noun, onChange }: {
+function Rows<T extends object>({ items, blank, fields, summary, noun, onChange, extra }: {
   items: T[]; blank: T; fields: FieldDef<T>[]; summary: (item: T) => string; noun: string; onChange: (items: T[]) => void;
+  /** More controls under the fields of an open entry, such as an image upload. */
+  extra?: (item: T, update: (patch: Partial<T>) => void) => ReactNode;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const move = (n: number, d: number) => { onChange(moveBy(items, n, d)); setOpen(open === n ? n + d : open === n + d ? n : open); };
@@ -287,6 +295,7 @@ function Rows<T extends object>({ items, blank, fields, summary, noun, onChange 
                   <Input key={key} label={label} area={opts?.area} placeholder={opts?.placeholder} value={item[key] as string}
                     onChange={(v) => onChange(items.map((x, k) => (k === n ? { ...x, [key]: v } : x)))} />
                 ))}
+                {extra?.(item, (patch) => onChange(items.map((x, k) => (k === n ? { ...x, ...patch } : x))))}
               </div>
             )}
           </div>
@@ -308,7 +317,7 @@ function PublicationLookup({ onFound }: { onFound: (p: SitePublication) => void 
       const m = await lookupPaper(ident);
       onFound({
         year: m.year ? String(m.year) : "", authors: (m.authors ?? []).join(", "), title: m.title ?? "",
-        venue: m.publication ?? "", url: m.url ?? (m.doi ? `https://doi.org/${m.doi}` : ""), badge: m.arxiv_id ? "Preprint" : "",
+        venue: m.publication ?? "", url: m.url ?? (m.doi ? `https://doi.org/${m.doi}` : ""), badge: m.arxiv_id ? "Preprint" : "", image: "",
       });
       setIdent(""); setMsg("Added at the top of the list. Check the authors and journal line before publishing.");
     } catch (e) { setMsg(`${(e as Error).message}. You can add it by hand below.`); }
@@ -329,7 +338,7 @@ function PublicationLookup({ onFound }: { onFound: (p: SitePublication) => void 
 }
 
 function FilePick({ label, accept, kind, uid, url, onChange, onError }: {
-  label: string; accept: string; kind: "photo" | "cv"; uid: string; url: string; onChange: (url: string) => void; onError: (e: string) => void;
+  label: string; accept: string; kind: "photo" | "cv" | "figure"; uid: string; url: string; onChange: (url: string) => void; onError: (e: string) => void;
 }) {
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -337,7 +346,7 @@ function FilePick({ label, accept, kind, uid, url, onChange, onError }: {
     if (!file) return;
     setBusy(true); onError("");
     try {
-      if (!accept.split(",").includes(file.type)) throw new Error(kind === "cv" ? "The CV must be a PDF" : "The photo must be a JPEG, PNG or WebP image");
+      if (!accept.split(",").includes(file.type)) throw new Error(kind === "cv" ? "The CV must be a PDF" : kind === "figure" ? "The image must be a JPEG, PNG or WebP file" : "The photo must be a JPEG, PNG or WebP image");
       if (file.size > 10 * 1024 * 1024) throw new Error(`${file.name} is larger than 10 MB`);
       const ext = kind === "cv" ? "pdf" : file.type.split("/")[1].replace("jpeg", "jpg");
       const path = `${uid}/${kind}-${Date.now()}.${ext}`; // a new name each time: browsers keep the old file for a long while
@@ -351,12 +360,13 @@ function FilePick({ label, accept, kind, uid, url, onChange, onError }: {
   return (
     <div className="site-file">
       {kind === "photo" && <img src={url || `${SITE_URL}assets/img/profile.jpg`} alt="" />}
+      {kind === "figure" && url && <img src={url} alt="" />}
       <div>
         <strong>{label}</strong>
-        <p className="muted small">{url ? <a href={url} target="_blank" rel="noopener">Uploaded file</a> : "The file that ships with the site"}</p>
+        <p className="muted small">{url ? <a href={url} target="_blank" rel="noopener">Uploaded file</a> : kind === "figure" ? "None: the entry shows as text only" : "The file that ships with the site"}</p>
         <span className="row">
-          <button type="button" onClick={() => input.current?.click()} disabled={busy}><Upload size={14} /> {busy ? "Uploading…" : "Upload new"}</button>
-          {url && <button type="button" onClick={() => onChange("")}>Use the original</button>}
+          <button type="button" onClick={() => input.current?.click()} disabled={busy}><Upload size={14} /> {busy ? "Uploading…" : url || kind !== "figure" ? "Upload new" : "Upload image"}</button>
+          {url && <button type="button" onClick={() => onChange("")}>{kind === "figure" ? "Remove image" : "Use the original"}</button>}
         </span>
         <input ref={input} type="file" hidden accept={accept} onChange={(e) => void pick(e.target.files?.[0])} />
       </div>

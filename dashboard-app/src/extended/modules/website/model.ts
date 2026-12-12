@@ -1,7 +1,11 @@
 // What the public profile page shows. Published as one document; the page
 // (js/site-content.js in the site root) reads the same shape.
 
-export interface SitePublication { year: string; authors: string; title: string; venue: string; url: string; badge: string }
+export interface SitePublication {
+  year: string; authors: string; title: string; venue: string; url: string; badge: string;
+  /** Optional figure or graphical abstract shown beside the entry (an uploaded file's public URL). */
+  image: string;
+}
 export interface SitePresentation { year: string; title: string; venue: string; url: string; note: string }
 export interface SiteTimelineEntry { role: string; org: string; date: string }
 export const LINK_KEYS = ["orcid", "scholar", "researchgate", "github", "linkedin"] as const;
@@ -42,14 +46,14 @@ export const STARTER: SiteContent = {
   },
   interests: ["Pancreatic Cancer", "Tumor Immunology", "Single-Cell & Spatial Transcriptomics", "Multi-omics Integration", "Bayesian Modelling", "Flow Cytometry", "Metabolomics"],
   publications: [
-    { year: "2026", authors: "Viswanathan A, Seby J, Harikumar KB.", title: "Overweight status drives early tumor microenvironment reprogramming in pancreatic ductal adenocarcinoma: a cell-type-resolved Bayesian hierarchical modeling and interactome analysis.", venue: "bioRxiv.", url: "", badge: "Preprint" },
-    { year: "2026", authors: "Keerthana CK, Rayginia TP, Kalimuthu K, et al., **Viswanathan A**, et al.", title: "Uttroside B, a US FDA-designated “Orphan Drug,” mitigates the development of hepatocellular carcinoma and its pulmonary metastasis via EGFR/ERK-mediated inhibition of SREBP-1 and STAT-3.", venue: "Cell Death Discovery.", url: "", badge: "" },
-    { year: "2024", authors: "Vijayan Y, James S, **Viswanathan A**, Aparna JS, Bindu A, et al.", title: "Targeting acid ceramidase enhances antitumor immune response in colorectal cancer.", venue: "Journal of Advanced Research, 65, 73–87.", url: "", badge: "" },
-    { year: "2023", authors: "Mohammed S, Bindu A, **Viswanathan A**, Harikumar KB.", title: "Sphingosine 1-phosphate signaling during infection and immunity.", venue: "Progress in Lipid Research, 92, 101251.", url: "", badge: "" },
-    { year: "2018", authors: "Subastri A, **Viswanathan A**, Sharma P, et al.", title: "Synthesis and characterisation of arsenic nanoparticles and its interaction with DNA and cytotoxic potential on breast cancer cells.", venue: "Chemico-Biological Interactions, 295, 73–83.", url: "", badge: "" },
+    { year: "2026", authors: "Viswanathan A, Seby J, Harikumar KB.", title: "Overweight status drives early tumor microenvironment reprogramming in pancreatic ductal adenocarcinoma: a cell-type-resolved Bayesian hierarchical modeling and interactome analysis.", venue: "bioRxiv.", url: "", badge: "Preprint", image: "" },
+    { year: "2026", authors: "Keerthana CK, Rayginia TP, Kalimuthu K, et al., **Viswanathan A**, et al.", title: "Uttroside B, a US FDA-designated “Orphan Drug,” mitigates the development of hepatocellular carcinoma and its pulmonary metastasis via EGFR/ERK-mediated inhibition of SREBP-1 and STAT-3.", venue: "Cell Death Discovery.", url: "", badge: "", image: "" },
+    { year: "2024", authors: "Vijayan Y, James S, **Viswanathan A**, Aparna JS, Bindu A, et al.", title: "Targeting acid ceramidase enhances antitumor immune response in colorectal cancer.", venue: "Journal of Advanced Research, 65, 73–87.", url: "", badge: "", image: "" },
+    { year: "2023", authors: "Mohammed S, Bindu A, **Viswanathan A**, Harikumar KB.", title: "Sphingosine 1-phosphate signaling during infection and immunity.", venue: "Progress in Lipid Research, 92, 101251.", url: "", badge: "", image: "" },
+    { year: "2018", authors: "Subastri A, **Viswanathan A**, Sharma P, et al.", title: "Synthesis and characterisation of arsenic nanoparticles and its interaction with DNA and cytotoxic potential on breast cancer cells.", venue: "Chemico-Biological Interactions, 295, 73–83.", url: "", badge: "", image: "" },
   ],
   presentations: [
-    { year: "2026", title: "STAT3-Mediated Immune Dysfunction and… (Abstract P29)", venue: "Cancer Research, 86(13_Supplement).", url: "https://aacrjournals.org/cancerres/article/86/13_Supplement/P29/786022/Abstract-P29-STAT3-Mediated-Immune-Dysfunction-And", note: "Presented with support of the Travel Award, Frontiers in Cancer Science 2025 (Singapore)." },
+    { year: "2026", title: "Abstract P29: STAT3-mediated immune dysfunction", venue: "Cancer Research, 86(13_Supplement).", url: "https://aacrjournals.org/cancerres/article/86/13_Supplement/P29/786022/Abstract-P29-STAT3-Mediated-Immune-Dysfunction-And", note: "Presented with support of the Travel Award, Frontiers in Cancer Science 2025 (Singapore)." },
   ],
   awards: [
     "Best Oral Presentation (2nd place), Global Cancer Consortium Conference (GCC 2024)",
@@ -81,7 +85,7 @@ function rows<T extends object>(v: unknown, blank: T, fallback: T[]): T[] {
   });
 }
 
-export const BLANK_PUBLICATION: SitePublication = { year: "", authors: "", title: "", venue: "", url: "", badge: "" };
+export const BLANK_PUBLICATION: SitePublication = { year: "", authors: "", title: "", venue: "", url: "", badge: "", image: "" };
 export const BLANK_PRESENTATION: SitePresentation = { year: "", title: "", venue: "", url: "", note: "" };
 export const BLANK_ENTRY: SiteTimelineEntry = { role: "", org: "", date: "" };
 
@@ -130,7 +134,10 @@ export function siteProblems(c: SiteContent): string[] {
   const out: string[] = [];
   const web = (u: string) => !u.trim() || /^https?:\/\/\S+$/i.test(u.trim());
   for (const k of LINK_KEYS) if (!web(c.links[k])) out.push(`${LINK_LABELS[k]} link must start with https://`);
-  c.publications.forEach((p) => { if (!web(p.url)) out.push(`Publication “${p.title.slice(0, 40)}”: the link must start with https://`); });
+  c.publications.forEach((p) => {
+    if (!web(p.url)) out.push(`Publication “${p.title.slice(0, 40)}”: the link must start with https://`);
+    if (!web(p.image)) out.push(`Publication “${p.title.slice(0, 40)}”: the image must be an uploaded file (https://…)`);
+  });
   c.presentations.forEach((p) => { if (!web(p.url)) out.push(`Presentation “${p.title.slice(0, 40)}”: the link must start with https://`); });
   c.emails.forEach((e) => { if (e.trim() && !/^[^@\s]+@[^@\s]+$/.test(e.trim())) out.push(`“${e.trim()}” is not an email address`); });
   if (!c.bio.trim()) out.push("The bio is empty");

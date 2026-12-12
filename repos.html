@@ -4,161 +4,95 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fdfdfb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>Repositories | Arun Viswanathan</title>
-<meta name="description" content="Open-source tools, analysis code and apps by Arun Viswanathan. Click a card to open the repository on GitHub.">
+<meta name="description" content="Open-source tools, analysis code and apps by Arun Viswanathan. Each entry links to the repository on GitHub.">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231d3557'/%3E%3Ctext x='50' y='68' font-size='50' font-family='Georgia,serif' fill='white' text-anchor='middle'%3EAV%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='12' fill='%231b1b1b'/%3E%3Ctext x='50' y='67' font-size='48' font-family='Georgia,serif' fill='white' text-anchor='middle'%3EAV%3C/text%3E%3C/svg%3E">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-
+<link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<!-- Set before first paint so scroll-reveal styles never flash content in and out. -->
-<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header id="top" class="site-header">
-  <div class="scroll-progress" aria-hidden="true"></div>
+<header class="site-header">
   <nav class="site-nav" aria-label="Primary">
-    <a href="index.html" class="brand">Arun Viswanathan</a>
-
-    <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
-      <span class="bar"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
-    </button>
-
-    <ul id="nav-links" class="nav-links">
-      <li><a href="index.html#about" class="nav-link">About</a></li>
-      <li><a href="index.html#research" class="nav-link">Research</a></li>
-      <li><a href="index.html#publications" class="nav-link">Publications</a></li>
-      <li><a href="index.html#cv" class="nav-link">CV</a></li>
-      <li><a href="index.html#contact" class="nav-link">Contact</a></li>
-      <li><a href="/streamflow/" class="nav-link">StreamFLOW</a></li>
-      <li><a href="repos.html" class="nav-link active" aria-current="page">Repos</a></li>
-      <li><a href="/dashboard/" class="nav-link">Workspace</a></li>
+    <ul>
+      <li><a href="index.html">Arun Viswanathan</a></li>
+      <li><a href="index.html#research">Research</a></li>
+      <li><a href="index.html#publications">Publications</a></li>
+      <li><a href="index.html#cv">CV</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <ul>
+      <li><a href="repos.html" aria-current="page">Repositories</a></li>
     </ul>
   </nav>
 </header>
 
 <main id="main">
 
-  <section id="repos" class="section repos-section">
-    <h2>Repositories</h2>
-    <p class="repos-intro">Code, tools and apps I have built. Click a card to open the repository on GitHub.</p>
+  <section id="repos" class="intro">
+    <h1>Repositories</h1>
+    <p class="repos-intro">Code, tools and apps I have built. Each entry links to the repository on GitHub.</p>
 
-    <div class="repo-grid">
+    <ul class="dated-list repo-list">
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/StreamFlow" target="_blank" rel="noopener">StreamFlow</a>: Desktop application for flow cytometry analysis. <span class="repo-lang">(Rust)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/EvryGraph" target="_blank" rel="noopener">EvryGraph</a>: Free graphing app for biologists (in development). <span class="repo-lang">(Python)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/MetaboMatch" target="_blank" rel="noopener">MetaboMatch</a>: Python package and CLI that matches metabolomics compound names to the Human Metabolome Database (HMDB). <span class="repo-lang">(Python)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/ImageAnalysis" target="_blank" rel="noopener">ImageAnalysis</a>: Interactive Google Colab workflow for segmenting and quantifying multiplex immunofluorescence and chromogenic IHC images. <span class="repo-lang">(Jupyter Notebook)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/obese-model" target="_blank" rel="noopener">obese-model</a>: Code for the paper on obesity-driven pancreatic cancer: a machine-learning Bayesian model and interactome analysis. <span class="repo-lang">(Jupyter Notebook)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/cell-analysis-viewer" target="_blank" rel="noopener">cell-analysis-viewer</a>: Streamlit app that accompanies the obesity-driven pancreatic cancer paper, for exploring the cell-level results. <span class="repo-lang">(Python)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/TranscriptomicsTutorials" target="_blank" rel="noopener">TranscriptomicsTutorials</a>: Code and tutorials for bulk RNA-seq and single-cell RNA-seq analysis. <span class="repo-lang">(R)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/FIJI-imagej" target="_blank" rel="noopener">FIJI-imagej</a>: FIJI / ImageJ macros and plugins for everyday image analysis. <span class="repo-lang">(ImageJ Macro)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/msigdb-signature-generator" target="_blank" rel="noopener">msigdb-signature-generator</a>: Generates gene-set signatures from MSigDB. <span class="repo-lang">(Python)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/Sofie-dream" target="_blank" rel="noopener">Sofie-dream</a>: Free Android business studio for handmade creators. <span class="repo-lang">(TypeScript)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/CRP7" target="_blank" rel="noopener">CRP7</a>: Cancer Research Program 7, BRIC-RGCB, Kerala, India. <span class="repo-lang">(TypeScript)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/traveling-library" target="_blank" rel="noopener">traveling-library</a>: A web project for a traveling library. <span class="repo-lang">(JavaScript)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/blogger_template" target="_blank" rel="noopener">blogger_template</a>: A custom HTML template for Blogger sites. <span class="repo-lang">(HTML)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/models-obesity" target="_blank" rel="noopener">models-obesity</a>: Notebooks with models for obesity research. <span class="repo-lang">(Jupyter Notebook)</span></p>
+      </li>
+      <li>
+        <p><a class="repo-name" href="https://github.com/arunviswanathan91/excerptide" target="_blank" rel="noopener">excerptide</a>: A JavaScript web app for working with text excerpts. <span class="repo-lang">(JavaScript)</span></p>
+      </li>
+    </ul>
 
-      <a class="repo-card" href="https://github.com/arunviswanathan91/StreamFlow" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> StreamFlow</span>
-        <span class="repo-desc">Desktop application for flow cytometry analysis.</span>
-        <span class="repo-lang">Rust</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/EvryGraph" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> EvryGraph</span>
-        <span class="repo-desc">Free graphing app for biologists (in development).</span>
-        <span class="repo-lang">Python</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/MetaboMatch" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> MetaboMatch</span>
-        <span class="repo-desc">Python package and CLI that matches metabolomics compound names to the Human Metabolome Database (HMDB).</span>
-        <span class="repo-lang">Python</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/ImageAnalysis" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> ImageAnalysis</span>
-        <span class="repo-desc">Interactive Google Colab workflow for segmenting and quantifying multiplex immunofluorescence and chromogenic IHC images.</span>
-        <span class="repo-lang">Jupyter Notebook</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/obese-model" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> obese-model</span>
-        <span class="repo-desc">Code for the paper on obesity-driven pancreatic cancer: a machine-learning Bayesian model and interactome analysis.</span>
-        <span class="repo-lang">Jupyter Notebook</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/cell-analysis-viewer" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> cell-analysis-viewer</span>
-        <span class="repo-desc">Streamlit app that accompanies the obesity-driven pancreatic cancer paper, for exploring the cell-level results.</span>
-        <span class="repo-lang">Python</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/TranscriptomicsTutorials" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> TranscriptomicsTutorials</span>
-        <span class="repo-desc">Code and tutorials for bulk RNA-seq and single-cell RNA-seq analysis.</span>
-        <span class="repo-lang">R</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/FIJI-imagej" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> FIJI-imagej</span>
-        <span class="repo-desc">FIJI / ImageJ macros and plugins for everyday image analysis.</span>
-        <span class="repo-lang">ImageJ Macro</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/msigdb-signature-generator" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> msigdb-signature-generator</span>
-        <span class="repo-desc">Generates gene-set signatures from MSigDB.</span>
-        <span class="repo-lang">Python</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/Sofie-dream" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> Sofie-dream</span>
-        <span class="repo-desc">Free Android business studio for handmade creators.</span>
-        <span class="repo-lang">TypeScript</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/CRP7" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> CRP7</span>
-        <span class="repo-desc">Cancer Research Program 7, BRIC-RGCB, Kerala, India.</span>
-        <span class="repo-lang">TypeScript</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/traveling-library" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> traveling-library</span>
-        <span class="repo-desc">A web project for a traveling library.</span>
-        <span class="repo-lang">JavaScript</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/blogger_template" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> blogger_template</span>
-        <span class="repo-desc">A custom HTML template for Blogger sites.</span>
-        <span class="repo-lang">HTML</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/models-obesity" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> models-obesity</span>
-        <span class="repo-desc">Notebooks with models for obesity research.</span>
-        <span class="repo-lang">Jupyter Notebook</span>
-      </a>
-
-      <a class="repo-card" href="https://github.com/arunviswanathan91/excerptide" target="_blank" rel="noopener">
-        <span class="repo-name"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#journal-code"/></svg> excerptide</span>
-        <span class="repo-desc">A JavaScript web app for working with text excerpts.</span>
-        <span class="repo-lang">JavaScript</span>
-      </a>
-
-    </div>
-
-    <p class="pub-more"><a href="https://github.com/arunviswanathan91?tab=repositories" target="_blank" rel="noopener">See all repositories on GitHub →</a></p>
+    <p class="more"><a href="https://github.com/arunviswanathan91?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub</a></p>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <p>&copy; 2026 Arun Viswanathan</p>
+  <p><span class="nowrap">&copy; 2026 Arun Viswanathan</span><span class="sep" aria-hidden="true">·</span><a href="/dashboard/">Workspace</a></p>
 </footer>
-
-<button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
-  <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow-up"/></svg>
-</button>
-
-<script src="js/main.js" defer></script>
 </body>
 </html>
