@@ -215,6 +215,9 @@ h1 {
 .link-line li { display: inline; list-style: none; padding: 0; }
 .link-line > a,
 .link-line li { white-space: nowrap; }
+/* These links keep their underline only: no highlighter, no motion. */
+.link-line a,
+.link-line a:hover { background: none; transition: none; }
 .link-line > a::after,
 .link-line li:not(:last-child)::after {
   content: "\00a0\00a0·";
@@ -355,6 +358,17 @@ h2 + .facts h3 { margin-top: 0; }
 
 .repos-intro { margin-bottom: 1.25rem; }
 .repo-list > li { grid-template-columns: 1fr; }
+/* A repository with an icon or photo published from the dashboard. */
+.repo-list > li.has-icon { grid-template-columns: 2.75rem 1fr; align-items: start; }
+.repo-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--rule);
+  margin-top: 0.2rem;
+}
 .repo-name { font-weight: 600; }
 .repo-lang {
   color: var(--muted);

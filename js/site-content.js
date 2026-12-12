@@ -122,6 +122,36 @@
     li.appendChild(el("p", "pub-text", text));
     return li;
   }
+  /** "Name: description" with the name linked, as in Software and data. */
+  function softwareEntry(item) {
+    var li = el("li");
+    var url = safeUrl(item.url);
+    li.appendChild(url ? link(url, str(item.title)) : el("span", "", str(item.title)));
+    if (str(item.description)) li.appendChild(document.createTextNode(": " + str(item.description)));
+    return li;
+  }
+  /** A repository: linked name, description, language, and an optional icon or photo. */
+  function repoEntry(item) {
+    var li = el("li");
+    var image = safeUrl(item.image);
+    if (image && !/^mailto:/i.test(image)) {
+      var img = el("img", "repo-icon");
+      img.src = image;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", function () { img.remove(); li.classList.remove("has-icon"); });
+      li.classList.add("has-icon");
+      li.appendChild(img);
+    }
+    var p = el("p");
+    var url = safeUrl(item.url);
+    p.appendChild(url ? link(url, str(item.name), "repo-name") : el("span", "repo-name", str(item.name)));
+    if (str(item.description)) p.appendChild(document.createTextNode(": " + str(item.description)));
+    if (str(item.language)) { p.appendChild(document.createTextNode(" ")); p.appendChild(el("span", "repo-lang", "(" + str(item.language) + ")")); }
+    li.appendChild(p);
+    return li;
+  }
   function has(key) { return function (item) { return item && str(item[key]); }; }
 
   /* ---------- Apply one published document to the page ---------- */
@@ -175,6 +205,8 @@
     if (Array.isArray(c.awards)) {
       setList("awards", c.awards.map(str).filter(Boolean).map(award));
     }
+    if (Array.isArray(c.software)) setList("software", c.software.filter(has("title")).map(softwareEntry));
+    if (Array.isArray(c.repos)) setList("repos", c.repos.filter(has("name")).map(repoEntry));
     if (Array.isArray(c.experience)) setList("experience", c.experience.filter(has("role")).map(timelineEntry));
     if (Array.isArray(c.education)) setList("education", c.education.filter(has("role")).map(timelineEntry));
 
