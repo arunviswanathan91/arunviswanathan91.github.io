@@ -1,8 +1,8 @@
 /* ==========================================================================
    Arun Viswanathan, academic CV site
-   One reading column on lab-notebook graph paper: a single serif, hairline
-   rules, dates in a hanging column, and a highlighter stroke for section
-   heads and his name in author lists. Dark mode is true black. No framework.
+   One reading column: a single serif, hairline rules, dates in a hanging
+   column, and a highlighter stroke for section heads and his name in author
+   lists. Dark mode is true black. No framework.
    ========================================================================== */
 
 @font-face {
@@ -46,7 +46,6 @@
   --link: #1f4fa3;
   --visited: #5d3d93;
   --select: #fff0a8;
-  --grid: rgb(30 90 160 / 0.075);
   --hl: rgb(255 210 0 / 0.42);
   --photo-mat: #ffffff;
   --font: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
@@ -63,7 +62,6 @@
     --link: #92b9f0;
     --visited: #c7aef0;
     --select: #6a5500;
-    --grid: rgb(255 255 255 / 0.06);
     --hl: rgb(255 210 0 / 0.44);
     --photo-mat: #e8e8e8;
   }
@@ -82,11 +80,6 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
-  /* Graph paper: a 24px grid, faint enough to read through. */
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
   color: var(--ink);
   font-family: var(--font);
   font-size: 1.0625rem;
@@ -200,7 +193,7 @@ h1 {
 .role { font-size: 1.0625rem; }
 .place { color: var(--muted); }
 
-/* The portrait sits like a print pinned into the notebook. */
+/* The portrait sits like a pinned print. */
 .portrait {
   flex: none;
   width: 112px;
