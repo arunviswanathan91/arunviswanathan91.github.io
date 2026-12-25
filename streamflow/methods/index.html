@@ -73,7 +73,7 @@
         <li><a href="#annotation">Annotation and automatic gating</a></li>
         <li><a href="#qc">QC over time</a></li>
         <li><a href="#modules">Analysis modules</a></li>
-        <li><a href="#newer">Batches, images and panels</a></li><li><a href="#references">References</a></li>
+        <li><a href="#groups">Groups, beyond one number</a></li><li><a href="#instrument">Limits and instruments</a></li><li><a href="#newer">Batches, images and panels</a></li><li><a href="#references">References</a></li>
       </ol>
     </div>
   </aside>
@@ -246,7 +246,7 @@
         <dt>Defaults</dt><dd>15 neighbours · min_dist 0.1 · spread 1 · 5 negative samples · learning rate 1 · seed 42</dd>
         <dt>Reference</dt><dd>McInnes, Healy &amp; Melville 2018</dd>
         <dt>Tested against</dt><dd>umap-learn: the fuzzy graph edge for edge (ρ &lt; 1e-5, weights &lt; 1e-4); neighbourhood preservation within 0.02 of umap-learn</dd>
-        <dt>Also</dt><dd>densMAP (λ = 2 over the last 30% of epochs), PaCMAP, TriMap, PHATE, EmbedSOM</dd>
+        <dt>Also</dt><dd>densMAP (λ = 2 over the last 30% of epochs), PaCMAP, LocalMAP, TriMap, PHATE, EmbedSOM</dd>
       </dl>
 
       <h3 id="tsne">t-SNE</h3>
@@ -333,6 +333,43 @@
           </tbody>
         </table>
       </div>
+    </section>
+
+    <section id="groups" aria-labelledby="h-groups">
+      <h2 id="h-groups">Groups, beyond one number</h2>
+      <p>The sample or the donor is the unit of evidence, never the cell. Thousands of cells from one donor are still one donor.</p>
+      <h3>Abundance per cluster</h3>
+      <p>A logistic mixed model per cluster asks whether belonging to it goes with the condition, with a random effect for the donor, tested by likelihood ratio (MASC, Fonseka et al. 2018). The fit agrees with a separate SciPy integration to 1e-5.</p>
+      <h3>Abundance without clusters</h3>
+      <p>Cells are counted in many overlapping spheres in marker space, each tested between groups. The false discovery rate is controlled over the space, so a crowded region does not dominate (Lun et al. 2017).</p>
+      <h3>Marker state in clusters</h3>
+      <p>The median of each marker in each cluster, one value per sample, goes into a linear model with moderated t (diffcyt, Weber et al. 2019).</p>
+      <h3>Which markers separate the groups</h3>
+      <p>Logistic regression of the condition on all markers at once, inside one cell type, so a marker that only follows another gets little. Donors are resampled, then their cells (CytoGLMM, Seiler et al. 2021). A bootstrap over few donors is too sure of itself, so we widen its error. In 200 simulated sets with 8 donors per group and no real effect, a marker that differs between donors still came out below p 0.05 in 8.0% of them, more than the 5% it should be. With few donors, read these p values with care.</p>
+      <h3>Composition</h3>
+      <p>Shares are turned into log-ratios before testing (Egozcue et al. 2003), so a population that grows does not make the others look smaller. PERMANOVA tests the whole composition, and a Dirichlet-multinomial model tests the counts. Checked against NumPy and SciPy to 1e-10.</p>
+      <h3>On a map</h3>
+      <p>The cross entropy test compares how well the map keeps each cell’s neighbours in two groups (Roca et al. 2023). With thousands of cells almost any difference is significant, so read the size D, and use the test between samples for a claim about groups. Changed regions follow T-REX (Barone et al. 2021): the share of each cell’s 60 nearest cells that come from the second group.</p>
+      <h3>Marker enrichment</h3>
+      <p>What sets a population apart, on a scale from −10 to +10: MEM = |median − median of the rest| + IQR of the rest / IQR − 1 (Diggins et al. 2017). Checked against NumPy to 1e-10.</p>
+      <h3>Does the difference survive?</h3>
+      <p>Robustness repeats the comparison under up to 64 reasonable choices of gate edge and test, and reports how often the result holds (a multiverse analysis, Steegen et al. 2016).</p>
+      <h3>GatingTree and pseudotime</h3>
+      <p>Both run through an AI agent only. GatingTree searches marker combinations whose frequency sorts samples into their groups (Ono 2025). Diffusion pseudotime orders cells by their distance from a starting cell along the data (Haghverdi et al. 2016). Both are tested on made-up data with a known answer, not against the authors’ software.</p>
+    </section>
+
+    <section id="instrument" aria-labelledby="h-instrument">
+      <h2 id="h-instrument">Limits and instruments</h2>
+      <h3>Detection limits</h3>
+      <p>The limit of blank is the 95th percentile of blank samples when there are 20 or more, otherwise mean + 1.645 SD. The limit of detection adds the spread of low samples to it. The limit of quantitation is the lowest frequency whose variation meets your target. This is the CLSI EP17 scheme.</p>
+      <h3>Detector quality</h3>
+      <p>The variance of each bead peak is split into background, photon counting and a fixed part, which gives the photoelectrons per unit of signal. A bead followed over runs is judged by the Westgard rules (Westgard et al. 1981).</p>
+      <h3>Brightness and voltage</h3>
+      <p>Brightness is the stain index and the separation index (Bigos 2007). A voltage walk finds the lowest voltage at which electronic noise no longer widens a dim population (Maecker and Trotter 2006), and never recommends one where events pile up at the top of the scale.</p>
+      <h3>Absolute counts</h3>
+      <p>Cells per microlitre = cell events / bead events × beads per tube / sample volume.</p>
+      <h3>Does a gate fit the next sample?</h3>
+      <p>Gate review gives the exact binomial interval of the share, the share with the edge moved 1% of the axis in and out, and each sample’s distance from the others in robust SDs. The adapted gate matches the density peaks of the parent population between samples.</p>
     </section>
 
     <section id="newer" aria-labelledby="h-newer">

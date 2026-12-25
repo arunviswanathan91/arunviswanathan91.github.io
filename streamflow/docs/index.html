@@ -93,11 +93,16 @@
     </section>
 
     <section id="panel" aria-labelledby="h-panel"><h2 id="h-panel">Plan a panel</h2>
-      <ol class="steps"><li>Open Panel Builder. The first time, choose Download data in the Setup panel to get the dye spectra and antibody list.</li><li>Pick your cytometer and type your markers.</li><li>Press Suggest, then look at what each colour does to the others. Change any dye and the costs follow.</li><li>If the panel is full, it offers pairs of markers that can share a colour. Read the warning about the cell type that would spoil a pair.</li><li>Open Tubes for the single stains, FMO controls and Fc block you need.</li></ol></section>
+      <ol class="steps"><li>Open Panel Builder. The first time, choose Download data in the Setup panel to get the dye spectra and antibody list.</li>
+      <li>Pick your cytometer, or read its lasers and filters from one of your FCS files. Type your markers.</li>
+      <li>Press Suggest, then look at what each colour does to the others. Change any dye and the costs follow.</li>
+      <li>If the panel is full, it offers pairs of markers that can share a colour. Read the warning about the cell type that would spoil a pair.</li>
+      <li>Open Tubes for the single stains, FMO controls and Fc block you need.</li>
+      <li>If your own single stains are open, use Rehearse to see two dyes together before you stain them.</li></ol></section>
 
     <section id="open" aria-labelledby="h-open">
       <h2 id="h-open">Open files</h2>
-      <p>Open FCS 2.0, 3.0 or 3.1 files, or drop them on the window. Each file becomes a sample. A FlowJo workspace (.wsp) can be imported with its gates; imported gates reproduce FlowJo's saved counts.</p>
+      <p>Open FCS 2.0, 3.0 or 3.1 files, a folder of them, or a CSV table of events, or drop files on the window. Each file becomes a sample. Samples ▸ FCS diagnostics tells you if a file looks wrong. A FlowJo workspace (.wsp) can be imported with its gates; imported gates reproduce FlowJo's saved counts.</p>
       <p>Name the panel's markers once (for example CD4 on BV421-A); the names follow the channels through plots, tables and cluster names.</p>
     </section>
 
@@ -112,6 +117,14 @@
       </ol>
       <p>Draw rectangles, ellipses, polygons, intervals and quadrants on a plot, and combine populations with And, Or and Not. Double-click a population at any depth to open it in its own graph window.</p>
       <p>To put the same gates on other samples, apply them to the samples you choose, then open a few of those samples to check the gates still sit on their populations. Every gating change is one undo step.</p>
+      <h3>Help with drawing</h3>
+      <p>The magic wand (W) grows a gate around the peak you click. Right-click a plot and open Gate tools for automatic quadrants at the valleys, curly quadrants, one range gate per histogram peak, and gates placed at a percentile that is worked out again for every sample.</p>
+      <h3>Check a gate</h3>
+      <p>Select the gate and open the Gate review tab on the right. It shows the counting error, how much the result changes if the edge moves a little, and how far each sample is from the others. For each sample it offers a copy moved to fit; nothing changes until you accept. With two sample groups, Robustness tests whether the difference between them survives small changes to the gates.</p>
+      <h3>Ask the cells</h3>
+      <p>Press F and type a description, such as CD4+ FoxP3+, to light those cells on every plot. Hold C on a dot to follow that cell through the gates, X to see cells that no gate holds, and U to see cells sitting on a gate’s line.</p>
+      <h3>Use the gates again</h3>
+      <p>File ▸ Save gating template keeps the whole tree for the next experiment. Applying a template also reads GatingML 2.0 files from other programs.</p>
     </section>
 
     <section id="comp" aria-labelledby="h-comp">
@@ -127,53 +140,76 @@
 
     <section id="spectral" aria-labelledby="h-spectral">
       <h2 id="h-spectral">Unmix spectral data</h2>
-      <p>Spectral files are unmixed against the dyes' reference spectra by ordinary, weighted or non-negative least squares, with an optional autofluorescence spectrum chosen per cell.</p>
+      <p>Spectral files are unmixed against the dyes' reference spectra by ordinary, weighted or non-negative least squares, with an optional autofluorescence spectrum chosen per cell. To choose between the models, compare them on your own cells in the same screen. QC ▸ Spectral library compares today’s spectra with a saved library, to show if a dye has changed; for now a connected AI agent has to save that library.</p>
     </section>
 
     <section id="stats" aria-labelledby="h-stats">
       <h2 id="h-stats">Statistics and figures</h2>
       <p>Choose populations and statistics (count, frequency of parent or of total, median, mean, geometric mean, robust SD and CV, percentiles) and export the table. Put samples into groups to compare them: two groups with Mann–Whitney or Wilcoxon, three or more with Kruskal–Wallis and Dunn's test. Summary figures (bar, box, dot, paired, stacked composition) carry the test on them.</p>
+      <h3>Which question are you asking?</h3>
+      <p>Stats Comparison answers six. The last five need sample groups, and the cluster ones need a clustering first. How each works is on <a href="../methods/#groups">Methods</a>.</p>
+      <dl class="facts">
+        <dt>Is one statistic different?</dt><dd>One number per sample, compared between groups.</dd>
+        <dt>Abundance per cluster</dt><dd>Which clusters are larger in one group, counting each donor once.</dd>
+        <dt>Abundance without clusters</dt><dd>Which regions of marker space are fuller, for changes that no cluster follows.</dd>
+        <dt>Marker state in clusters</dt><dd>Which markers go up or down inside a cluster.</dd>
+        <dt>Which markers separate the groups</dt><dd>Each marker’s own part, given all the others, in one cell type.</dd>
+        <dt>Composition of the parent</dt><dd>Shares always add up to 100%, so one population that grows makes the others look smaller. This test allows for that.</dd>
+      </dl>
     </section>
 
     <section id="discover" aria-labelledby="h-discover">
       <h2 id="h-discover">Find populations without drawing every gate</h2>
       <ol class="steps">
         <li>Gate clean cells first: cells, single cells, live, and a lineage gate such as CD45+.</li>
-        <li>Make a map (UMAP or t-SNE) of that population on the markers of interest.</li>
-        <li>Cluster on the markers (FlowSOM, PhenoGraph or k-means), never on the map's coordinates.</li>
+        <li>Make a map of that population on the markers of interest: UMAP, densMAP, PaCMAP, LocalMAP, TriMap, PHATE, EmbedSOM or t-SNE.</li>
+        <li>Cluster on the markers, never on the map's coordinates. FlowSOM is the default; PhenoGraph, Leiden, HDBSCAN, X-Shift, FlowGrid, flowPeaks, k-means and mixture models are there too.</li>
         <li>Read each cluster's description (marker medians and scores) and colour the map by cluster, marker or gated population.</li>
         <li>Name clusters by rules, such as Treg = CD4+ CD25+ CD127−, with thresholds from FMO controls or valleys.</li>
         <li>Approve the clusters: each becomes a real population in every sample, ready for statistics.</li>
       </ol>
-      <p>Look at the Quality and Stability tabs before you trust a map or a cluster: they say how well the map keeps neighbours together and whether a cluster comes back when cells are left out.</p>
+      <p>To compare groups on the map, use the cross entropy test or colour the regions where one group has more cells. A gate drawn on the map can be made a real population too. Look at the Quality and Stability tabs before you trust a map or a cluster: they say how well the map keeps neighbours together and whether a cluster comes back when cells are left out.</p>
     </section>
 
     <section id="qc" aria-labelledby="h-qc">
       <h2 id="h-qc">QC over time</h2>
       <p>QC over time looks along each run for stretches where the data went wrong (a clog, a bubble, a gain change) and removes them, while slow drift is reported instead of removed. A report shows what was removed and why. Choose one rule for the whole experiment, look at what it would take from each file, then approve it. Scores are on the <a href="../scorecard/#qc">Scorecard</a>.</p>
+      <h3>Follow the instrument</h3>
+      <dl class="facts">
+        <dt>Score</dt><dd>A number from 0 to 100 for every file, with what lowered it.</dd>
+        <dt>Levey-Jennings</dt><dd>One bead tube per run, followed over time against the Westgard rules. Needs three runs or more.</dd>
+        <dt>Bead QC</dt><dd>The quality of each detector from a bead with several peaks.</dd>
+        <dt>Detection limits</dt><dd>How rare a population can be and still be told from nothing, from blank and low samples.</dd>
+        <dt>Spectral library</dt><dd>Today’s dye spectra against saved ones.</dd>
+      </dl>
     </section>
 
     <section id="modules" aria-labelledby="h-modules">
       <h2 id="h-modules">Analysis modules</h2>
       <dl class="facts">
-        <dt>Cell cycle</dt><dd>G1, S and G2/M from a DNA dye, by the Watson or Dean–Jett–Fox model.</dd>
+        <dt>Cell Cycle</dt><dd>G1, S and G2/M from a DNA dye, by the Watson or Dean–Jett–Fox model.</dd>
         <dt>Proliferation</dt><dd>Division peaks of a dilution dye, with precursor frequency and proliferation indices.</dd>
         <dt>Apoptosis</dt><dd>Annexin V against a viability dye, with quadrants placed at the valleys.</dd>
-        <dt>Classifier</dt><dd>A random forest that sorts samples by their populations.</dd>
-        <dt>Kinetics, cross-sample</dt><dd>Responses over acquisition time, and one statistic compared across every sample.</dd>
-        <dt>Assays</dt><dd>Dose response, antibody titration, voltage walks, brightness and detection limits.</dd><dt>Batch correction</dt><dd>Quantile splines or ComBat. The original channels stay.</dd>
+        <dt>Kinetic</dt><dd>A channel over acquisition time, such as calcium after a stimulus, per sample or averaged per group.</dd>
+        <dt>Assays</dt><dd>Dose response, antibody titration, absolute counts with beads, dye brightness and voltage walks. Doses can be read from an FCS keyword.</dd>
+        <dt>Classifier</dt><dd>Places samples by how alike their populations are. With groups named, a random forest predicts the group and reports how often it is right.</dd>
+        <dt>Cross-Sample</dt><dd>Every population in every sample as a matrix, with consistency, a radar and marker drift. The Batches tab checks run days against each other and corrects them; the original channels stay.</dd>
+        <dt>Longitudinal</dt><dd>Give each sample a subject and a time, and get one line per patient, donor or mouse.</dd>
+        <dt>3D Scatter</dt><dd>Three channels of one population. Drag to turn, scroll to zoom.</dd>
+        <dt>Plate</dt><dd>In Layout. Your samples as a 96 or 384-well plate, each well coloured by a result. Wells are read from the file or its name.</dd>
       </dl>
+      <p>Some tools have no screen yet. <a href="../features/#agentonly">What an AI agent can do for you</a> lists them.</p>
     </section>
 
     <section id="images" aria-labelledby="h-images"><h2 id="h-images">Look at cell images</h2>
-      <p>Open BD S8 runs, Amnis .cif or .rif files, or a folder of images. Open the Image Wall beside a plot: pick a dot to see its cell, or pick cells to see their dots. Measure features to turn shape and texture into channels you can gate on. To train a classifier, give it a few labelled samples and test it on samples it has not seen.</p></section>
+      <p>Open BD S8 runs, Amnis .cif or .rif files, or a folder of images. Open the Image Wall beside a plot: pick a dot to see its cell, or pick cells to see their dots. Click an image to see it large and ring its event on the plots, and add good examples to an image set.</p><p>Measuring image features and training a classifier have no button yet. Ask a connected AI agent: it adds shape and texture as channels you can gate on, and trains on some samples and tests on others.</p></section>
 
     <section id="agent" aria-labelledby="h-agent">
       <h2 id="h-agent">Let an AI agent drive it</h2>
       <p>StreamFLOW has no chat of its own. Instead, an AI app you already use can drive the open StreamFLOW window through the Model Context Protocol (MCP): it gates, compensates and reports through the same commands you use, and you watch each change happen.</p>
       <ol class="steps">
         <li>Open View ▸ Connect an AI agent (F2) and follow the steps for your AI app.</li>
-        <li>Choose whether the agent's changes apply at once or wait for you to accept them.</li>
+        <li>Choose a mode. Exploratory allows every command. Targeted can gate and save, but not remove work. Reproducible can only apply saved templates and read results. Audit can look and test, but change nothing. In Propose, each change waits for you to accept or refuse it.</li>
         <li>Every agent change is one undo step, and the Activity panel lists each command it ran.</li>
       </ol>
       <p>Every number an agent reports comes from StreamFLOW's own commands, not from the model's estimate. An agent can save only into folders you allow (by default Documents\StreamFLOW) and never overwrites a file it did not write without asking.</p>
@@ -181,7 +217,7 @@
 
     <section id="save" aria-labelledby="h-save">
       <h2 id="h-save">Save and report</h2>
-      <p>Save the workspace to keep the files' gates, compensation and results together. The Analysis Log records every step, including each agent command, and writes a methods paragraph that cites the papers of the methods actually used. Figures and tables go out one by one or in a batch, as PDF, SVG, PNG, PPTX, CSV, XLSX or FCS, and gates as Gating-ML. FlowJo workspaces can be exported too.</p>
+      <p>Save the workspace to keep the files' gates, compensation and results together. The Analysis Log records every step, including each agent command, and writes a methods paragraph that cites the papers of the methods actually used. Figures and tables go out one by one or in a batch, as PDF, SVG, PNG, PPTX, CSV, XLSX or FCS, and gates as Gating-ML. FlowJo workspaces can be exported too. Export group does every sample at once: separate files, one joined FCS file, tables or pages of plots. While you have unsaved changes, a copy is kept beside your workspace file.</p>
     </section>
 
     <section id="keys" aria-labelledby="h-keys">
@@ -189,11 +225,7 @@
       <div class="table-wrap" tabindex="0" role="region" aria-label="Keys">
         <table class="data">
           <thead><tr><th scope="col">Key</th><th scope="col">Does</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><code>Ctrl+Z</code></th><td>Undo the last change, yours or an agent's</td></tr>
-            <tr><th scope="row"><code>F2</code></th><td>Connect an AI agent</td></tr>
-            <tr><th scope="row">Double-click a population</th><td>Open it in its own graph window</td></tr>
-          </tbody>
+          <tbody><tr class="is-group"><th scope="rowgroup" colspan="2">Files and window</th></tr><tr><th scope="row"><code>Ctrl+O</code></th><td>Load FCS files</td></tr><tr><th scope="row"><code>Ctrl+S</code></th><td>Save the workspace; with Shift, under a new name</td></tr><tr><th scope="row"><code>Ctrl+B, Ctrl+Alt+B, Ctrl+J</code></th><td>Fold the left, right or bottom panel</td></tr><tr><th scope="row"><code>F11</code></th><td>Fold every panel; Esc brings them back</td></tr><tr><th scope="row"><code>F1</code></th><td>This list, in the program</td></tr><tr><th scope="row"><code>F2</code></th><td>Connect an AI agent</td></tr><tr class="is-group"><th scope="rowgroup" colspan="2">Draw and edit gates</th></tr><tr><th scope="row"><code>P, R, E, I, Q</code></th><td>Polygon, rectangle, ellipse, interval, quadrant</td></tr><tr><th scope="row"><code>N, B, W, L</code></th><td>Pointer, bisector, magic wand, lasso</td></tr><tr><th scope="row"><code>Ctrl+arrows</code></th><td>Move the selected gate; with Shift, in larger steps</td></tr><tr><th scope="row"><code>Alt+drag</code></th><td>Move a gate in this sample only</td></tr><tr><th scope="row">Double-click an edge</th><td>Send a range gate’s edge to the nearest dip</td></tr><tr><th scope="row"><code>Del</code></th><td>Delete the selected gate</td></tr><tr><th scope="row"><code>Ctrl+Z, Ctrl+Y</code></th><td>Undo, redo, your changes or an agent’s</td></tr><tr><th scope="row">Hold the Undo button</th><td>See how it was before the last step</td></tr><tr class="is-group"><th scope="rowgroup" colspan="2">Move around</th></tr><tr><th scope="row"><code>← →</code></th><td>Previous or next sample</td></tr><tr><th scope="row"><code>↑ ↓</code></th><td>Go through the populations</td></tr><tr><th scope="row">Double-click a population</th><td>Open it in its own graph window</td></tr><tr><th scope="row"><code>1 to 9</code></th><td>One graph large, and back</td></tr><tr><th scope="row"><code>Backspace</code></th><td>Back to what was shown; with Shift, forward</td></tr><tr><th scope="row"><code>Alt+arrows</code></th><td>Another channel on X (← →) or Y (↑ ↓)</td></tr><tr><th scope="row"><code>Alt+T</code></th><td>Swap the axes</td></tr><tr><th scope="row">Mouse wheel</th><td>Zoom a graph</td></tr><tr class="is-group"><th scope="rowgroup" colspan="2">Ask the cells</th></tr><tr><th scope="row"><code>F</code></th><td>Find cells by their markers, such as CD4+ FoxP3+</td></tr><tr><th scope="row"><code>Hold Space</code></th><td>Look inside the gate under the pointer</td></tr><tr><th scope="row"><code>Hold Shift</code></th><td>Name the cells under the pointer</td></tr><tr><th scope="row"><code>Hold C</code></th><td>Follow one cell through the gates</td></tr><tr><th scope="row"><code>Hold U, hold X</code></th><td>Cells on the gate’s line, cells in no gate</td></tr><tr><th scope="row"><code>D</code></th><td>What else tells this population apart</td></tr><tr><th scope="row"><code>A, O</code></th><td>The gate on every sample, the next odd sample</td></tr><tr><th scope="row"><code>Ctrl+C</code></th><td>Copy a result as text</td></tr></tbody>
         </table>
       </div>
     </section>
