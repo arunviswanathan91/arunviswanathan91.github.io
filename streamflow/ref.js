@@ -27,26 +27,30 @@
     window.matchMedia('(min-width: 1025px)').addEventListener('change', e => { if (e.matches) hide(false); });
   }
 
+  // A picture opens at full size in the theme the reader has.
+  const dark = window.matchMedia('(prefers-color-scheme: dark)');
+  const full = () => $$('a[data-full]').forEach(a => { a.href = a.href.replace(/-(light|dark)\.webp/, dark.matches ? '-dark.webp' : '-light.webp'); });
+  dark.addEventListener('change', full); full();
+
   // Contents list: mark the section being read.
   const links = $$('.toc a[href^="#"]');
   const byId = new Map(links.map(a => [decodeURIComponent(a.getAttribute('href').slice(1)), a]));
   const targets = Array.from(byId.keys()).map(id => document.getElementById(id)).filter(Boolean);
-  if (targets.length && 'IntersectionObserver' in window) {
-    const visible = new Set();
+  if (targets.length) {
+    let now = null, wait = 0;
     const mark = () => {
-      const first = targets.find(t => visible.has(t));
-      if (!first) return;
+      wait = 0;
+      const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const at = end ? targets[targets.length - 1] : targets.filter(t => t.getBoundingClientRect().top <= window.innerHeight * .35).pop() || targets[0];
+      if (at === now) return; now = at;
       links.forEach(a => a.removeAttribute('aria-current'));
-      const a = byId.get(first.id);
+      const a = byId.get(at.id);
       a.setAttribute('aria-current', 'true');
       // keep the parent entry lit while a sub-entry is current
       const parent = a.closest('ol ol') && a.closest('ol ol').parentElement.querySelector(':scope > a');
       if (parent) parent.setAttribute('aria-current', 'true');
     };
-    const io = new IntersectionObserver(es => {
-      es.forEach(e => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-      mark();
-    }, { rootMargin: '-20% 0px -65% 0px' });
-    targets.forEach(t => io.observe(t));
+    window.addEventListener('scroll', () => { if (!wait) wait = requestAnimationFrame(mark); }, { passive: true });
+    mark();
   }
 })();

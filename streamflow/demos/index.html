@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demos | StreamFLOW</title>
+<meta name="description" content="Try gating, axis scales, compensation, discovery and panel design from StreamFLOW in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Demos | StreamFLOW">
+<meta property="og:description" content="Try gating, axis scales, compensation, discovery and panel design from StreamFLOW in the browser.">
+<meta property="og:url" content="https://arunviswanathan91.github.io/streamflow/demos/">
+<meta property="og:image" content="https://arunviswanathan91.github.io/streamflow/shots/workstation-light.webp">
+<link rel="canonical" href="https://arunviswanathan91.github.io/streamflow/demos/">
+<link rel="icon" type="image/png" href="../streamflow-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../streamflow.css">
+<link rel="stylesheet" href="../ref.css">
+<script src="../ref.js" defer></script>
+<script src="../streamflow.js" defer></script>
+<script src="../panel.js" defer></script>
+</head>
+<body>
+<!-- shell:top -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-dash" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><style>.nav__menu{display:none!important}.nav__links{display:flex!important;flex-wrap:wrap}.plot::before{content:"This plot is drawn with JavaScript, which is off in your browser. The tables on the Scorecard hold the same numbers.";display:block;padding:1.5rem;border:1px solid;max-width:40rem}.tgate__nums,.tgate__show,.pick,canvas{display:none!important}</style></noscript>
+<header class="nav" id="nav" data-state="compact">
+  <div class="nav__inner">
+    <a class="nav__brand" href="../" aria-label="StreamFLOW, start page"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a>
+    <nav class="nav__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/" aria-current="page">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a></nav>
+    <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet__head"><a class="nav__brand" href="../"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a><button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <nav class="sheet__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/" aria-current="page">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a></nav>
+  <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download for Windows</a>
+</div>
+<!-- /shell:top -->
+
+<main id="main" class="demos">
+<section class="panel ref-head" aria-labelledby="page-title">
+  <div class="wrap">
+    <h1 id="page-title" class="h1 ref-head__title">Demos</h1>
+    <p class="ref-head__lead">Five parts of the program to try in the browser, on simulated cells. For real cells, use the plot on the <a href="../">start page</a>.</p>
+    <ul class="meta-row"><li><a href="#demo_gating">Gate</a></li><li><a href="#demo_axis_scales">Axis scales</a></li><li><a href="#demo_compensation">Compensation</a></li><li><a href="#demo_discovery">Clusters</a></li><li><a href="#demo_panel">Panel</a></li></ul>
+  </div>
+</section>
+<section id="demo_gating" class="open" aria-labelledby="gating-title"><div class="wrap">
+  <h2 id="gating-title" class="h2">Draw a gate. The numbers move with it.</h2>
+  <p class="lead2" id="gating-hint">Drag on the plot to draw. Drag the gate to move it, or a handle to resize it.</p>
+  <div data-demo="gating">
+    <div class="gatebar"><div class="seg" role="radiogroup" aria-label="Gate shape" id="gating-tools"><button type="button" role="radio" aria-checked="true" data-tool="rectangle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12"/></svg>Rectangle</button><button type="button" role="radio" aria-checked="false" data-tool="ellipse"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6"/></svg>Ellipse</button><button type="button" role="radio" aria-checked="false" data-tool="polygon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l8-4 7 6-3 9-10-1z"/></svg>Polygon</button></div></div>
+    <div class="gatedemo">
+      <div>
+        <div class="plot-well gating__well"><canvas id="gating-canvas" tabindex="0" role="application" aria-roledescription="plot" aria-label="Simulated cells, FSC-A against SSC-A, with a gate you can move" aria-describedby="gating-hint gating-kbd"></canvas></div>
+        <p class="keys" id="gating-kbd">Arrow keys move the gate, Shift moves it further, Alt resizes it. Ctrl+Z takes back a step.</p>
+        <p class="sr-only" aria-live="polite" id="gating-live"></p>
+      </div>
+      <div>
+        <dl><div><dt>Cells in the gate</dt><dd id="gating-count">0</dd></div><div><dt>Of all cells</dt><dd id="gating-pct">0.0%</dd></div></dl>
+        <div class="gatedemo__btns"><button class="chip" type="button" id="gating-undo">Undo</button><button class="chip" type="button" id="gating-redo">Redo</button></div>
+        <p class="small muted">The program also has interval and quadrant gates, And, Or and Not, and a gating tree of any depth.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="demo_axis_scales" class="open" aria-labelledby="axis-title"><div class="wrap">
+  <h2 id="axis-title" class="h2">The same cells on five axis scales</h2>
+  <p class="lead2">Compensated values can fall below zero. Change the scale and watch what happens to the dim cells.</p>
+  <div class="axis-card" data-demo="axis">
+    <div class="seg axis-card__seg" role="radiogroup" aria-label="Axis scale" id="axis-seg"><button type="button" role="radio" aria-checked="false" data-scale="linear">Linear</button><button type="button" role="radio" aria-checked="false" data-scale="log">Log</button><button type="button" role="radio" aria-checked="true" data-scale="logicle">Logicle</button><button type="button" role="radio" aria-checked="false" data-scale="arcsinh">ArcSinh</button><button type="button" role="radio" aria-checked="false" data-scale="biex">FlowJo Biex</button></div>
+    <div class="axis-card__plots"><canvas id="axis-hist" role="img" aria-label="Histogram of a compensated channel, simulated"></canvas><canvas id="axis-2d" role="img" aria-label="The same channel against a second marker, simulated"></canvas></div>
+  </div>
+  <p class="axis-note" id="axis-note" aria-live="polite"></p>
+</div></section>
+
+<section id="demo_compensation" class="open" aria-labelledby="comp-title"><div class="wrap">
+  <h2 id="comp-title" class="h2">Take off the spillover, but not too much</h2>
+  <p class="lead2" id="comp-hint">Drag until the red median of the FL1-positive cells lies on the dashed line.</p>
+  <div class="compdemo" data-demo="comp">
+    <figure><figcaption>Before</figcaption><canvas id="comp-before" role="img" aria-label="Two channels before compensation, simulated"></canvas></figure>
+    <figure><figcaption>After</figcaption><canvas id="comp-after" role="img" aria-label="The same two channels after compensation, with the median of the stained cells and the negative level"></canvas></figure>
+    <div class="compdemo__side">
+      <div class="seg seg--small" role="radiogroup" aria-label="Channel pair" id="comp-pairs"><button type="button" role="radio" aria-checked="true" data-pair="0">FL1, FL2</button><button type="button" role="radio" aria-checked="false" data-pair="1">FL2, FL3</button><button type="button" role="radio" aria-checked="false" data-pair="2">FL3, FL4</button></div>
+      <div class="slider"><label for="comp-slider">Spillover, <span id="comp-pair-label">FL1 into FL2</span></label><div class="slider__row"><input type="range" id="comp-slider" min="0" max="40" step="0.5" value="5"><output id="comp-out" for="comp-slider">5.0%</output></div></div>
+      <p class="compdemo__say" id="comp-say"></p>
+      <table class="matrix" id="comp-matrix"><caption class="sr-only">Spillover matrix. Rows are source channels, columns are detectors.</caption><thead><tr><td></td><th scope="col">FL1</th><th scope="col">FL2</th><th scope="col">FL3</th><th scope="col">FL4</th></tr></thead><tbody></tbody></table>
+      <p class="small muted">In the program the matrix comes from the FCS file, a CSV, or your own single stains.</p>
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" id="comp-live"></p>
+</div></section>
+
+<section id="demo_discovery" class="open" aria-labelledby="disc-title">
+  <div class="wrap">
+    <h2 id="disc-title" class="h2">From a map to a population in your gating tree</h2>
+    <p class="lead2">Follow the four steps from left to right. The map here is simulated; the program computes UMAP and t-SNE itself.</p>
+
+    <div class="track" data-demo="discovery" id="disc-track">
+      <article class="step-card">
+        <h3 class="step-card__label">1. Pick a cluster</h3>
+        <canvas id="disc-map" tabindex="0" role="application" aria-roledescription="plot" aria-label="Simulated map of cells. Click a cluster, or use the arrow keys, to select it."></canvas>
+        <p class="step-card__cap">Click a group of cells, or use the arrow keys.</p>
+      </article>
+      <article class="step-card">
+        <h3 class="step-card__label">2. Compare methods <span id="disc-count"></span></h3>
+        <canvas id="disc-methods" role="img" aria-label="The same embedding coloured by the selected clustering method"></canvas>
+        <div class="seg seg--small" role="radiogroup" aria-label="Clustering method" id="disc-seg">
+          <button type="button" role="radio" aria-checked="true" data-method="flowsom">FlowSOM</button>
+          <button type="button" role="radio" aria-checked="false" data-method="phenograph">PhenoGraph</button>
+          <button type="button" role="radio" aria-checked="false" data-method="kmeans">k-means</button>
+        </div>
+        <p class="step-card__cap">Compare FlowSOM, PhenoGraph and k-means labels.</p>
+      </article>
+      <article class="step-card">
+        <h3 class="step-card__label">3. Read its markers</h3>
+        <div class="markers" id="disc-markers"></div>
+        <p class="mono-pill" id="disc-name">No cluster picked yet</p>
+        <p class="step-card__cap">The cluster is named from its marker profile.</p>
+      </article>
+      <article class="step-card">
+        <h3 class="step-card__label">4. Add it to the tree</h3>
+        <ul class="tree" id="disc-tree">
+          <li>All events
+            <ul><li>Live singlets<ul id="disc-tree-children"></ul></li></ul>
+          </li>
+        </ul>
+        <div class="step-card__btns">
+          <button type="button" class="btn btn--accent btn--sm" id="disc-approve" disabled>Add to the tree</button>
+          <button type="button" class="text-btn" id="disc-reset"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
+        </div>
+        <p class="step-card__cap">The cluster becomes a population in the gating tree.</p>
+      </article>
+    </div>
+    <p class="sr-only" aria-live="polite" id="disc-live"></p>
+  </div>
+</section>
+
+<section id="demo_panel" class="open" aria-labelledby="pb-title">
+  <div class="wrap">
+    <h2 id="pb-title" class="h2">Plan the panel before you stain</h2>
+    <p class="lead2">Set how strongly each antigen is expressed. Dim antigens get bright fluorochromes, each detector gets one, and dyes that spill into each other stay off the same cells. The full <a href="../features/#plan">Panel Builder</a> is part of version 0.6.0.</p>
+
+    <div class="pb" id="pb">
+      <article class="step-card pb-card pb-card--sheet" aria-labelledby="pb-sheet-label">
+        <div class="pb-card__head">
+          <p class="mono-label step-card__label" id="pb-sheet-label">Panel · human T cells</p>
+        </div>
+        <div class="pb-tablewrap"><table class="pb-table">
+          <thead><tr><th scope="col">Antigen</th><th scope="col">Expression</th><th scope="col">Fluorochrome</th><th scope="col" class="pb-col-det">Detector</th></tr></thead>
+          <tbody id="pb-rows"></tbody>
+        </table></div>
+        <div class="step-card__btns pb-actions">
+          <button type="button" class="btn btn--accent btn--sm" id="pb-suggest"><svg class="ico" aria-hidden="true"><use href="#i-wand"/></svg>Suggest fluorochromes</button>
+          <button type="button" class="text-btn" id="pb-reset"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>Clear</button>
+        </div>
+      </article>
+
+      <article class="step-card pb-card pb-card--cyt" aria-labelledby="pb-cyt-label">
+        <p class="mono-label step-card__label" id="pb-cyt-label">Cytometer · 4 lasers, 11 detectors</p>
+        <div class="pb-cyt" id="pb-cyt"></div>
+        <dl class="pb-checks" id="pb-checks"></dl>
+      </article>
+
+      <article class="step-card pb-card pb-card--spec" aria-labelledby="pb-spec-label">
+        <p class="mono-label step-card__label" id="pb-spec-label">Panel spectra on this cytometer</p>
+        <canvas id="pb-spec" role="img" aria-label="Emission of each chosen fluorochrome, one row per laser, over the detector filter bands. Dashed curves are dyes also excited by that laser."></canvas>
+        <p class="step-card__cap">One row per laser. Shaded bands are the detector filters; a dashed curve is a fluorochrome that this laser also excites, which is where spillover comes from.</p>
+      </article>
+    </div>
+    <p class="sr-only" aria-live="polite" id="pb-live"></p>
+    <p class="small muted footnote">The curves here are simplified from each dye’s published peaks, with brightness in five classes. The program uses 1,381 measured spectra, your own lasers and filters, and 12,805 antibody records.</p>
+  </div>
+</section><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></symbol><symbol id="i-wand" viewBox="0 0 24 24"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></symbol></svg>
+</main>
+
+<!-- shell:foot -->
+<footer class="sitefoot">
+  <div class="wrap sitefoot__in">
+    <p><strong>StreamFLOW</strong> 0.6.0, for Windows. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/" aria-current="page">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
+    <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
+  </div>
+</footer>
+<!-- /shell:foot -->
+</body>
+</html>

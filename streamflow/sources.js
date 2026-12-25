@@ -137,6 +137,7 @@
     nodes.forEach(n => { if (!visible(n)) return; const d = (n.x * sx() - x) ** 2 + (n.y - y) ** 2; const rr = Math.max(bd, (radius(n) + 6) ** 2); if (d < rr && d <= (best ? best.d : rr)) best = { n, d }; });
     return { n: best && best.n, x, y };
   }
+  canvas.addEventListener('touchstart', e => { if (e.touches.length === 1 && at(e.touches[0]).n) e.preventDefault(); }, { passive: false });
   canvas.addEventListener('pointerdown', e => {
     const h = at(e); if (!h.n) return;
     drag = h.n.fixed ? null : h.n; canvas.setPointerCapture(e.pointerId);
@@ -168,19 +169,35 @@
     if (!raf) draw();
   }
 
-  // filters
-  document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
-    filter = b.dataset.filter;
-    document.querySelectorAll('[data-filter]').forEach(o => o.setAttribute('aria-checked', String(o === b)));
-    document.querySelectorAll('#sources-table tbody tr').forEach(tr => { tr.hidden = !(filter === 'all' || tr.dataset.rel === filter); });
+  // filters: one tab stop, arrow keys move between them
+  const fb = Array.from(document.querySelectorAll('[data-filter]')), shown = document.getElementById('sources-shown');
+  const setFilter = (b, focus) => {
+    filter = b.dataset.filter; let k = 0;
+    fb.forEach(o => { o.setAttribute('aria-checked', String(o === b)); o.tabIndex = o === b ? 0 : -1; });
+    if (focus) b.focus();
+    closeRow();
+    document.querySelectorAll('#sources-table tbody tr').forEach(tr => { tr.hidden = !(filter === 'all' || tr.dataset.rel === filter); if (!tr.hidden) k++; });
+    if (shown) shown.textContent = `${k} projects`;
     if (selected && !visible(selected)) select(null);
-    kick(0.6);
-  }));
-  // table rows select their node
-  document.querySelectorAll('#sources-table [data-node]').forEach(b => b.addEventListener('click', () => {
-    const n = byId.get(b.dataset.node); select(n);
-    canvas.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-  }));
+    settle();
+  };
+  fb.forEach((b, i) => {
+    b.tabIndex = i ? -1 : 0;
+    b.addEventListener('click', () => setFilter(b));
+    b.addEventListener('keydown', e => { const q = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!q) return; e.preventDefault(); setFilter(fb[(i + q + fb.length) % fb.length], true); });
+  });
+  // a table row opens its details in place, and marks its project in the graph
+  let openRow = null;
+  function closeRow() { if (!openRow) return; openRow.tr.remove(); openRow.b.setAttribute('aria-expanded', 'false'); openRow = null; }
+  document.querySelectorAll('#sources-table [data-node]').forEach(b => {
+    b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', () => {
+      const same = openRow && openRow.b === b; closeRow(); if (same) { select(null); return; }
+      const n = byId.get(b.dataset.node), tr = document.createElement('tr'); tr.className = 'src-open';
+      tr.innerHTML = `<td colspan="4"><p>${n.what}${n.how ? ' ' + n.how : ''}</p>${n.url ? `<a href="${n.url}" rel="noopener">${n.urlLabel || 'Project page'}</a>` : ''}</td>`;
+      b.closest('tr').after(tr); b.setAttribute('aria-expanded', 'true'); openRow = { tr, b }; select(n);
+    });
+  });
   // keyboard on the canvas: arrows walk the visible projects
   canvas.addEventListener('keydown', e => {
     if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Escape'].includes(e.key)) return;
@@ -194,8 +211,9 @@
 
   new ResizeObserver(() => { size(); if (!raf) draw(); }).observe(canvas.parentElement);
   size();
-  if (reduce) { for (let i = 0; i < 400; i++) step(); heat = 0; draw(); }
-  else kick(1);
+  // the graph is laid out before it is first drawn, so it never swims into place
+  function settle() { heat = 1; for (let i = 0; i < 260; i++) step(); heat = 0; draw(); }
+  settle();
   select(null);
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!raf) draw(); });
 })();

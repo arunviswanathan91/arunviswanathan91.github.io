@@ -41,17 +41,19 @@
     node.addEventListener('blur', hideTip);
   }
 
+  // drawn at its real width, so the lettering keeps its size on a phone
+  const fit = fig => Math.max(230, Math.min(720, Math.floor(fig.querySelector('.chart__plot').clientWidth) || 720));
   function svgFor(fig, w, h) {
     const holder = fig.querySelector('.chart__plot');
     holder.textContent = '';
-    const svg = el('svg', { viewBox: `0 0 ${w} ${h}`, width: '100%', preserveAspectRatio: 'xMinYMin meet', 'aria-hidden': 'false' }, holder);
+    const svg = el('svg', { viewBox: `0 0 ${w} ${h}`, width: w <= 720 ? w : '100%', height: h, preserveAspectRatio: 'xMinYMin meet', 'aria-hidden': 'false' }, holder);
     return svg;
   }
   const niceMax = v => { const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p; return 10 * p; };
 
   // ---------- line: ordered runs, one series ----------
   function line(fig, d) {
-    const W = 720, H = 300, m = { l: 56, r: 24, t: 20, b: 52 };
+    const W = fit(fig), H = 300, m = { l: 56, r: 24, t: 20, b: 52 };
     const svg = svgFor(fig, W, H);
     const pts = d.points, n = pts.length;
     const ymax = niceMax(Math.max(...pts.map(p => p.y)) * 1.05);
@@ -63,7 +65,7 @@
       el('text', { x: m.l - 10, y: yy + 4, class: 'tick', 'text-anchor': 'end' }, svg).textContent = fmt(v, 0);
     }
     pts.forEach((p, i) => {
-      if (i % Math.ceil(n / 7) === 0 || i === n - 1) el('text', { x: x(i), y: H - m.b + 22, class: 'tick', 'text-anchor': 'middle' }, svg).textContent = p.x;
+      if (i % Math.ceil(n / (W < 520 ? 3 : 7)) === 0 && n - 1 - i >= n / (W < 520 ? 4 : 9) || i === n - 1) el('text', { x: x(i), y: H - m.b + 22, class: 'tick', 'text-anchor': 'middle' }, svg).textContent = p.x;
     });
     el('path', { d: pts.map((p, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(p.y)).join(' '), class: 'series series--accent' }, svg);
     pts.forEach((p, i) => {
@@ -109,7 +111,7 @@
   // ---------- pairs: ours against a baseline, per row ----------
   function pairs(fig, d) {
     const rows = d.rows;
-    const W = 720, rowH = 40, m = { l: 150, r: 40, t: 34, b: 34 };
+    const W = fit(fig), slim = W < 520, rowH = 40, m = { l: slim ? 96 : 150, r: slim ? 16 : 40, t: slim ? 54 : 34, b: 34 };
     const H = m.t + m.b + rows.length * rowH;
     const svg = svgFor(fig, W, H);
     const lo = d.min == null ? 0 : d.min, hi = d.max == null ? 1 : d.max;
@@ -120,11 +122,11 @@
       el('text', { x: x(v), y: H - m.b + 20, class: 'tick', 'text-anchor': 'middle' }, svg).textContent = fmt(v, 1);
     }
     // legend, top left, text in text inks; the mark beside it carries the identity
-    el('circle', { cx: m.l + 6, cy: 14, r: 5.5, class: 'dot dot--accent' }, svg);
-    el('text', { x: m.l + 18, y: 18, class: 'tick' }, svg).textContent = d.ours;
-    const off = m.l + 30 + d.ours.length * 7.2;
-    el('circle', { cx: off, cy: 14, r: 5.5, class: 'dot dot--context' }, svg);
-    el('text', { x: off + 12, y: 18, class: 'tick' }, svg).textContent = d.base;
+    el('circle', { cx: slim ? 8 : m.l + 6, cy: 14, r: 5.5, class: 'dot dot--accent' }, svg);
+    el('text', { x: slim ? 20 : m.l + 18, y: 18, class: 'tick' }, svg).textContent = d.ours;
+    const off = slim ? 8 : m.l + 30 + d.ours.length * 7.2, low = slim ? 18 : 0;
+    el('circle', { cx: off, cy: 14 + low, r: 5.5, class: 'dot dot--context' }, svg);
+    el('text', { x: off + 12, y: 18 + low, class: 'tick' }, svg).textContent = d.base;
     rows.forEach((r, i) => {
       const yy = m.t + i * rowH + rowH / 2;
       const g = el('g', {}, svg);
@@ -142,7 +144,7 @@
     const holder = fig.querySelector('.chart__plot');
     const wide = holder.clientWidth || 720;
     const perRow = Math.max(2, Math.min(d.nodes.length, wide < 560 ? 2 : wide < 900 ? 3 : 4));
-    const W = Math.max(320, Math.min(wide, 960)), bw = (W - (perRow - 1) * 36) / perRow, bh = 74, gapY = 46;
+    const W = Math.max(230, Math.min(wide, 960)), bw = (W - (perRow - 1) * 36) / perRow, bh = 74, gapY = 46;
     const rows = Math.ceil(d.nodes.length / perRow);
     const H = rows * bh + (rows - 1) * gapY + 8;
     const svg = svgFor(fig, W, H);

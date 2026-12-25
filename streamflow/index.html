@@ -3,809 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StreamFLOW | Flow-cytometry analysis for Windows</title>
-<meta name="description" content="StreamFLOW is an open-source flow-cytometry analysis program for Windows, written in Rust and shipped as one executable. It covers gating, compensation, spectral unmixing, discovery and analysis modules. This page has four browser demos on synthetic data.">
+<title>StreamFLOW: flow cytometry analysis for Windows</title>
+<meta name="description" content="A free Windows program for flow cytometry: panel design, quality control, compensation, gating, discovery, imaging and statistics, checked on public data against established tools.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="StreamFLOW | Flow-cytometry analysis for Windows">
-<meta property="og:description" content="StreamFLOW is an open-source flow-cytometry analysis program for Windows, written in Rust and shipped as one executable. It covers gating, compensation, spectral unmixing, discovery and analysis modules. This page has four browser demos on synthetic data.">
+<meta property="og:title" content="StreamFLOW: flow cytometry analysis for Windows">
+<meta property="og:description" content="A free Windows program for flow cytometry: panel design, quality control, compensation, gating, discovery, imaging and statistics, checked on public data against established tools.">
 <meta property="og:url" content="https://arunviswanathan91.github.io/streamflow/">
-<meta property="og:image" content="https://arunviswanathan91.github.io/streamflow/streamflow-icon.png">
+<meta property="og:image" content="https://arunviswanathan91.github.io/streamflow/shots/workstation-light.webp">
 <link rel="canonical" href="https://arunviswanathan91.github.io/streamflow/">
 <link rel="icon" type="image/png" href="streamflow-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=PT+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="streamflow.css">
-<script>
-  document.documentElement.classList.add('js');
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
-  // Failsafe: if the page script never runs, drop the hidden pre-reveal state so nothing stays invisible.
-  setTimeout(function () { if (!window.__sf) document.documentElement.classList.remove('motion'); }, 2500);
-</script>
-<script src="streamflow.js" defer></script>
-<script src="panel.js" defer></script>
+<link rel="stylesheet" href="ref.css">
+<script src="ref.js" defer></script>
+<script src="plots.js" defer></script>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
-    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
-    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
-    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
-    <symbol id="i-git-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
-    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
-    <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></symbol>
-    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
-    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
-  </defs>
-</svg>
-
+<!-- shell:top -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-dash" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol></defs></svg>
 <a class="skip-link" href="#main">Skip to content</a>
-
-<!-- Navigation: sits over the hero panel, becomes a compact dark pill once the hero has scrolled away -->
-<header class="nav" id="nav" data-state="top">
+<noscript><style>.nav__menu{display:none!important}.nav__links{display:flex!important;flex-wrap:wrap}.plot::before{content:"This plot is drawn with JavaScript, which is off in your browser. The tables on the Scorecard hold the same numbers.";display:block;padding:1.5rem;border:1px solid;max-width:40rem}.tgate__nums,.tgate__show,.pick,canvas{display:none!important}</style></noscript>
+<header class="nav" id="nav" data-state="compact">
   <div class="nav__inner">
-    <a class="nav__brand" href="#top" aria-label="StreamFLOW, back to top">
-      <img src="streamflow-icon.png" alt="" width="28" height="28">
-      <span>StreamFLOW</span>
-    </a>
-    <nav class="nav__links" aria-label="Page">
-      <a href="#demo_gating" data-spy="demo_gating">Demos</a>
-      <a href="#feature_index" data-spy="feature_index">Features</a>
-      <a href="methods/">Methods</a>
-      <a href="scorecard/">Scorecard</a>
-      <a href="sources/">Sources</a>
-      <a href="docs/">Docs</a>
-    </nav>
-    <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases">
-      <span class="nav__cta-label">Download for Windows</span>
-      <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-    </a>
-    <a class="nav__cta-icon" href="https://github.com/arunviswanathan91/StreamFlow/releases" aria-label="Download for Windows">
-      <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
-    </a>
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
-      <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
-    </button>
+    <a class="nav__brand" href="./" aria-label="StreamFLOW, start page"><img src="streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a>
+    <nav class="nav__links" aria-label="Site"><a href="features/">Features</a><a href="demos/">Demos</a><a href="scorecard/">Scorecard</a><a href="datasets/">Datasets</a><a href="methods/">Methods</a><a href="sources/">Sources</a><a href="docs/">Docs</a></nav>
+    <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </header>
-
 <div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-  <div class="sheet__head">
-    <span class="nav__brand"><img src="streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></span>
-    <button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
-  </div>
-  <nav class="sheet__links" aria-label="Page">
-    <a href="#demo_gating">Demos</a>
-    <a href="#feature_index">Features</a>
-    <a href="#validation">Validation</a>
-    <a href="#download">Download</a>
-    <a href="#faq">FAQ</a>
-    <a href="methods/">Methods</a>
-    <a href="scorecard/">Scorecard</a>
-    <a href="sources/">Sources</a>
-    <a href="docs/">Docs</a>
-  </nav>
-  <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+  <div class="sheet__head"><a class="nav__brand" href="./"><img src="streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a><button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <nav class="sheet__links" aria-label="Site"><a href="features/">Features</a><a href="demos/">Demos</a><a href="scorecard/">Scorecard</a><a href="datasets/">Datasets</a><a href="methods/">Methods</a><a href="sources/">Sources</a><a href="docs/">Docs</a></nav>
+  <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download for Windows</a>
 </div>
+<!-- /shell:top -->
 
-<main id="main">
+<main id="main" class="home">
 
-<!-- ============ HERO ============ -->
-<section id="top" class="panel hero" aria-labelledby="hero-title">
-  <div class="hero__plot" aria-hidden="true">
-    <canvas id="hero-canvas"></canvas>
-  </div>
-  <div class="hero__fade" aria-hidden="true"></div>
-  <p class="sim-pill hero__sim" data-rise>Browser simulation · Synthetic data</p>
-
-  <div class="hero__content">
-    <p class="eyebrow" data-rise><span class="eyebrow__mark" aria-hidden="true"></span>StreamFLOW · Open source</p>
-    <h1 id="hero-title" class="display hero__title">
-      <span class="line" data-rise>Flow cytometry</span>
-      <span class="line" data-rise>analysis as one native</span>
-      <span class="line" data-rise>Windows program.</span>
-    </h1>
-    <p class="hero__sub" data-rise>Gating, compensation, spectral unmixing, clustering and analysis modules, written in Rust and tested against established reference implementations.</p>
-  </div>
-
-  <div class="hero__foot">
-    <ul class="meta-row" data-rise>
-      <li>+ Rust · Single .exe</li>
-      <li>+ Apache 2.0</li>
-      <li>+ Windows 10 / 11 · 64-bit</li>
-    </ul>
-    <div class="hero__statement" data-rise>
-      <p class="h3">No installer, no Java, no Python. Download one file and double-click it.</p>
-      <div class="btn-row">
-        <a class="btn btn--accent" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-        <a class="btn btn--light" href="#demo_gating">Try the demos <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-      </div>
+<section class="open first" aria-labelledby="hero-title">
+  <div class="wrap first__in">
+    <div class="first__say">
+      <h1 id="hero-title" class="h1">Flow cytometry analysis, from the panel to the report.</h1>
+      <p class="first__lead">StreamFLOW is a free Windows program. It plans panels, cleans and compensates runs, gates, finds populations, compares groups and writes up what you did. Its numbers are checked against the tools labs already trust.</p>
+      <div class="btn-row"><a class="btn btn--accent" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download 0.6.0 for Windows</a><a class="btn btn--outline" href="scorecard/">See how it was tested</a></div>
+      <p class="small muted">One 35 MB file. Nothing else to install. Windows 10 or 11, 64-bit.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============ WHY ============ -->
-<section id="why_streamflow" class="open why" aria-labelledby="why-title">
-  <div class="wrap">
-    <p class="dot-label" data-reveal><span aria-hidden="true"></span>Why it exists</p>
-    <div class="why__grid">
-      <h2 id="why-title" class="h2 why__title" data-reveal>Match the FlowJo workflow where it counts. Improve on it where it doesn't.</h2>
-      <div class="why__side">
-        <figure class="why__tile" data-reveal>
-          <img src="streamflow-icon.png" alt="StreamFLOW application icon" width="96" height="96">
-          <figcaption class="mono-label">+ StreamFLOW-&lt;version&gt;-win-x64.exe</figcaption>
-        </figure>
-        <p class="small muted" data-reveal>Undo that works. Gate statistics that update while you draw. A real before and after preview for compensation. Analysis modules you interact with instead of static images.</p>
-      </div>
-    </div>
-    <ul class="rule-row" data-reveal>
-      <li>No installer</li>
-      <li>No Java</li>
-      <li>No Python</li>
-      <li>No Visual C++ redistributable</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ DEMO 01 GATING ============ -->
-<section id="demo_gating" class="panel demo-gating" aria-labelledby="gating-title">
-  <div class="wrap">
-    <div class="split-head">
-      <div data-reveal>
-        <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Demo 01 · Gating</p>
-        <h2 id="gating-title" class="h2">Draw a gate. Watch the numbers move with it.</h2>
-      </div>
-      <p class="muted split-head__aside" data-reveal>Gate statistics update while you drag a handle, and undo steps back through every edit. Pick a gate tool with the arrows, then draw on the plot.</p>
-    </div>
-
-    <div class="gating" data-demo="gating" data-reveal>
-      <div class="gating__active">
-        <div class="plot-well gating__well">
-          <canvas id="gating-canvas" tabindex="0" role="img" aria-label="Synthetic FSC-A by SSC-A plot with an editable gate" aria-describedby="gating-hint gating-kbd"></canvas>
-          <p class="sim-pill plot-well__pill">Browser simulation · Synthetic data</p>
-          <p class="mono-label plot-well__tool" id="gating-tool-name">Rectangle gate</p>
-        </div>
-        <div class="statsbar">
-          <dl class="statsbar__stats">
-            <div><dt>Events in gate</dt><dd id="gating-count">0</dd></div>
-            <div><dt>% of parent</dt><dd id="gating-pct">0.0%</dd></div>
-          </dl>
-          <div class="statsbar__actions">
-            <button class="icon-btn" type="button" id="gating-undo" aria-label="Undo"><svg class="ico" aria-hidden="true"><use href="#i-undo"/></svg></button>
-            <button class="icon-btn" type="button" id="gating-redo" aria-label="Redo"><svg class="ico" aria-hidden="true"><use href="#i-redo"/></svg></button>
-          </div>
-        </div>
-        <p class="sr-only" aria-live="polite" id="gating-live"></p>
-        <p class="sr-only" id="gating-kbd">With the plot focused, arrow keys move the gate, Shift with arrows moves it further, Alt with arrows resizes it, and Control Z undoes.</p>
-      </div>
-      <div class="gating__previews">
-        <button class="preview" type="button" data-tool="ellipse"><canvas aria-hidden="true"></canvas><span class="mono-label">Ellipse</span></button>
-        <button class="preview" type="button" data-tool="polygon"><canvas aria-hidden="true"></canvas><span class="mono-label">Polygon</span></button>
-      </div>
-    </div>
-
-    <div class="carousel-ctrl" data-reveal>
-      <div class="dots" role="group" aria-label="Gate tool">
-        <button type="button" class="dot" data-tool="rectangle" aria-label="Rectangle gate" aria-pressed="true"></button>
-        <button type="button" class="dot" data-tool="ellipse" aria-label="Ellipse gate" aria-pressed="false"></button>
-        <button type="button" class="dot" data-tool="polygon" aria-label="Polygon gate" aria-pressed="false"></button>
-      </div>
-      <p class="small muted carousel-ctrl__hint" id="gating-hint">Drag on the plot to draw. Drag the gate to move it, or a handle to resize it.</p>
-      <div class="arrows">
-        <button type="button" class="round-btn" id="gating-prev" aria-label="Previous gate tool"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
-        <button type="button" class="round-btn" id="gating-next" aria-label="Next gate tool"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-      </div>
-    </div>
-    <p class="small muted footnote" data-reveal>The app also has interval and quadrant gates, Boolean And, Or and Not, and a gating tree of any depth.</p>
-  </div>
-</section>
-
-<!-- ============ DEMO 02 AXIS SCALES ============ -->
-<section id="demo_axis_scales" class="open" aria-labelledby="axis-title">
-  <div class="wrap">
-    <div class="divided-head">
-      <h2 id="axis-title" class="h2" data-reveal>One population, five axis scales.</h2>
-      <span class="divided-head__rule" aria-hidden="true"></span>
-      <div data-reveal>
-        <p class="square-tag"><span aria-hidden="true"></span>Demo 02</p>
-        <p class="small muted">Compensated data can go below zero. Switch the transform and see how each one treats the spread around the dim population. In the app, the Logicle transform is tested against FlowUtils.</p>
-      </div>
-    </div>
-    <hr class="rule">
-
-    <div class="axis-card" data-demo="axis" data-reveal="scale">
-      <div class="axis-card__plots">
-        <canvas id="axis-hist" role="img" aria-label="Synthetic histogram of a compensated channel"></canvas>
-        <canvas id="axis-2d" role="img" aria-label="Synthetic pseudocolour plot of the same channel against a second marker"></canvas>
-      </div>
-      <p class="sim-pill axis-card__pill">Browser simulation · Synthetic data</p>
-      <div class="seg axis-card__seg" role="radiogroup" aria-label="Axis scale" id="axis-seg">
-        <button type="button" role="radio" aria-checked="false" data-scale="linear">Linear</button>
-        <button type="button" role="radio" aria-checked="false" data-scale="log">Log</button>
-        <button type="button" role="radio" aria-checked="true" data-scale="logicle">Logicle</button>
-        <button type="button" role="radio" aria-checked="false" data-scale="arcsinh">ArcSinh</button>
-        <button type="button" role="radio" aria-checked="false" data-scale="biex">FlowJo Biex</button>
-      </div>
-      <div class="caption-bar">
-        <span>(02) Axis scales</span>
-        <span class="caption-bar__rule" aria-hidden="true"></span>
-        <span class="caption-bar__names" aria-hidden="true">
-          <span data-name="linear">Linear</span> · <span data-name="log">Log</span> · <span data-name="logicle">Logicle</span> · <span data-name="arcsinh">ArcSinh</span> · <span data-name="biex">FlowJo Biex</span>
-        </span>
-        <span class="caption-bar__active" id="axis-active">Logicle</span>
-      </div>
-    </div>
-    <p class="small muted axis-note" id="axis-note" aria-live="polite"></p>
-  </div>
-</section>
-
-<!-- ============ DEMO 03 COMPENSATION ============ -->
-<section id="demo_compensation" class="panel" aria-labelledby="comp-title">
-  <div class="wrap">
-    <div class="mosaic" data-demo="comp">
-      <div class="tile tile--plot tile--before" data-reveal>
-        <canvas id="comp-before" role="img" aria-label="Synthetic uncompensated two-channel plot"></canvas>
-        <p class="mono-label tile__tag">Before</p>
-        <p class="sim-pill tile__pill">Browser simulation · Synthetic data</p>
-      </div>
-
-      <div class="tile tile--text tile--control" data-reveal>
-        <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Demo 03 · Compensation</p>
-        <h2 id="comp-title" class="h3">See compensation before you commit to it.</h2>
-        <p class="small muted">Drag the spillover value and compare the plot before and after compensation. In the app, the before and after view works on any channel pair.</p>
-        <div class="slider">
-          <label for="comp-slider" class="mono-label">Spillover <span id="comp-pair-label">FL1 into FL2</span></label>
-          <div class="slider__row">
-            <input type="range" id="comp-slider" min="0" max="40" step="0.5" value="5">
-            <output id="comp-out" for="comp-slider" class="mono">5.0%</output>
-          </div>
-        </div>
-      </div>
-
-      <div class="tile tile--plot tile--after" data-reveal>
-        <canvas id="comp-after" role="img" aria-label="Synthetic compensated two-channel plot"></canvas>
-        <p class="mono-label tile__tag">After</p>
-        <div class="chan-list" role="radiogroup" aria-label="Channel pair" id="comp-pairs">
-          <button type="button" role="radio" aria-checked="true" data-pair="0">FL1 · FL2</button>
-          <button type="button" role="radio" aria-checked="false" data-pair="1">FL2 · FL3</button>
-          <button type="button" role="radio" aria-checked="false" data-pair="2">FL3 · FL4</button>
-        </div>
-      </div>
-
-      <div class="tile tile--text tile--sources" data-reveal>
-        <ul class="icon-list">
-          <li><svg class="ico" aria-hidden="true"><use href="#i-database"/></svg><p><strong>Embedded matrix</strong>Read from the FCS file.</p></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-sheet"/></svg><p><strong>CSV import</strong>Bring a matrix you already have.</p></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-wand"/></svg><p><strong>Guided wizard</strong>Build one from single-stain controls with medians, slope or refined regression.</p></li>
-        </ul>
-      </div>
-
-      <div class="tile tile--text tile--matrix" data-reveal>
-        <p class="mono-label">Spillover matrix</p>
-        <table class="matrix" id="comp-matrix">
-          <caption class="sr-only">Synthetic spillover matrix. Rows are source channels, columns are detectors.</caption>
-          <thead><tr><td></td><th scope="col">FL1</th><th scope="col">FL2</th><th scope="col">FL3</th><th scope="col">FL4</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-
-      <div class="tile tile--text tile--stat" data-reveal>
-        <p class="stat-num">3</p>
-        <p class="small muted">spectral unmixing solvers: OLS, WLS and NNLS, with per-cell autofluorescence.</p>
-      </div>
-    </div>
-    <p class="small muted footnote" id="comp-hint" data-reveal>Drag the slider until the FL1-positive population in the After plot sits level. The synthetic data was generated with a known spillover, so there is a right answer.</p>
-    <p class="sr-only" aria-live="polite" id="comp-live"></p>
-  </div>
-</section>
-
-<!-- ============ DEMO 04 DISCOVERY ============ -->
-<section id="demo_discovery" class="open" aria-labelledby="disc-title">
-  <div class="wrap">
-    <p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__mark" aria-hidden="true"></span>Demo 04 · Discovery</p>
-    <div class="link-head">
-      <h2 id="disc-title" class="h2" data-reveal>From an embedding to a population in your gating tree.</h2>
-      <a class="text-link" href="#feature_index" data-reveal>See all features <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-    </div>
-
-    <div class="track" data-demo="discovery" id="disc-track">
-      <article class="step-card" data-reveal="slide">
-        <p class="mono-label step-card__label">01 Embed</p>
-        <p class="sim-pill step-card__pill">Browser simulation · Synthetic data</p>
-        <canvas id="disc-map" tabindex="0" role="img" aria-label="Synthetic embedding. Click a cluster, or use the arrow keys, to select it."></canvas>
-        <p class="step-card__cap">Pick a cluster on the map.</p>
-      </article>
-      <article class="step-card" data-reveal="slide">
-        <p class="mono-label step-card__label">02 Cluster</p>
-        <canvas id="disc-methods" role="img" aria-label="The same embedding coloured by the selected clustering method"></canvas>
-        <div class="seg seg--small" role="radiogroup" aria-label="Clustering method" id="disc-seg">
-          <button type="button" role="radio" aria-checked="true" data-method="flowsom">FlowSOM</button>
-          <button type="button" role="radio" aria-checked="false" data-method="phenograph">PhenoGraph</button>
-          <button type="button" role="radio" aria-checked="false" data-method="kmeans">k-means</button>
-        </div>
-        <p class="step-card__cap">Compare FlowSOM, PhenoGraph and k-means labels.</p>
-      </article>
-      <article class="step-card">
-        <p class="mono-label step-card__label">03 Name</p>
-        <div class="markers" id="disc-markers"></div>
-        <p class="mono-pill" id="disc-name">Select a cluster</p>
-        <p class="step-card__cap">The cluster is named from its marker profile.</p>
-      </article>
-      <article class="step-card">
-        <p class="mono-label step-card__label">04 Approve</p>
-        <ul class="tree" id="disc-tree">
-          <li>All events
-            <ul><li>Live singlets<ul id="disc-tree-children"></ul></li></ul>
-          </li>
-        </ul>
-        <div class="step-card__btns">
-          <button type="button" class="btn btn--accent btn--sm" id="disc-approve" disabled>Approve</button>
-          <button type="button" class="text-btn" id="disc-reset"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
-        </div>
-        <p class="step-card__cap">The cluster becomes a population in the gating tree.</p>
-      </article>
-    </div>
-    <p class="sr-only" aria-live="polite" id="disc-live"></p>
-    <p class="small muted footnote" data-reveal>The layout here is simulated. The app computes UMAP and t-SNE natively and is tested against umap-learn and openTSNE.</p>
-  </div>
-</section>
-
-<!-- ============ DEMO 05: PANEL BUILDER ============ -->
-<section id="demo_panel" class="open" aria-labelledby="pb-title">
-  <div class="wrap">
-    <div class="split-head">
-      <div data-reveal>
-        <p class="eyebrow eyebrow--light"><span class="eyebrow__mark" aria-hidden="true"></span>Demo 05 · Panel builder</p>
-        <h2 id="pb-title" class="h2">Plan the panel before you stain.</h2>
-      </div>
-      <div class="split-head__aside" data-reveal>
-        <p class="muted">Set how strongly each antigen is expressed. The Panel Builder gives the dimmest antigens the brightest fluorochromes, puts one fluorochrome on each detector of your cytometer, and keeps dyes that spill into each other apart on cells that carry both markers.</p>
-        <p class="pb-status"><span class="tag tag--dev">In development</span></p>
-      </div>
-    </div>
-
-    <div class="pb" id="pb">
-      <article class="step-card pb-card pb-card--sheet" aria-labelledby="pb-sheet-label">
-        <div class="pb-card__head">
-          <p class="mono-label step-card__label" id="pb-sheet-label">01 Panel · human T cells</p>
-          <p class="sim-pill">Browser simulation · Schematic spectra</p>
-        </div>
-        <table class="pb-table">
-          <thead><tr><th scope="col">Antigen</th><th scope="col">Expression</th><th scope="col">Fluorochrome</th><th scope="col" class="pb-col-det">Detector</th></tr></thead>
-          <tbody id="pb-rows"></tbody>
-        </table>
-        <div class="step-card__btns pb-actions">
-          <button type="button" class="btn btn--accent btn--sm" id="pb-suggest"><svg class="ico" aria-hidden="true"><use href="#i-wand"/></svg>Suggest fluorochromes</button>
-          <button type="button" class="text-btn" id="pb-reset"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>Clear</button>
-        </div>
-      </article>
-
-      <article class="step-card pb-card pb-card--cyt" aria-labelledby="pb-cyt-label">
-        <p class="mono-label step-card__label" id="pb-cyt-label">02 Cytometer · 4 lasers, 11 detectors</p>
-        <div class="pb-cyt" id="pb-cyt"></div>
-        <dl class="pb-checks" id="pb-checks"></dl>
-      </article>
-
-      <article class="step-card pb-card pb-card--spec" aria-labelledby="pb-spec-label">
-        <p class="mono-label step-card__label" id="pb-spec-label">03 Panel spectra on this cytometer</p>
-        <canvas id="pb-spec" role="img" aria-label="Emission of each chosen fluorochrome, one row per laser, over the detector filter bands. Dashed curves are dyes also excited by that laser."></canvas>
-        <p class="step-card__cap">One row per laser. Shaded bands are the detector filters; a dashed curve is a fluorochrome that this laser also excites, which is where spillover comes from.</p>
-      </article>
-    </div>
-    <p class="sr-only" aria-live="polite" id="pb-live"></p>
-    <p class="small muted footnote" data-reveal>Spectra here are schematic, drawn from each fluorochrome's published excitation and emission peaks, with brightness rounded to five classes. The Panel Builder works from the StreamFLOW dye database, lets you edit the cytometer's lasers and filters, lists the antibody products sold for each antigen with their RRIDs, and exports an order list. It is in development and not yet in a release.</p>
-  </div>
-</section>
-
-<!-- ============ FEATURE INDEX ============ -->
-<section id="feature_index" class="panel" aria-labelledby="fi-title">
-  <div class="wrap">
-    <div class="split-head split-head--top">
-      <div data-reveal>
-        <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Feature index</p>
-        <h2 id="fi-title" class="h2">Everything in the program, by area.</h2>
-      </div>
-      <p class="muted split-head__aside" data-reveal>The full list from the project README, grouped the way the app is laid out. Select an area to see what it covers.</p>
-    </div>
-    <hr class="rule rule--dark">
-
-    <div class="fi" id="fi">
-      <button class="fi__row" type="button" aria-expanded="true" aria-controls="fi-1" data-reveal><span>Gating</span><sup>[01]</sup><svg class="ico fi__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-      <div class="fi__detail" id="fi-1" role="region" aria-label="Gating">
-        <div class="fi__detail-in">
-          <h3 class="h3">Gating</h3>
-          <ul class="plus-list">
-            <li>Pseudocolour, dot, contour, density, zebra and histogram plots.</li>
-            <li>Rectangle, ellipse, polygon, interval and quadrant gates. Boolean And, Or and Not.</li>
-            <li>Move and resize with handles, a gating tree of any depth, detachable windows, and undo and redo.</li>
-            <li>Groups apply a gate to every sample in a group, keep them in sync, or release one sample to edit on its own.</li>
-            <li>FMO reference lines per channel, and a compare strip with the same population across every sample on shared axes.</li>
-          </ul>
-        </div>
-      </div>
-
-      <button class="fi__row" type="button" aria-expanded="false" aria-controls="fi-2" data-reveal><span>Compensation</span><sup>[02]</sup><svg class="ico fi__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-      <div class="fi__detail" id="fi-2" role="region" aria-label="Compensation" hidden>
-        <div class="fi__detail-in">
-          <h3 class="h3">Compensation</h3>
-          <ul class="plus-list">
-            <li>Use the matrix embedded in the file, or import one from CSV.</li>
-            <li>Compute one from single-stain controls in a guided wizard, using medians, slope or refined regression.</li>
-            <li>A per-control scatter gate and a before and after view on any channel pair.</li>
-            <li>Spreading and similarity tables.</li>
-          </ul>
-        </div>
-      </div>
-
-      <button class="fi__row" type="button" aria-expanded="false" aria-controls="fi-3" data-reveal><span>Spectral unmixing</span><sup>[03]</sup><svg class="ico fi__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-      <div class="fi__detail" id="fi-3" role="region" aria-label="Spectral unmixing" hidden>
-        <div class="fi__detail-in">
-          <h3 class="h3">Spectral unmixing</h3>
-          <ul class="plus-list">
-            <li>Signatures from controls.</li>
-            <li>OLS, WLS and NNLS unmixing.</li>
-            <li>Per-cell autofluorescence.</li>
-            <li>Signature quality checks.</li>
-          </ul>
-        </div>
-      </div>
-
-      <button class="fi__row" type="button" aria-expanded="false" aria-controls="fi-4" data-reveal><span>Discovery</span><sup>[04]</sup><svg class="ico fi__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-      <div class="fi__detail" id="fi-4" role="region" aria-label="Discovery" hidden>
-        <div class="fi__detail-in">
-          <h3 class="h3">Discovery</h3>
-          <ul class="plus-list">
-            <li>UMAP and t-SNE embeddings.</li>
-            <li>FlowSOM, PhenoGraph and k-means clustering.</li>
-            <li>Cluster naming by marker.</li>
-            <li>Approve a cluster and it becomes a population in the gating tree.</li>
-          </ul>
-        </div>
-      </div>
-
-      <button class="fi__row" type="button" aria-expanded="false" aria-controls="fi-5" data-reveal><span>Analysis modules</span><sup>[05]</sup><svg class="ico fi__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-      <div class="fi__detail" id="fi-5" role="region" aria-label="Analysis modules" hidden>
-        <div class="fi__detail-in">
-          <h3 class="h3">Analysis modules</h3>
-          <ul class="plus-list">
-            <li>Statistics.</li>
-            <li>Cell Cycle (Watson and Dean-Jett-Fox).</li>
-            <li>Proliferation and Apoptosis.</li>
-            <li>Stats Comparison (Mann-Whitney, Wilcoxon, Kruskal-Wallis, Dunn).</li>
-            <li>Kinetic and Cross-Sample.</li>
-            <li>Classifier (PCA and random forest).</li>
-          </ul>
-        </div>
-      </div>
-
-      <button class="fi__row" type="button" aria-expanded="false" aria-controls="fi-6" data-reveal><span>Export and interop</span><sup>[06]</sup><svg class="ico fi__chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-      <div class="fi__detail" id="fi-6" role="region" aria-label="Export and interop" hidden>
-        <div class="fi__detail-in">
-          <h3 class="h3">Export and interop</h3>
-          <ul class="plus-list">
-            <li>Plots as PDF, SVG or PNG at a chosen DPI.</li>
-            <li>A Layout editor with drag-and-drop tiles, overlays and batch PDF.</li>
-            <li>Plot pages as PowerPoint, statistics as CSV or Excel, and gated events as FCS.</li>
-            <li>Reads FCS files, imports FlowJo .wsp workspaces, exports GatingML 2.0 and saves .sfw workspaces.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ THE APP ============ -->
-<section id="the_app" class="open" aria-labelledby="app-title">
-  <div class="wrap">
-    <div class="split-head">
-      <div data-reveal>
-        <p class="eyebrow eyebrow--light"><span class="eyebrow__mark" aria-hidden="true"></span>The app</p>
-        <h2 id="app-title" class="h2">The real program, on real data.</h2>
-      </div>
-      <p class="muted split-head__aside" data-reveal>Every picture below was taken from StreamFLOW itself on 11 Dec 2026, on the open-access 17-colour PBMC spectral dataset from RepOD unless its caption says otherwise. Nothing is mocked up. Select a picture to see it full size.</p>
-    </div>
-
-    <figure class="app-shot app-shot--wide" data-reveal>
-      <a href="shots/workstation.webp"><img src="shots/workstation.webp" width="1860" height="1012" loading="lazy" alt="The StreamFLOW Workstation: the gating tree from All Events through Lymphocytes, Single cells, Live and T cells to the CD4 and CD8 quadrant populations with their counts, beside two plots of the sample."></a>
-      <figcaption><span class="tag tag--released">Released</span> The Workstation: the gating tree with counts and percentages, and the plots of the open populations.</figcaption>
+    <figure class="tgate" data-plot="tcells" aria-labelledby="tg-h">
+      <figcaption class="tgate__top">
+        <span id="tg-h">24,000 real T cells. Move the red gate.</span>
+        <span class="seg seg--small chart__sets" role="radiogroup" aria-label="Population to gate"><button type="button" role="radio" data-target="cd4" aria-checked="true">CD4+</button><button type="button" role="radio" data-target="cd8" aria-checked="false">CD8+</button></span>
+      </figcaption>
+      <div class="tgate__plot plot"><canvas tabindex="0" role="application" aria-roledescription="plot" aria-label="CD4 against CD8 on 24,000 T cells, with a gate you can move" aria-describedby="tg-keys"></canvas></div>
+      <p class="keys" id="tg-keys">Arrow keys move the gate. Shift with arrow keys resizes it. Ctrl+Z takes back a step.</p>
+      <dl class="tgate__nums">
+        <div><dt>In the gate</dt><dd><b data-out="pct">–</b> <span data-out="n"></span></dd></div>
+        <div><dt data-out="who">This gate against the expert</dt><dd><b>F1 <span data-out="f1">–</span></b></dd></div>
+        <div><dt>AI agent against the expert</dt><dd><b>F1 <span data-out="agent">–</span></b></dd></div>
+      </dl>
+      <p class="tgate__say" data-out="say"></p>
+      <p class="sr-only" aria-live="polite" data-live></p>
+      <div class="tgate__show"><button type="button" class="chip" data-show="expert" aria-pressed="false"><i class="ln ln--dash"></i>Expert’s gate</button><button type="button" class="chip" data-show="agent" aria-pressed="false"><i class="ln ln--dot"></i>Agent’s gate</button><button type="button" class="text-btn" data-back disabled>Put it back</button></div>
+      <p class="tgate__key"><span><i></i>the expert has it, the red gate misses it</span><span><i class="is-extra"></i>in the red gate, not in the expert’s</span></p>
+      <p class="tgate__note">F1 is agreement: 1 means the same cells. Here everyone starts from the expert’s T cells. When the agent had to find the T cells itself, it scored 0.93 to 0.94 for CD4+ and 0.91 to 0.92 for CD8+. <a href="scorecard/#agent">Every gate it drew</a></p>
     </figure>
+  </div>
+</section>
 
-    <div class="app-shots">
-      <figure class="app-shot app-shot--wide" data-reveal>
-        <a href="shots/gating-strategy.webp"><img src="shots/gating-strategy.webp" width="2000" height="1059" loading="lazy" alt="A gating strategy figure in five panels: lymphocytes on forward and side scatter, single cells, live cells on the viability dye, CD3 T cells, and a CD4 against CD8 quadrant with 55.0% CD4+ and 37.9% CD8+."></a>
-        <figcaption><span class="tag tag--released">Released</span> A gating strategy figure, drawn by the app from the tree: T cells are 85.5% of live lymphocytes, 55.0% of them CD4+ and 37.9% CD8+.</figcaption>
+<section class="open" aria-labelledby="does-h">
+  <div class="wrap">
+    <h2 id="does-h" class="h2">What it does, in the order of an experiment</h2>
+    <noscript><style>.work__pane [hidden]{display:block!important;margin-bottom:2rem}</style></noscript><div class="work" data-work><div class="work__rows" role="tablist" aria-orientation="vertical" aria-label="What StreamFLOW does, in the order of an experiment"><button type="button" role="tab" id="w-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1"><b>Plan the panel</b><span>Choose markers and a cytometer. It proposes a fluorochrome for each, shows what each one does to the others, and lists the tubes to stain.</span></button><button type="button" role="tab" id="w-qc" aria-controls="p-qc" aria-selected="false" tabindex="-1"><b>Clean the runs</b><span>One cleaning rule for the whole experiment. It shows what would go, and why, before anything is removed.</span></button><button type="button" role="tab" id="w-comp" aria-controls="p-comp" aria-selected="false" tabindex="-1"><b>Compensate or unmix</b><span>A guided wizard from single stains, or spectral unmixing with per-cell autofluorescence. Check every pair before and after.</span></button><button type="button" role="tab" id="w-gate" aria-controls="p-gate" aria-selected="true" tabindex="0"><b>Gate</b><span>Six kinds of plot, gates to any depth, one tree shared by every sample. Every change is one undo step.</span></button><button type="button" role="tab" id="w-discover" aria-controls="p-discover" aria-selected="false" tabindex="-1"><b>Find populations</b><span>UMAP, PHATE and five more maps; FlowSOM, PhenoGraph and more clustering. Name a cluster and it joins your gating tree.</span></button><button type="button" role="tab" id="w-image" aria-controls="p-image" aria-selected="false" tabindex="-1"><b>Look at the cells</b><span>Imaging flow cytometry: every dot opens its picture. Gate on shape and texture, or train a classifier.</span></button><button type="button" role="tab" id="w-compare" aria-controls="p-compare" aria-selected="false" tabindex="-1"><b>Compare and report</b><span>Group tests with the right correction, figures in a layout, a methods text that cites only what you ran.</span></button><button type="button" role="tab" id="w-agent" aria-controls="p-agent" aria-selected="false" tabindex="-1"><b>Let an AI agent help</b><span>Any AI app that speaks MCP can drive the open window. You see each step and can undo it. Numbers come from StreamFLOW, never from the model.</span></button></div><div class="work__pane"><div role="tabpanel" id="p-plan" aria-labelledby="w-plan" hidden><a class="full" href="shots/panel-light.webp?390203" data-full="panel" aria-label="Open this picture at full size"><picture><source srcset="shots/panel-dark.webp?390203" media="(prefers-color-scheme: dark)"><img src="shots/panel-light.webp?390203" width="1920" height="1200" alt="Panel Builder with 16 markers on a five-laser cytometer" loading="lazy"></picture></a><p class="work__cap"><span>A planned panel. No data needed.</span><a href="features/#plan">More on this</a></p></div><div role="tabpanel" id="p-qc" aria-labelledby="w-qc" hidden><a class="full" href="shots/qc-light.webp?084bce" data-full="qc" aria-label="Open this picture at full size"><picture><source srcset="shots/qc-dark.webp?084bce" media="(prefers-color-scheme: dark)"><img src="shots/qc-light.webp?084bce" width="1920" height="1200" alt="A run with a planted clog, and the stretch StreamFLOW QC would remove" loading="lazy"></picture></a><p class="work__cap"><span>A real bone marrow run with a clog planted in it.</span><a href="features/#qc">More on this</a></p></div><div role="tabpanel" id="p-comp" aria-labelledby="w-comp" hidden><a class="full" href="shots/compensation-light.webp?1880cd" data-full="compensation" aria-label="Open this picture at full size"><picture><source srcset="shots/compensation-dark.webp?1880cd" media="(prefers-color-scheme: dark)"><img src="shots/compensation-light.webp?1880cd" width="1920" height="1200" alt="The spillover matrix beside a before and after plot" loading="lazy"></picture></a><p class="work__cap"><span>Open data: 8-colour T cells, BSD-3.</span><a href="features/#comp">More on this</a></p></div><div role="tabpanel" id="p-gate" aria-labelledby="w-gate"><a class="full" href="shots/workstation-light.webp?f98cb6" data-full="workstation" aria-label="Open this picture at full size"><picture><source srcset="shots/workstation-dark.webp?f98cb6" media="(prefers-color-scheme: dark)"><img src="shots/workstation-light.webp?f98cb6" width="1920" height="1200" alt="Four linked plots of 17-colour PBMC data with the gating tree" loading="lazy"></picture></a><p class="work__cap"><span>Open data: 17-colour PBMC, CC BY 4.0.</span><a href="features/#gate">More on this</a></p></div><div role="tabpanel" id="p-discover" aria-labelledby="w-discover" hidden><a class="full" href="shots/clusters-light.webp?29bcc6" data-full="clusters" aria-label="Open this picture at full size"><picture><source srcset="shots/clusters-dark.webp?29bcc6" media="(prefers-color-scheme: dark)"><img src="shots/clusters-light.webp?29bcc6" width="1920" height="1200" alt="FlowSOM clusters on a UMAP of live PBMC" loading="lazy"></picture></a><p class="work__cap"><span>Open data: 17-colour PBMC, CC BY 4.0.</span><a href="features/#discover">More on this</a></p></div><div role="tabpanel" id="p-image" aria-labelledby="w-image" hidden><a class="full" href="shots/imagewall-light.webp?fabd8f" data-full="imagewall" aria-label="Open this picture at full size"><picture><source srcset="shots/imagewall-dark.webp?fabd8f" media="(prefers-color-scheme: dark)"><img src="shots/imagewall-light.webp?fabd8f" width="1920" height="1200" alt="The Image Wall beside a plot of two image features, on real cheek cells" loading="lazy"></picture></a><p class="work__cap"><span>Open data: cheek cells, CC0.</span><a href="features/#imaging">More on this</a></p></div><div role="tabpanel" id="p-compare" aria-labelledby="w-compare" hidden><a class="full" href="shots/compare-light.webp?349727" data-full="compare" aria-label="Open this picture at full size"><picture><source srcset="shots/compare-dark.webp?349727" media="(prefers-color-scheme: dark)"><img src="shots/compare-light.webp?349727" width="1920" height="1200" alt="The share of every population in every sample, side by side" loading="lazy"></picture></a><p class="work__cap"><span>Open data: 17-colour PBMC, CC BY 4.0.</span><a href="features/#report">More on this</a></p></div><div role="tabpanel" id="p-agent" aria-labelledby="w-agent" hidden><div class="talk">
+          <p class="talk__h">From the validation run: an agent gating open PBMC data</p>
+          <dl>
+            <dt>Agent asks</dt><dd><code>create_gate</code> Treg: FoxP3 above 3,600 and CD25 above 2,736, inside CD4+</dd>
+            <dt>StreamFLOW</dt><dd>Created “Treg” on sample 0 under Cells &gt; Singlets &gt; CD45+ &gt; Live &gt; CD3+ &gt; CD4+: <b>1,296 events, 5.27% of parent</b>.</dd>
+            <dt>Agent asks</dt><dd><code>population_stats</code> for the same gate in the tube stained without FoxP3</dd>
+            <dt>Result</dt><dd><b>0 of 12,750</b> CD4+ cells fall in the gate, so the FoxP3 cut is sound.</dd>
+          </dl>
+        </div><p class="work__cap"><span></span><a href="features/#agent">More on this</a></p></div></div></div>
+  </div>
+</section>
+
+<section class="open" aria-labelledby="test-h">
+  <div class="wrap">
+    <div class="sechead"><h2 id="test-h" class="h2">How well it does it</h2><p class="muted">Measured on real files, against other tools and against experts. <a href="scorecard/">All results, with the failures</a>.</p></div>
+    <figure class="chart chart--qc" data-plot="qc">
+        <figcaption class="chart__title">Does quality control remove the fault and keep the cells?</figcaption>
+        <p class="chart__sub">Each dot is one of 240 copies of 12 real runs with a known fault planted in it. Inside the red gate: at least 80% of the fault caught and at most 5% of the good events lost. Dots with nearly the same result are moved apart so each can be seen.</p>
+        <div class="qcplot"><div class="plot"></div><div class="pick" data-methods role="radiogroup" aria-label="Cleaning method"></div></div>
+        <p class="chart__note" data-note></p>
+        <p class="chart__note">flowAI, PeacoQC and flowCut here are our versions, written from the papers. The original R packages handled 44%, 68% and 34% of these files. <a href="scorecard/#qc-r-scores">The R packages, side by side</a></p>
       </figure>
-      <figure class="app-shot" data-reveal>
-        <a href="shots/compensation.webp"><img src="shots/compensation.webp" width="743" height="525" loading="lazy" alt="The Compensation screen: a 24 by 24 spillover matrix editor and a residual-correlation check with before and after plots."></a>
-        <figcaption><span class="tag tag--released">Released</span> Compensation: the matrix editor and a check of each detector pair before and after.</figcaption>
+    <div class="two">
+      <figure class="chart" data-plot="agent">
+        <figcaption class="chart__title">Does an AI agent gate like an expert?</figcaption>
+        <p class="chart__sub">5 gates in 3 tubes, drawn by an agent that never saw the expert’s FlowJo gates. Top right is perfect agreement.</p>
+        <div class="plot"></div>
       </figure>
-      <figure class="app-shot" data-reveal>
-        <a href="shots/map.webp"><img src="shots/map.webp" width="930" height="525" loading="lazy" alt="A UMAP of 15,000 live lymphocytes coloured by their hand-drawn gates: CD4 T cells, CD8 T cells, double-negative T cells and non-T cells each form their own island."></a>
-        <figcaption><span class="tag tag--released">Released</span> A UMAP of live lymphocytes on 12 markers, coloured by the hand-drawn gates: each gate lands on its own island.</figcaption>
-      </figure>
-      <figure class="app-shot app-shot--wide" data-reveal>
-        <a href="shots/imagewall.webp"><img src="shots/imagewall.webp" width="1860" height="1051" loading="lazy" alt="The Image Wall: a scatter plot beside a grid of per-event cell images, one event ringed in orange on the plot."></a>
-        <figcaption><span class="tag tag--dev">In testing</span> The Image Wall for imaging cytometry: each event's picture beside its plot. Shown on synthetic test images; no real imaging data yet.</figcaption>
-      </figure>
-      <figure class="app-shot app-shot--wide" data-reveal>
-        <a href="shots/qc.webp"><img src="shots/qc.webp" width="1423" height="316" loading="lazy" alt="The flow rate of a 336-second run, with the stretches StreamFLOW QC removed shaded: the unstable start, a middle stretch and a burst at the end."></a>
-        <figcaption><span class="tag tag--dev">In development</span> QC over time: StreamFLOW QC finds the unstable stretches of a run and shades them on its flow rate.</figcaption>
+      <figure class="chart" data-plot="read">
+        <figcaption class="chart__title">Does it read files correctly, and fast?</figcaption>
+        <p class="chart__sub">209 public files, 44.3 million events. Every value is bit-identical to FlowIO. StreamFLOW was faster on the 156 files below the line.</p>
+        <div class="plot"></div>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- ============ ROADMAP ============ -->
-<section id="roadmap" class="panel" aria-labelledby="road-title">
+<section class="open" aria-labelledby="data-h">
   <div class="wrap">
-    <div class="split-head split-head--top">
-      <div data-reveal>
-        <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Roadmap</p>
-        <h2 id="road-title" class="h2">What comes next.</h2>
-      </div>
-      <p class="muted split-head__aside" data-reveal>Only plans that are agreed. Dates are not promised; the <a href="scorecard/" style="color:inherit">Scorecard</a> shows where the tests stand.</p>
-    </div>
-    <hr class="rule rule--dark">
-    <div class="roadmap">
-      <div class="roadmap__col" data-reveal>
-        <h3 class="h3">Now</h3>
-        <ul>
-          <li><strong>Every test passing</strong><span>The development branch is held back until its full test suite passes.</span></li>
-          <li><strong>The next release</strong><span>The agent connection (MCP), FlowJo workspace export, gating templates and the compensation check, already on GitHub.</span></li>
-        </ul>
-      </div>
-      <div class="roadmap__col" data-reveal>
-        <h3 class="h3">Next</h3>
-        <ul>
-          <li><strong>New screens, tried first as demos</strong><span>The Panel Builder, QC cleaning, ask-first agent changes, the Image Wall, the plate view, layout undo and named layouts, the range gate.</span></li>
-          <li><strong>More ways to map and cluster</strong><span>TriMap, EmbedSOM and X-Shift in the pickers.</span></li>
-        </ul>
-      </div>
-      <div class="roadmap__col" data-reveal>
-        <h3 class="h3">Then</h3>
-        <ul>
-          <li><strong>Methods: match, then go beyond</strong><span>Each method held to its reference implementation first, then improved where the tests show room.</span></li>
-          <li><strong>A graded agent benchmark</strong><span>AI agents scored against expert gating on open data, with every run published.</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ VALIDATION ============ -->
-<section id="validation" class="open" aria-labelledby="val-title">
-  <div class="wrap">
-    <p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__mark" aria-hidden="true"></span>Validation</p>
-    <h2 id="val-title" class="h2 val__title" data-reveal>Checked number for number against reference implementations.</h2>
-    <div class="figures">
-      <div class="figure" data-reveal>
-        <p class="figure__num">9</p><span class="figure__rule" aria-hidden="true"></span>
-        <p class="h3">Reference projects</p>
-        <p class="small muted">Where exact equality isn't possible, results are compared with agreement metrics.</p>
-      </div>
-      <div class="figure" data-reveal>
-        <p class="figure__num">5</p><span class="figure__rule" aria-hidden="true"></span>
-        <p class="h3">Axis scales</p>
-        <p class="small muted">Linear, Log, Logicle, ArcSinh and FlowJo Biex.</p>
-      </div>
-      <div class="figure" data-reveal>
-        <p class="figure__num">8</p><span class="figure__rule" aria-hidden="true"></span>
-        <p class="h3">Analysis modules</p>
-        <p class="small muted">From Statistics to the PCA and random forest Classifier.</p>
-      </div>
-      <div class="figure" data-reveal>
-        <p class="figure__num">1</p><span class="figure__rule" aria-hidden="true"></span>
-        <p class="h3">Executable</p>
-        <p class="small muted">The reader, statistics, transforms, compensation, gating, clustering and embeddings are native Rust.</p>
-      </div>
-    </div>
-    <hr class="rule">
-    <ul class="ref-list" data-reveal>
-      <li>+ FlowKit: gates, compensation, GatingML, FlowJo workspaces</li>
-      <li>+ FlowUtils: Logicle and other transforms</li>
-      <li>+ FlowIO: FCS parsing</li>
-      <li>+ NumPy / SciPy: linear algebra, fitting, peaks, tests</li>
-      <li>+ scikit-learn: PCA, random forest, trustworthiness</li>
-      <li>+ umap-learn: UMAP</li>
-      <li>+ openTSNE: t-SNE</li>
-      <li>+ PhenoGraph: graph clustering</li>
-      <li>+ FlowSOM (Python): self-organising maps</li>
+    <div class="sechead"><h2 id="data-h" class="h2">Published data we ran, and what we found</h2><p class="muted"><a href="datasets/">All datasets, methods and comparisons</a>.</p></div>
+    <ul class="found">
+      <li><a href="datasets/#pbmc17"><b>17-colour PBMC</b></a><p>Tregs are 5.2% of CD4+ cells across nine tubes. Two of the published FMO controls were recorded at other voltages and cannot be used as controls.</p></li>
+      <li><a href="datasets/#tcells"><b>8-colour T cells</b></a><p>All 180 of the expert’s FlowJo populations come out within one event of an independent recomputation.</p></li>
+      <li><a href="datasets/#eos"><b>Eosinophils after prednisone</b></a><p>No rise in apoptosis within two hours. With three patients, the test could not have shown one.</p></li>
+      <li><a href="datasets/#wga"><b>Cell size by membrane stain</b></a><p>The size stain finds the same cells as light scatter, 96% of lymphocytes on average, as the paper reported.</p></li>
+      <li><a href="datasets/#epi"><b>Epithelial cells, imaged</b></a><p>A network that seemed 88% right was 67% right on new people. Validating on whole people brought that to 78%, the level of the paper.</p></li>
+      <li><a href="datasets/#cycle"><b>Cell cycle from images alone</b></a><p>73% right over seven stages without a DNA stain, but the rarest stages are almost never recognised.</p></li>
     </ul>
   </div>
 </section>
 
-<!-- ============ KNOWN LIMITS ============ -->
-<section id="known_limits" class="panel" aria-labelledby="limits-title">
-  <div class="wrap">
-    <hr class="rule rule--dark rule--draw" data-reveal>
-    <div class="limits">
-      <p class="mono-label muted limits__label" data-reveal aria-hidden="true">(Before you download)</p>
-      <h2 id="limits-title" class="sr-only">Before you download</h2>
-      <div class="limits__items">
-        <div data-reveal>
-          <h3 class="h3">Windows 10 and 11, 64-bit</h3>
-          <p class="small muted">StreamFLOW is a native Windows program that needs OpenGL 2.0 or newer. On some virtual machines and remote desktop sessions without a working graphics driver, it exits at start without opening a window.</p>
-        </div>
-        <div data-reveal>
-          <h3 class="h3">The executable is not code-signed</h3>
-          <p class="small muted">Windows SmartScreen may say "Windows protected your PC". Choose More info, then Run anyway. SHA256SUMS.txt sits next to each download, so you can check the file first.</p>
-        </div>
-        <div data-reveal>
-          <h3 class="h3">Three screens are not yet available</h3>
-          <p class="small muted">Longitudinal, 3D Scatter and Plugins appear in the app but are not built in the current release. The feature index above describes the current release; anything tagged In development or In testing is not in it.</p>
-        </div>
-      </div>
-      <a class="text-link text-link--light limits__link" href="https://github.com/arunviswanathan91/StreamFlow/releases" data-reveal>Check the release files <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ DOWNLOAD ============ -->
-<section id="download" class="open" aria-labelledby="dl-title">
-  <div class="wrap">
-    <div class="dl-head">
-      <div data-reveal>
-        <p class="eyebrow eyebrow--light"><span class="eyebrow__mark" aria-hidden="true"></span>Get StreamFLOW</p>
-        <h2 id="dl-title" class="h2">Run it, read it, or trace how it was checked.</h2>
-      </div>
-      <ul class="platforms" data-reveal aria-label="Supported platform">
-        <li>Windows 10</li><li>Windows 11</li><li>64-bit</li>
-      </ul>
-    </div>
-
-    <div class="cards">
-      <article class="card card--primary" data-reveal>
-        <p class="mono-label card__label"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Run it <span class="card__tag">Recommended</span></p>
-        <h3 class="h3">Download the .exe</h3>
-        <p class="small muted">StreamFLOW-&lt;version&gt;-win-x64.exe from GitHub Releases. Double-click it, and nothing else needs installing.</p>
-        <ul class="checks">
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Single executable</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Reads FCS files</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Imports FlowJo .wsp workspaces</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Exports GatingML 2.0</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Saves .sfw workspaces</li>
-        </ul>
-        <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="card" data-reveal>
-        <p class="mono-label card__label"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>Read it</p>
-        <h3 class="h3">Source on GitHub</h3>
-        <p class="small muted">Rust, with an egui interface. Licensed under Apache 2.0.</p>
-        <ul class="checks">
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Native FCS reader and transforms</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Gating, compensation and unmixing</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Clustering and embeddings</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Tests pinned to reference implementations</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Apache License 2.0</li>
-        </ul>
-        <a class="btn btn--outline btn--block" href="https://github.com/arunviswanathan91/StreamFlow">View source on GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="card" data-reveal>
-        <p class="mono-label card__label"><svg class="ico" aria-hidden="true"><use href="#i-git-branch"/></svg>Trace it</p>
-        <h3 class="h3">Legacy reference</h3>
-        <p class="small muted">The original JavaFX app and its Python engine stay in the repository as the source the Rust port was checked against. Releases don't include them.</p>
-        <ul class="checks">
-          <li><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Java 21 and Maven</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Python engine: FlowKit, NumPy, SciPy, scikit-learn</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>JSON line protocol</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Kept for reference only</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Not needed to run StreamFLOW</li>
-        </ul>
-        <a class="text-link card__textlink" href="https://github.com/arunviswanathan91/StreamFlow/tree/HEAD/app">Browse the legacy app <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FINAL CTA ============ -->
-<section id="final_cta" class="panel final" aria-labelledby="final-title">
-  <div class="wrap final__in">
-    <p class="eyebrow" data-reveal><span class="eyebrow__mark" aria-hidden="true"></span>StreamFLOW</p>
-    <h2 id="final-title" class="h1 final__title">
-      <span class="line" data-reveal>One file, from gating to export.</span>
-      <span class="line final__muted" data-reveal>Download StreamFLOW, double-click it and open your first FCS file.</span>
-    </h2>
-    <a class="btn btn--accent btn--xl final__btn" href="https://github.com/arunviswanathan91/StreamFlow/releases" data-reveal="pop">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section id="faq" class="open" aria-labelledby="faq-title">
-  <div class="wrap faq">
-    <div class="faq__head">
-      <p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__mark" aria-hidden="true"></span>FAQ</p>
-      <h2 id="faq-title" class="h2" data-reveal>Before you run it</h2>
-      <p class="muted" data-reveal>Short answers, taken from the project README.</p>
-    </div>
-    <div class="faq__list">
-      <details open data-reveal>
-        <summary>Windows says it protected my PC. Is that expected?<span class="faq__icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq__a"><p>Yes. The executable is not code-signed, so SmartScreen can show "Windows protected your PC". Choose More info, then Run anyway.</p></div>
-      </details>
-      <details data-reveal>
-        <summary>The program closes as soon as I start it.<span class="faq__icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq__a"><p>StreamFLOW needs OpenGL 2.0 or newer. Without a working graphics driver, which happens on some virtual machines and remote desktop sessions, it exits at start without showing a window. Try it on the physical machine.</p></div>
-      </details>
-      <details data-reveal>
-        <summary>How do I check the download?<span class="faq__icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq__a"><p>Each release has a SHA256SUMS.txt file next to the executable. Compare the checksum of your download with the one listed there.</p></div>
-      </details>
-      <details data-reveal>
-        <summary>Can I bring my FlowJo work across?<span class="faq__icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq__a"><p>StreamFLOW imports FlowJo .wsp workspaces, reads FCS files, exports GatingML 2.0, and saves its own .sfw workspaces.</p></div>
-      </details>
-      <details data-reveal>
-        <summary>Do I need Java or Python installed?<span class="faq__icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq__a"><p>No. The release is a single executable. The older JavaFX app and Python engine stay in the repository for reference only and aren't part of the release.</p></div>
-      </details>
+<section class="open" aria-labelledby="know-h">
+  <div class="wrap know">
+    <h2 id="know-h" class="h2">Good to know before you download</h2>
+    <div class="know__list">
+      <details open><summary>Windows says it protected my PC</summary><p>The program is not code-signed, so SmartScreen warns about it. Choose More info, then Run anyway. To be sure of the file, compare its SHA-256 with SHA256SUMS.txt on the <a href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">release page</a>.</p></details>
+      <details><summary>It closes as soon as it starts</summary><p>StreamFLOW needs OpenGL 2.0 or newer. Some virtual machines and remote desktops do not have it. Try it on the machine itself.</p></details>
+      <details><summary>Can I bring my FlowJo work, and take it back?</summary><p>It imports FlowJo .wsp workspaces and exports them, and writes GatingML 2.0. Exported workspaces were checked with FlowKit, not in FlowJo itself.</p></details>
+      <details><summary>What is not there yet?</summary><p>The Longitudinal, 3D Scatter and Plugins screens are placeholders. There is no Mac or Linux build. Spectral unmixing has been checked against our earlier engine, not against raw data with a known answer.</p></details>
+      <details><summary>What does it cost, and may I change it?</summary><p>It is free. Version 0.6.0 and earlier are under Apache 2.0. Later versions will be under the GNU AGPL 3.0: use it for anything, and if you pass on a changed version, or offer one over a network, share its source under the same licence. The dye spectra are a separate download under CC BY-SA 4.0.</p></details>
+      <details><summary>Do my files leave my computer?</summary><p>No. Everything runs on your machine. If you connect an AI agent, the AI app you chose sees the numbers and pictures it asks StreamFLOW for.</p></details>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer id="footer" class="panel footer" aria-labelledby="footer-title">
-  <div class="wrap">
-    <div class="footer__top">
-      <div class="footer__lead" data-reveal>
-        <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span>Open source</p>
-        <h2 id="footer-title" class="h3">StreamFLOW is open source under Apache 2.0.</h2>
-        <div class="btn-row">
-          <a class="btn btn--light" href="https://github.com/arunviswanathan91/StreamFlow">View source on GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-          <a class="btn btn--accent" href="https://github.com/arunviswanathan91/StreamFlow/releases">Download for Windows <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-        </div>
-      </div>
-      <nav class="footer__cols" aria-label="Footer" data-reveal>
-        <div>
-          <p class="mono-label">Page</p>
-          <ul>
-            <li><a href="#demo_gating">Demos</a></li>
-            <li><a href="#feature_index">Features</a></li>
-            <li><a href="#validation">Validation</a></li>
-            <li><a href="#download">Download</a></li>
-            <li><a href="#faq">FAQ</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="mono-label">Pages</p>
-          <ul>
-            <li><a href="methods/">Methods</a></li>
-            <li><a href="scorecard/">Scorecard</a></li>
-            <li><a href="sources/">Sources</a></li>
-            <li><a href="docs/">Docs</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="mono-label">Project</p>
-          <ul>
-            <li><a href="https://github.com/arunviswanathan91/StreamFlow">Source</a></li>
-            <li><a href="https://github.com/arunviswanathan91/StreamFlow/releases">Releases</a></li>
-            <li><a href="https://github.com/arunviswanathan91/StreamFlow/blob/HEAD/LICENSE">License</a></li>
-            <li><a href="https://github.com/arunviswanathan91/StreamFlow/tree/HEAD/app">Legacy app</a></li>
-          </ul>
-        </div>
-      </nav>
-    </div>
-    <p class="wordmark" aria-hidden="true" data-reveal="mark">StreamFLOW</p>
-    <div class="footer__bottom">
-      <p class="mono-label">© 2026 Arun Geetha Viswanathan</p>
-      <a class="mono-label" href="#top">Back to top</a>
-    </div>
+<!-- shell:foot -->
+<footer class="sitefoot">
+  <div class="wrap sitefoot__in">
+    <p><strong>StreamFLOW</strong> 0.6.0, for Windows. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <nav aria-label="Footer"><a href="features/">Features</a><a href="demos/">Demos</a><a href="scorecard/">Scorecard</a><a href="datasets/">Datasets</a><a href="methods/">Methods</a><a href="sources/">Sources</a><a href="docs/">Docs</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
+    <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>
 </footer>
-
+<!-- /shell:foot -->
 </body>
 </html>

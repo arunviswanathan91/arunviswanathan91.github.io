@@ -121,7 +121,13 @@
   let openAlt = -1;
 
   const dots = b => '●'.repeat(b) + '○'.repeat(5 - b);
+  // the rows are written anew on every change: give the keyboard its place back
+  const place = () => { const f = document.activeElement; if (!f || !rowsEl.contains(f)) return null; const tr = f.closest('tr[data-i]'); return { i: tr ? tr.dataset.i : openAlt, k: f.dataset.level ? `[data-level="${f.dataset.level}"]` : f.dataset.dye ? `.pb-opt[data-dye="${f.dataset.dye}"]` : f.classList.contains('pb-unlock') ? '.pb-unlock' : '.pb-chip' }; };
   function renderRows() {
+    const was = place(); writeRows();
+    if (was) { const b = rowsEl.querySelector(was.k.startsWith('.pb-o') || was.k === '.pb-unlock' ? was.k : `tr[data-i="${was.i}"] ${was.k}`) || rowsEl.querySelector(`tr[data-i="${was.i}"] .pb-chip`); if (b) b.focus({ preventScroll: true }); }
+  }
+  function writeRows() {
     rowsEl.innerHTML = ags.map((a, i) => {
       const d = a.dye >= 0 ? DYES[a.dye] : null;
       const seg = LEVELS.map(l => `<button type="button" role="radio" aria-checked="${a.level === l}" data-level="${l}" aria-label="${l}">${l === 'Medium' ? '<span class="pb-lv-l">Medium</span><span class="pb-lv-s">Med</span>' : l}</button>`).join('');
@@ -131,7 +137,7 @@
       const det = d ? `<b>${DETS[d.det].code}</b> ${DETS[d.det].filter}` : '–';
       let html = `<tr data-i="${i}"><th scope="row">${a.name}</th>
         <td><div class="seg seg--small pb-seg" role="radiogroup" aria-label="${a.name} expression">${seg}</div></td>
-        <td><button type="button" class="pb-chip" aria-expanded="${openAlt === i}" aria-controls="pb-alt-${i}" ${d ? '' : 'disabled'}>${chip}</button></td>
+        <td><button type="button" class="pb-chip" aria-expanded="${openAlt === i}" ${openAlt === i ? `aria-controls="pb-alt-${i}"` : ''} ${d ? '' : 'disabled'}>${chip}</button></td>
         <td class="pb-col-det mono">${det}</td></tr>`;
       if (openAlt === i) html += `<tr class="pb-alt"><td colspan="4"><div id="pb-alt-${i}" class="pb-alt__in" role="group" aria-label="Fluorochromes for ${a.name}, best fit first">${altOptions(i)}</div></td></tr>`;
       return html;
@@ -228,7 +234,9 @@
   function draw() {
     const s = setup();
     if (!s) return;
-    const { ctx, w, h } = s;
+    const { ctx, w, h } = s, cs = getComputedStyle(document.documentElement), tk = k => cs.getPropertyValue(k).trim(), INK = tk('--text'), DIM = tk('--muted'), RULE = tk('--control'), light = !window.matchMedia('(prefers-color-scheme: dark)').matches;
+    // light curves are darkened on the light page so a yellow dye stays visible
+    const shade = c => { if (!light) return c; const n = parseInt(c.slice(1), 16), f = .72; return `rgb(${(n >> 16) * f | 0},${(n >> 8 & 255) * f | 0},${(n & 255) * f | 0})`; };
     const narrow = w < 520;
     const left = narrow ? 40 : 96, right = 12, bottom = 22, top = 4, NM0 = 400, NM1 = 850;
     const rowH = (h - top - bottom) / LASERS.length;
@@ -239,11 +247,11 @@
       // detector bands
       DETS.forEach(D => {
         if (D.laser !== li) return;
-        ctx.fillStyle = 'rgba(229, 236, 245, 0.06)';
+        ctx.fillStyle = light ? 'rgba(20, 17, 11, 0.06)' : 'rgba(229, 236, 245, 0.07)';
         ctx.fillRect(X(D.c - D.w / 2), base - H, X(D.c + D.w / 2) - X(D.c - D.w / 2), H);
       });
       // laser line
-      ctx.strokeStyle = L.color; ctx.lineWidth = 1.5;
+      ctx.strokeStyle = shade(L.color); ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(X(L.nm), base - H - 2); ctx.lineTo(X(L.nm), base); ctx.stroke();
       // emission, height = excitation by this laser
       DYES.forEach((d, k) => {
@@ -258,36 +266,36 @@
         if (primary) {
           ctx.lineTo(X(NM1), base); ctx.lineTo(X(NM0), base); ctx.closePath();
           ctx.globalAlpha = 0.28 * Math.min(1, amp[k] * 1.4); ctx.fillStyle = d.color; ctx.fill(); ctx.globalAlpha = 1;
-          ctx.strokeStyle = d.color; ctx.lineWidth = 1.75; ctx.setLineDash([]);
+          ctx.strokeStyle = shade(d.color); ctx.lineWidth = 1.75; ctx.setLineDash([]);
           ctx.stroke();
           if (amp[k] > 0.6 && label[k]) {
-            ctx.font = `600 12px ${SANS}`; ctx.fillStyle = '#E5ECF5'; ctx.textAlign = 'center';
+            ctx.font = `600 12px ${SANS}`; ctx.fillStyle = INK; ctx.textAlign = 'center';
             const tx = clamp(X(d.em), left + 24, w - right - 24);
             ctx.globalAlpha = clamp((amp[k] - 0.6) / 0.3, 0, 1);
             ctx.fillText(label[k], tx, base - a * H - 6);
             ctx.globalAlpha = 1;
           }
         } else {
-          ctx.strokeStyle = d.color; ctx.lineWidth = 1.25; ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = shade(d.color); ctx.lineWidth = 1.25; ctx.setLineDash([4, 4]);
           ctx.stroke(); ctx.setLineDash([]);
         }
       });
       // baseline, with each detector named under its band
-      ctx.strokeStyle = '#3D434B'; ctx.lineWidth = 1;
+      ctx.strokeStyle = RULE; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(left, base + 0.5); ctx.lineTo(w - right, base + 0.5); ctx.stroke();
-      ctx.font = `10px ${MONO}`; ctx.fillStyle = '#989FA8'; ctx.textAlign = 'center';
+      ctx.font = `10px ${MONO}`; ctx.fillStyle = DIM; ctx.textAlign = 'center';
       DETS.forEach(D => { if (D.laser === li) ctx.fillText(D.code, X(D.c), base + 12); });
       if (!narrow) {
         ctx.textAlign = 'left';
-        ctx.font = `500 15px ${SANS}`; ctx.fillStyle = '#E5ECF5'; ctx.fillText(`${L.nm} nm`, 0, y0 + 26);
-        ctx.font = `12px ${SANS}`; ctx.fillStyle = '#989FA8'; ctx.fillText(L.name, 0, y0 + 44);
+        ctx.font = `500 15px ${SANS}`; ctx.fillStyle = INK; ctx.fillText(`${L.nm} nm`, 0, y0 + 26);
+        ctx.font = `12px ${SANS}`; ctx.fillStyle = DIM; ctx.fillText(L.name, 0, y0 + 44);
       } else {
         // narrow screens: the laser sits in the left margin, clear of the curves
-        ctx.textAlign = 'left'; ctx.font = `11px ${MONO}`; ctx.fillStyle = '#E5ECF5';
+        ctx.textAlign = 'left'; ctx.font = `11px ${MONO}`; ctx.fillStyle = INK;
         ctx.fillText(String(L.nm), 0, y0 + 16);
       }
     });
-    ctx.font = `11px ${MONO}`; ctx.fillStyle = '#989FA8'; ctx.textAlign = 'center';
+    ctx.font = `11px ${MONO}`; ctx.fillStyle = DIM; ctx.textAlign = 'center';
     [400, 500, 600, 700, 800].forEach(nm => { ctx.fillText(nm === 800 ? '800 nm' : String(nm), X(nm), h - 4); });
   }
 
@@ -377,6 +385,7 @@
   renderRows(); renderCyt(); renderChecks();
   if ('ResizeObserver' in window) new ResizeObserver(() => draw()).observe(canvas);
   else window.addEventListener('resize', draw);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw());
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   draw();
 

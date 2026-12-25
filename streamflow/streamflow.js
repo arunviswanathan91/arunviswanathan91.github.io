@@ -1,5 +1,4 @@
-/* StreamFLOW product page.
-   Nav behaviour, scroll reveals and four browser demos. Every demo runs on seeded synthetic data
+/* StreamFLOW demos page: four browser demos. Every demo runs on seeded synthetic data
    generated in this file; nothing is fetched and nothing is sent anywhere. */
 (() => {
   'use strict';
@@ -9,13 +8,16 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const desktopMQ = window.matchMedia('(min-width: 1025px)');
   const motionOK = () => !reduceMQ.matches;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const ease = t => 1 - Math.pow(1 - t, 3);
   const fmt = n => n.toLocaleString('en-US');
   const MONO = '"PT Mono", ui-monospace, Consolas, monospace';
-  const C = { axis: '#3D434B', label: '#989FA8', text: '#E5ECF5', accent: '#2CC9B5', hist: '#18c3d8' };
+  // Plots look as they do in the app, in both themes: white field, pseudocolour, red gates. Only the axes follow the theme.
+  const C = { field: '#FFFFFF', edge: '#6C6860', ink: '#14110B', gate: '#D40000', gateText: '#A30000', axis: '', label: '', text: '' };
+  const theme = () => { const v = getComputedStyle(document.documentElement), g = k => v.getPropertyValue(k).trim(); C.axis = g('--control'); C.label = g('--muted'); C.text = g('--text'); };
+  theme();
+  const SANS = 'Commissioner, "Segoe UI", sans-serif';
   const T_MAX = 262144;
 
   // Seeded PRNG (mulberry32) and a Box-Muller normal.
@@ -70,6 +72,7 @@
     else { window.addEventListener('resize', () => schedule(fn)); schedule(fn); }
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => painters.forEach(f => schedule(f)));
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { theme(); painters.forEach(f => schedule(f)); });
 
   // Size a canvas to its CSS box at devicePixelRatio (capped at 2).
   function setup(canvas) {
@@ -112,7 +115,7 @@
   }
 
   /* ================= colour map (data only) ================= */
-  const STOPS = [[0, '#2336a8'], [0.2, '#1f7fe0'], [0.38, '#18c3d8'], [0.55, '#3fcf7a'], [0.72, '#e6dc3a'], [0.86, '#f29a2e'], [1, '#e8452c']];
+  const STOPS = [[0, '#0000be'], [0.167, '#006eff'], [0.333, '#00cddc'], [0.5, '#28cd46'], [0.667, '#ebe11e'], [0.833, '#fa820a'], [1, '#d70a0a']];
   const hexRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const LUT = new Uint8ClampedArray(256 * 3);
   for (let i = 0; i < 256; i++) {
@@ -231,7 +234,11 @@
     g.putImageData(img, 0, 0);
     return c;
   }
+  function field(ctx, A) { ctx.fillStyle = C.field; ctx.fillRect(A.x, A.y, A.w, A.h); }
+  // text on the white field, with a white edge so dots never run into it
+  function onField(ctx, t, x, y, font, color) { ctx.font = font; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = '#fff'; ctx.strokeText(t, x, y); ctx.fillStyle = color; ctx.fillText(t, x, y); }
   function drawDensity(ctx, A, xs, ys, n, holder) {
+    field(ctx, A);
     const cols = Math.max(1, Math.round(A.w / 2)), rows = Math.max(1, Math.round(A.h / 2));
     const img = paintDensity(binDensity(xs, ys, n, cols, rows), holder);
     ctx.imageSmoothingEnabled = false;
@@ -241,12 +248,9 @@
   function plotAxes(ctx, A, xt, yt, xl, yl) {
     ctx.save();
     ctx.lineWidth = 1;
+    ctx.strokeStyle = C.edge;
+    ctx.strokeRect(A.x - 0.5, A.y - 0.5, A.w + 1, A.h + 1);
     ctx.strokeStyle = C.axis;
-    ctx.beginPath();
-    ctx.moveTo(A.x - 0.5, A.y);
-    ctx.lineTo(A.x - 0.5, A.y + A.h + 0.5);
-    ctx.lineTo(A.x + A.w, A.y + A.h + 0.5);
-    ctx.stroke();
     ctx.font = `11px ${MONO}`;
     ctx.fillStyle = C.label;
     ctx.textAlign = 'center';
@@ -266,220 +270,24 @@
       ctx.fillText(t.l, A.x - 7, y);
     }
     ctx.globalAlpha = 1;
-    if (xl) { ctx.textAlign = 'right'; ctx.textBaseline = 'top'; ctx.fillText(xl, A.x + A.w, A.y + A.h + 22); }
+    ctx.font = `13px ${SANS}`; ctx.fillStyle = C.text;
+    if (xl) { ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(xl, A.x + A.w / 2, A.y + A.h + 22); }
     if (yl) {
-      ctx.translate(11, A.y);
+      ctx.translate(11, A.y + A.h / 2);
       ctx.rotate(-Math.PI / 2);
-      ctx.textAlign = 'right';
+      ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(yl, 0, 0);
     }
     ctx.restore();
   }
 
-  /* ================= nav ================= */
-  function initNav() {
-    const nav = $('#nav'), hero = $('#top');
-    if (nav && hero && 'IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => {
-        nav.dataset.state = !e.isIntersecting && e.boundingClientRect.top < 0 ? 'compact' : 'top';
-      }, { rootMargin: '-96px 0px 0px 0px' }).observe(hero);
-    }
-
-    // Scroll-spy: which page link is current.
-    const spy = {
-      demo_gating: 'demo_gating', demo_axis_scales: 'demo_gating', demo_compensation: 'demo_gating', demo_discovery: 'demo_gating', demo_panel: 'demo_gating',
-      feature_index: 'feature_index', the_app: 'feature_index', roadmap: 'feature_index', validation: 'validation', known_limits: 'validation', download: 'download', faq: 'faq'
-    };
-    const links = $$('[data-spy]');
-    const setActive = id => links.forEach(a => { if (a.dataset.spy === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(spy[e.target.id] || null); }),
-        { rootMargin: '-45% 0px -50% 0px' });
-      $$('main > section, #footer').forEach(s => io.observe(s));
-    }
-
-    // Menu sheet with focus trap.
-    const btn = $('.nav__menu'), sheet = $('#nav-sheet'), close = $('.sheet__close');
-    if (!btn || !sheet) return;
-    const focusables = () => $$('a[href], button:not([disabled])', sheet);
-    const onKey = e => {
-      if (e.key === 'Escape') { e.preventDefault(); closeSheet(true); return; }
-      if (e.key !== 'Tab') return;
-      const f = focusables(), first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    };
-    function openSheet() {
-      sheet.hidden = false;
-      btn.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
-      document.addEventListener('keydown', onKey);
-      close.focus();
-    }
-    function closeSheet(returnFocus) {
-      if (sheet.hidden) return;
-      sheet.hidden = true;
-      btn.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-      document.removeEventListener('keydown', onKey);
-      if (returnFocus) btn.focus();
-    }
-    btn.addEventListener('click', openSheet);
-    close.addEventListener('click', () => closeSheet(true));
-    $$('a', sheet).forEach(a => a.addEventListener('click', () => closeSheet(false)));
-    desktopMQ.addEventListener('change', () => { if (desktopMQ.matches) closeSheet(false); });
-  }
-
-  /* ================= reveals ================= */
-  function initReveals() {
-    if (!motionOK() || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(entries => {
-      const batch = entries.filter(e => e.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
-      batch.forEach((e, i) => {
-        const el = e.target;
-        el.style.setProperty('--d', Math.min(i * 80, 240) + 'ms');
-        el.classList.remove('is-pending');
-        el.classList.add('is-in');
-        io.unobserve(el);
-      });
-    }, { threshold: 0, rootMargin: '0px 0px 12% 0px' });
-    const vh = window.innerHeight;
-    $$('[data-reveal]').forEach(el => {
-      // Anything already on screen at load stays as it is; only content below the fold animates in.
-      if (el.getBoundingClientRect().top < vh) return;
-      el.classList.add('is-pending');
-      io.observe(el);
-    });
-  }
-
-  /* ================= feature index ================= */
-  function initFeatureIndex() {
-    const rows = $$('.fi__row');
-    if (!rows.length) return;
-    const panel = r => document.getElementById(r.getAttribute('aria-controls'));
-    const show = row => rows.forEach(r => {
-      const on = r === row;
-      r.setAttribute('aria-expanded', String(on));
-      panel(r).hidden = !on;
-    });
-    rows.forEach(r => r.addEventListener('click', () => {
-      const open = r.getAttribute('aria-expanded') === 'true';
-      if (desktopMQ.matches) { if (!open) show(r); return; }
-      if (open) { r.setAttribute('aria-expanded', 'false'); panel(r).hidden = true; return; }
-      show(r);
-      // Closing a panel above can move this row out of view on small screens.
-      const top = r.getBoundingClientRect().top;
-      if (top < 90) window.scrollBy({ top: top - 96, behavior: motionOK() ? 'smooth' : 'auto' });
-    }));
-    desktopMQ.addEventListener('change', () => {
-      if (desktopMQ.matches && !rows.some(r => r.getAttribute('aria-expanded') === 'true')) show(rows[0]);
-    });
-  }
-
-  /* ================= hero plot ================= */
-  let heroBloom = () => {};
-  function initHero() {
-    const cv = $('#hero-canvas');
-    if (!cv) return;
-    const N = 42000, R = rng(7);
-    const xs = new Float32Array(N), ys = new Float32Array(N);
-    const pops = [
-      [0.26, 0.24, 0.055, 0.05, 0.25, 0.30],
-      [0.64, 0.66, 0.075, 0.08, -0.35, 0.22],
-      [0.72, 0.24, 0.05, 0.045, 0.15, 0.18],
-      [0.36, 0.70, 0.05, 0.075, 0.4, 0.15],
-      [0.14, 0.10, 0.08, 0.05, 0, 0.15]
-    ];
-    for (let i = 0; i < N; i++) {
-      let u = R(), p = pops[0];
-      for (const q of pops) { if (u < q[5]) { p = q; break; } u -= q[5]; }
-      const z1 = gauss(R), z2 = gauss(R);
-      xs[i] = 0.25 + 0.75 * (p[0] + p[2] * z1);
-      ys[i] = p[1] + p[3] * (p[4] * z1 + Math.sqrt(1 - p[4] * p[4]) * z2);
-    }
-    // The hero's one authored moment: the plot acquires its events in the order a cytometer records them,
-    // with a running count, then the gate draws itself round one population. The events were generated in
-    // random population order, so the first k of them are a fair sample of the whole run at every frame.
-    const ACQ_MS = 950, GATE_MS = 480, GATE_AT = 0.82 * ACQ_MS, AFTER_HEADLINE = 220;
-    let shown = motionOK() ? 0 : N, gateT = motionOK() ? 0 : 1;
-    let D = null, key = '', binned = -1;
-    const holder = {};
-    function draw() {
-      const s = setup(cv);
-      if (!s) return;
-      const { ctx, w, h } = s;
-      const A = { x: 28, y: 0, w: w - 44, h: h - 30 };
-      const cols = Math.max(1, Math.round(A.w / 2)), rows = Math.max(1, Math.round(A.h / 2));
-      if (key !== cols + 'x' + rows || binned !== shown) {
-        D = binDensity(xs, ys, shown, cols, rows); key = cols + 'x' + rows; binned = shown;
-      }
-      ctx.imageSmoothingEnabled = false;
-      if (shown > 0) ctx.drawImage(paintDensity(D, holder), A.x, A.y, A.w, A.h);
-      ctx.strokeStyle = C.axis;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(A.x - 0.5, A.y + A.h * 0.08);
-      ctx.lineTo(A.x - 0.5, A.y + A.h + 0.5);
-      ctx.lineTo(A.x + A.w, A.y + A.h + 0.5);
-      ctx.stroke();
-      ctx.font = `11px ${MONO}`;
-      ctx.fillStyle = C.label;
-      ctx.textBaseline = 'top';
-      ctx.textAlign = 'right';
-      ctx.fillText('FL1-A', A.x + A.w, A.y + A.h + 9);
-      // The running count sits with the axis label, clear of the fade on the plot's left edge.
-      ctx.fillText(`${shown.toLocaleString('en-GB')} EVENTS ·`, A.x + A.w - ctx.measureText('FL1-A').width - 8, A.y + A.h + 9);
-      if (gateT > 0) {
-        // A gate drawn around one population, as it would appear in the app. A dark underlay keeps the
-        // teal line readable where it crosses the teal and cyan edge of the population.
-        ctx.beginPath();
-        ctx.ellipse(A.x + 0.73 * A.w, A.y + (1 - 0.66) * A.h, 0.115 * A.w, 0.17 * A.h, -0.5, -Math.PI / 2, -Math.PI / 2 + ease(gateT) * Math.PI * 2);
-        ctx.strokeStyle = 'rgba(3, 6, 11, .85)';
-        ctx.lineWidth = 4;
-        ctx.stroke();
-        ctx.strokeStyle = C.accent;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      }
-    }
-    watch(cv, draw);
-    heroBloom = () => {
-      if (!motionOK()) { shown = N; gateT = 1; schedule(draw); return; }
-      // Starts once the headline has landed, so the two entrances do not compete.
-      const t0 = performance.now() + AFTER_HEADLINE;
-      const step = now => {
-        const t = Math.max(0, now - t0);
-        // A gentle settle (sine ease-out): the density saturates on its own, so a steeper curve would stall.
-        shown = Math.round(N * Math.sin(clamp(t / ACQ_MS, 0, 1) * Math.PI / 2));
-        // The gate begins while the last events arrive, so there is no pause before it.
-        gateT = clamp((t - GATE_AT) / GATE_MS, 0, 1);
-        draw();
-        if (gateT < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    };
-  }
-
-  function heroEntrance() {
-    const hero = $('.hero');
-    if (!hero) return;
-    $$('[data-rise]', hero).forEach((el, i) => el.style.setProperty('--d', Math.min(i * 80, 240) + 'ms'));
-    hero.classList.add('is-in');
-    heroBloom();
-  }
-
   /* ================= demo 01: gating ================= */
   function initGating(root) {
     const cv = $('#gating-canvas');
-    const sec = root.closest('section');
-    const active = $('.gating__active', root);
     const undoBtn = $('#gating-undo'), redoBtn = $('#gating-redo');
     const countEl = $('#gating-count'), pctEl = $('#gating-pct');
-    const hintEl = $('#gating-hint'), nameEl = $('#gating-tool-name');
-    const dots = $$('.dot', sec);
-    const previews = $$('.preview', root);
+    const hintEl = $('#gating-hint');
     const live = liveWriter($('#gating-live'));
 
     // 20,000 synthetic events in three scatter populations, FSC-A and SSC-A on 0 to 262,144.
@@ -500,7 +308,6 @@
 
     const TOOLS = ['rectangle', 'ellipse', 'polygon'];
     const NAMES = { rectangle: 'Rectangle gate', ellipse: 'Ellipse gate', polygon: 'Polygon gate' };
-    const SHORT = { rectangle: 'Rectangle', ellipse: 'Ellipse', polygon: 'Polygon' };
     const DEFAULTS = {
       rectangle: { type: 'rectangle', x0: 0.21, y0: 0.04, x1: 0.40, y1: 0.20 },
       ellipse: { type: 'ellipse', cx: 0.30, cy: 0.115, rx: 0.10, ry: 0.08 },
@@ -585,7 +392,7 @@
     }
 
     /* layout and drawing */
-    const area = (w, h) => { const L = w < 420 ? 46 : 56, T = 52; return { x: L, y: T, w: Math.max(10, w - L - 16), h: Math.max(10, h - T - 40) }; };
+    const area = (w, h) => { const L = w < 420 ? 50 : 60, T = 12; return { x: L, y: T, w: Math.max(10, w - L - 16), h: Math.max(10, h - T - 40) }; };
     const toPx = (p, Ar = A) => [Ar.x + p[0] * Ar.w, Ar.y + (1 - p[1]) * Ar.h];
     const layers = new Map();
     function densityLayer(Ar) {
@@ -611,17 +418,6 @@
         ctx.closePath();
       }
     }
-    function chip(ctx, text, x, y) {
-      ctx.font = `12px ${MONO}`;
-      const w = ctx.measureText(text).width + 14;
-      x = clamp(x, A.x + 2, A.x + A.w - w - 2);
-      ctx.fillStyle = 'rgba(3, 6, 11, 0.88)';
-      ctx.fillRect(x, y, w, 22);
-      ctx.fillStyle = C.accent;
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(text, x + 7, y + 11.5);
-    }
     let shown = 0;
     function draw() {
       const s = setup(cv);
@@ -629,13 +425,14 @@
       const { ctx, w, h } = s;
       A = area(w, h);
       ctx.imageSmoothingEnabled = false;
+      field(ctx, A);
       ctx.drawImage(densityLayer(A), A.x, A.y, A.w, A.h);
       plotAxes(ctx, A, LIN_TICKS, LIN_TICKS, 'FSC-A', 'SSC-A');
       ctx.lineJoin = 'round';
       if (drawing) {
         const pts = drawing.pts;
-        ctx.strokeStyle = C.accent;
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = C.gate;
+        ctx.lineWidth = 2;
         ctx.beginPath();
         pts.forEach((p, i) => { const [x, y] = toPx(p); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
         ctx.stroke();
@@ -645,8 +442,8 @@
         ctx.setLineDash([]);
         pts.forEach((p, i) => {
           const [x, y] = toPx(p);
-          ctx.fillStyle = i === 0 && pts.length >= 3 ? C.accent : C.text;
-          ctx.fillRect(x - 4, y - 4, 8, 8);
+          ctx.fillStyle = i === 0 && pts.length >= 3 ? C.gate : C.field;
+          ctx.fillRect(x - 4, y - 4, 8, 8); ctx.strokeRect(x - 4, y - 4, 8, 8);
         });
         if (pts.length >= 2) {
           const k = count({ type: 'polygon', pts: pts.concat([drawing.hover]) });
@@ -655,42 +452,26 @@
       } else {
         const g = state[tool].gate;
         gatePath(ctx, g, A);
-        ctx.fillStyle = 'rgba(44, 201, 181, 0.10)';
-        ctx.fill();
-        ctx.strokeStyle = C.accent;
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = C.gate;
+        ctx.lineWidth = 2;
         ctx.stroke();
         handles(g).forEach(p => {
           const [x, y] = toPx(p);
-          ctx.fillStyle = C.text;
+          ctx.fillStyle = C.field;
           ctx.fillRect(x - 4, y - 4, 8, 8);
-          ctx.strokeStyle = '#03060B';
-          ctx.lineWidth = 1;
-          ctx.strokeRect(x - 4.5, y - 4.5, 9, 9);
+          ctx.strokeStyle = C.gate;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(x - 4, y - 4, 8, 8);
         });
         shown = count(g);
         const [a, , , d] = bbox(g);
         const [px, py] = toPx([a, d]);
-        chip(ctx, `${(shown / N * 100).toFixed(1)}%`, px, py - 28 < A.y ? py + 6 : py - 28);
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        onField(ctx, `${(shown / N * 100).toFixed(1)}%`, clamp(px + 1, A.x + 6, A.x + A.w - 52), py - 8 < A.y + 16 ? py + 20 : py - 8, `600 15px ${SANS}`, C.gateText);
       }
       countEl.textContent = fmt(shown);
       pctEl.textContent = (shown / N * 100).toFixed(1) + '%';
     }
-    function drawPreview(btn) {
-      const c = $('canvas', btn), s = setup(c);
-      if (!s) return;
-      const { ctx, w, h } = s;
-      const Ar = { x: 10, y: 34, w: w - 20, h: h - 44 };
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(densityLayer(Ar), Ar.x, Ar.y, Ar.w, Ar.h);
-      gatePath(ctx, state[btn.dataset.tool].gate, Ar);
-      ctx.fillStyle = 'rgba(44, 201, 181, 0.16)';
-      ctx.fill();
-      ctx.strokeStyle = C.accent;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-
     /* history */
     function syncUndo() {
       const st = state[tool];
@@ -787,8 +568,6 @@
     cv.addEventListener('pointerdown', e => {
       if (e.button !== 0 || !A) return;
       const xy = localXY(e), p = fromXY(xy), tol = e.pointerType === 'mouse' ? 10 : 22;
-      cv.focus({ preventScroll: true });
-      e.preventDefault();
       if (drawing) {
         const pts = drawing.pts, f = toPx(pts[0]), l = toPx(pts[pts.length - 1]);
         if (pts.length >= 3 && Math.hypot(f[0] - xy[0], f[1] - xy[1]) <= tol + 2) { closePolygon(); return; }
@@ -860,43 +639,20 @@
       else if (k === 'y') { e.preventDefault(); redo(); }
     });
 
-    /* tool carousel */
-    function syncPreviews() {
-      const i = TOOLS.indexOf(tool), others = [TOOLS[(i + 1) % 3], TOOLS[(i + 2) % 3]];
-      previews.forEach((b, j) => {
-        b.dataset.tool = others[j];
-        $('.mono-label', b).textContent = SHORT[others[j]];
-        b.setAttribute('aria-label', `Switch to ${NAMES[others[j]].toLowerCase()}`);
-        schedule(() => drawPreview(b));
-      });
-    }
-    function setTool(t) {
-      if (t === tool) return;
-      drawing = null;
-      drag = null;
-      tool = t;
-      dots.forEach(d => d.setAttribute('aria-pressed', String(d.dataset.tool === t)));
-      nameEl.textContent = NAMES[t];
-      hint(); syncUndo(); syncPreviews();
-      if (motionOK()) { active.classList.remove('is-sliding'); void active.offsetWidth; active.classList.add('is-sliding'); }
-      schedule(draw);
-      announce('Switched to ');
-    }
-    const shift = k => setTool(TOOLS[(TOOLS.indexOf(tool) + k + 3) % 3]);
-    dots.forEach(d => d.addEventListener('click', () => setTool(d.dataset.tool)));
-    previews.forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
-    $('#gating-prev').addEventListener('click', () => shift(-1));
-    $('#gating-next').addEventListener('click', () => shift(1));
+    /* gate shapes: each keeps its own gate */
+    radioGroup($('#gating-tools'), b => {
+      drawing = null; drag = null; tool = b.dataset.tool;
+      hint(); syncUndo(); schedule(draw); announce('Switched to ');
+    });
 
-    hint(); syncUndo(); syncPreviews();
+    hint(); syncUndo();
     watch(cv, draw);
-    previews.forEach(b => watch($('canvas', b), () => drawPreview(b)));
   }
 
   /* ================= demo 02: axis scales ================= */
   function initAxis(root) {
     const hc = $('#axis-hist'), pc = $('#axis-2d');
-    const note = $('#axis-note'), activeName = $('#axis-active');
+    const note = $('#axis-note');
     const N = 8000, R = rng(42);
     const xv = new Float64Array(N), yv = new Float64Array(N);
     for (let i = 0; i < N; i++) {
@@ -913,7 +669,6 @@
       // FlowJo Biex is approximated on this page with a Logicle curve (M 4.42, W 1.0).
       biex: logicle(T_MAX, 1.0, 4.42, 0)
     };
-    const LABEL = { linear: 'Linear', log: 'Log', logicle: 'Logicle', arcsinh: 'ArcSinh', biex: 'FlowJo Biex' };
     const TICKS = {
       linear: [0, 50000, 100000, 150000, 200000, 250000].map(v => ({ p: SC.linear(v), l: v ? v / 1000 + 'K' : '0' })),
       log: [0, 1, 2, 3, 4, 5].map(e => ({ p: SC.log(Math.pow(10, e)), l: '10' + SUP[e] })),
@@ -969,14 +724,15 @@
       let max = 0;
       for (let i = 0; i < B; i++) max = Math.max(max, bins[i]);
       const base = A.y + A.h;
+      field(ctx, A);
       ctx.beginPath();
       ctx.moveTo(A.x, base);
       for (let i = 0; i < B; i++) ctx.lineTo(A.x + (i + 0.5) / B * A.w, base - (max ? bins[i] / max : 0) * A.h * 0.92);
       ctx.lineTo(A.x + A.w, base);
       ctx.closePath();
-      ctx.fillStyle = 'rgba(24, 195, 216, 0.18)';
+      ctx.fillStyle = '#D9D6CF';
       ctx.fill();
-      ctx.strokeStyle = C.hist;
+      ctx.strokeStyle = C.ink;
       ctx.lineWidth = 1.5;
       ctx.lineJoin = 'round';
       ctx.stroke();
@@ -999,8 +755,6 @@
       prev = cur;
       cur = s;
       note.textContent = NOTES[s];
-      activeName.textContent = LABEL[s];
-      $$('.caption-bar__names [data-name]', root).forEach(el => el.classList.toggle('is-active', el.dataset.name === s));
       cancelAnimationFrame(anim);
       const t0 = performance.now();
       const step = now => {
@@ -1014,7 +768,6 @@
     }
     radioGroup($('#axis-seg'), b => setScale(b.dataset.scale));
     note.textContent = NOTES.logicle;
-    $$('.caption-bar__names [data-name]', root).forEach(el => el.classList.toggle('is-active', el.dataset.name === 'logicle'));
     watch(hc, drawHist);
     watch(pc, draw2d);
   }
@@ -1024,7 +777,7 @@
     const before = $('#comp-before'), after = $('#comp-after');
     const slider = $('#comp-slider'), out = $('#comp-out');
     const pairLabel = $('#comp-pair-label'), hintEl = $('#comp-hint'), list = $('#comp-pairs');
-    const live = liveWriter($('#comp-live'), 300);
+    const live = liveWriter($('#comp-live'), 300), sayEl = $('#comp-say');
     // True spillover per pair, in percent. The reverse spillover is fixed at 2%.
     const PAIRS = [
       { a: 'FL1', b: 'FL2', s: 18, r: 0, c: 1 },
@@ -1040,12 +793,12 @@
 
     const data = PAIRS.map((P, k) => {
       const R = rng(900 + k);
-      const o1 = new Float32Array(N), o2 = new Float32Array(N), d1 = new Float32Array(N), d2 = new Float32Array(N);
+      const o1 = new Float32Array(N), o2 = new Float32Array(N), d1 = new Float32Array(N), d2 = new Float32Array(N), pos = [];
       for (let i = 0; i < N; i++) {
         const u = R();
         let t1, t2;
         if (u < 0.45) { t1 = NEG + 60 * gauss(R); t2 = NEG + 60 * gauss(R); }
-        else if (u < 0.75) { t1 = Math.pow(10, 4.15 + 0.15 * gauss(R)); t2 = NEG + 60 * gauss(R); }
+        else if (u < 0.75) { t1 = Math.pow(10, 4.15 + 0.15 * gauss(R)); t2 = NEG + 60 * gauss(R); pos.push(i); }
         else { t1 = NEG + 60 * gauss(R); t2 = Math.pow(10, 3.6 + 0.15 * gauss(R)); }
         let a = t1 + SREV * t2, b = P.s / 100 * t1 + t2;
         a += gauss(R) * (25 + 1.1 * Math.sqrt(Math.max(a, 0)));
@@ -1053,7 +806,7 @@
         o1[i] = a; o2[i] = b;
         d1[i] = disp(a); d2[i] = disp(b);
       }
-      return { o1, o2, d1, d2 };
+      return { o1, o2, d1, d2, pos };
     });
     const c1 = new Float32Array(N), c2 = new Float32Array(N);
     const ticks = bioTicks(tf);
@@ -1063,32 +816,23 @@
       const s = setup(cv);
       if (!s) return;
       const { ctx, w, h } = s;
-      const right = isAfter && getComputedStyle(list).position === 'absolute' ? list.offsetWidth + 20 : 16;
-      const A = { x: 52, y: 46, w: Math.max(20, w - 52 - right), h: Math.max(20, h - 46 - 40) };
+      const A = { x: 60, y: 10, w: Math.max(20, w - 76), h: Math.max(20, h - 50) };
       drawDensity(ctx, A, xd, yd, N, holder);
       const P = PAIRS[pi];
       plotAxes(ctx, A, thin(ticks, xGap(A)), thin(ticks, yGap(A)), `${P.a}-A`, `${P.b}-A`);
       if (isAfter) {
         const y = Math.round(A.y + (1 - tf(NEG)) * A.h) + 0.5;
-        ctx.strokeStyle = '#808790';
-        ctx.setLineDash([4, 4]);
-        ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(A.x, y); ctx.lineTo(A.x + A.w, y); ctx.stroke();
-        ctx.setLineDash([]);
-        // Legend sits above the plot area so it never covers events.
-        if (A.w >= 170) {
-          ctx.font = `11px ${MONO}`;
-          ctx.fillStyle = C.label;
-          ctx.textAlign = 'right';
-          ctx.textBaseline = 'middle';
-          const lx = A.x + A.w, ly = A.y - 16;
-          ctx.fillText('Negative level', lx, ly);
-          const tw = ctx.measureText('Negative level').width;
-          ctx.strokeStyle = '#808790';
-          ctx.setLineDash([4, 4]);
-          ctx.beginPath(); ctx.moveTo(lx - tw - 30, ly + 0.5); ctx.lineTo(lx - tw - 8, ly + 0.5); ctx.stroke();
-          ctx.setLineDash([]);
-        }
+        ctx.strokeStyle = C.ink; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.25;
+        ctx.beginPath(); ctx.moveTo(A.x, y); ctx.lineTo(A.x + A.w, y); ctx.stroke(); ctx.setLineDash([]);
+        // the stained cells: their middle half across, their median up
+        const ids = data[pi].pos, qx = ids.map(i => xd[i]).sort((a, b) => a - b), my = ids.map(i => yd[i]).sort((a, b) => a - b)[ids.length >> 1];
+        const x0 = A.x + qx[(ids.length * .02) | 0] * A.w - 6, x1 = A.x + qx[(ids.length * .98) | 0] * A.w + 6, ym = A.y + (1 - my) * A.h;
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x0, ym); ctx.lineTo(x1, ym); ctx.stroke();
+        ctx.strokeStyle = C.gate; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x0, ym); ctx.lineTo(x1, ym); ctx.stroke();
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        onField(ctx, 'negative level', A.x + 8, y - 7, `13px ${SANS}`, C.ink);
+        ctx.textAlign = 'right';
+        onField(ctx, 'median', x1, ym - 8, `600 13px ${SANS}`, C.gateText);
       }
     }
     function drawBefore() { const D = data[pi]; plot(before, D.d1, D.d2, hb, false); }
@@ -1126,6 +870,7 @@
       slider.style.setProperty('--fill', (v / 40 * 100) + '%');
       slider.setAttribute('aria-valuetext', `${v.toFixed(1)} percent spillover from ${P.a} into ${P.b}`);
       pairLabel.textContent = `${P.a} into ${P.b}`;
+      sayEl.textContent = Math.abs(v - P.s) <= 1 ? `Level. ${v.toFixed(1)}% is the spillover in these cells.` : v < P.s ? `The ${P.a}-positive cells still sit too high: not enough is taken off.` : `The ${P.a}-positive cells are pulled below the negative level: too much is taken off.`;
       cells.forEach((td, k) => { td.textContent = (vals[k] / 100).toFixed(3); td.classList.toggle('is-edit', k === pi); });
     }
     function verdict() {
@@ -1142,7 +887,7 @@
       pi = Number(b.dataset.pair);
       slider.value = String(vals[pi]);
       const P = PAIRS[pi];
-      hintEl.textContent = `Drag the slider until the ${P.a}-positive population in the After plot sits level with the dashed line. The synthetic data was generated with a known spillover, so there is a right answer.`;
+      hintEl.textContent = `Drag until the red median of the ${P.a}-positive cells lies on the dashed line.`;
       syncUI();
       schedule(drawBefore);
       schedule(drawAfter);
@@ -1224,7 +969,7 @@
       kmeans: kmeans(6, 77)
     };
     const METHOD = { flowsom: 'FlowSOM', phenograph: 'PhenoGraph', kmeans: 'k-means' };
-    const PAL = [0.12, 0.3, 0.46, 0.62, 0.78, 0.97].map(cmap);
+    const PAL = ['#257de0', '#f47230', '#00b894', '#8a867d', '#ee7fac', '#6a4ce2'];
 
     // Per-method cluster summaries: size, marker means, name and a colour that follows the
     // majority true population so colours stay comparable between methods.
@@ -1273,10 +1018,11 @@
       const s = setup(mapCv);
       if (!s) return;
       const { ctx, w, h } = s, A = area(w, h), L = lab();
-      ctx.fillStyle = sel < 0 ? 'rgba(128, 135, 144, 0.7)' : '#3D434B';
+      field(ctx, A); ctx.strokeStyle = C.edge; ctx.lineWidth = 1; ctx.strokeRect(A.x - .5, A.y - .5, A.w + 1, A.h + 1);
+      ctx.fillStyle = sel < 0 ? '#8A867D' : '#CFCBC3';
       for (let i = 0; i < N; i++) if (L[i] !== sel) ctx.fillRect(A.x + xs[i] * A.w - 0.8, A.y + (1 - ys[i]) * A.h - 0.8, 1.6, 1.6);
       if (sel >= 0) {
-        ctx.fillStyle = C.accent;
+        ctx.fillStyle = C.gate;
         for (let i = 0; i < N; i++) if (L[i] === sel) ctx.fillRect(A.x + xs[i] * A.w - 0.9, A.y + (1 - ys[i]) * A.h - 0.9, 1.8, 1.8);
       }
     }
@@ -1284,17 +1030,17 @@
       const s = setup(methCv);
       if (!s) return;
       const { ctx, w, h } = s, A = area(w, h), L = lab(), list = info[method];
+      field(ctx, A); ctx.strokeStyle = C.edge; ctx.lineWidth = 1; ctx.strokeRect(A.x - .5, A.y - .5, A.w + 1, A.h + 1);
       list.forEach((o, c) => {
         ctx.fillStyle = o.color;
         ctx.globalAlpha = sel < 0 || sel === c ? 1 : 0.35;
         for (let i = 0; i < N; i++) if (L[i] === c) ctx.fillRect(A.x + xs[i] * A.w - 0.8, A.y + (1 - ys[i]) * A.h - 0.8, 1.6, 1.6);
       });
       ctx.globalAlpha = 1;
-      ctx.font = `11px ${MONO}`;
-      ctx.fillStyle = C.label;
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'top';
-      ctx.fillText(`${list.length} clusters`, w - 10, 8);
+      // each cluster is numbered on the map, so colour is not the only key
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      list.forEach((o, c) => { let x = 0, y = 0; for (let i = 0; i < N; i++) if (L[i] === c) { x += xs[i]; y += ys[i]; } onField(ctx, String(c + 1), A.x + x / o.n * A.w, A.y + (1 - y / o.n) * A.h, `600 14px ${SANS}`, C.ink); });
+      $('#disc-count').textContent = `${list.length} clusters`;
     }
 
     markersEl.innerHTML = MK.map(m => `<div class="marker"><span>${m}</span><span class="marker__bar"><i></i></span><span class="marker__val">–</span></div>`).join('');
@@ -1304,10 +1050,10 @@
       bars.forEach((b, j) => {
         const v = o ? o.mean[j] : 0;
         b.style.transform = `scaleX(${v.toFixed(3)})`;
-        b.style.backgroundColor = cmap(v);
+        b.style.backgroundColor = '';
         valsEl[j].textContent = o ? v.toFixed(2) : '–';
       });
-      nameEl.textContent = o ? o.name : 'Select a cluster';
+      nameEl.textContent = o ? o.name : 'No cluster picked yet';
       approveBtn.disabled = !o;
     }
     function redraw() { schedule(drawMap); schedule(drawMethods); }
@@ -1391,7 +1137,7 @@
     const demos = { gating: initGating, axis: initAxis, comp: initComp, discovery: initDiscovery };
     const start = el => {
       try { demos[el.dataset.demo](el); }
-      catch (err) { console.error('StreamFLOW demo failed to start:', el.dataset.demo, err); }
+      catch (err) { console.error('StreamFLOW demo failed to start:', el.dataset.demo, err); const m = document.createElement('p'); m.className = 'demo-down'; m.setAttribute('role', 'status'); m.textContent = 'This demo could not start in your browser. The others may still work.'; el.prepend(m); }
     };
     const els = $$('[data-demo]');
     if (!('IntersectionObserver' in window)) { els.forEach(start); return; }
@@ -1403,18 +1149,5 @@
     els.forEach(el => io.observe(el));
   }
 
-  initNav();
-  initReveals();
-  initFeatureIndex();
-  initHero();
   lazyDemos();
-
-  if (motionOK() && document.fonts && document.fonts.ready) {
-    let done = false;
-    const go = () => { if (!done) { done = true; heroEntrance(); } };
-    document.fonts.ready.then(go);
-    setTimeout(go, 600);
-  } else {
-    heroEntrance();
-  }
 })();
