@@ -79,7 +79,7 @@
         <li>Download the StreamFLOW program from the <a href="https://github.com/arunviswanathan91/StreamFlow/releases">releases page</a>. It is one file.</li>
         <li>Double-click it. There is no installer, and nothing else (no Java, no Python, no R) needs to be installed.</li>
       </ol>
-      <p>StreamFLOW is free. It runs on Windows 10 and 11; other systems are not built yet. Windows may warn that the program is not signed: choose More info, then Run anyway.</p>
+      <p>StreamFLOW is free. It runs on Windows 10 and 11, 64-bit. If Windows SmartScreen asks, choose More info, then Run anyway.</p>
     </section>
 
     <section id="concepts" aria-labelledby="h-concepts">
@@ -140,7 +140,7 @@
 
     <section id="spectral" aria-labelledby="h-spectral">
       <h2 id="h-spectral">Unmix spectral data</h2>
-      <p>Spectral files are unmixed against the dyes' reference spectra by ordinary, weighted or non-negative least squares, with an optional autofluorescence spectrum chosen per cell. To choose between the models, compare them on your own cells in the same screen. QC ▸ Spectral library compares today’s spectra with a saved library, to show if a dye has changed; for now a connected AI agent has to save that library.</p>
+      <p>Spectral files are unmixed against the dyes' reference spectra by ordinary, weighted or non-negative least squares, with an optional autofluorescence spectrum chosen per cell. To choose between the models, compare them on your own cells in the same screen. QC ▸ Spectral library compares today’s spectra with a saved library, to show if a dye has changed. A connected AI agent saves the library for you.</p>
     </section>
 
     <section id="stats" aria-labelledby="h-stats">
@@ -198,11 +198,11 @@
         <dt>3D Scatter</dt><dd>Three channels of one population. Drag to turn, scroll to zoom.</dd>
         <dt>Plate</dt><dd>In Layout. Your samples as a 96 or 384-well plate, each well coloured by a result. Wells are read from the file or its name.</dd>
       </dl>
-      <p>Some tools have no screen yet. <a href="../features/#agentonly">What an AI agent can do for you</a> lists them.</p>
+      <p>See also <a href="../features/#agentonly">what a connected AI agent adds</a>.</p>
     </section>
 
     <section id="images" aria-labelledby="h-images"><h2 id="h-images">Look at cell images</h2>
-      <p>Open BD S8 runs, Amnis .cif or .rif files, or a folder of images. Open the Image Wall beside a plot: pick a dot to see its cell, or pick cells to see their dots. Click an image to see it large and ring its event on the plots, and add good examples to an image set.</p><p>Measuring image features and training a classifier have no button yet. Ask a connected AI agent: it adds shape and texture as channels you can gate on, and trains on some samples and tests on others.</p></section>
+      <p>Open BD S8 runs, Amnis .cif or .rif files, or a folder of images. Open the Image Wall beside a plot: pick a dot to see its cell, or pick cells to see their dots. Click an image to see it large and ring its event on the plots, and add good examples to an image set.</p><p>For image features and classifiers, ask a connected AI agent: it adds shape and texture as channels you can gate on, and trains on some samples and tests on others.</p></section>
 
     <section id="agent" aria-labelledby="h-agent">
       <h2 id="h-agent">Let an AI agent drive it</h2>

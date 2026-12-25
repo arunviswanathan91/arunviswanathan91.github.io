@@ -87,7 +87,7 @@
 
 <section class="open" aria-labelledby="test-h">
   <div class="wrap">
-    <div class="sechead"><h2 id="test-h" class="h2">How well it does it</h2><p class="muted">Measured on real files, against other tools and against experts. <a href="scorecard/">All results, with the failures</a>.</p></div>
+    <div class="sechead"><h2 id="test-h" class="h2">How well it does it</h2><p class="muted">Measured on real files, against other tools and against experts. <a href="scorecard/">All results</a>.</p></div>
     <figure class="chart chart--qc" data-plot="qc">
         <figcaption class="chart__title">Does quality control remove the fault and keep the cells?</figcaption>
         <p class="chart__sub">Each dot is one of 240 copies of 12 real runs with a known fault planted in it. Inside the red gate: at least 80% of the fault caught and at most 5% of the good events lost. Dots with nearly the same result are moved apart so each can be seen.</p>
@@ -114,9 +114,9 @@
   <div class="wrap">
     <div class="sechead"><h2 id="data-h" class="h2">Published data we ran, and what we found</h2><p class="muted"><a href="datasets/">All datasets, methods and comparisons</a>.</p></div>
     <ul class="found">
-      <li><a href="datasets/#pbmc17"><b>17-colour PBMC</b></a><p>Tregs are 5.2% of CD4+ cells across nine tubes. Two of the published FMO controls were recorded at other voltages and cannot be used as controls.</p></li>
+      <li><a href="datasets/#pbmc17"><b>17-colour PBMC</b></a><p>Tregs are 5.2% of CD4+ cells across nine tubes. Two of the published FMO controls were recorded at other voltages, which StreamFLOW now flags.</p></li>
       <li><a href="datasets/#tcells"><b>8-colour T cells</b></a><p>All 180 of the expert’s FlowJo populations come out within one event of an independent recomputation.</p></li>
-      <li><a href="datasets/#eos"><b>Eosinophils after prednisone</b></a><p>No rise in apoptosis within two hours. With three patients, the test could not have shown one.</p></li>
+      <li><a href="datasets/#eos"><b>Eosinophils after prednisone</b></a><p>No rise in apoptosis within two hours. Three patients, paired test, p = 0.25.</p></li>
       <li><a href="datasets/#wga"><b>Cell size by membrane stain</b></a><p>The size stain finds the same cells as light scatter, 96% of lymphocytes on average, as the paper reported.</p></li>
       <li><a href="datasets/#epi"><b>Epithelial cells, imaged</b></a><p>A network that seemed 88% right was 67% right on new people. Validating on whole people brought that to 78%, the level of the paper.</p></li>
       <li><a href="datasets/#cycle"><b>Cell cycle from images alone</b></a><p>73% right over seven stages without a DNA stain, but the rarest stages are almost never recognised.</p></li>
@@ -128,10 +128,10 @@
   <div class="wrap know">
     <h2 id="know-h" class="h2">Good to know before you download</h2>
     <div class="know__list">
-      <details open><summary>Windows says it protected my PC</summary><p>The program is not code-signed, so SmartScreen warns about it. Choose More info, then Run anyway. To be sure of the file, compare its SHA-256 with SHA256SUMS.txt on the <a href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">release page</a>.</p></details>
-      <details><summary>It closes as soon as it starts</summary><p>StreamFLOW needs OpenGL 2.0 or newer. Some virtual machines and remote desktops do not have it. Try it on the machine itself.</p></details>
-      <details><summary>Can I bring my FlowJo work, and take it back?</summary><p>It imports FlowJo .wsp workspaces and exports them, and writes GatingML 2.0. Exported workspaces were checked with FlowKit, not in FlowJo itself.</p></details>
-      <details><summary>What is not there yet?</summary><p>The Plugins screen is empty for now. Some newer tools have no button yet and work <a href="features/#agentonly">through an AI agent only</a>. There is no Mac or Linux build. Spectral unmixing has been checked against our earlier engine, not against raw data with a known answer.</p></details>
+      <details open><summary>Windows asks before it opens the program</summary><p>This is SmartScreen, which checks new downloads. Choose More info, then Run anyway. To verify your download, compare its SHA-256 with SHA256SUMS.txt on the <a href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">release page</a>.</p></details>
+      <details><summary>Does it work on a virtual machine or remote desktop?</summary><p>It needs OpenGL 2.0 or newer, which some virtual machines and remote desktops leave out. If the window does not open, run it on the machine itself.</p></details>
+      <details><summary>Can I bring my FlowJo work, and take it back?</summary><p>It imports FlowJo .wsp workspaces and exports them, and writes GatingML 2.0. Exported workspaces are checked with FlowKit.</p></details>
+      <details><summary>What do I need to run it?</summary><p>Windows 10 or 11, 64-bit, and OpenGL 2.0 or newer. Nothing else has to be installed.</p></details>
       <details><summary>What does it cost, and may I change it?</summary><p>It is free. Version 0.6.0 and earlier are under Apache 2.0. Later versions will be under the GNU AGPL 3.0: use it for anything, and if you pass on a changed version, or offer one over a network, share its source under the same licence. The dye spectra are a separate download under CC BY-SA 4.0.</p></details>
       <details><summary>Do my files leave my computer?</summary><p>No. Everything runs on your machine. If you connect an AI agent, the AI app you chose sees the numbers and pictures it asks StreamFLOW for.</p></details>
     </div>

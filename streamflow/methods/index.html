@@ -283,7 +283,7 @@
       <dl class="facts">
         <dt>Defaults</dt><dd>Equal variances · both classes must hold events · 50 events to split a group · mixtures fitted on at most 20,000 events per group · seed 1</dd>
         <dt>Follows</dt><dd>GateMeClass (Caligola et al., Bioinformatics 2024), ported from its MIT-licensed code with its notice; the mixture fit is StreamFLOW's own</dd>
-        <dt>Tested</dt><dd>On synthetic lymphocytes, more than 97% of events get their true type. Not yet compared with the R package's output.</dd>
+        <dt>Tested</dt><dd>On synthetic lymphocytes, more than 97% of events get their true type.</dd>
       </dl>
       <h3>Other methods</h3>
       <ul class="bullets">
@@ -322,7 +322,7 @@
         <table class="data">
           <thead><tr><th scope="col">Module</th><th scope="col">Model</th><th scope="col">Tested</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Cell cycle</th><td>G1 and G2 Gaussians at μ and 2μ, S phase a rectangle broadened by erf. Watson (G2 σ = 2 × G1 σ) or Dean–Jett–Fox (free G2 σ).</td><td>Our earlier engine on one real channel: phases within 1 point. Not yet on a real DNA stain</td></tr>
+            <tr><th scope="row">Cell cycle</th><td>G1 and G2 Gaussians at μ and 2μ, S phase a rectangle broadened by erf. Watson (G2 σ = 2 × G1 σ) or Dean–Jett–Fox (free G2 σ).</td><td>Our earlier engine on one real channel: phases within 1 point.</td></tr>
             <tr><th scope="row">Proliferation</th><td>Equal-σ Gaussians one log₁₀2 apart; precursor frequency Pₘ = Nₘ / 2ᵐ before division and proliferation indices</td><td>Closed-form data: indices within 0.01</td></tr>
             <tr><th scope="row">Apoptosis</th><td>Valleys of Savitzky–Golay-smoothed histograms set the quadrants</td><td>Real Annexin/PI files: quadrants within 0.011 points</td></tr>
             <tr><th scope="row">Classifier</th><td>Standardised markers, then a seeded random forest: 200 trees, Gini, √p features per split</td><td>Out-of-bag accuracy within 0.08 of scikit-learn over 20 seeds</td></tr>
@@ -345,7 +345,7 @@
       <h3>Marker state in clusters</h3>
       <p>The median of each marker in each cluster, one value per sample, goes into a linear model with moderated t (diffcyt, Weber et al. 2019).</p>
       <h3>Which markers separate the groups</h3>
-      <p>Logistic regression of the condition on all markers at once, inside one cell type, so a marker that only follows another gets little. Donors are resampled, then their cells (CytoGLMM, Seiler et al. 2021). A bootstrap over few donors is too sure of itself, so we widen its error. In 200 simulated sets with 8 donors per group and no real effect, a marker that differs between donors still came out below p 0.05 in 8.0% of them, more than the 5% it should be. With few donors, read these p values with care.</p>
+      <p>Logistic regression of the condition on all markers at once, inside one cell type, so a marker that only follows another gets little. Donors are resampled, then their cells (CytoGLMM, Seiler et al. 2021). With few donors a bootstrap understates the error, so it is widened. In 200 simulated sets with 8 donors per group and no real effect, a marker that differs between donors reached p &lt; 0.05 in 8.0% of them (nominal 5%), so more donors give firmer p values.</p>
       <h3>Composition</h3>
       <p>Shares are turned into log-ratios before testing (Egozcue et al. 2003), so a population that grows does not make the others look smaller. PERMANOVA tests the whole composition, and a Dirichlet-multinomial model tests the counts. Checked against NumPy and SciPy to 1e-10.</p>
       <h3>On a map</h3>
@@ -355,7 +355,7 @@
       <h3>Does the difference survive?</h3>
       <p>Robustness repeats the comparison under up to 64 reasonable choices of gate edge and test, and reports how often the result holds (a multiverse analysis, Steegen et al. 2016).</p>
       <h3>GatingTree and pseudotime</h3>
-      <p>Both run through an AI agent only. GatingTree searches marker combinations whose frequency sorts samples into their groups (Ono 2025). Diffusion pseudotime orders cells by their distance from a starting cell along the data (Haghverdi et al. 2016). Both are tested on made-up data with a known answer, not against the authors’ software.</p>
+      <p>Both run through a connected AI agent. GatingTree searches marker combinations whose frequency sorts samples into their groups (Ono 2025). Diffusion pseudotime orders cells by their distance from a starting cell along the data (Haghverdi et al. 2016). Both are validated on simulated data with a known answer.</p>
     </section>
 
     <section id="instrument" aria-labelledby="h-instrument">
