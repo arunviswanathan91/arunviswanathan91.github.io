@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StreamFLOW: flow cytometry analysis for Windows</title>
-<meta name="description" content="A free Windows program for flow cytometry: panel design, quality control, compensation, gating, discovery, imaging and statistics, checked on public data against established tools.">
+<title>StreamFLOW: flow cytometry analysis for Windows, Mac and Linux</title>
+<meta name="description" content="A free program for flow cytometry on Windows, Mac and Linux: panel design, quality control, compensation, gating, discovery, imaging and statistics, checked on public data against established tools.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="StreamFLOW: flow cytometry analysis for Windows">
-<meta property="og:description" content="A free Windows program for flow cytometry: panel design, quality control, compensation, gating, discovery, imaging and statistics, checked on public data against established tools.">
+<meta property="og:title" content="StreamFLOW: flow cytometry analysis for Windows, Mac and Linux">
+<meta property="og:description" content="A free program for flow cytometry on Windows, Mac and Linux: panel design, quality control, compensation, gating, discovery, imaging and statistics, checked on public data against established tools.">
 <meta property="og:url" content="https://arunviswanathan91.github.io/streamflow/">
 <meta property="og:image" content="https://arunviswanathan91.github.io/streamflow/shots/workstation-light.webp">
 <link rel="canonical" href="https://arunviswanathan91.github.io/streamflow/">
@@ -35,7 +35,7 @@
 <div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet__head"><a class="nav__brand" href="./"><img src="streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a><button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <nav class="sheet__links" aria-label="Site"><a href="features/">Features</a><a href="demos/">Demos</a><a href="scorecard/">Scorecard</a><a href="datasets/">Datasets</a><a href="methods/">Methods</a><a href="sources/">Sources</a><a href="docs/">Docs</a></nav>
-  <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download for Windows</a>
+  <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
 </div>
 <!-- /shell:top -->
 
@@ -45,9 +45,9 @@
   <div class="wrap first__in">
     <div class="first__say">
       <h1 id="hero-title" class="h1">Flow cytometry analysis, from the panel to the report.</h1>
-      <p class="first__lead">StreamFLOW is a free Windows program. It plans panels, cleans and compensates runs, gates, finds populations, compares groups and writes up what you did. Its numbers are checked against the tools labs already trust.</p>
-      <div class="btn-row"><a class="btn btn--accent" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download 0.7.0 for Windows</a><a class="btn btn--outline" href="scorecard/">See how it was tested</a></div>
-      <p class="small muted">One 35 MB file. Nothing else to install. Windows 10 or 11, 64-bit.</p>
+      <p class="first__lead">StreamFLOW is a free program for Windows, Mac and Linux. It plans panels, cleans and compensates runs, gates, finds populations, compares groups and writes up what you did. Its numbers are checked against the tools labs already trust.</p>
+      <div class="btn-row"><a class="btn btn--accent" href="docs/#install">Download 0.8.0</a><a class="btn btn--outline" href="scorecard/">See how it was tested</a></div>
+      <p class="small muted"><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.8.0/StreamFLOW-0.8.0-windows-setup.exe">Windows</a>, <a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.8.0/StreamFLOW-0.8.0-mac.dmg">Mac</a> or <a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.8.0/StreamFLOW-0.8.0-linux-x64.deb">Linux</a>. Nothing else to install.</p>
     </div>
     <figure class="tgate" data-plot="tcells" aria-labelledby="tg-h">
       <figcaption class="tgate__top">
@@ -128,10 +128,10 @@
   <div class="wrap know">
     <h2 id="know-h" class="h2">Good to know before you download</h2>
     <div class="know__list">
-      <details open><summary>Windows asks before it opens the program</summary><p>This is SmartScreen, which checks new downloads. Choose More info, then Run anyway. To verify your download, compare its SHA-256 with SHA256SUMS.txt on the <a href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">release page</a>.</p></details>
+      <details open><summary>My computer asks before it opens the program</summary><p>Windows and macOS check new downloads. On Windows, choose More info, then Run anyway. On a Mac, open it once, then go to System Settings ▸ Privacy &amp; Security and choose Open Anyway. To verify your download, compare its SHA-256 with SHA256SUMS.txt on the <a href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">release page</a>.</p></details>
       <details><summary>Does it work on a virtual machine or remote desktop?</summary><p>It needs OpenGL 2.0 or newer, which some virtual machines and remote desktops leave out. If the window does not open, run it on the machine itself.</p></details>
       <details><summary>Can I bring my FlowJo work, and take it back?</summary><p>It imports FlowJo .wsp workspaces and exports them, and writes GatingML 2.0. Exported workspaces are checked with FlowKit.</p></details>
-      <details><summary>What do I need to run it?</summary><p>Windows 10 or 11, 64-bit, and OpenGL 2.0 or newer. Nothing else has to be installed.</p></details>
+      <details><summary>What do I need to run it?</summary><p>Windows 10 or 11 (64-bit), macOS 11 or newer (Apple Silicon or Intel), or 64-bit Linux such as Ubuntu 22.04 or Debian 12. It draws with OpenGL 2.0 or newer. Nothing else has to be installed.</p></details>
       <details><summary>What does it cost, and may I change it?</summary><p>It is free. Version 0.6.0 and earlier are under Apache 2.0. Later versions are under the GNU AGPL 3.0: use it for anything, and if you pass on a changed version, or offer one over a network, share its source under the same licence. The dye spectra are a separate download under CC BY-SA 4.0.</p></details>
       <details><summary>Do my files leave my computer?</summary><p>No. Everything runs on your machine. If you connect an AI agent, the AI app you chose sees the numbers and pictures it asks StreamFLOW for.</p></details>
     </div>
@@ -143,7 +143,7 @@
 <!-- shell:foot -->
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.7.0, for Windows. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <p><strong>StreamFLOW</strong> 0.8.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
     <nav aria-label="Footer"><a href="features/">Features</a><a href="demos/">Demos</a><a href="scorecard/">Scorecard</a><a href="datasets/">Datasets</a><a href="methods/">Methods</a><a href="sources/">Sources</a><a href="docs/">Docs</a><a href="testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>

@@ -34,7 +34,7 @@
 <div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet__head"><a class="nav__brand" href="../"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a><button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <nav class="sheet__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/" aria-current="page">Docs</a></nav>
-  <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download for Windows</a>
+  <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
 </div>
 <!-- /shell:top -->
 
@@ -44,7 +44,7 @@
   <div class="wrap">
     <h1 id="page-title" class="h1 ref-head__title">Docs</h1>
     <p class="ref-head__lead">From installing StreamFLOW to a finished table and figure. How each number is calculated is on <a href="../methods/" style="color:inherit">Methods</a>.</p>
-    <ul class="meta-row"><li>For version 0.7.0</li><li>Updated 25 Dec 2026</li></ul>
+    <ul class="meta-row"><li>For version 0.8.0</li><li>Updated 26 Dec 2026</li></ul>
   </div>
 </section>
 
@@ -75,11 +75,15 @@
 
     <section id="install" aria-labelledby="h-install">
       <h2 id="h-install">Install</h2>
-      <ol class="steps">
-        <li>Download the StreamFLOW program from the <a href="https://github.com/arunviswanathan91/StreamFlow/releases">releases page</a>. It is one file.</li>
-        <li>Double-click it. There is no installer, and nothing else (no Java, no Python, no R) needs to be installed.</li>
-      </ol>
-      <p>StreamFLOW is free. It runs on Windows 10 and 11, 64-bit. If Windows SmartScreen asks, choose More info, then Run anyway.</p>
+      <p>StreamFLOW is free, and nothing else (no Java, no Python, no R) needs to be installed.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Downloads for each system"><table class="data"><thead><tr><th scope="col">Your computer</th><th scope="col">Download</th><th scope="col">Then</th></tr></thead><tbody>
+        <tr><th scope="row">Windows 10 or 11, 64-bit</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.8.0/StreamFLOW-0.8.0-windows-setup.exe">Installer</a></td><td>Double-click it. It installs for your account, without administrator rights.</td></tr>
+        <tr><th scope="row">Windows, without installing</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.8.0/StreamFLOW-0.8.0-win-x64.exe">One program file</a></td><td>Double-click it, from any folder or a USB stick.</td></tr>
+        <tr><th scope="row">macOS 11 or newer, Apple Silicon or Intel</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.8.0/StreamFLOW-0.8.0-mac.dmg">Disk image</a></td><td>Open it and drag StreamFLOW to Applications.</td></tr>
+        <tr><th scope="row">Ubuntu 22.04 or Debian 12, and newer</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.8.0/StreamFLOW-0.8.0-linux-x64.deb">.deb package</a></td><td><code>sudo apt install ./StreamFLOW-0.8.0-linux-x64.deb</code></td></tr>
+        <tr><th scope="row">Other 64-bit Linux, glibc 2.35 or newer</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.8.0/StreamFLOW-0.8.0-linux-x64.tar.gz">.tar.gz archive</a></td><td>Unpack it and run <code>streamflow</code>.</td></tr>
+      </tbody></table></div>
+      <p>The first time, Windows may ask: choose More info, then Run anyway. On a Mac, open it once, then go to System Settings ▸ Privacy &amp; Security and choose Open Anyway. Checksums and older versions are on the <a href="https://github.com/arunviswanathan91/StreamFlow/releases">releases page</a>.</p>
     </section>
 
     <section id="concepts" aria-labelledby="h-concepts">
@@ -104,6 +108,8 @@
       <h2 id="h-open">Open files</h2>
       <p>Open FCS 2.0, 3.0 or 3.1 files, a folder of them, or a CSV table of events. Each file becomes a sample. Samples ▸ FCS diagnostics tells you if a file looks wrong. A FlowJo workspace (.wsp) can be imported with its gates; imported gates reproduce FlowJo's saved counts.</p>
       <p>Name the panel's markers once (for example CD4 on BV421-A); the names follow the channels through plots, tables and cluster names.</p>
+      <p>If FCS files have moved since you saved a workspace, it opens all the same and keeps their gates. Open those files again and the gates come back with them.</p>
+      <p>To leave a sample out, select it and choose Samples ▸ Take this sample out. The file on your disk stays as it is.</p>
     </section>
 
     <section id="gate" aria-labelledby="h-gate">
@@ -222,6 +228,7 @@
 
     <section id="keys" aria-labelledby="h-keys">
       <h2 id="h-keys">Keys</h2>
+      <p>On a Mac, use Command (⌘) where this table says Ctrl, and Option (⌥) for Alt.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Keys">
         <table class="data">
           <thead><tr><th scope="col">Key</th><th scope="col">Does</th></tr></thead>
@@ -247,7 +254,7 @@
 <!-- shell:foot -->
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.7.0, for Windows. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <p><strong>StreamFLOW</strong> 0.8.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
     <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/" aria-current="page">Docs</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>

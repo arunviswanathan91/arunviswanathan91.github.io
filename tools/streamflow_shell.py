@@ -59,7 +59,7 @@ def top(up, here):
 <div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet__head"><a class="nav__brand" href="{home}">{brand}</a><button class="sheet__close" type="button" aria-label="Close menu">{use("i-x")}</button></div>
   <nav class="sheet__links" aria-label="Site">{links(up, here)}</nav>
-  <a class="btn btn--accent btn--block" href="{GET}">Download for Windows</a>
+  <a class="btn btn--accent btn--block" href="{GET}">Download</a>
 </div>"""
 
 
@@ -67,7 +67,7 @@ def foot(up, here):
     log = f'<a href="{up}testlog/"{" aria-current=" + chr(34) + "page" + chr(34) if here == "testlog" else ""}>Test log</a>'
     return f"""<footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.7.0, for Windows. Source on <a href="{REPO}">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <p><strong>StreamFLOW</strong> 0.8.0, for Windows, Mac and Linux. Source on <a href="{REPO}">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
     <nav aria-label="Footer">{links(up, here)}{log}<a href="{REPO}/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>
