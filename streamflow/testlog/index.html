@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test log | StreamFLOW</title>
+<meta name="description" content="Every test of StreamFLOW on real cytometry files: the data, what it was compared with, and the result.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Test log | StreamFLOW">
+<meta property="og:description" content="Every test of StreamFLOW on real cytometry files: the data, what it was compared with, and the result.">
+<meta property="og:url" content="https://arunviswanathan91.github.io/streamflow/testlog/">
+<meta property="og:image" content="https://arunviswanathan91.github.io/streamflow/shots/workstation-light.webp">
+<link rel="canonical" href="https://arunviswanathan91.github.io/streamflow/testlog/">
+<link rel="icon" type="image/png" href="../streamflow-icon.png">
+<link rel="preload" href="../fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../streamflow.css">
+<link rel="stylesheet" href="../ref.css">
+<script src="../ref.js" defer></script>
+<script src="../plots.js" defer></script>
+</head>
+<body>
+<!-- shell:top -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-dash" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><style>.nav__menu{display:none!important}.nav__links{display:flex!important;flex-wrap:wrap}.plot::before{content:"This plot is drawn with JavaScript, which is off in your browser. The tables on the Scorecard hold the same numbers.";display:block;padding:1.5rem;border:1px solid;max-width:40rem}.tgate__nums,.tgate__show,.pick,canvas{display:none!important}</style></noscript>
+<header class="nav" id="nav" data-state="compact">
+  <div class="nav__inner">
+    <a class="nav__brand" href="../" aria-label="StreamFLOW, start page"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a>
+    <nav class="nav__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a></nav>
+    <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="sheet__head"><a class="nav__brand" href="../"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a><button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <nav class="sheet__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a></nav>
+  <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download for Windows</a>
+</div>
+<!-- /shell:top -->
+
+<main id="main">
+
+<section class="panel ref-head" aria-labelledby="page-title">
+  <div class="wrap">
+    <h1 id="page-title" class="h1 ref-head__title">Test log</h1>
+    <p class="ref-head__lead">Every test of StreamFLOW on real cytometry files, written down the same way each time: the files, what they were compared with, and the count.</p>
+    <ul class="meta-row"><li>Last entry 25 Dec 2026</li><li>1 entry</li></ul>
+  </div>
+</section>
+<div class="wrap ref"><aside class="toc" aria-label="On this page"><div class="toc__in"><p class="mono-label">Tests</p><ol><li><a href="#index-sort">Index sorting: which cell went into which well</a></li><li><a href="#about">How it is kept</a></li></ol></div></aside><div class="ref-body">
+<section id="index-sort" aria-labelledby="h-index-sort"><h2 id="h-index-sort">Index sorting: which cell went into which well</h2>
+<ul class="meta-row"><li><time datetime="2026-12-25">25 Dec 2026</time></li><li>StreamFLOW 0.7.0</li><li>FCS files</li><li>842 of 842 sorted cells right</li></ul>
+<p>A sorter can note the well each cell was dropped into. Does StreamFLOW put every cell in the right well?</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Result per file"><table class="data"><thead><tr><th scope="col">File</th><th scope="col">Cytometer</th><th scope="col">Compared with</th><th scope="col" class="num">Checked</th><th scope="col" class="num">Right</th></tr></thead><tbody><tr><th scope="row">E18_02.fcs</th><td>BD FACSAria III</td><td>The sorter&#x27;s own list in the file</td><td class="num">90</td><td class="num">90</td></tr><tr><th scope="row">E18_03.fcs</th><td>BD FACSAria III</td><td>The sorter&#x27;s own list in the file</td><td class="num">90</td><td class="num">90</td></tr><tr><th scope="row">E18_04.fcs</th><td>BD FACSAria III</td><td>The sorter&#x27;s own list in the file</td><td class="num">59</td><td class="num">59</td></tr><tr><th scope="row">E18_C1.fcs</th><td>BD FACSAria III</td><td>The sorter&#x27;s own list in the file</td><td class="num">90</td><td class="num">90</td></tr><tr><th scope="row">Plate1_96w.fcs</th><td>Beckman Coulter MoFlo Astrios</td><td>The published table of wells</td><td class="num">93</td><td class="num">93</td></tr><tr><th scope="row">Plate2_384w.fcs</th><td>Beckman Coulter MoFlo Astrios</td><td>The published table of wells</td><td class="num">420</td><td class="num">420</td></tr></tbody></table></div>
+<dl class="facts"><dt>Data</dt><dd><a href="https://github.com/rodrigarc/scifer">scifer example files</a> (4 files); <a href="https://github.com/mandycm/index_sorting">index_sorting example plates</a> (2 plates, 96 and 384 wells, each with a table of wells)</dd><dt>Compared with</dt><dd>FACSAria: the list of rows and columns the sorter stored in each file, read separately by the test. Astrios: the well, time and signal of every cell in the published tables.</dd><dt>How</dt><dd>Each file was opened in StreamFLOW and read in the Wells window with its automatic settings. Every sorted cell had to be in the listed well, with no cell missing and none too many.</dd><dt>Result</dt><dd>All 842 sorted cells are in their wells. Reading these files led to two corrections in 0.7.0: FACSDiva counts rows and columns from 0, and the Astrios stores the well as a coded number.</dd><dt>Outside this test</dt><dd>A sort report printed by the sorter software, and files that keep the well in ordinary channels.</dd></dl></section>
+<section id="about" aria-labelledby="h-about"><h2 id="h-about">How it is kept</h2><p>Each test gets an entry whatever its result, on data anyone can get. The larger benchmarks, with their plots, are on the <a href="../scorecard/">Scorecard</a>; the experiments behind them are under <a href="../datasets/">Datasets</a>. The same entries as a file: <a href="../data/testlog.json">testlog.json</a>.</p></section>
+</div></div>
+</main>
+
+<!-- shell:foot -->
+<footer class="sitefoot">
+  <div class="wrap sitefoot__in">
+    <p><strong>StreamFLOW</strong> 0.7.0, for Windows. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../testlog/" aria-current="page">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
+    <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
+  </div>
+</footer>
+<!-- /shell:foot -->
+</body>
+</html>

@@ -245,6 +245,7 @@ table.data tbody tr.is-group th { font-family: var(--mono); font-size: .75rem; f
 .ref-head { margin-top: calc(var(--nav-h) + var(--gutter)); padding-block: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2rem); }
 .ref-head__title { font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem); max-width: none; margin-bottom: .75rem; }
 .ref-head__lead { max-width: 62ch; }
+.ref-body .meta-row { font-family: var(--font); text-transform: none; letter-spacing: 0; margin: .75rem 0 1rem; }
 .ref-head .meta-row { margin-top: 1.5rem; padding-top: 1rem; font-family: var(--font); text-transform: none; letter-spacing: 0; }
 .ref-body > section { padding-top: clamp(2rem, 3.5vw, 3rem); }
 .ref-body > section + section { margin-top: clamp(2rem, 3.5vw, 3rem); }

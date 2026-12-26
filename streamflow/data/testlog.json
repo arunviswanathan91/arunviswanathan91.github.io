@@ -1,0 +1,73 @@
+{
+ "tests": [
+  {
+   "id": "index-sort",
+   "date": "2026-12-25",
+   "version": "0.7.0",
+   "title": "Index sorting: which cell went into which well",
+   "kind": "FCS files",
+   "question": "A sorter can note the well each cell was dropped into. Does StreamFLOW put every cell in the right well?",
+   "data": [
+    {
+     "name": "scifer example files",
+     "url": "https://github.com/rodrigarc/scifer",
+     "what": "4 files"
+    },
+    {
+     "name": "index_sorting example plates",
+     "url": "https://github.com/mandycm/index_sorting",
+     "what": "2 plates, 96 and 384 wells, each with a table of wells"
+    }
+   ],
+   "against": "FACSAria: the list of rows and columns the sorter stored in each file, read separately by the test. Astrios: the well, time and signal of every cell in the published tables.",
+   "how": "Each file was opened in StreamFLOW and read in the Wells window with its automatic settings. Every sorted cell had to be in the listed well, with no cell missing and none too many.",
+   "unit": "sorted cells",
+   "files": [
+    {
+     "name": "E18_02.fcs",
+     "instrument": "BD FACSAria III",
+     "against": "The sorter's own list in the file",
+     "checked": 90,
+     "right": 90
+    },
+    {
+     "name": "E18_03.fcs",
+     "instrument": "BD FACSAria III",
+     "against": "The sorter's own list in the file",
+     "checked": 90,
+     "right": 90
+    },
+    {
+     "name": "E18_04.fcs",
+     "instrument": "BD FACSAria III",
+     "against": "The sorter's own list in the file",
+     "checked": 59,
+     "right": 59
+    },
+    {
+     "name": "E18_C1.fcs",
+     "instrument": "BD FACSAria III",
+     "against": "The sorter's own list in the file",
+     "checked": 90,
+     "right": 90
+    },
+    {
+     "name": "Plate1_96w.fcs",
+     "instrument": "Beckman Coulter MoFlo Astrios",
+     "against": "The published table of wells",
+     "checked": 93,
+     "right": 93
+    },
+    {
+     "name": "Plate2_384w.fcs",
+     "instrument": "Beckman Coulter MoFlo Astrios",
+     "against": "The published table of wells",
+     "checked": 420,
+     "right": 420
+    }
+   ],
+   "result": "All 842 sorted cells are in their wells. Reading these files led to two corrections in 0.7.0: FACSDiva counts rows and columns from 0, and the Astrios stores the well as a coded number.",
+   "outside": "A sort report printed by the sorter software, and files that keep the well in ordinary channels."
+  }
+ ]
+}

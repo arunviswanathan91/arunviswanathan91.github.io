@@ -44,7 +44,7 @@
   <div class="wrap">
     <h1 id="page-title" class="h1 ref-head__title">Docs</h1>
     <p class="ref-head__lead">From installing StreamFLOW to a finished table and figure. How each number is calculated is on <a href="../methods/" style="color:inherit">Methods</a>.</p>
-    <ul class="meta-row"><li>For version 0.6.0</li><li>Updated 25 Dec 2026</li></ul>
+    <ul class="meta-row"><li>For version 0.7.0</li><li>Updated 25 Dec 2026</li></ul>
   </div>
 </section>
 
@@ -140,7 +140,7 @@
 
     <section id="spectral" aria-labelledby="h-spectral">
       <h2 id="h-spectral">Unmix spectral data</h2>
-      <p>Spectral files are unmixed against the dyes' reference spectra by ordinary, weighted or non-negative least squares, with an optional autofluorescence spectrum chosen per cell. To choose between the models, compare them on your own cells in the same screen. QC ▸ Spectral library compares today’s spectra with a saved library, to show if a dye has changed. A connected AI agent saves the library for you.</p>
+      <p>Spectral files are unmixed against the dyes' reference spectra by ordinary, weighted or non-negative least squares, with an optional autofluorescence spectrum chosen per cell. To choose between the models, compare them on your own cells in the same screen. QC ▸ Spectral library compares today’s spectra with a saved library, to show if a dye has changed. Save that library with Save these spectra, on the Spectral Unmixing screen.</p>
     </section>
 
     <section id="stats" aria-labelledby="h-stats">
@@ -198,11 +198,11 @@
         <dt>3D Scatter</dt><dd>Three channels of one population. Drag to turn, scroll to zoom.</dd>
         <dt>Plate</dt><dd>In Layout. Your samples as a 96 or 384-well plate, each well coloured by a result. Wells are read from the file or its name.</dd>
       </dl>
-      <p>See also <a href="../features/#agentonly">what a connected AI agent adds</a>.</p>
+      <p>Click the name of a screen in the toolbar for everything it can do, each with all of its settings. To describe your samples once, with donor, day, dose or batch, open Samples ▸ About the samples.</p><p>See also <a href="../features/#more">more analyses</a>.</p>
     </section>
 
     <section id="images" aria-labelledby="h-images"><h2 id="h-images">Look at cell images</h2>
-      <p>Open BD S8 runs, Amnis .cif or .rif files, or a folder of images. Open the Image Wall beside a plot: pick a dot to see its cell, or pick cells to see their dots. Click an image to see it large and ring its event on the plots, and add good examples to an image set.</p><p>For image features and classifiers, ask a connected AI agent: it adds shape and texture as channels you can gate on, and trains on some samples and tests on others.</p></section>
+      <p>Open BD S8 runs, Amnis .cif or .rif files, or a folder of images. Open the Image Wall beside a plot: pick a dot to see its cell, or pick cells to see their dots. Click an image to see it large and ring its event on the plots, and add good examples to an image set.</p><p>To measure the images or train a classifier, use Measure and sort beside the Image Wall. Measuring adds shape and texture as channels you can gate on. A classifier learns from cells you have gated, and is tested on samples it never saw.</p></section>
 
     <section id="agent" aria-labelledby="h-agent">
       <h2 id="h-agent">Let an AI agent drive it</h2>
@@ -247,8 +247,8 @@
 <!-- shell:foot -->
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.6.0, for Windows. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
-    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/" aria-current="page">Docs</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
+    <p><strong>StreamFLOW</strong> 0.7.0, for Windows. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/" aria-current="page">Docs</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>
 </footer>
