@@ -1,6 +1,1075 @@
 {
  "tests": [
   {
+   "id": "fcs-every-value",
+   "date": "2026-12-27",
+   "version": "0.10.0",
+   "title": "Every value, from 37 models of cytometer",
+   "kind": "FCS 2.0, 3.0, 3.1 and 3.2",
+   "first": "Files",
+   "word": "identical",
+   "question": "Does StreamFLOW give exactly the numbers that are stored in the file, on instruments and versions of the format it had not met before?",
+   "data": [
+    {
+     "name": "Data from: Illuminating T cell-dendritic cell interactions in vivo by FlAsHing antigens",
+     "url": "https://doi.org/10.5061/dryad.v15dv4239",
+     "what": "Akkaya, CC0"
+    },
+    {
+     "name": "MetaClean3.0: Robust and accurate removal of low-quality event measurements in cytometry",
+     "url": "https://doi.org/10.5281/zenodo.10639508",
+     "what": "Yue, CC BY 4.0"
+    },
+    {
+     "name": "Effects of a humanized CD47 antibody and recombinant SIRPα proteins on triple negative breast carcinoma stem cells",
+     "url": "https://doi.org/10.5281/zenodo.10680474",
+     "what": "Kaur, CC BY 4.0"
+    },
+    {
+     "name": "Leeches Baicalobdella torquata feed on hemolymph but have a low effect on the cellular immune response of amphipod Eulimnogammarus verrucosus from Lake Baikal",
+     "url": "https://doi.org/10.5281/zenodo.10777326",
+     "what": "Nazarova et al., CC BY 4.0"
+    },
+    {
+     "name": "S1_Flow_Cytometry_Data",
+     "url": "https://doi.org/10.5281/zenodo.10829181",
+     "what": "Ernst, CC BY 4.0"
+    },
+    {
+     "name": "Decoding the immune checkpoint signatures in human atherosclerosis: implications of type 2 diabetes and lipid-lowering intervention",
+     "url": "https://doi.org/10.5281/zenodo.12734792",
+     "what": "Gildea, CC BY 4.0"
+    },
+    {
+     "name": "CyTOF dataset of infusion products and serial samples from patients with BCP-ALL who underwent CD19 CAR-T therapy vol.2",
+     "url": "https://doi.org/10.5281/zenodo.13731405",
+     "what": "Mikami, CC BY 4.0"
+    },
+    {
+     "name": "CAR T TGFβ DNR",
+     "url": "https://doi.org/10.5281/zenodo.14204575",
+     "what": "Mao, CC BY 4.0"
+    },
+    {
+     "name": "Immunophenotyping of peripheral blood mononuclear cells after out-of-hospital cardiac arrest: Flow cytometry of human peripheral blood mononuclear cells",
+     "url": "https://doi.org/10.5281/zenodo.14224281",
+     "what": "Kim, CC BY 4.0"
+    },
+    {
+     "name": "Figure 4 dataset",
+     "url": "https://doi.org/10.5281/zenodo.14270583",
+     "what": "Bokun, CC BY-SA 4.0"
+    },
+    {
+     "name": "Hemogenic endothelial cell assay of Runx1-GFP+ placenta, AGM, umbical cord",
+     "url": "https://doi.org/10.5281/zenodo.14538130",
+     "what": "Tober, CC BY 4.0"
+    },
+    {
+     "name": "Pectocarya recurvata Genome Assembly and Annotation",
+     "url": "https://doi.org/10.5281/zenodo.14714947",
+     "what": "Northing, CC BY 4.0"
+    },
+    {
+     "name": "P. sativum Fix Int and Fix Minus nodules",
+     "url": "https://doi.org/10.5281/zenodo.14989691",
+     "what": "Underwood, CC BY 4.0"
+    },
+    {
+     "name": "Differential memory enrichment of cytotoxic CD4 T cells in Parkinson's disease patients reactive to ⍺-synuclein - CELSR2 FCS files",
+     "url": "https://doi.org/10.5281/zenodo.15238610",
+     "what": "Freuchet et al., CC BY 4.0"
+    },
+    {
+     "name": "Blood immunomap for prediction of responses to aPD1 immunotherapy in metastatic non-small cell lung cancer",
+     "url": "https://doi.org/10.5281/zenodo.15495774",
+     "what": "Paschalidis et al., CC BY 4.0"
+    },
+    {
+     "name": "Autoimmune response to C9orf72 protein in amyotrophic lateral sclerosis - ICS data Screen 1",
+     "url": "https://doi.org/10.5281/zenodo.16749334",
+     "what": "Michaelis et al., CC BY 4.0"
+    },
+    {
+     "name": "Application of EGFP-scFv for Dengue Virus Detection by Flow Cytometry",
+     "url": "https://doi.org/10.5281/zenodo.17222100",
+     "what": "Thaosing et al., CC BY 4.0"
+    },
+    {
+     "name": "Extensive Crosstalk between BMP and Notch Signaling Pathways in Activated Adult Muscle Stem Cells - raw data",
+     "url": "https://doi.org/10.5281/zenodo.17897897",
+     "what": "Lange et al., CC BY 4.0"
+    },
+    {
+     "name": "Network pharmacology-directed validation: Ginkgo biloba extract EGb761 triggers apoptosis in Colorectal Cancer Cells by suppressing AKT/BCL2 signaling",
+     "url": "https://doi.org/10.5281/zenodo.18086316",
+     "what": "Li, CC BY 4.0"
+    },
+    {
+     "name": "Flow_cytometry_and_sorting_of_Ald4-mScarlet_colony_and_colony-sorted_material + copper ionophore effects on Cup1 protein_S_cerevisiae",
+     "url": "https://doi.org/10.5281/zenodo.18924843",
+     "what": "Alexandrov, CC BY 4.0"
+    },
+    {
+     "name": "CELeidoscope (ZAM47) spectral flow cytometry data and FlowJo workspace",
+     "url": "https://doi.org/10.5281/zenodo.19221995",
+     "what": "Henthorn et al., CC BY 4.0"
+    },
+    {
+     "name": "Raw Flow Cytometry Data (.LMD) of Derivation of equine mesenchymal stem/stromal cells from induced pluripotent stem cells via the neural crest pathway and characterisation by immunophenotype and tri-lineage differentiation PAPER",
+     "url": "https://doi.org/10.5281/zenodo.20040545",
+     "what": "Serrano Pastor et al., CC BY 4.0"
+    },
+    {
+     "name": "High-resolution microbiota flow cytometry reveals dynamic colitis-associated changes in fecal bacterial composition",
+     "url": "https://doi.org/10.5281/zenodo.20427837",
+     "what": "Schattenberg et al., CC BY 4.0"
+    },
+    {
+     "name": "Community and single cell analyses reveal complex predatory interactions between bacteria in high diversity systems",
+     "url": "https://doi.org/10.5281/zenodo.20428361",
+     "what": "Schattenberg et al., CC BY 4.0"
+    },
+    {
+     "name": "Applying flow cytometry-based isolation of platelet-derived microparticles to banked human plasma for cellular studies",
+     "url": "https://doi.org/10.5281/zenodo.20559117",
+     "what": "McConnell, CC BY 4.0"
+    },
+    {
+     "name": "Data underlying quantifications in Holzerland et al. (2020) PLoS Pathog. 16(10):e1008948",
+     "url": "https://doi.org/10.5281/zenodo.21473001",
+     "what": "Groseth et al., CC BY 4.0"
+    },
+    {
+     "name": "A 32-color spectral flow cytometry panel to characterize immune landscape between mucosal lymphocytes and tumor-Infiltrating lymphocytes in human colorectal cancer",
+     "url": "https://doi.org/10.5281/zenodo.21643327",
+     "what": "Nguyen, CC BY 4.0"
+    },
+    {
+     "name": "Flow cytometry data for FACS sorting of lycopene-producing Saccharomyces cerevisiae",
+     "url": "https://doi.org/10.5281/zenodo.21975568",
+     "what": "Tu, CC BY 4.0"
+    },
+    {
+     "name": "Osmers et al: Flow cytometry dataset for fluorophore stained cells under stress (Figure 6) + quantitative analyses",
+     "url": "https://doi.org/10.5281/zenodo.23547067",
+     "what": "Cvetkovska et al., CC BY 4.0"
+    },
+    {
+     "name": "Flow cytometry data supporting \"Lectin Flow Cytometry for Cell Surface Glycan Profiling: An Accessible Approach to Glycophenotyping\"",
+     "url": "https://doi.org/10.5281/zenodo.23787774",
+     "what": "Tenorio et al., CC BY 4.0"
+    },
+    {
+     "name": "Cytof Hum mice experiment May 2026 Black and Yellow MDA23 cells NSG-SGM3 - CIRM #1553",
+     "url": "https://doi.org/10.5281/zenodo.25395590",
+     "what": "Márquez-Garbán, CC BY 4.0"
+    },
+    {
+     "name": "Targeted Intracellular Degradation of SARS-CoV-2 via Computationally-Optimized Peptide Fusions",
+     "url": "https://doi.org/10.5281/zenodo.4151380",
+     "what": "Chatterjee et al., CC BY 4.0"
+    },
+    {
+     "name": "Distinctive features of SARS-CoV-2-specific T cells predict recovery from severe  COVID-19",
+     "url": "https://doi.org/10.7272/Q67H1GTB",
+     "what": "Roan, CC0"
+    },
+    {
+     "name": "Sprioleucettadine Ashton",
+     "url": "https://doi.org/10.5281/zenodo.7178632",
+     "what": "Ashton et al., CC BY 4.0"
+    },
+    {
+     "name": "Flow Cytometry in mouse Fetal Liver_Hematopoiesis in the Embryo",
+     "url": "https://doi.org/10.5281/zenodo.7867212",
+     "what": "Soares-da-Silva et al., CC BY-NC-SA 4.0"
+    },
+    {
+     "name": "Abca4 inhibition in a cone-rich rodent leads to Stargardt Disease type 1-like retinal degeneration",
+     "url": "https://doi.org/10.5281/zenodo.8059091",
+     "what": "Sassone et al., CC BY 4.0"
+    },
+    {
+     "name": "Isolation, characterization and fibroblast uptake of bacterial extracellular vesicles from Porphyromonas gingivalis strains",
+     "url": "https://doi.org/10.5281/zenodo.8402965",
+     "what": "Haugsten, CC BY 4.0"
+    },
+    {
+     "name": "FlowIO test files",
+     "url": "https://github.com/whitews/FlowIO",
+     "what": "7 files"
+    },
+    {
+     "name": "FlowCal example",
+     "url": "https://github.com/taborlab/FlowCal",
+     "what": "1 file"
+    },
+    {
+     "name": "flowCore example",
+     "url": "https://github.com/RGLab/flowCore",
+     "what": "1 file"
+    }
+   ],
+   "against": "A second reading of the same bytes, written separately in Python with NumPy from the keywords in each file.",
+   "how": "46 files, one from each of 37 public records and nine from the test files of three open programs, hold 48 recordings. Every value of every channel was compared, with amplification, detector gain and time step applied.",
+   "unit": "recordings",
+   "files": [
+    {
+     "name": "FCS 2.0, 1 file",
+     "instrument": "BD FACScan",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 2.0, 1 file",
+     "instrument": "BD FACSCalibur",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 2.0, 1 file",
+     "instrument": "BD FACSAria",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "BD LSR II",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "BD FACSCanto",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0 and 3.1, 2 files",
+     "instrument": "BD FACSCanto II",
+     "against": "The bytes in the file",
+     "checked": 2,
+     "right": 2
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "BD LSRFortessa",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "BD LSRFortessa X-20",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "BD FACSymphony",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "BD FACSLyric",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.2, 1 file",
+     "instrument": "BD FACSDiscover S8",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "BD FACSAria III",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "BD FACSAria Fusion",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "BD FACSMelody",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0, 2 files",
+     "instrument": "BD Influx",
+     "against": "The bytes in the file",
+     "checked": 2,
+     "right": 2
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "BD Accuri C6",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "BD Accuri C6 Plus",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Beckman Coulter Navios",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 2.0, 3.0 and 3.1, 2 files",
+     "instrument": "Beckman Coulter Gallios",
+     "against": "The bytes in the file",
+     "checked": 3,
+     "right": 3
+    },
+    {
+     "name": "FCS 2.0 and 3.0, 1 file",
+     "instrument": "Beckman Coulter Cytomics FC 500",
+     "against": "The bytes in the file",
+     "checked": 2,
+     "right": 2
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Beckman Coulter CytoFLEX",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Beckman Coulter CytoFLEX S",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Beckman Coulter MoFlo",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Beckman Coulter MoFlo XDP",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "Cytek Aurora Evo",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Cytek xP3+",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "Amnis CellStream",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "Sony ID7000",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Sony SH800S",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0 and 3.1, 2 files",
+     "instrument": "Miltenyi MACSQuant",
+     "against": "The bytes in the file",
+     "checked": 2,
+     "right": 2
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "Attune NxT",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "Bigfoot",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "Bio-Rad S3",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "Bio-Rad ZE5 (as YETI)",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0 and 3.1, 5 files",
+     "instrument": "CyTOF",
+     "against": "The bytes in the file",
+     "checked": 5,
+     "right": 5
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "NanoFCM Flow NanoAnalyzer",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Stratedigm S1400EXi",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 0
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Text converted to FCS",
+     "against": "The bytes in the file",
+     "checked": 1,
+     "right": 1
+    }
+   ],
+   "result": "47 of the 48 recordings are identical in every value: 38 million values from 2.2 million events. For the logarithmic channels of the MoFlo XDP, identical means equal to six digits. In the Stratedigm test file every channel is identical except Time, whose time step is not a number; StreamFLOW leaves its Time as stored. The FCS 3.2 file, from a BD FACSDiscover S8, has 440 channels and stores whole numbers and decimals side by side.",
+   "outside": "FCS 1.0, of which no public file was found among some 1,600 whose first bytes were read on Zenodo and figshare."
+  },
+  {
+   "id": "fcs-instruments",
+   "date": "2026-12-27",
+   "version": "0.10.0",
+   "title": "Opening FCS files from many cytometers",
+   "kind": "FCS 2.0, 3.0 and 3.1",
+   "first": "Files",
+   "word": "identical",
+   "question": "Every maker writes FCS a little differently. Does StreamFLOW read the same numbers as an independent reader, whatever the instrument and the version of the format?",
+   "data": [
+    {
+     "name": "CORE quality control files",
+     "url": "https://doi.org/10.5281/zenodo.17094078",
+     "what": "291 files, CC BY 4.0"
+    },
+    {
+     "name": "fcsparser test files",
+     "url": "https://github.com/eyurtsev/fcsparser",
+     "what": "17 files"
+    },
+    {
+     "name": "fcsexamples",
+     "url": "https://github.com/tlnagy/fcsexamples",
+     "what": "7 files"
+    }
+   ],
+   "against": "FlowIO 1.4.0, a separate FCS reader in Python.",
+   "how": "Every recording in every file was read by both programs, gain and amplification applied, and the sum of every channel except Time compared. 315 files hold 439 recordings, because some files carry more than one.",
+   "unit": "recordings",
+   "files": [
+    {
+     "name": "FCS 2.0, 124 files",
+     "instrument": "Beckman Coulter Navios",
+     "against": "FlowIO 1.4.0",
+     "checked": 247,
+     "right": 247
+    },
+    {
+     "name": "FCS 2.0, 1 file",
+     "instrument": "BD FACSCalibur",
+     "against": "FlowIO 1.4.0",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0, 140 files",
+     "instrument": "Beckman Coulter CytoFLEX LX",
+     "against": "FlowIO 1.4.0",
+     "checked": 140,
+     "right": 140
+    },
+    {
+     "name": "FCS 3.0, 24 files",
+     "instrument": "Beckman Coulter DxFLEX",
+     "against": "FlowIO 1.4.0",
+     "checked": 24,
+     "right": 24
+    },
+    {
+     "name": "FCS 3.0, 2 files",
+     "instrument": "BD LSRFortessa",
+     "against": "FlowIO 1.4.0",
+     "checked": 2,
+     "right": 2
+    },
+    {
+     "name": "FCS 3.0, 3 files",
+     "instrument": "BD LSR II",
+     "against": "FlowIO 1.4.0",
+     "checked": 2,
+     "right": 2
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "BD FACSAria II",
+     "against": "FlowIO 1.4.0",
+     "checked": 1,
+     "right": 0
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Written by BD FACSDiva, model not named",
+     "against": "FlowIO 1.4.0",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Attune, software 1.0",
+     "against": "FlowIO 1.4.0",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.1, 1 file",
+     "instrument": "Attune NxT",
+     "against": "FlowIO 1.4.0",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0 and 3.1, 3 files",
+     "instrument": "Cytek Aurora",
+     "against": "FlowIO 1.4.0",
+     "checked": 2,
+     "right": 2
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Partec Cube 15",
+     "against": "FlowIO 1.4.0",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Guava PCA",
+     "against": "FlowIO 1.4.0",
+     "checked": 1,
+     "right": 1
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "Guava Muse",
+     "against": "FlowIO 1.4.0",
+     "checked": 4,
+     "right": 0
+    },
+    {
+     "name": "FCS 3.0, 1 file",
+     "instrument": "CyAn",
+     "against": "FlowIO 1.4.0",
+     "checked": 1,
+     "right": 0
+    },
+    {
+     "name": "FCS 2.0, 3.0 and 3.1, 6 files",
+     "instrument": "Miltenyi MACSQuant",
+     "against": "FlowIO 1.4.0",
+     "checked": 2,
+     "right": 2
+    }
+   ],
+   "result": "425 of the 431 recordings both programs can read are identical, 3.9 million events in all. The other six: in the four Guava Muse recordings FlowIO divides channels that already hold logarithms by the gain, and in the CyAn and FACSAria II files the two programs place the data differently. StreamFLOW also opens eight recordings where our run of FlowIO stopped: four from MACSQuant, and one each from Accuri C6, CyTOF, Cytek xP5 and LSR II. Two damaged files are refused with a message. This test led to the changes to file reading in 0.10.0: the stored gain, files with several recordings, whole numbers of any byte width, and empty keywords.",
+   "outside": "FCS 3.2, tested in the entry on 37 models, and FCS 1.0. Numbers packed across bytes, and data stored as text, are refused with a message."
+  },
+  {
+   "id": "fcs-209",
+   "date": "2026-12-27",
+   "version": "0.10.0",
+   "title": "Reading the 209 benchmark files again",
+   "kind": "FCS 3.1",
+   "first": "Dataset",
+   "word": "identical",
+   "question": "File reading changed in 0.10.0. Do the files behind the Scorecard still give exactly the same values?",
+   "data": [
+    {
+     "name": "Spectral PBMC and bone marrow",
+     "url": "https://doi.org/10.6084/m9.figshare.25057739",
+     "what": "172 files"
+    },
+    {
+     "name": "17-colour PBMC",
+     "url": "https://doi.org/10.18150/JOLWGT",
+     "what": "33 files"
+    },
+    {
+     "name": "FlowKit 8-colour T cells",
+     "url": "https://github.com/whitews/FlowKit",
+     "what": "3 files"
+    },
+    {
+     "name": "Seven healthy donors",
+     "url": "https://doi.org/10.5281/zenodo.15723074",
+     "what": "1 file"
+    }
+   ],
+   "against": "FlowIO 1.4.0, value by value.",
+   "how": "Each file was read by both programs and opened in StreamFLOW.",
+   "unit": "files",
+   "files": [
+    {
+     "name": "Spectral PBMC and bone marrow",
+     "instrument": "Cytek Aurora",
+     "against": "FlowIO 1.4.0",
+     "checked": 172,
+     "right": 172
+    },
+    {
+     "name": "17-colour PBMC",
+     "instrument": "Cytek Aurora",
+     "against": "FlowIO 1.4.0",
+     "checked": 33,
+     "right": 33
+    },
+    {
+     "name": "FlowKit 8-colour T cells",
+     "instrument": "BD LSR II",
+     "against": "FlowIO 1.4.0",
+     "checked": 3,
+     "right": 3
+    },
+    {
+     "name": "Seven healthy donors",
+     "instrument": "Cytek Aurora",
+     "against": "FlowIO 1.4.0",
+     "checked": 1,
+     "right": 1
+    }
+   ],
+   "result": "All 209 files are identical, 44.3 million events, and all of them open.",
+   "outside": "Files in FCS 2.0 and 3.0; they are in the test above."
+  },
+  {
+   "id": "flowjo-workspaces",
+   "date": "2026-12-27",
+   "version": "0.10.0",
+   "title": "FlowJo workspaces: the same cells in every gate",
+   "kind": "FlowJo workspaces and FCS files",
+   "first": "Workspace",
+   "word": "within one cell",
+   "question": "A FlowJo workspace is opened with its gates and its compensation. Does every population hold the same cells as in an independent program?",
+   "data": [
+    {
+     "name": "FlowKit example data",
+     "url": "https://github.com/whitews/FlowKit",
+     "what": "7 workspaces on 3 files of 8-colour T cells"
+    }
+   ],
+   "against": "FlowKit 1.3.2, a separate reader of FlowJo workspaces in Python, and NumPy and SciPy for the statistics.",
+   "how": "The count of every population in every sample was compared, then the cells themselves for 118 populations, then 960 statistics (median, mean, SD, CV and others) of four populations.",
+   "unit": "populations",
+   "files": [
+    {
+     "name": "8_color_ICS",
+     "instrument": "BD LSR II",
+     "against": "FlowKit 1.3.2",
+     "checked": 42,
+     "right": 42
+    },
+    {
+     "name": "8_color_ICS_boolean_gate_testing",
+     "instrument": "BD LSR II",
+     "against": "FlowKit 1.3.2",
+     "checked": 60,
+     "right": 60
+    },
+    {
+     "name": "8_color_ICS_with_ellipse",
+     "instrument": "BD LSR II",
+     "against": "FlowKit 1.3.2",
+     "checked": 45,
+     "right": 45
+    },
+    {
+     "name": "reused_quad_gate_with_child",
+     "instrument": "BD LSR II",
+     "against": "FlowKit 1.3.2",
+     "checked": 13,
+     "right": 13
+    },
+    {
+     "name": "8_color_ICS_simple",
+     "instrument": "BD LSR II",
+     "against": "FlowKit 1.3.2",
+     "checked": 12,
+     "right": 12
+    },
+    {
+     "name": "8_color_ICS_sample_without_gates",
+     "instrument": "BD LSR II",
+     "against": "FlowKit 1.3.2",
+     "checked": 8,
+     "right": 8
+    }
+   ],
+   "result": "135 of the 180 populations have exactly the same count and the other 45 differ by one cell. Compared cell by cell, 6,854,220 memberships agree and 23 do not. All 960 statistics agree to 12 digits. The seventh workspace has a gate named with a single dot, which FlowKit refuses; it opens in StreamFLOW.",
+   "outside": "Workspaces from other laboratories, and gates drawn on spectral data."
+  },
+  {
+   "id": "imagestream",
+   "date": "2026-12-27",
+   "version": "0.10.0",
+   "title": "Imaging files: an image for every cell",
+   "kind": "Imaging flow cytometry, .rif and .cif",
+   "first": "Files",
+   "word": "with images",
+   "question": "Does every cell in an ImageStream file come with its pictures, and can each be measured?",
+   "data": [
+    {
+     "name": "Epithelial cell images",
+     "url": "https://doi.org/10.6084/m9.figshare.5847933",
+     "what": "30 files"
+    }
+   ],
+   "against": "The number of cells stated in each file.",
+   "how": "Each file was opened, every image decoded, and the image measurements computed for every cell.",
+   "unit": "cells",
+   "files": [
+    {
+     "name": "29 .rif files",
+     "instrument": "Amnis ImageStream",
+     "against": "Cells in the file",
+     "checked": 138055,
+     "right": 138055
+    },
+    {
+     "name": "1 .cif file",
+     "instrument": "Amnis ImageStream",
+     "against": "Cells in the file",
+     "checked": 5000,
+     "right": 5000
+    }
+   ],
+   "result": "All 143,055 cells have their images and measurements.",
+   "outside": "Whether the measurements equal those of the IDEAS software."
+  },
+  {
+   "id": "e-means",
+   "date": "2026-12-27",
+   "version": "0.10.0",
+   "title": "e-means and k-means on the same cells",
+   "kind": "Clustering, FCS files",
+   "headline": "As good or better in 11 of 12 comparisons",
+   "question": "e-means learns from small random batches of cells instead of all of them at every step. Does it group real cells as tightly as k-means, and how long does each take?",
+   "data": [
+    {
+     "name": "FlowKit 8-colour T cells",
+     "url": "https://github.com/whitews/FlowKit",
+     "what": "1 file"
+    },
+    {
+     "name": "17-colour PBMC",
+     "url": "https://doi.org/10.18150/JOLWGT",
+     "what": "1 file"
+    },
+    {
+     "name": "Spectral PBMC",
+     "url": "https://doi.org/10.6084/m9.figshare.25057739",
+     "what": "1 file"
+    }
+   ],
+   "against": "k-means++ with 5 starts in StreamFLOW, and e-means in FAISS 1.16.1, the version of its authors.",
+   "how": "60,000 cells of each file on their fluorescence channels, arcsinh scale. Each method ran with 8 seeds for 10 and 25 clusters and 3 seeds for 100 and 200. The loss is the sum of squared distances to the cluster centres; the table gives how far the median run lies above the lowest loss any run found, so 0% is best. e-means ran with 10 starts, FAISS with the best of 5. Times are the mean of 3 runs on a computer with 16 threads.",
+   "table": {
+    "columns": [
+     "Cells",
+     "Clusters",
+     "Loss, k-means",
+     "Loss, e-means",
+     "Loss, FAISS e-means",
+     "Time, k-means",
+     "Time, e-means"
+    ],
+    "text": 1,
+    "rows": [
+     [
+      "8 colours",
+      "10",
+      "0.00%",
+      "0.00%",
+      "0.00%",
+      "0.24 s",
+      "0.10 s"
+     ],
+     [
+      "8 colours",
+      "25",
+      "0.67%",
+      "0.02%",
+      "0.02%",
+      "0.65 s",
+      "0.21 s"
+     ],
+     [
+      "8 colours",
+      "100",
+      "0.26%",
+      "0.09%",
+      "0.12%",
+      "2.97 s",
+      "0.58 s"
+     ],
+     [
+      "8 colours",
+      "200",
+      "0.49%",
+      "0.07%",
+      "0.19%",
+      "5.51 s",
+      "0.96 s"
+     ],
+     [
+      "17 colours",
+      "10",
+      "0.41%",
+      "0.00%",
+      "0.20%",
+      "0.45 s",
+      "0.12 s"
+     ],
+     [
+      "17 colours",
+      "25",
+      "1.22%",
+      "0.46%",
+      "0.35%",
+      "0.76 s",
+      "0.22 s"
+     ],
+     [
+      "17 colours",
+      "100",
+      "1.28%",
+      "0.14%",
+      "0.40%",
+      "2.72 s",
+      "0.72 s"
+     ],
+     [
+      "17 colours",
+      "200",
+      "1.64%",
+      "0.47%",
+      "1.01%",
+      "5.21 s",
+      "1.22 s"
+     ],
+     [
+      "27 colours",
+      "10",
+      "0.34%",
+      "0.00%",
+      "0.73%",
+      "0.62 s",
+      "0.16 s"
+     ],
+     [
+      "27 colours",
+      "25",
+      "1.69%",
+      "2.37%",
+      "2.46%",
+      "1.25 s",
+      "0.31 s"
+     ],
+     [
+      "27 colours",
+      "100",
+      "0.46%",
+      "0.24%",
+      "0.91%",
+      "4.58 s",
+      "1.02 s"
+     ],
+     [
+      "27 colours",
+      "200",
+      "0.89%",
+      "0.33%",
+      "0.49%",
+      "8.39 s",
+      "1.96 s"
+     ]
+    ]
+   },
+   "result": "e-means fits as tightly as k-means or tighter in 11 of the 12 comparisons, and is faster in all of them. With 25 clusters on the 27-colour file k-means fits tighter, 1.69% against 2.37%. In the app both methods found the same rare group of 192 activated CD8 T cells (IFNg+ TNFa+ CD107a+) among 60,000 live single cells.",
+   "outside": "Which clusters match cell types: FlowSOM remains the default for that."
+  },
+  {
+   "id": "k-means-speed",
+   "date": "2026-12-27",
+   "version": "0.10.0",
+   "title": "Faster k-means, same clusters",
+   "kind": "Clustering, FCS files",
+   "headline": "21 of 21 results identical",
+   "question": "k-means now runs its starts side by side on all processor cores. Is every result still exactly the one of version 0.9.0?",
+   "data": [
+    {
+     "name": "FlowKit 8-colour T cells",
+     "url": "https://github.com/whitews/FlowKit",
+     "what": "1 file"
+    },
+    {
+     "name": "17-colour PBMC",
+     "url": "https://doi.org/10.18150/JOLWGT",
+     "what": "1 file"
+    },
+    {
+     "name": "Spectral PBMC",
+     "url": "https://doi.org/10.6084/m9.figshare.25057739",
+     "what": "1 file"
+    }
+   ],
+   "against": "k-means as it was in StreamFLOW 0.9.0, bit by bit: every label, every centre and the loss.",
+   "how": "Both versions ran on the same cells with the same seed, 5 starts each: 60,000 cells with 10, 25 and 100 clusters, and smaller sets, down to 50 cells and with many tied values. Times are single runs on a computer with 16 threads.",
+   "table": {
+    "columns": [
+     "Cells, 60,000",
+     "Clusters",
+     "Time in 0.9.0",
+     "Time in 0.10.0",
+     "Faster",
+     "Result"
+    ],
+    "text": 1,
+    "rows": [
+     [
+      "8 colours",
+      "10",
+      "0.6 s",
+      "0.5 s",
+      "1.2×",
+      "Identical"
+     ],
+     [
+      "8 colours",
+      "25",
+      "2.7 s",
+      "0.7 s",
+      "4.0×",
+      "Identical"
+     ],
+     [
+      "8 colours",
+      "100",
+      "8.8 s",
+      "2.2 s",
+      "4.1×",
+      "Identical"
+     ],
+     [
+      "17 colours",
+      "10",
+      "1.5 s",
+      "0.3 s",
+      "4.5×",
+      "Identical"
+     ],
+     [
+      "17 colours",
+      "25",
+      "3.2 s",
+      "0.9 s",
+      "3.6×",
+      "Identical"
+     ],
+     [
+      "17 colours",
+      "100",
+      "15.5 s",
+      "2.4 s",
+      "6.5×",
+      "Identical"
+     ],
+     [
+      "27 colours",
+      "10",
+      "2.7 s",
+      "0.6 s",
+      "4.6×",
+      "Identical"
+     ],
+     [
+      "27 colours",
+      "25",
+      "5.8 s",
+      "1.2 s",
+      "4.8×",
+      "Identical"
+     ],
+     [
+      "27 colours",
+      "100",
+      "25.8 s",
+      "3.6 s",
+      "7.1×",
+      "Identical"
+     ]
+    ]
+   },
+   "result": "All 21 results are identical, so analyses made before stay reproducible.",
+   "outside": "Computers with fewer cores gain less."
+  },
+  {
    "id": "index-sort",
    "date": "2026-12-25",
    "version": "0.7.0",

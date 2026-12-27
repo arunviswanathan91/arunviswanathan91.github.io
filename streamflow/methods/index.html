@@ -46,7 +46,7 @@
     <h1 id="page-title" class="h1 ref-head__title">Methods</h1>
     <p class="ref-head__lead">What StreamFLOW computes, and how. For each method: what it is for, the formula, the defaults, the paper it follows, and the test that holds it to a reference. The numbers those tests produced are on the <a href="../scorecard/" style="color:inherit">Scorecard</a>.</p>
     <ul class="meta-row">
-      <li>Updated 27 Dec 2026, for version 0.9.0</li>
+      <li>Updated 27 Dec 2026, for version 0.10.0</li>
       <li>Read from the source code</li>
       <li>Every default as shipped</li>
     </ul>
@@ -105,9 +105,10 @@
         <li><span>Integer data are masked to the power-of-two range in <code>$PnR</code>.</span></li>
         <li><span>Log-amplified integer channels are decoded to linear values; float data are never decoded.</span></li>
       </ul>
+      <div class="formula">value = x / $PnG     <span class="formula__note">linear channel with a stored gain; logarithmic channels and Time are left as they are</span></div>
       <div class="formula">value = 10^(decades · x / $PnR) · log0     <span class="formula__note">log-amplified integer channel, with log0 = 0 read as 1, as FlowIO and FlowKit do</span></div>
       <dl class="facts">
-        <dt>Tested against</dt><dd>FlowIO: 209 real files bit-identical. Corrupted and truncated files never crash the reader.</dd>
+        <dt>Tested against</dt><dd>FlowIO: 209 real files bit-identical, and 425 of 431 recordings from 18 models of cytometer; the bytes of the file: every value of 47 of 48 recordings from 37 models (<a href="../testlog/#fcs-instruments">Test log</a>). Corrupted and truncated files never crash the reader.</dd>
         <dt>Writing</dt><dd>FCS 3.1, float32 little-endian; what is written reads back exactly.</dd>
       </dl>
 
@@ -271,6 +272,7 @@
       <dl class="facts">
         <dt>PhenoGraph</dt><dd>k 30, minimum cluster size 10, 5 runs. Edge weights match the phenograph package to 1e-6. (Levine et al., Cell 2015)</dd>
         <dt>Leiden</dt><dd>Modularity, resolution 1. Matches leidenalg: quality at least 99.5% of its, ARI ≥ 0.99 on planted partitions, communities always connected. (Traag et al. 2019)</dd>
+        <dt>e-means</dt><dd>k-means from small random batches: 10 starts of 5 passes, the one with the lowest loss settled with ordinary passes over all cells. Batch size and step are the ones FAISS uses. (Bessa et al. 2026, <a href="../testlog/#e-means">Test log</a>)</dd>
         <dt>Also</dt><dd>k-means++ with 5 starts; HDBSCAN matching scikit-learn 1.9, a Bayesian Gaussian mixture, FlowGrid, flowPeaks and X-Shift</dd>
       </dl>
     </section>
@@ -383,14 +385,14 @@
       <h3>Rehearsing a double stain</h3>
       <p>Two of your own single stains are added cell by cell to make the double stain, then dimmed to the brightness of the marker you plan. The plot shows whether the dim population would still separate. In a large panel the true cut-off lies higher, and the screen says by how much.</p>
     </section>
-<section id="references" aria-labelledby="h-refs"><h2 id="h-refs">References</h2><p>All 83 papers, grouped by what they are used for and linked by DOI, are on <a href="../sources/#papers">Sources</a>. The analysis log in the app cites the ones you used.</p></section>
+<section id="references" aria-labelledby="h-refs"><h2 id="h-refs">References</h2><p>All 84 papers, grouped by what they are used for and linked by DOI, are on <a href="../sources/#papers">Sources</a>. The analysis log in the app cites the ones you used.</p></section>
 </div></div>
 </main>
 
 <!-- shell:foot -->
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.9.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <p><strong>StreamFLOW</strong> 0.10.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
     <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/" aria-current="page">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>

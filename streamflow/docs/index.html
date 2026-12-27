@@ -44,7 +44,7 @@
   <div class="wrap">
     <h1 id="page-title" class="h1 ref-head__title">Docs</h1>
     <p class="ref-head__lead">From installing StreamFLOW to a finished table and figure. How each number is calculated is on <a href="../methods/" style="color:inherit">Methods</a>.</p>
-    <ul class="meta-row"><li>For version 0.9.0</li><li>Updated 27 Dec 2026</li></ul>
+    <ul class="meta-row"><li>For version 0.10.0</li><li>Updated 27 Dec 2026</li></ul>
   </div>
 </section>
 
@@ -78,11 +78,11 @@
       <h2 id="h-install">Install</h2>
       <p>StreamFLOW is free, and nothing else (no Java, no Python, no R) needs to be installed.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Downloads for each system"><table class="data"><thead><tr><th scope="col">Your computer</th><th scope="col">Download</th><th scope="col">Then</th></tr></thead><tbody>
-        <tr><th scope="row">Windows 10 or 11, 64-bit</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.9.0/StreamFLOW-0.9.0-windows-setup.exe">Installer</a></td><td>Double-click it. It installs for your account, without administrator rights.</td></tr>
-        <tr><th scope="row">Windows, without installing</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.9.0/StreamFLOW-0.9.0-win-x64.exe">One program file</a></td><td>Double-click it, from any folder or a USB stick.</td></tr>
-        <tr><th scope="row">macOS 11 or newer, Apple Silicon or Intel</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.9.0/StreamFLOW-0.9.0-mac.dmg">Disk image</a></td><td>Open it and drag StreamFLOW to Applications.</td></tr>
-        <tr><th scope="row">Ubuntu 22.04 or Debian 12, and newer</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.9.0/StreamFLOW-0.9.0-linux-x64.deb">.deb package</a></td><td><code>sudo apt install ./StreamFLOW-0.9.0-linux-x64.deb</code></td></tr>
-        <tr><th scope="row">Other 64-bit Linux, glibc 2.35 or newer</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.9.0/StreamFLOW-0.9.0-linux-x64.tar.gz">.tar.gz archive</a></td><td>Unpack it and run <code>streamflow</code>.</td></tr>
+        <tr><th scope="row">Windows 10 or 11, 64-bit</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.10.0/StreamFLOW-0.10.0-windows-setup.exe">Installer</a></td><td>Double-click it. It installs for your account, without administrator rights.</td></tr>
+        <tr><th scope="row">Windows, without installing</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.10.0/StreamFLOW-0.10.0-win-x64.exe">One program file</a></td><td>Double-click it, from any folder or a USB stick.</td></tr>
+        <tr><th scope="row">macOS 11 or newer, Apple Silicon or Intel</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.10.0/StreamFLOW-0.10.0-mac.dmg">Disk image</a></td><td>Open it and drag StreamFLOW to Applications.</td></tr>
+        <tr><th scope="row">Ubuntu 22.04 or Debian 12, and newer</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.10.0/StreamFLOW-0.10.0-linux-x64.deb">.deb package</a></td><td><code>sudo apt install ./StreamFLOW-0.10.0-linux-x64.deb</code></td></tr>
+        <tr><th scope="row">Other 64-bit Linux, glibc 2.35 or newer</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.10.0/StreamFLOW-0.10.0-linux-x64.tar.gz">.tar.gz archive</a></td><td>Unpack it and run <code>streamflow</code>.</td></tr>
       </tbody></table></div>
       <p>The first time, Windows may ask: choose More info, then Run anyway. On a Mac, open it once, then go to System Settings ▸ Privacy &amp; Security and choose Open Anyway. Checksums and older versions are on the <a href="https://github.com/arunviswanathan91/StreamFlow/releases">releases page</a>.</p>
     </section>
@@ -120,7 +120,7 @@
 
     <section id="open" aria-labelledby="h-open">
       <h2 id="h-open">Open files</h2>
-      <p>Open FCS 2.0, 3.0 or 3.1 files, a folder of them, or a CSV table of events. Each file becomes a sample. Samples ▸ FCS diagnostics tells you if a file looks wrong. A FlowJo workspace (.wsp) can be imported with its gates; imported gates reproduce FlowJo's saved counts.</p>
+      <p>Open FCS 2.0, 3.0 or 3.1 files, a folder of them, or a CSV table of events. Each file becomes a sample; a file that holds several recordings becomes several. Samples ▸ FCS diagnostics tells you if a file looks wrong. A FlowJo workspace (.wsp) can be imported with its gates; imported gates reproduce FlowJo's saved counts.</p>
       <p>Name the panel's markers once (for example CD4 on BV421-A); the names follow the channels through plots, tables and cluster names.</p>
       <p>If FCS files have moved since you saved a workspace, it opens all the same and keeps their gates. Open those files again and the gates come back with them.</p>
       <p>To leave a sample out, select it and choose Samples ▸ Take this sample out. The file on your disk stays as it is.</p>
@@ -183,7 +183,7 @@
       <ol class="steps">
         <li>Gate clean cells first: cells, single cells, live, and a lineage gate such as CD45+.</li>
         <li>Make a map of that population on the markers of interest: UMAP, densMAP, PaCMAP, LocalMAP, TriMap, PHATE, EmbedSOM or t-SNE.</li>
-        <li>Cluster on the markers, never on the map's coordinates. FlowSOM is the default; PhenoGraph, Leiden, HDBSCAN, X-Shift, FlowGrid, flowPeaks, k-means and mixture models are there too.</li>
+        <li>Cluster on the markers, never on the map's coordinates. FlowSOM is the default; PhenoGraph, Leiden, HDBSCAN, X-Shift, FlowGrid, flowPeaks, k-means, e-means and mixture models are there too. For many clusters or many cells, e-means is the quicker choice.</li>
         <li>Read each cluster's description (marker medians and scores) and colour the map by cluster, marker or gated population.</li>
         <li>Name clusters by rules, such as Treg = CD4+ CD25+ CD127−, with thresholds from FMO controls or valleys.</li>
         <li>Approve the clusters: each becomes a real population in every sample, ready for statistics.</li>
@@ -268,7 +268,7 @@
 <!-- shell:foot -->
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.9.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <p><strong>StreamFLOW</strong> 0.10.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
     <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/" aria-current="page">Docs</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>

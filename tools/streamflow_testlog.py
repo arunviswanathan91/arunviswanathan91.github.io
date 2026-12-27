@@ -18,20 +18,42 @@ def day(iso):
     return f"{d.day} {d:%b %Y}"
 
 
+def together(name):
+    """"FCS 3.0" and "24 files" each stay on one line of a narrow table."""
+    return re.sub(r"FCS (?=\d)|(?<=\d) (?=files?\b)", lambda m: m[0].replace(" ", "&nbsp;"), name)
+
+
+def own_table(t):
+    """A test that measures rather than counts: `table` has its own columns; numbers stand right from `text` on."""
+    i, tab = t["id"], t["table"]
+    c = lambda k: ' class="num"' if k >= tab["text"] else ""
+    assert all(len(r) == len(tab["columns"]) for r in tab["rows"]), i
+    head = "".join(f'<th scope="col"{c(k)}>{e(h)}</th>' for k, h in enumerate(tab["columns"]))
+    rows = "".join(f'<tr><th scope="row">{e(r[0])}</th>' + "".join(f"<td{c(k)}>{e(v)}</td>" for k, v in enumerate(r) if k) + "</tr>" for r in tab["rows"])
+    data = "; ".join(f'<a href="{e(d["url"])}">{e(d["name"])}</a> ({e(d["what"])})' for d in t["data"])
+    return f'''<section id="{i}" aria-labelledby="h-{i}"><h2 id="h-{i}">{e(t["title"])}</h2>
+<ul class="meta-row"><li><time datetime="{t["date"]}">{day(t["date"])}</time></li><li>StreamFLOW {e(t["version"])}</li><li>{e(t["kind"])}</li><li>{e(t["headline"])}</li></ul>
+<p>{e(t["question"])}</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Results"><table class="data"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>
+<dl class="facts"><dt>Data</dt><dd>{data}</dd><dt>Compared with</dt><dd>{e(t["against"])}</dd><dt>How</dt><dd>{e(t["how"])}</dd><dt>Result</dt><dd>{e(t["result"])}</dd><dt>Outside this test</dt><dd>{e(t["outside"])}</dd></dl></section>'''
+
+
 def entry(t):
-    lack = [k for k in NEEDED if not t.get(k)]
+    lack = [k for k in NEEDED if not t.get(k) and not ("table" in t and k in ("files", "unit"))]
     assert not lack, (t.get("id"), "lacks", lack)
+    if "table" in t:
+        return own_table(t)
     n, ok = sum(f["checked"] for f in t["files"]), sum(f["right"] for f in t["files"])
     assert all(0 <= f["right"] <= f["checked"] for f in t["files"]), t["id"]
     data = "; ".join(f'<a href="{e(d["url"])}">{e(d["name"])}</a> ({e(d["what"])})' for d in t["data"])
     rows = "".join(
-        f'<tr><th scope="row">{e(f["name"])}</th><td>{e(f["instrument"])}</td><td>{e(f["against"])}</td>'
+        f'<tr><th scope="row">{together(e(f["name"]))}</th><td>{e(f["instrument"])}</td><td>{e(f["against"])}</td>'
         f'<td class="num">{f["checked"]:,}</td><td class="num">{f["right"]:,}</td></tr>' for f in t["files"])
     i = t["id"]
     return f'''<section id="{i}" aria-labelledby="h-{i}"><h2 id="h-{i}">{e(t["title"])}</h2>
-<ul class="meta-row"><li><time datetime="{t["date"]}">{day(t["date"])}</time></li><li>StreamFLOW {e(t["version"])}</li><li>{e(t["kind"])}</li><li>{ok:,} of {n:,} {e(t["unit"])} right</li></ul>
+<ul class="meta-row"><li><time datetime="{t["date"]}">{day(t["date"])}</time></li><li>StreamFLOW {e(t["version"])}</li><li>{e(t["kind"])}</li><li>{ok:,} of {n:,} {e(t["unit"])} {e(t.get("word", "right"))}</li></ul>
 <p>{e(t["question"])}</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Result per file"><table class="data"><thead><tr><th scope="col">File</th><th scope="col">Cytometer</th><th scope="col">Compared with</th><th scope="col" class="num">Checked</th><th scope="col" class="num">Right</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Result per file"><table class="data"><thead><tr><th scope="col">{e(t.get("first", "File"))}</th><th scope="col">Cytometer</th><th scope="col">Compared with</th><th scope="col" class="num">Checked</th><th scope="col" class="num">{e(t.get("word", "right").capitalize())}</th></tr></thead><tbody>{rows}</tbody></table></div>
 <dl class="facts"><dt>Data</dt><dd>{data}</dd><dt>Compared with</dt><dd>{e(t["against"])}</dd><dt>How</dt><dd>{e(t["how"])}</dd><dt>Result</dt><dd>{e(t["result"])}</dd><dt>Outside this test</dt><dd>{e(t["outside"])}</dd></dl></section>'''
 
 
