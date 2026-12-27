@@ -46,7 +46,7 @@
     <h1 id="page-title" class="h1 ref-head__title">Methods</h1>
     <p class="ref-head__lead">What StreamFLOW computes, and how. For each method: what it is for, the formula, the defaults, the paper it follows, and the test that holds it to a reference. The numbers those tests produced are on the <a href="../scorecard/" style="color:inherit">Scorecard</a>.</p>
     <ul class="meta-row">
-      <li>Updated 25 Dec 2026, for version 0.8.0</li>
+      <li>Updated 27 Dec 2026, for version 0.9.0</li>
       <li>Read from the source code</li>
       <li>Every default as shipped</li>
     </ul>
@@ -325,7 +325,7 @@
             <tr><th scope="row">Cell cycle</th><td>G1 and G2 Gaussians at μ and 2μ, S phase a rectangle broadened by erf. Watson (G2 σ = 2 × G1 σ) or Dean–Jett–Fox (free G2 σ).</td><td>Our earlier engine on one real channel: phases within 1 point.</td></tr>
             <tr><th scope="row">Proliferation</th><td>Equal-σ Gaussians one log₁₀2 apart; precursor frequency Pₘ = Nₘ / 2ᵐ before division and proliferation indices</td><td>Closed-form data: indices within 0.01</td></tr>
             <tr><th scope="row">Apoptosis</th><td>Valleys of Savitzky–Golay-smoothed histograms set the quadrants</td><td>Real Annexin/PI files: quadrants within 0.011 points</td></tr>
-            <tr><th scope="row">Classifier</th><td>Standardised markers, then a seeded random forest: 200 trees, Gini, √p features per split</td><td>Out-of-bag accuracy within 0.08 of scikit-learn over 20 seeds</td></tr>
+            <tr><th scope="row">Classifier</th><td>Standardised markers, then a seeded random forest: 200 trees, Gini, √p features per split. Feature importance is measured on the samples each tree has not seen</td><td>Out-of-bag accuracy within 0.08 of scikit-learn over 20 seeds</td></tr>
             <tr><th scope="row">Dose response</th><td>f = c + (d − c) / (1 + (x/e)^b)^g, four or five parameters; EC50 with a delta-method interval and Z′</td><td>SciPy curve_fit</td></tr>
             <tr><th scope="row">Titration</th><td>Stain index SI = (median⁺ − median⁻) / (2 · rSD⁻); SI(c) = SImax · c / (K + c), saturation c₉₀ = 9K</td><td>Unit tests</td></tr>
             <tr><th scope="row">Kinetics</th><td>The stimulus is the longest pause in acquisition; baseline, peak, time to peak, half-maximum time, area and % responding</td><td>Unit tests</td></tr>
@@ -390,7 +390,7 @@
 <!-- shell:foot -->
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.8.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <p><strong>StreamFLOW</strong> 0.9.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
     <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/" aria-current="page">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>

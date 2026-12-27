@@ -453,6 +453,7 @@ canvas:focus-visible ~ .keys, .plot:has(canvas:focus-visible) ~ .keys, .plot-wel
 @media (prefers-reduced-motion: reduce) { .is-used .work__pane [role="tabpanel"], .is-used .work__rows [role="region"] { animation: none; } }
 .full { display: block; cursor: zoom-in; border-radius: inherit; } .full:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .shot figcaption a { margin-left: auto; }
+.looks { margin: 1.75rem 0 1rem; } .looks .seg[hidden], .looks .shot[hidden] { display: none; } .looks .seg + .shot { margin-top: 1rem; } .looks .seg:not([hidden]) ~ .shot { margin-top: 1rem; }
 .work__rows button.is-on { background: var(--surface-alt); } .work__rows button.is-on span { display: block; color: var(--text); }
 
 /* every "more" opens the same way: a triangle, as on a gating tree */

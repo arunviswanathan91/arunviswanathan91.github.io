@@ -32,6 +32,27 @@
   const full = () => $$('a[data-full]').forEach(a => { a.href = a.href.replace(/-(light|dark)\.webp/, dark.matches ? '-dark.webp' : '-light.webp'); });
   dark.addEventListener('change', full); full();
 
+  // Two looks of one window: the switch swaps the picture in place. Without this script both are shown.
+  $$('[data-looks]').forEach(box => {
+    const seg = $('.seg', box), to = $$('[data-to]', seg), figs = $$('[data-look]', box);
+    const pick = (b, focus) => {
+      to.forEach(x => { x.setAttribute('aria-checked', String(x === b)); x.tabIndex = x === b ? 0 : -1; });
+      figs.forEach(f => { f.hidden = f.dataset.look !== b.dataset.to; });
+      if (focus) b.focus();
+    };
+    // the picture not shown yet is fetched as soon as the switch is approached, so the change is at once
+    const ready = () => $$('img', box).forEach(i => { i.loading = 'eager'; });
+    box.addEventListener('pointerenter', ready, { once: true }); seg.addEventListener('focusin', ready, { once: true });
+    to.forEach((b, k) => {
+      b.addEventListener('click', () => pick(b));
+      b.addEventListener('keydown', e => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (step) { e.preventDefault(); pick(to[(k + step + to.length) % to.length], true); }
+      });
+    });
+    seg.hidden = false; pick(to.find(b => b.getAttribute('aria-checked') === 'true'));
+  });
+
   // Contents list: mark the section being read.
   const links = $$('.toc a[href^="#"]');
   const byId = new Map(links.map(a => [decodeURIComponent(a.getAttribute('href').slice(1)), a]));
