@@ -4,6 +4,7 @@ Run from the repository root after changing a menu entry or adding a page:  pyth
 Each page holds <!-- shell:top --> ... <!-- /shell:top --> and <!-- shell:foot --> ... <!-- /shell:foot -->.
 """
 import pathlib
+import hashlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "streamflow"
@@ -80,10 +81,21 @@ def put(s, name, html):
     return pat.sub(lambda _: f"<!-- shell:{name} -->\n{html}\n<!-- /shell:{name} -->", s)
 
 
+CRLF, LF = b"\r\n", b"\n"
+
+
+def stamped(s, folder):
+    """Style and script links carry a stamp of their content, so a browser never pairs a new page with an old file."""
+    def one(m):
+        f = (folder / m[2]).resolve()
+        return f'{m[1]}="{m[2]}?v={hashlib.sha256(f.read_bytes().replace(CRLF, LF)).hexdigest()[:8]}"'
+    return re.sub(r'(href|src)="((?!https?:)[^"?]+\.(?:css|js))(?:\?v=\w+)?"', one, s)
+
+
 if __name__ == "__main__":
     for key in [""] + [k for k, _ in MENU] + ["testlog"]:
         p = ROOT / key / "index.html"
         s = p.read_bytes().decode("utf8").replace("\r\n", "\n")
         up = "../" if key else ""
-        p.write_bytes(put(put(s, "top", top(up, key)), "foot", foot(up, key)).encode("utf8"))
+        p.write_bytes(stamped(put(put(s, "top", top(up, key)), "foot", foot(up, key)), p.parent).encode("utf8"))
         print("written", p.relative_to(ROOT.parent))
