@@ -486,6 +486,114 @@
    "outside": "FCS 1.0, of which no public file was found among some 1,600 whose first bytes were read on Zenodo and figshare."
   },
   {
+   "id": "brdu-files",
+   "date": "2026-12-27",
+   "version": "0.10.0",
+   "title": "BrdU cell cycle files, every value",
+   "kind": "FCS 3.0",
+   "first": "Files",
+   "word": "identical",
+   "question": "Are the numbers of a two-colour cell cycle experiment, BrdU against DNA content, read exactly as they are stored?",
+   "data": [
+    {
+     "name": "The ORFIUS complex regulates ORC2 localization at replication origins (flow cytometry)",
+     "url": "https://doi.org/10.5281/zenodo.10499157",
+     "what": "Yang and Hill, 223 files, CC0"
+    }
+   ],
+   "against": "A second reading of the same bytes, written separately in Python with NumPy from the keywords in each file.",
+   "how": "Every value of all 11 channels was compared, with gain and time step applied. The cells were stained with anti-BrdU and propidium iodide; the files are listed by the figure of the paper they belong to.",
+   "unit": "files",
+   "files": [
+    {
+     "name": "Figure 4E, 18 files",
+     "instrument": "BD Fortessa",
+     "against": "The bytes in the file",
+     "checked": 18,
+     "right": 18
+    },
+    {
+     "name": "Figure 6G, 9 files",
+     "instrument": "BD Fortessa",
+     "against": "The bytes in the file",
+     "checked": 9,
+     "right": 9
+    },
+    {
+     "name": "Figure S3A, 18 files",
+     "instrument": "BD Fortessa",
+     "against": "The bytes in the file",
+     "checked": 18,
+     "right": 18
+    },
+    {
+     "name": "Figure S4C, 9 files",
+     "instrument": "BD Fortessa",
+     "against": "The bytes in the file",
+     "checked": 9,
+     "right": 9
+    },
+    {
+     "name": "Figure S5B, 36 files",
+     "instrument": "BD Fortessa",
+     "against": "The bytes in the file",
+     "checked": 36,
+     "right": 36
+    },
+    {
+     "name": "Figure S5F, 36 files",
+     "instrument": "BD Fortessa",
+     "against": "The bytes in the file",
+     "checked": 36,
+     "right": 36
+    },
+    {
+     "name": "Figure S8C, 4 files",
+     "instrument": "BD Fortessa",
+     "against": "The bytes in the file",
+     "checked": 4,
+     "right": 4
+    },
+    {
+     "name": "Figure S8D, 6 files",
+     "instrument": "BD Fortessa",
+     "against": "The bytes in the file",
+     "checked": 6,
+     "right": 6
+    },
+    {
+     "name": "Figure S8E, 9 files",
+     "instrument": "BD Fortessa",
+     "against": "The bytes in the file",
+     "checked": 9,
+     "right": 9
+    },
+    {
+     "name": "Figure S9C, 9 files",
+     "instrument": "BD Fortessa",
+     "against": "The bytes in the file",
+     "checked": 9,
+     "right": 9
+    },
+    {
+     "name": "Figure S10C, 9 files",
+     "instrument": "BD Fortessa",
+     "against": "The bytes in the file",
+     "checked": 9,
+     "right": 9
+    },
+    {
+     "name": "Figure S12B, 60 files",
+     "instrument": "BD Fortessa",
+     "against": "The bytes in the file",
+     "checked": 60,
+     "right": 60
+    }
+   ],
+   "result": "All 223 files are identical in every value: 33 million values from 3.0 million events.",
+   "outside": "The cell cycle phases themselves; this entry is about reading the files."
+  },
+  {
    "id": "fcs-instruments",
    "date": "2026-12-27",
    "version": "0.10.0",
