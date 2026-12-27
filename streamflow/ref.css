@@ -507,3 +507,35 @@ canvas:focus-visible ~ .keys, .plot:has(canvas:focus-visible) ~ .keys, .plot-wel
 .tgate__plot canvas, .gating__well canvas { user-select: none; -webkit-user-select: none; }
 @media (max-width: 360px) { .demos .gatebar .seg, .demos .axis-card__seg { flex-wrap: wrap; border-radius: 22px; } }
 .demos .step-card__btns { flex-wrap: wrap; }
+
+/* Features, "Open your files": one dot per file, FCS version across, maker down (files.js). */
+.files .files__plot, .files .files__say, .files .files__intro { display: none; }
+.files.is-drawn .files__plot, .files.is-drawn .files__say, .files.is-drawn .files__intro { display: block; }
+.files__say { min-height: 1.5em; margin-top: .75rem; font-size: var(--fs-small); color: var(--text); font-variant-numeric: tabular-nums; }
+.files__row { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)) minmax(0, .6fr); }
+.files__row + .files__row { border-top: 1px solid var(--divider); }
+.files__ver { padding: .25rem .25rem .6rem; text-align: center; font-size: var(--fs-small); font-weight: 500; }
+.files__ver b { display: block; font-weight: 400; font-size: var(--fs-label); color: var(--muted); font-variant-numeric: tabular-nums; }
+.files__side { padding: .75rem .75rem .75rem 0; }
+.files__maker { font-weight: 500; font-size: var(--fs-small); }
+.files__names { display: flex; flex-wrap: wrap; gap: 0 .85rem; }
+.files__names button { padding: 0; min-height: 26px; border: 0; background: none; font: inherit; font-size: var(--fs-label); color: var(--muted); text-align: left; cursor: pointer; text-decoration: underline transparent; text-underline-offset: 4px; transition: color 160ms var(--ease); }
+.files__names button.is-on { color: var(--text); text-decoration-color: var(--chart-accent); }
+.files__names button[aria-pressed="true"] { color: var(--text); text-decoration-color: var(--chart-accent); text-decoration-thickness: 2px; }
+.files__cell { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 56px; padding: .5rem .25rem; border-left: 1px solid var(--divider); }
+.files__head .files__ver { border-left: 1px solid transparent; }
+.files__cell svg { display: block; max-width: 100%; height: auto; flex: 0 1 auto; }
+.files__cell circle { fill: var(--chart-accent); transition: fill 160ms var(--ease), opacity 160ms var(--ease); }
+.files.is-picking circle { fill: var(--chart-context); opacity: .45; }
+.files.is-picking circle.is-on { fill: var(--chart-accent); opacity: 1; }
+.files__n { font-size: var(--fs-label); color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .files__row { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, .6fr); }
+  .files__head > :first-child { display: none; }
+  .files__side { grid-column: 1 / -1; padding: .75rem 0 .25rem; }
+  .files__names button { min-height: 36px; }
+  .files__side + .files__cell { border-left-color: transparent; }
+  .files__cell { flex-direction: column; gap: .15rem; }
+}
+@media (prefers-reduced-motion: reduce) { .files__cell circle, .files__names button { transition: none; } }
+@media (forced-colors: active) { .files__cell circle { fill: CanvasText; } .files.is-picking circle.is-on { fill: Highlight; } }
