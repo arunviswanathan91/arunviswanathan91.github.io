@@ -78,7 +78,7 @@
     }
    ],
    "against": "Two methods that do not use StreamFLOW’s line: a mixture of two normal distributions, fitted to BrdU in 12 slices of DNA content, and a line that follows the slope of the G0/G1 cells.",
-   "how": "Single cells of all 223 tubes, exported from StreamFLOW with its gates. The share of cells above StreamFLOW’s line, between its DNA edges, is set beside the share each method gives. A tube counts as too high only when both methods say so.",
+   "how": "Single cells of all 223 tubes, exported from StreamFLOW with its gates. The share of cells above StreamFLOW’s line, between its DNA edges, is set beside the share each method gives. A tube counts as different only when both methods say so. The rule was also tried on made-up cells whose phase is known.",
    "table": {
     "columns": [
      "Finding",
@@ -91,20 +91,20 @@
       "163"
      ],
      [
-      "Labelled share too high by over 3 points",
+      "Over 3 points above both methods",
       "17"
      ],
      [
-      "Of those, too high by over 5 points",
+      "Of those, over 5 points above both",
       "8"
      ],
      [
-      "Labelled share too low by over 1 point",
+      "Over 1 point below both methods",
       "0"
      ]
     ]
    },
-   "result": "Half of the tubes differ from the mixture by 1.4 points or less. In 17 tubes StreamFLOW counts too many labelled cells, by 3 to 12 points. The cells with a little more DNA than the G0/G1 peak also have a brighter background, and there the line is too low. The untreated tube of the demo is one of them: 56% labelled, against 47 and 48%.",
+   "result": "Half of the tubes differ from the mixture by 1.4 points or less. In 17 tubes StreamFLOW reads 3 to 12 points more labelled cells than both methods; the untreated tube of the demo is one of them, with 56% against 47 and 48%. On the made-up cells StreamFLOW counts 0 to 3 points too few S cells when the label is strong, and up to 13 too few when it is weak, because cells that have just begun S carry little label.",
    "outside": "An exact value for tubes in which labelled and unlabelled cells overlap: the methods differ from each other there."
   },
   {
