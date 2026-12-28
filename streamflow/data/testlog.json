@@ -60,7 +60,62 @@
     }
    ],
    "result": "All 223 files agree; the furthest lies 21% from the middle of its group. An earlier build failed on three tubes with cells of 8N DNA content, where G2/M was taken for G0/G1. It was repaired before this result.",
-   "outside": "The percentages of the paper, which were gated by hand."
+   "outside": "Whether the percentages are right. The data set holds no percentages to compare with; a second method on four of the tubes is a separate entry."
+  },
+  {
+   "id": "brdu-independent",
+   "date": "2026-12-28",
+   "version": "0.11.0",
+   "title": "BrdU gates against a method without gates",
+   "kind": "FCS 3.0",
+   "headline": "3 to 10 points apart in 4 tubes",
+   "question": "Is the share of BrdU-labelled cells right, and is a tube’s own gate better than one copied from the untreated tube?",
+   "data": [
+    {
+     "name": "The ORFIUS complex regulates ORC2 localization at replication origins (flow cytometry)",
+     "url": "https://doi.org/10.5061/dryad.sn02v6x89",
+     "what": "Yang and Hill, 4 of 223 files, CC0"
+    }
+   ],
+   "against": "A mixture of two normal distributions in scikit-learn, fitted to BrdU alone in 12 slices of DNA content. It uses none of StreamFLOW’s gates for the label.",
+   "how": "Single cells between the DNA edges of each tube’s S gate. The share above the label line of the tube’s own gates, and of the untreated tube’s gates, is set beside the share the mixture calls labelled.",
+   "table": {
+    "columns": [
+     "Tube",
+     "Own gates",
+     "Copied gates",
+     "Mixture"
+    ],
+    "text": 1,
+    "rows": [
+     [
+      "Untreated",
+      "56.4%",
+      "56.4%",
+      "46.0%"
+     ],
+     [
+      "Olaparib",
+      "50.7%",
+      "52.4%",
+      "45.4%"
+     ],
+     [
+      "XL413",
+      "32.3%",
+      "43.9%",
+      "35.4%"
+     ],
+     [
+      "AZD",
+      "34.7%",
+      "46.0%",
+      "30.8%"
+     ]
+    ]
+   },
+   "result": "The tube’s own gates lie nearer the mixture than copied gates in all three treated tubes. They read 10 points more labelled cells than the mixture in the untreated tube, 5 more with olaparib, 4 more with AZD and 3 fewer with XL413. In XL413 the two groups overlap, so the mixture is uncertain there. A fit of the DNA histogram alone gave 47% S phase in the untreated tube and no usable fit with AZD.",
+   "outside": "Which method is right: that needs tubes without BrdU, or percentages gated by an expert."
   },
   {
    "id": "leukemia-blasts",

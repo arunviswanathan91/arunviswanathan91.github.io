@@ -71,7 +71,7 @@
 
 <section id="demo_cycle" class="open" aria-labelledby="cycle-title"><div class="wrap">
   <h2 id="cycle-title" class="h2">Cell cycle gates that follow each tube</h2>
-  <p class="lead2">Real ovarian cancer cells. Those copying their DNA take up BrdU and lie high; the rest lie low, with the DNA of a resting cell or twice that. A drug shifts the whole picture a little, so a gate copied from the untreated tube miscounts. StreamFLOW finds the gates again in every tube.</p>
+  <p class="lead2">Real ovarian cancer cells. Those copying their DNA take up BrdU and lie high; the rest lie low, with the DNA of a resting cell or twice that. StreamFLOW places the gates anew in every tube. Switch to the untreated tube’s gates to see how much the percentages depend on that choice.</p>
   <figure class="cycledemo" data-plot="brdu">
     <div class="plot"><canvas role="img" aria-label="Single cells of one tube, DNA content against BrdU"></canvas></div>
     <div>
@@ -81,7 +81,7 @@
       <div class="seg" role="radiogroup" aria-labelledby="cy-gates"><button type="button" role="radio" aria-checked="true" data-gates="own">Follow the tube</button><button type="button" role="radio" aria-checked="false" data-gates="first">From the untreated tube</button></div>
       <p class="cycledemo__say" data-out="say" aria-live="polite"></p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Phases in the four tubes"><table class="data"><thead><tr><th scope="col">Tube</th><th scope="col" class="num">G0/G1</th><th scope="col" class="num">S</th><th scope="col" class="num">G2/M</th></tr></thead><tbody></tbody></table></div>
-      <p class="small muted">Shares of the cells inside the three gates. Data: <a href="https://doi.org/10.5061/dryad.sn02v6x89">Yang and Hill</a>, CC0, UWB1.289 cells with BRCA1. Gated by StreamFLOW 0.11.0. <a href="../methods/#cycle-gates">How the gates are found</a>.</p>
+      <p class="small muted">Shares of the cells inside the three gates. Data: <a href="https://doi.org/10.5061/dryad.sn02v6x89">Yang and Hill</a>, CC0, UWB1.289 cells with BRCA1. Gated by StreamFLOW 0.11.0. <a href="../methods/#cycle-gates">How the gates are found</a>, and <a href="../testlog/#brdu-independent">how they compare with a method that uses no gates</a>.</p>
     </div>
   </figure>
 </div></section>
