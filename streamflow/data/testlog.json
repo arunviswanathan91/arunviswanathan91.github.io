@@ -68,54 +68,44 @@
    "version": "0.11.0",
    "title": "BrdU gates against a method without gates",
    "kind": "FCS 3.0",
-   "headline": "3 to 10 points apart in 4 tubes",
-   "question": "Is the share of BrdU-labelled cells right, and is a tube’s own gate better than one copied from the untreated tube?",
+   "headline": "163 of 223 tubes within 3 points",
+   "question": "Does the line between labelled and unlabelled cells sit in the right place?",
    "data": [
     {
      "name": "The ORFIUS complex regulates ORC2 localization at replication origins (flow cytometry)",
      "url": "https://doi.org/10.5061/dryad.sn02v6x89",
-     "what": "Yang and Hill, 4 of 223 files, CC0"
+     "what": "Yang and Hill, 223 files, CC0"
     }
    ],
-   "against": "A mixture of two normal distributions in scikit-learn, fitted to BrdU alone in 12 slices of DNA content. It uses none of StreamFLOW’s gates for the label.",
-   "how": "Single cells between the DNA edges of each tube’s S gate. The share above the label line of the tube’s own gates, and of the untreated tube’s gates, is set beside the share the mixture calls labelled.",
+   "against": "Two methods that do not use StreamFLOW’s line: a mixture of two normal distributions, fitted to BrdU in 12 slices of DNA content, and a line that follows the slope of the G0/G1 cells.",
+   "how": "Single cells of all 223 tubes, exported from StreamFLOW with its gates. The share of cells above StreamFLOW’s line, between its DNA edges, is set beside the share each method gives. A tube counts as too high only when both methods say so.",
    "table": {
     "columns": [
-     "Tube",
-     "Own gates",
-     "Copied gates",
-     "Mixture"
+     "Finding",
+     "Tubes"
     ],
     "text": 1,
     "rows": [
      [
-      "Untreated",
-      "56.4%",
-      "56.4%",
-      "46.0%"
+      "Within 3 points of the mixture",
+      "163"
      ],
      [
-      "Olaparib",
-      "50.7%",
-      "52.4%",
-      "45.4%"
+      "Labelled share too high by over 3 points",
+      "17"
      ],
      [
-      "XL413",
-      "32.3%",
-      "43.9%",
-      "35.4%"
+      "Of those, too high by over 5 points",
+      "8"
      ],
      [
-      "AZD",
-      "34.7%",
-      "46.0%",
-      "30.8%"
+      "Labelled share too low by over 1 point",
+      "0"
      ]
     ]
    },
-   "result": "The tube’s own gates lie nearer the mixture than copied gates in all three treated tubes. They read 10 points more labelled cells than the mixture in the untreated tube, 5 more with olaparib, 4 more with AZD and 3 fewer with XL413. In XL413 the two groups overlap, so the mixture is uncertain there. A fit of the DNA histogram alone gave 47% S phase in the untreated tube and no usable fit with AZD.",
-   "outside": "Which method is right: that needs tubes without BrdU, or percentages gated by an expert."
+   "result": "Half of the tubes differ from the mixture by 1.4 points or less. In 17 tubes StreamFLOW counts too many labelled cells, by 3 to 12 points. The cells with a little more DNA than the G0/G1 peak also have a brighter background, and there the line is too low. The untreated tube of the demo is one of them: 56% labelled, against 47 and 48%.",
+   "outside": "An exact value for tubes in which labelled and unlabelled cells overlap: the methods differ from each other there."
   },
   {
    "id": "leukemia-blasts",
