@@ -9,7 +9,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "streamflow"
 MENU = [("features", "Features"), ("demos", "Demos"), ("scorecard", "Scorecard"), ("datasets", "Datasets"),
-        ("methods", "Methods"), ("sources", "Sources"), ("docs", "Docs")]
+        ("methods", "Methods"), ("sources", "Sources"), ("docs", "Docs"), ("timeline", "Timeline")]
 REPO = "https://github.com/arunviswanathan91/StreamFlow"
 GET = REPO + "/releases/latest"
 ICONS = {
@@ -68,7 +68,7 @@ def foot(up, here):
     log = f'<a href="{up}testlog/"{" aria-current=" + chr(34) + "page" + chr(34) if here == "testlog" else ""}>Test log</a>'
     return f"""<footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.10.0, for Windows, Mac and Linux. Source on <a href="{REPO}">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <p><strong>StreamFLOW</strong> 0.11.0, for Windows, Mac and Linux. Source on <a href="{REPO}">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
     <nav aria-label="Footer">{links(up, here)}{log}<a href="{REPO}/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>

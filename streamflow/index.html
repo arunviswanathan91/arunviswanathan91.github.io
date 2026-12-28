@@ -15,9 +15,9 @@
 <link rel="icon" type="image/png" href="streamflow-icon.png">
 <link rel="preload" href="fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="streamflow.css?v=0ef6df06">
-<link rel="stylesheet" href="ref.css?v=b05b78bb">
+<link rel="stylesheet" href="ref.css?v=4f49cddc">
 <script src="ref.js?v=b993c34b" defer></script>
-<script src="plots.js?v=e6bb6c56" defer></script>
+<script src="plots.js?v=e9c570ac" defer></script>
 </head>
 <body>
 <!-- shell:top -->
@@ -27,14 +27,14 @@
 <header class="nav" id="nav" data-state="compact">
   <div class="nav__inner">
     <a class="nav__brand" href="./" aria-label="StreamFLOW, start page"><img src="streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a>
-    <nav class="nav__links" aria-label="Site"><a href="features/">Features</a><a href="demos/">Demos</a><a href="scorecard/">Scorecard</a><a href="datasets/">Datasets</a><a href="methods/">Methods</a><a href="sources/">Sources</a><a href="docs/">Docs</a></nav>
+    <nav class="nav__links" aria-label="Site"><a href="features/">Features</a><a href="demos/">Demos</a><a href="scorecard/">Scorecard</a><a href="datasets/">Datasets</a><a href="methods/">Methods</a><a href="sources/">Sources</a><a href="docs/">Docs</a><a href="timeline/">Timeline</a></nav>
     <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet__head"><a class="nav__brand" href="./"><img src="streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a><button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <nav class="sheet__links" aria-label="Site"><a href="features/">Features</a><a href="demos/">Demos</a><a href="scorecard/">Scorecard</a><a href="datasets/">Datasets</a><a href="methods/">Methods</a><a href="sources/">Sources</a><a href="docs/">Docs</a></nav>
+  <nav class="sheet__links" aria-label="Site"><a href="features/">Features</a><a href="demos/">Demos</a><a href="scorecard/">Scorecard</a><a href="datasets/">Datasets</a><a href="methods/">Methods</a><a href="sources/">Sources</a><a href="docs/">Docs</a><a href="timeline/">Timeline</a></nav>
   <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
 </div>
 <!-- /shell:top -->
@@ -46,8 +46,8 @@
     <div class="first__say">
       <h1 id="hero-title" class="h1">Flow cytometry analysis, from the panel to the report.</h1>
       <p class="first__lead">StreamFLOW is a free program for Windows, Mac and Linux. It plans panels, cleans and compensates runs, gates, finds populations, compares groups and writes up what you did. Its numbers are checked against the tools labs already trust.</p>
-      <div class="btn-row"><a class="btn btn--accent" href="docs/#install">Download 0.10.0</a><a class="btn btn--outline" href="scorecard/">See how it was tested</a></div>
-      <p class="small muted"><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.10.0/StreamFLOW-0.10.0-windows-setup.exe">Windows</a>, <a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.10.0/StreamFLOW-0.10.0-mac.dmg">Mac</a> or <a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.10.0/StreamFLOW-0.10.0-linux-x64.deb">Linux</a>. Nothing else to install.</p>
+      <div class="btn-row"><a class="btn btn--accent" href="docs/#install">Download 0.11.0</a><a class="btn btn--outline" href="scorecard/">See how it was tested</a></div>
+      <p class="small muted"><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.0/StreamFLOW-0.11.0-windows-setup.exe">Windows</a>, <a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.0/StreamFLOW-0.11.0-mac.dmg">Mac</a> or <a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.0/StreamFLOW-0.11.0-linux-x64.deb">Linux</a>. Nothing else to install. <a href="timeline/">Every version since the first</a>.</p>
     </div>
     <figure class="tgate" data-plot="tcells" aria-labelledby="tg-h">
       <figcaption class="tgate__top">
@@ -116,10 +116,10 @@
     <ul class="found">
       <li><a href="datasets/#pbmc17"><b>17-colour PBMC</b></a><p>Tregs are 5.2% of CD4+ cells across nine tubes. Two of the published FMO controls were recorded at other voltages, which StreamFLOW now flags.</p></li>
       <li><a href="datasets/#tcells"><b>8-colour T cells</b></a><p>All 180 of the expert’s FlowJo populations come out within one event of an independent recomputation.</p></li>
-      <li><a href="datasets/#eos"><b>Eosinophils after prednisone</b></a><p>No rise in apoptosis within two hours. Three patients, paired test, p = 0.25.</p></li>
+      <li><a href="datasets/#marrow"><b>Leukemia bone marrow</b></a><p>Two gates, applied unchanged to 50 people. Blasts make up 1 to 9% of healthy marrow and 16 to 77% of leukemia, with no overlap.</p></li>
       <li><a href="datasets/#wga"><b>Cell size by membrane stain</b></a><p>The size stain finds the same cells as light scatter, 96% of lymphocytes on average, as the paper reported.</p></li>
       <li><a href="datasets/#epi"><b>Epithelial cells, imaged</b></a><p>A network that seemed 88% right was 67% right on new people. Validating on whole people brought that to 78%, the level of the paper.</p></li>
-      <li><a href="datasets/#cycle"><b>Cell cycle from images alone</b></a><p>73% right over seven stages without a DNA stain, but the rarest stages are almost never recognised.</p></li>
+      <li><a href="datasets/#brdu"><b>BrdU cell cycle, 223 tubes</b></a><p>In one drug-treated tube, its own gates read 38% S phase. Gates copied from the untreated tube read 57%.</p></li>
     </ul>
   </div>
 </section>
@@ -144,8 +144,8 @@
 <!-- shell:foot -->
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.10.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
-    <nav aria-label="Footer"><a href="features/">Features</a><a href="demos/">Demos</a><a href="scorecard/">Scorecard</a><a href="datasets/">Datasets</a><a href="methods/">Methods</a><a href="sources/">Sources</a><a href="docs/">Docs</a><a href="testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
+    <p><strong>StreamFLOW</strong> 0.11.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <nav aria-label="Footer"><a href="features/">Features</a><a href="demos/">Demos</a><a href="scorecard/">Scorecard</a><a href="datasets/">Datasets</a><a href="methods/">Methods</a><a href="sources/">Sources</a><a href="docs/">Docs</a><a href="timeline/">Timeline</a><a href="testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>
 </footer>

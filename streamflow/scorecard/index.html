@@ -15,10 +15,10 @@
 <link rel="icon" type="image/png" href="../streamflow-icon.png">
 <link rel="preload" href="../fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../streamflow.css?v=0ef6df06">
-<link rel="stylesheet" href="../ref.css?v=b05b78bb">
+<link rel="stylesheet" href="../ref.css?v=4f49cddc">
 <script src="../ref.js?v=b993c34b" defer></script>
 <script src="../charts.js?v=6f42e950" defer></script>
-<script src="../plots.js?v=e6bb6c56" defer></script>
+<script src="../plots.js?v=e9c570ac" defer></script>
 </head>
 <body>
 <!-- shell:top -->
@@ -28,14 +28,14 @@
 <header class="nav" id="nav" data-state="compact">
   <div class="nav__inner">
     <a class="nav__brand" href="../" aria-label="StreamFLOW, start page"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a>
-    <nav class="nav__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/" aria-current="page">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a></nav>
+    <nav class="nav__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/" aria-current="page">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../timeline/">Timeline</a></nav>
     <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet__head"><a class="nav__brand" href="../"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a><button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <nav class="sheet__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/" aria-current="page">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a></nav>
+  <nav class="sheet__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/" aria-current="page">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../timeline/">Timeline</a></nav>
   <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
 </div>
 <!-- /shell:top -->
@@ -46,7 +46,7 @@
   <div class="wrap">
     <h1 id="page-title" class="h1 ref-head__title">Scorecard</h1>
     <p class="ref-head__lead">How StreamFLOW was tested, against what, and with what result. Point at any dot to see the file behind it. Newer tests on files are in the <a href="../testlog/">test log</a>.</p>
-    <ul class="meta-row"><li>Benchmarks of version 0.6.0</li><li>Updated 26 Dec 2026</li></ul>
+    <ul class="meta-row"><li>Benchmarks of version 0.6.0</li><li>Updated 28 Dec 2026</li></ul>
   </div>
 </section>
 
@@ -54,7 +54,7 @@
   <aside class="toc" aria-label="On this page">
     <div class="toc__in">
       <p class="mono-label">On this page</p>
-      <ol><li><a href="#qc">Quality control</a></li><li><a href="#agent">AI agent against expert</a></li><li><a href="#real-data">Reading 209 files</a></li><li><a href="#clustering">Maps and clustering</a></li><li><a href="#imaging">Image classifiers</a></li><li><a href="#panel">Panel design</a></li><li><a href="#batch">Batch correction</a></li><li><a href="#references">Against reference software</a></li><li><a href="#suite">Test suite</a></li><li><a href="#limits">Scope of the tests</a></li><li><a href="#reproduce">Reproduce it</a></li></ol></div></aside>
+      <ol><li><a href="#qc">Quality control</a></li><li><a href="#agent">AI agent against expert</a></li><li><a href="#real-data">Reading 209 files</a></li><li><a href="#whole">Whole experiments</a></li><li><a href="#clustering">Maps and clustering</a></li><li><a href="#imaging">Image classifiers</a></li><li><a href="#panel">Panel design</a></li><li><a href="#batch">Batch correction</a></li><li><a href="#references">Against reference software</a></li><li><a href="#suite">Test suite</a></li><li><a href="#limits">Scope of the tests</a></li><li><a href="#reproduce">Reproduce it</a></li></ol></div></aside>
 
   <div class="ref-body">
 <section id="qc" aria-labelledby="h-qc">
@@ -99,6 +99,9 @@
       <figure class="chart" data-plot="read"><figcaption class="chart__title">Time to read each file</figcaption><p class="chart__sub">Both axes are logarithmic. Below the dashed line, StreamFLOW was faster.</p><div class="plot"></div></figure>
       <p>The expert’s FlowJo gates were then applied by StreamFLOW and by FlowKit. Over 118 comparisons, 95 are identical. The other 23 each miss a single event, on the edge of a time gate, and there are no false positives.</p>
     </section>
+<section id="whole" aria-labelledby="h-whole"><h2 id="h-whole">Whole published experiments</h2><p>The same steps, run over every file of two public studies. Both plots show every file.</p>
+<figure class="chart" data-plot="leukemia"><figcaption class="chart__title">50 bone marrow samples: blasts separate leukemia from healthy, with no overlap</figcaption><p class="chart__sub">Two gates drawn on four samples and applied to all. <a href="../testlog/#leukemia-blasts">Test log</a>, <a href="../datasets/#marrow">the data</a>.</p><div class="plot"></div></figure>
+<figure class="chart" data-plot="brdu223"><figcaption class="chart__title">223 cell cycle tubes: G0/G1 lies within 21% of the middle of its day in every one</figcaption><p class="chart__sub">One row for each day and cell line, one line for each tube. <a href="../testlog/#brdu-gates">Test log</a>, <a href="../datasets/#brdu">the data</a>.</p><div class="plot"></div></figure></section>
 <section id="clustering" aria-labelledby="h-clus"><h2 id="h-clus">Maps and clustering</h2>
       <p>Clustering has no single right answer, so StreamFLOW is compared with the reference library and with the reference library run again with another seed. When StreamFLOW agrees with the reference about as well as the reference agrees with itself, it is doing the same job. All runs used the same 9,000 × 8 event matrix.</p>
       <figure class="chart" id="chart-ari">
@@ -172,14 +175,14 @@
             <tr class="is-group"><th colspan="4" scope="colgroup">Statistics</th></tr>
             <tr><th scope="row">Descriptive statistics</th><td>NumPy, SciPy</td><td>Median, MAD, percentiles, mean, SD</td><td class="num">≤ 5.7e-13</td></tr>
             <tr><th scope="row">Rank tests (Mann-Whitney, Wilcoxon, Kruskal-Wallis, Dunn)</th><td>SciPy 1.18</td><td>p values, relative</td><td class="num">&lt; 1e-9 (Dunn 6e-6)</td></tr>
-            <tr><th scope="row">t tests, ANOVA, multiple-testing correction</th><td>SciPy 1.18, statsmodels 0.14</td><td>Statistics and p values</td><td class="num">Reference values pinned</td></tr>
+            <tr><th scope="row">Tukey, Holm–Sidak</th><td>SciPy 1.16</td><td>p values, seven donors’ counts</td><td class="num">≤ 3e-13, ≤ 9e-15</td></tr><tr><th scope="row">Dunnett</th><td>SciPy 1.16</td><td>p values; SciPy draws at random here</td><td class="num">≤ 3e-5</td></tr><tr><th scope="row">t tests, ANOVA, multiple-testing correction</th><td>SciPy 1.18, statsmodels 0.14</td><td>Statistics and p values</td><td class="num">Reference values pinned</td></tr>
             <tr><th scope="row">Dose response (4PL, 5PL)</th><td>SciPy curve_fit</td><td>Fitted parameters</td><td class="num">Reference values pinned</td></tr><tr><th scope="row">Linear and negative binomial models</th><td>statsmodels 0.14</td><td>Coefficients, errors, p values</td><td class="num">≤ 1e-8</td></tr><tr><th scope="row">Moderated t</th><td>NumPy, SciPy</td><td>Statistics</td><td class="num">≤ 1e-10</td></tr><tr><th scope="row">Mixed model for clusters (MASC)</th><td>SciPy integration</td><td>Coefficients on a paired design</td><td class="num">≤ 1e-5</td></tr><tr><th scope="row">Bead array curves</th><td>SciPy</td><td>Concentration and its interval</td><td class="num">≤ 2e-3</td></tr><tr><th scope="row">Composition tests</th><td>NumPy, SciPy</td><td>Statistics and distances</td><td class="num">≤ 1e-10</td></tr><tr><th scope="row">Marker enrichment (MEM)</th><td>NumPy</td><td>Scores</td><td class="num">≤ 1e-10</td></tr>
             <tr class="is-group"><th colspan="4" scope="colgroup">Discovery</th></tr>
             <tr><th scope="row">PCA</th><td>scikit-learn</td><td>Scores and loadings</td><td class="num">&lt; 1e-8</td></tr>
             <tr><th scope="row">UMAP</th><td>umap-learn</td><td>Fuzzy graph edge for edge; trustworthiness</td><td class="num">ρ &lt; 1e-5; within 0.02</td></tr>
             <tr><th scope="row">t-SNE</th><td>openTSNE</td><td>Trustworthiness; KL divergence</td><td class="num">≥ ref − 0.02; ≤ 1.15 × ref</td></tr>
             <tr><th scope="row">FlowSOM</th><td>FlowSOM (Python)</td><td>ARI to the known populations; ARI to Python</td><td class="num">&gt; ref − 0.05; &gt; 0.75</td></tr>
-            <tr><th scope="row">PhenoGraph</th><td>phenograph package</td><td>Jaccard edge weights</td><td class="num">&lt; 1e-6</td></tr>
+            <tr><th scope="row">Barcoded samples</th><td>NumPy</td><td>Sample of each cell, 20,000 cells</td><td class="num">19,979 the same</td></tr><tr><th scope="row">PhenoGraph</th><td>phenograph package</td><td>Jaccard edge weights</td><td class="num">&lt; 1e-6</td></tr>
             <tr><th scope="row">Random forest classifier</th><td>scikit-learn</td><td>Out-of-bag accuracy over 20 seeds</td><td class="num">Within 0.08</td></tr>
             <tr><th scope="row">Bayesian Gaussian mixture</th><td>scikit-learn</td><td>Fit from the same start</td><td class="num">1e-13</td></tr>
             <tr><th scope="row">FlowGrid</th><td>FlowGrid (original)</td><td>Cluster partition</td><td class="num">Identical</td></tr>
@@ -199,15 +202,15 @@
         <div class="chart__head">
           <div>
             <figcaption class="chart__title">Passing tests per full run</figcaption>
-            <p class="chart__sub">One point per recorded full run. Version 0.10.0: 1,499 passing, 0 failing</p>
+            <p class="chart__sub">One point per recorded full run. Version 0.11.0: 1,551 passing, 0 failing</p>
           </div>
         </div>
         <div class="chart__plot"></div>
-        <script type="application/json" data-chart>{"kind":"line","unit":"tests","points":[{"x":"29 Nov","y":475},{"x":"2 Dec","y":524},{"x":"6 Dec","y":790},{"x":"7 Dec","y":894},{"x":"8 Dec","y":959},{"x":"10 Dec","y":1086},{"x":"10 Dec, late","y":1144,"note":"13 failing after merging new work"},{"x":"11 Dec","y":1154,"note":"3 failing"},{"x":"12 Dec","y":1203,"note":"0 failing"},{"x":"20 Dec","y":1226,"note":"0 failing"},{"x":"24 Dec","y":1347,"note":"0 failing"},{"x":"25 Dec","y":1374,"note":"0 failing: version 0.6.0"},{"x":"26 Dec","y":1405,"note":"0 failing: version 0.7.0"},{"x":"26 Dec, late","y":1437,"note":"0 failing: version 0.8.0"},{"x":"27 Dec","y":1463,"note":"0 failing: version 0.8.1"},{"x":"27 Dec, late","y":1474,"note":"0 failing: version 0.9.0"},{"x":"27 Dec, night","y":1499,"note":"0 failing: version 0.10.0"}]}</script>
+        <script type="application/json" data-chart>{"kind":"line","unit":"tests","points":[{"x":"29 Nov","y":475},{"x":"2 Dec","y":524},{"x":"6 Dec","y":790},{"x":"7 Dec","y":894},{"x":"8 Dec","y":959},{"x":"10 Dec","y":1086},{"x":"10 Dec, late","y":1144,"note":"13 failing after merging new work"},{"x":"11 Dec","y":1154,"note":"3 failing"},{"x":"12 Dec","y":1203,"note":"0 failing"},{"x":"20 Dec","y":1226,"note":"0 failing"},{"x":"24 Dec","y":1347,"note":"0 failing"},{"x":"25 Dec","y":1374,"note":"0 failing: version 0.6.0"},{"x":"26 Dec","y":1405,"note":"0 failing: version 0.7.0"},{"x":"26 Dec, late","y":1437,"note":"0 failing: version 0.8.0"},{"x":"27 Dec","y":1463,"note":"0 failing: version 0.8.1"},{"x":"27 Dec, late","y":1474,"note":"0 failing: version 0.9.0"},{"x":"27 Dec, night","y":1499,"note":"0 failing: version 0.10.0"},{"x":"28 Dec","y":1551,"note":"0 failing: version 0.11.0"}]}</script>
         <details>
           <summary>Show the numbers</summary>
           <div class="table-wrap" tabindex="0" role="region" aria-label="Tests passing per run"><table class="data"><thead><tr><th scope="col">Run</th><th scope="col" class="num">Passing</th><th scope="col" class="num">Failing</th></tr></thead>
-          <tbody><tr><th scope="row">29 Nov 2026</th><td class="num">475</td><td class="num">–</td></tr><tr><th scope="row">2 Dec 2026</th><td class="num">524</td><td class="num">–</td></tr><tr><th scope="row">6 Dec 2026</th><td class="num">790</td><td class="num">–</td></tr><tr><th scope="row">7 Dec 2026</th><td class="num">894</td><td class="num">–</td></tr><tr><th scope="row">8 Dec 2026</th><td class="num">959</td><td class="num">–</td></tr><tr><th scope="row">10 Dec 2026</th><td class="num">1,086</td><td class="num">0</td></tr><tr><th scope="row">10 Dec 2026, late</th><td class="num">1,144</td><td class="num">13</td></tr><tr><th scope="row">11 Dec 2026</th><td class="num">1,154</td><td class="num">3</td></tr><tr><th scope="row">12 Dec 2026</th><td class="num">1,203</td><td class="num">0</td></tr><tr><th scope="row">20 Dec 2026</th><td class="num">1,226</td><td class="num">0</td></tr><tr><th scope="row">24 Dec 2026</th><td class="num">1,347</td><td class="num">0</td></tr><tr><th scope="row">25 Dec 2026</th><td class="num">1,374</td><td class="num">0</td></tr><tr><th scope="row">26 Dec 2026</th><td class="num">1,405</td><td class="num">0</td></tr><tr><th scope="row">26 Dec 2026, late</th><td class="num">1,437</td><td class="num">0</td></tr><tr><th scope="row">27 Dec 2026</th><td class="num">1,463</td><td class="num">0</td></tr><tr><th scope="row">27 Dec 2026, late</th><td class="num">1,474</td><td class="num">0</td></tr><tr><th scope="row">27 Dec 2026, night</th><td class="num">1,499</td><td class="num">0</td></tr></tbody></table></div>
+          <tbody><tr><th scope="row">29 Nov 2026</th><td class="num">475</td><td class="num">–</td></tr><tr><th scope="row">2 Dec 2026</th><td class="num">524</td><td class="num">–</td></tr><tr><th scope="row">6 Dec 2026</th><td class="num">790</td><td class="num">–</td></tr><tr><th scope="row">7 Dec 2026</th><td class="num">894</td><td class="num">–</td></tr><tr><th scope="row">8 Dec 2026</th><td class="num">959</td><td class="num">–</td></tr><tr><th scope="row">10 Dec 2026</th><td class="num">1,086</td><td class="num">0</td></tr><tr><th scope="row">10 Dec 2026, late</th><td class="num">1,144</td><td class="num">13</td></tr><tr><th scope="row">11 Dec 2026</th><td class="num">1,154</td><td class="num">3</td></tr><tr><th scope="row">12 Dec 2026</th><td class="num">1,203</td><td class="num">0</td></tr><tr><th scope="row">20 Dec 2026</th><td class="num">1,226</td><td class="num">0</td></tr><tr><th scope="row">24 Dec 2026</th><td class="num">1,347</td><td class="num">0</td></tr><tr><th scope="row">25 Dec 2026</th><td class="num">1,374</td><td class="num">0</td></tr><tr><th scope="row">26 Dec 2026</th><td class="num">1,405</td><td class="num">0</td></tr><tr><th scope="row">26 Dec 2026, late</th><td class="num">1,437</td><td class="num">0</td></tr><tr><th scope="row">27 Dec 2026</th><td class="num">1,463</td><td class="num">0</td></tr><tr><th scope="row">27 Dec 2026, late</th><td class="num">1,474</td><td class="num">0</td></tr><tr><th scope="row">27 Dec 2026, night</th><td class="num">1,499</td><td class="num">0</td></tr><tr><th scope="row">28 Dec 2026</th><td class="num">1,551</td><td class="num">0</td></tr></tbody></table></div>
         </details>
       </figure>
     </section>
@@ -219,7 +222,7 @@
         <li><span>The QC benchmark's planted faults come from our own generator. No laboratory made these faults, and nobody marked them by hand.</span></li>
         <li><span>FlowJo workspace export is checked by FlowKit re-importing it, not by opening it in FlowJo.</span></li>
         <li><span>Clustering is compared with seed-to-seed variation of the reference, on one dataset; a larger study is planned.</span></li>
-      <li><span>The deep network is scored on one of five splits of people.</span></li><li><span>Cell cycle fitting is checked on simulated histograms and against our earlier engine, not on a real DNA stain. Apoptosis quadrants likewise.</span></li><li><span>Tests between groups of samples match the reference software. A large published cohort is not part of this validation.</span></li><li><span>The AI agent was tested on one dataset, three tubes, one agent. It knew the names of the populations to find, though not where the expert had put the gates.</span></li><li><span>Group tests in hyperspheres, CytoGLMM, GatingTree, T-REX regions and pseudotime are validated on simulated data with a known answer.</span></li><li><span>FCS files stored as integers or with logarithmic amplification are covered by constructed files only, not by real files from older cytometers.</span></li></ul>
+      <li><span>The deep network is scored on one of five splits of people.</span></li><li><span>Cell cycle gates are checked on 223 real tubes for agreement between tubes, not against the paper’s own percentages. Curve fitting of a DNA stain alone, and apoptosis quadrants, are checked on simulated histograms and against our earlier engine.</span></li><li><span>Tests between groups of samples match the reference software. A large published cohort is not part of this validation.</span></li><li><span>The AI agent was tested on one dataset, three tubes, one agent. It knew the names of the populations to find, though not where the expert had put the gates.</span></li><li><span>Group tests in hyperspheres, CytoGLMM, GatingTree, T-REX regions and pseudotime are validated on simulated data with a known answer.</span></li></ul>
     </section>
 <section id="reproduce" aria-labelledby="h-repro">
       <h2 id="h-repro">Reproduce it</h2>
@@ -236,8 +239,8 @@ cargo test --release --workspace</pre>
 <!-- shell:foot -->
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.10.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
-    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/" aria-current="page">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
+    <p><strong>StreamFLOW</strong> 0.11.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/" aria-current="page">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../timeline/">Timeline</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>
 </footer>

@@ -1,0 +1,571 @@
+{
+ "generations": [
+  {
+   "id": "r",
+   "name": "Electron and R",
+   "when": "June 2026",
+   "line": "A window made with web pages, and R Shiny doing the work behind it."
+  },
+  {
+   "id": "jr",
+   "name": "Java window, R engine",
+   "when": "June 2026",
+   "line": "A real desktop window in JavaFX. R stayed on as the engine."
+  },
+  {
+   "id": "jp",
+   "name": "Java window, Python engine",
+   "when": "June to October 2026",
+   "line": "Python took over from R, and the analysis screens arrived."
+  },
+  {
+   "id": "rs",
+   "name": "Rust",
+   "when": "Since October 2026",
+   "line": "Window and engine in one language and one program file. Nothing else to install."
+  }
+ ],
+ "versions": [
+  {
+   "id": "1.0.0",
+   "name": "1.0.0",
+   "gen": "r",
+   "github": "code",
+   "when": "June 2026",
+   "lang": {
+    "R": 3460,
+    "JavaScript": 416
+   },
+   "tests": null,
+   "say": "The first StreamFLOW: seven modules in a window made of web pages.",
+   "new": [
+    "Gates on dot plots",
+    "Compensation",
+    "UMAP and t-SNE maps"
+   ]
+  },
+  {
+   "id": "1.0.0-b",
+   "name": "1.0.0, second state",
+   "gen": "r",
+   "github": "code",
+   "when": "June 2026",
+   "lang": {
+    "R": 5844,
+    "JavaScript": 679
+   },
+   "tests": null,
+   "say": "The same version number a week later, with clustering.",
+   "new": [
+    "FlowSOM clustering",
+    "Workspaces in the .sfw format",
+    "FlowJo workspaces read"
+   ],
+   "short": "1.0.0 b"
+  },
+  {
+   "id": "java-r",
+   "name": "The first Java version",
+   "gen": "jr",
+   "github": "never",
+   "when": "June 2026",
+   "lang": null,
+   "tests": 27,
+   "say": "The window was rebuilt in JavaFX within a few days, while R kept doing the calculations. It never had a version number, and its size was not written down.",
+   "new": [
+    "Plots drawn by the program itself",
+    "The first automatic tests"
+   ],
+   "short": "Java 1"
+  },
+  {
+   "id": "2.0",
+   "name": "2.0",
+   "gen": "jp",
+   "github": "code",
+   "when": "June 2026",
+   "lang": {
+    "Java": 12189,
+    "Python": 2200,
+    "R": 1220
+   },
+   "tests": 37,
+   "say": "Python replaced R as the engine. This is the first Java version GitHub saw.",
+   "new": [
+    "Cell cycle, proliferation and apoptosis",
+    "Comparison of sample groups",
+    "Kinetics, longitudinal and 3D views"
+   ]
+  },
+  {
+   "id": "1.2-jul",
+   "name": "1.2.0",
+   "gen": "jp",
+   "github": "code",
+   "when": "July 2026",
+   "lang": {
+    "Java": 23150,
+    "Python": 2858,
+    "R": 1470
+   },
+   "tests": 64,
+   "say": "The numbering started again, at 1.2.0. The window doubled in size.",
+   "new": [
+    "Diagnostics of FCS files",
+    "Export screen",
+    "Plugins"
+   ]
+  },
+  {
+   "id": "1.2-oct",
+   "name": "1.2.0, last Java state",
+   "gen": "jp",
+   "github": "code",
+   "when": "October 2026",
+   "lang": {
+    "Java": 23792,
+    "Python": 2992,
+    "R": 1470
+   },
+   "tests": 67,
+   "say": "The last state of the Java program. It was never a release: its results now check the Rust version.",
+   "new": [
+    "An engine of 45 commands",
+    "67 automatic tests"
+   ],
+   "short": "1.2.0 b"
+  },
+  {
+   "id": "port",
+   "name": "The first Rust version",
+   "gen": "rs",
+   "github": "code",
+   "when": "October 2026",
+   "lang": {
+    "Rust": 36479
+   },
+   "tests": 424,
+   "say": "Everything written again in Rust, screen by screen, and compared with the Java version as it went.",
+   "new": [
+    "Spectral unmixing",
+    "Layouts and batch export",
+    "No Java, Python or R needed"
+   ],
+   "short": "First Rust"
+  },
+  {
+   "id": "0.1.0",
+   "name": "0.1.0",
+   "gen": "rs",
+   "github": "release",
+   "when": "November 2026",
+   "lang": {
+    "Rust": 37098
+   },
+   "tests": 426,
+   "say": "The first release anyone could download: one Windows program file.",
+   "new": [
+    "One file to run"
+   ]
+  },
+  {
+   "id": "0.2.0",
+   "name": "0.2.0",
+   "gen": "rs",
+   "github": "release",
+   "when": "November 2026",
+   "lang": {
+    "Rust": 40353
+   },
+   "tests": 448,
+   "say": "Maps became part of the gating tree.",
+   "new": [
+    "A map inside any population",
+    "Maps saved with the workspace",
+    "Cell cycle and apoptosis results as gates"
+   ]
+  },
+  {
+   "id": "0.3.0",
+   "name": "0.3.0",
+   "gen": "rs",
+   "github": "never",
+   "when": "December 2026",
+   "lang": {
+    "Rust": 56155
+   },
+   "tests": 568,
+   "say": "Finished and numbered, but never released.",
+   "new": [
+    "An AI agent can drive the window",
+    "And, Or and Not populations",
+    "Gating strategy figure"
+   ]
+  },
+  {
+   "id": "0.4.0",
+   "name": "0.4.0",
+   "gen": "rs",
+   "github": "never",
+   "when": "December 2026",
+   "lang": {
+    "Rust": 144800
+   },
+   "tests": 1237,
+   "say": "The largest step: the program grew two and a half times in 16 days. Its code reached GitHub with a later version, but it was never a release.",
+   "new": [
+    "Imaging flow cytometry",
+    "Panel Builder",
+    "StreamFLOW’s own quality control"
+   ]
+  },
+  {
+   "id": "0.5.0",
+   "name": "0.5.0",
+   "gen": "rs",
+   "github": "never",
+   "when": "December 2026",
+   "lang": {
+    "Rust": 160474
+   },
+   "tests": 1366,
+   "say": "Four days later. Never a release either: 0.6.0 followed the next day.",
+   "new": [
+    "Linked views: point at a cell, see it on every plot",
+    "ComBat batch correction",
+    "PHATE maps"
+   ]
+  },
+  {
+   "id": "0.6.0",
+   "name": "0.6.0",
+   "gen": "rs",
+   "github": "release",
+   "when": "December 2026",
+   "lang": {
+    "Rust": 165106
+   },
+   "tests": 1395,
+   "say": "The first release with all of that inside, and the last under Apache 2.0.",
+   "new": [
+    "Panels for a full cytometer",
+    "Detector and voltage measurements",
+    "A dye database of its own"
+   ]
+  },
+  {
+   "id": "0.7.0",
+   "name": "0.7.0",
+   "gen": "rs",
+   "github": "release",
+   "when": "December 2026",
+   "lang": {
+    "Rust": 170918
+   },
+   "tests": 1427,
+   "say": "Everything an AI agent could do got its place in the window.",
+   "new": [
+    "32 more windows for people",
+    "Index sorting",
+    "GNU AGPL licence"
+   ]
+  },
+  {
+   "id": "0.8.0",
+   "name": "0.8.0",
+   "gen": "rs",
+   "github": "release",
+   "when": "December 2026",
+   "lang": {
+    "Rust": 174224
+   },
+   "tests": 1459,
+   "say": "StreamFLOW left Windows.",
+   "new": [
+    "Installers for Mac, Linux and Windows",
+    "Recovery copy of unsaved work",
+    "Moving a gate shows its effect on the numbers"
+   ]
+  },
+  {
+   "id": "0.8.1",
+   "name": "0.8.1",
+   "gen": "rs",
+   "github": "release",
+   "when": "December 2026",
+   "lang": {
+    "Rust": 175214
+   },
+   "tests": 1485,
+   "say": "A version for correctness.",
+   "new": [
+    "More accurate statistics",
+    "Damaged files refused with a reason"
+   ]
+  },
+  {
+   "id": "0.9.0",
+   "name": "0.9.0",
+   "gen": "rs",
+   "github": "release",
+   "when": "December 2026",
+   "lang": {
+    "Rust": 178032
+   },
+   "tests": 1497,
+   "say": "A second arrangement of the window for people used to a ribbon.",
+   "new": [
+    "Classic look",
+    "Drag populations between samples"
+   ]
+  },
+  {
+   "id": "0.10.0",
+   "name": "0.10.0",
+   "gen": "rs",
+   "github": "release",
+   "when": "December 2026",
+   "lang": {
+    "Rust": 180470
+   },
+   "tests": 1522,
+   "say": "Files read as each cytometer wrote them.",
+   "new": [
+    "FCS files from 48 cytometer models",
+    "Graphs in windows of their own",
+    "e-means clustering"
+   ]
+  },
+  {
+   "id": "0.11.0",
+   "name": "0.11.0",
+   "gen": "rs",
+   "github": "release",
+   "when": "December 2026",
+   "lang": {
+    "Rust": 185664
+   },
+   "tests": 1575,
+   "say": "The version you download today.",
+   "new": [
+    "BrdU and EdU cell cycle gates",
+    "Barcoded samples told apart",
+    "Branching trajectories"
+   ]
+  }
+ ],
+ "designs": [
+  {
+   "name": "React window",
+   "near": "java-r",
+   "fate": "set aside",
+   "say": "A web version of the window, tried beside the Java one."
+  },
+  {
+   "name": "Design 1",
+   "near": "0.2.0",
+   "fate": "set aside",
+   "say": "The first drawing of a new Rust window."
+  },
+  {
+   "name": "Design 2",
+   "near": "0.3.0",
+   "fate": "built",
+   "say": "Plots in the middle, folding panels around them."
+  },
+  {
+   "name": "Design 2.1",
+   "near": "0.4.0",
+   "fate": "set aside",
+   "say": "A step towards 2.2."
+  },
+  {
+   "name": "Design 2.2",
+   "near": "0.4.0",
+   "fate": "built",
+   "say": "The arrangement of the window in use today."
+  },
+  {
+   "name": "Design 3",
+   "near": "0.4.0",
+   "fate": "parts used",
+   "say": "Its histograms and marker sheet moved into 2.2."
+  },
+  {
+   "name": "Design 4",
+   "near": "0.5.0",
+   "fate": "set aside",
+   "say": "All plots on one zooming board. It felt like film editing."
+  },
+  {
+   "name": "Design 2.4",
+   "near": "0.5.0",
+   "fate": "set aside",
+   "say": "A new layout. The old one was easier."
+  },
+  {
+   "name": "Design 2.3",
+   "near": "0.5.0",
+   "fate": "built",
+   "say": "Linked views and questions to the cells, inside the 2.2 layout."
+  }
+ ],
+ "abilities": [
+  [
+   "Gates and compensation",
+   "1.0.0"
+  ],
+  [
+   "UMAP and t-SNE",
+   "1.0.0"
+  ],
+  [
+   "FlowSOM",
+   "1.0.0-b"
+  ],
+  [
+   "Cell cycle, division, apoptosis",
+   "2.0"
+  ],
+  [
+   "Tests between groups",
+   "2.0"
+  ],
+  [
+   "Spectral unmixing",
+   "port"
+  ],
+  [
+   "Driven by an AI agent",
+   "0.3.0"
+  ],
+  [
+   "Cell images",
+   "0.4.0"
+  ],
+  [
+   "Panel Builder",
+   "0.4.0"
+  ],
+  [
+   "Batch correction with ComBat",
+   "0.5.0"
+  ],
+  [
+   "Mac and Linux",
+   "0.8.0"
+  ],
+  [
+   "Classic look",
+   "0.9.0"
+  ],
+  [
+   "BrdU gates, barcodes",
+   "0.11.0"
+  ]
+ ],
+ "work": [
+  [
+   "209 files, five parts",
+   "0.4.0",
+   "Reading, gating, statistics, maps and clustering checked against FlowKit and the reference libraries.",
+   "../scorecard/#real-data"
+  ],
+  [
+   "240 runs with a planted fault",
+   "0.4.0",
+   "Quality control compared with the published methods on faults whose place is known.",
+   "../scorecard/#qc"
+  ],
+  [
+   "Panel and image benchmarks",
+   "0.4.0",
+   "Suggested panels, and classifiers on cells of people they had not seen.",
+   "../scorecard/#panel"
+  ],
+  [
+   "The dye database",
+   "0.6.0",
+   "Spectra of 1,438 dyes collected and measured, 42 rated for brightness on real stains.",
+   "../sources/"
+  ],
+  [
+   "574 FCS files from 48 cytometers",
+   "0.10.0",
+   "Gathered from public archives to see how each maker writes its files.",
+   "../testlog/#fcs-instruments"
+  ],
+  [
+   "223 BrdU tubes, 50 marrow samples",
+   "0.11.0",
+   "The new gates run on whole published experiments.",
+   "../testlog/#brdu-gates"
+  ]
+ ],
+ "next": [
+  [
+   "Knowing cells",
+   [
+    [
+     "Cell Ontology names",
+     "Clusters named with the terms other databases use."
+    ],
+    [
+     "Published gating strategies",
+     "Ready panels and gating trees from the literature, to apply to your files."
+    ],
+    [
+     "Channels matched by name",
+     "The same marker found in files that call it differently."
+    ]
+   ]
+  ],
+  [
+   "Reading instruments",
+   [
+    [
+     "Unmixing doctor",
+     "Says which control spoils a spectral unmixing, and why."
+    ],
+    [
+     "Quality control for mass cytometry",
+     "The runs of a CyTOF judged by their own rules."
+    ],
+    [
+     "More correction methods",
+     "RUV and NMF beside ComBat and cyCombine."
+    ]
+   ]
+  ],
+  [
+   "Working together",
+   [
+    [
+     "Benchmark for AI agents",
+     "The same tasks for every model, scored in public."
+    ],
+    [
+     "Layouts and reports by agent",
+     "Figures and batch reports on request."
+    ],
+    [
+     "Older FlowJo workspaces",
+     "The .jo files of FlowJo 9."
+    ]
+   ]
+  ],
+  [
+   "Cell images",
+   [
+    [
+     "Slide show of a gate",
+     "The cells of a population one after another."
+    ],
+    [
+     "Gates that follow the sample",
+     "A gate moved to the next sample by matching the two plots as pictures."
+    ]
+   ]
+  ]
+ ]
+}

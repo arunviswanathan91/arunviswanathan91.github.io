@@ -1,6 +1,219 @@
 {
  "tests": [
   {
+   "id": "debarcoding",
+   "date": "2026-12-28",
+   "version": "0.11.0",
+   "title": "Pooled samples told apart by their barcodes",
+   "kind": "Mass cytometry",
+   "word": "the same",
+   "first": "File",
+   "question": "Does every cell of a pooled tube go to the sample its barcode belongs to?",
+   "data": [
+    {
+     "name": "CATALYST example data (after Zunder et al. 2015)",
+     "url": "https://doi.org/10.18129/B9.bioc.CATALYST",
+     "what": "20,000 cells, 20 samples"
+    }
+   ],
+   "against": "A separate version of the method written in Python with NumPy.",
+   "how": "Six palladium channels, three of six per sample; separation of at least 0.3 and a Mahalanobis distance of at most 30. Compared cell by cell.",
+   "unit": "cells",
+   "files": [
+    {
+     "name": "sample_ff, 20 samples",
+     "instrument": "CyTOF",
+     "against": "NumPy",
+     "checked": 20000,
+     "right": 19979
+    }
+   ],
+   "result": "13,942 cells were given the same sample by both and 6,037 were left out by both. 21 cells at the distance limit were kept by StreamFLOW only. No cell went to two different samples.",
+   "outside": "Whether the published sample of each cell is the true one; the file does not hold it."
+  },
+  {
+   "id": "brdu-gates",
+   "date": "2026-12-28",
+   "version": "0.11.0",
+   "title": "Cell cycle gates on 223 BrdU files",
+   "kind": "FCS 3.0",
+   "word": "agree",
+   "first": "Files",
+   "question": "Do the gates find G0/G1 at the same DNA content in every tube of one day and cell line?",
+   "data": [
+    {
+     "name": "The ORFIUS complex regulates ORC2 localization at replication origins (flow cytometry)",
+     "url": "https://doi.org/10.5061/dryad.sn02v6x89",
+     "what": "Yang and Hill, 223 files, CC0"
+    }
+   ],
+   "against": "The other tubes of the same day and cell line.",
+   "how": "One scatter gate for all files, single cells on PI area and height, then the cell cycle gates on PI and BrdU. The files make 43 groups of one day and cell line. A file agrees when its G0/G1 peak lies within a quarter of the middle of its group.",
+   "unit": "files",
+   "files": [
+    {
+     "name": "All figures, 223 files",
+     "instrument": "BD Fortessa",
+     "against": "Same day and cell line",
+     "checked": 223,
+     "right": 223
+    }
+   ],
+   "result": "All 223 files agree; the furthest lies 21% from the middle of its group. An earlier build failed on three tubes with cells of 8N DNA content, where G2/M was taken for G0/G1. It was repaired before this result.",
+   "outside": "The percentages of the paper, which were gated by hand."
+  },
+  {
+   "id": "leukemia-blasts",
+   "date": "2026-12-28",
+   "version": "0.11.0",
+   "title": "Leukemia and healthy bone marrow told apart",
+   "kind": "Navios, converted from text",
+   "word": "on the right side",
+   "first": "Samples",
+   "question": "Does the percentage of CD45dim blasts separate leukemia from healthy bone marrow?",
+   "data": [
+    {
+     "name": "Thrun et al. 2022, bone marrow and leukemia samples",
+     "url": "https://doi.org/10.17632/jk4dt6wprv.5",
+     "what": "50 samples, 20.9 million events, CC BY 4.0"
+    }
+   ],
+   "against": "The diagnosis given with the data set.",
+   "how": "Two gates, cells on FS against SS and blasts on CD45 against SS, drawn on four samples and applied unchanged to all 50.",
+   "unit": "samples",
+   "files": [
+    {
+     "name": "25 healthy, 25 leukemia",
+     "instrument": "Navios",
+     "against": "diagnosis",
+     "checked": 50,
+     "right": 50
+    }
+   ],
+   "result": "Healthy samples held 1.0 to 8.9 % blasts, leukemia samples 15.7 to 77.2 %, with no overlap. The 46 samples not used to draw the gates did not overlap either.",
+   "outside": "Single cells, for which the files hold no diagnosis; single-cell and live gates, for which they hold no channels."
+  },
+  {
+   "id": "flowmeans-donors",
+   "date": "2026-12-28",
+   "version": "0.11.0",
+   "title": "Cell types of seven donors found by clustering",
+   "kind": "Clustering, FCS files",
+   "headline": "Four lineages found without being told how many",
+   "question": "Do clusters found from the markers alone match the cell types the cells were sorted into?",
+   "data": [
+    {
+     "name": "Spectral Flow Cytometry Analysis of Seven Healthy Adults",
+     "url": "https://doi.org/10.5281/zenodo.15723074",
+     "what": "Koenig et al., 56 files, CC BY 4.0"
+    }
+   ],
+   "against": "The type in each file’s name: one file per cell type and donor.",
+   "how": "15,739 cells, at most 300 from each file, on seven markers. flowMeans chose its own number of clusters; FlowSOM was asked for 12. Each cluster takes the type most of its cells have.",
+   "table": {
+    "columns": [
+     "Method",
+     "Clusters",
+     "Compared with",
+     "Cells in the right group"
+    ],
+    "text": 1,
+    "rows": [
+     [
+      "flowMeans",
+      "4, found by itself",
+      "4 main lineages",
+      "99.9%"
+     ],
+     [
+      "FlowSOM",
+      "12, asked for",
+      "8 cell types",
+      "85.6%"
+     ]
+    ]
+   },
+   "result": "flowMeans stops at the four main lineages and gets them right. The eight types need more clusters than it finds by itself, and FlowSOM separates most of them.",
+   "outside": "Cells the authors left out of their eight types."
+  },
+  {
+   "id": "cytof-gates",
+   "date": "2026-12-28",
+   "version": "0.11.0",
+   "title": "A mass cytometry file from raw to report",
+   "kind": "Mass cytometry",
+   "headline": "45,152 live single cells from 2 files",
+   "question": "Does the whole path work on mass cytometry: scale, gates, map, clusters and report?",
+   "data": [
+    {
+     "name": "Single Cell Mass Cytometry Profiling of Ex Vivo Focal Cortical Dysplasia",
+     "url": "https://doi.org/10.5281/zenodo.17833095",
+     "what": "Elsayed, 2 of 6 files, CC BY 4.0"
+    }
+   ],
+   "against": "The usual order of mass cytometry gating: DNA against DNA, DNA against event length, then rhodium for dead cells.",
+   "how": "Three gates drawn on the first file and applied to both, then UMAP and FlowSOM on nine markers and the report page.",
+   "table": {
+    "columns": [
+     "File",
+     "Live single cells"
+    ],
+    "text": 1,
+    "rows": [
+     [
+      "First file",
+      "35,065"
+     ],
+     [
+      "Second file",
+      "10,087"
+     ]
+    ]
+   },
+   "result": "Both files went through every step. The arcsinh scale with cofactor 5 was chosen without being asked for.",
+   "outside": "Cell types of the paper; the clusters were not compared with them."
+  },
+  {
+   "id": "large-files",
+   "date": "2026-12-28",
+   "version": "0.11.0",
+   "title": "Plots of 50 large files",
+   "kind": "Speed, FCS files",
+   "headline": "Second plot 13 times sooner",
+   "question": "How long until a plot appears when 50 large files share one axis?",
+   "data": [
+    {
+     "name": "Thrun et al. 2022, bone marrow and leukemia samples",
+     "url": "https://doi.org/10.17632/jk4dt6wprv.5",
+     "what": "50 files, 20.9 million cells, CC BY 4.0"
+    }
+   ],
+   "against": "The build of the evening before, on the same computer.",
+   "how": "A plot of one sample on an axis shared by all 50, timed once in each build. Working out the axis now runs side by side on all cores.",
+   "table": {
+    "columns": [
+     "Step",
+     "Before",
+     "0.11.0"
+    ],
+    "text": 1,
+    "rows": [
+     [
+      "Second plot of the files",
+      "9.5 s",
+      "0.7 s"
+     ],
+     [
+      "Opening the workspace and its first gated plot",
+      "36.3 s",
+      "6.5 s"
+     ]
+    ]
+   },
+   "result": "Same pictures, sooner. Of the 6.5 seconds, 5.0 go to opening the workspace.",
+   "outside": "Other computers; each step was timed once."
+  },
+  {
    "id": "fcs-every-value",
    "date": "2026-12-27",
    "version": "0.10.0",

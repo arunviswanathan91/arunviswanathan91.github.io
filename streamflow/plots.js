@@ -391,6 +391,103 @@
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
   }
 
+  // ---------- cell cycle: four real tubes, with gates that follow the tube or stay where the first tube had them ----------
+  const PHASES = ['G0/G1', 'S', 'G2/M'];
+  async function brdu(fig) {
+    const [J, B] = await Promise.all([load('brdu.json'), load('brdu.bin')]), v = new DataView(B);
+    let o = 0; const T = J.tubes.map(t => {
+      const x = new Float32Array(t.n), y = new Float32Array(t.n);
+      for (let i = 0; i < t.n; i++) { x[i] = v.getUint16(o + 2 * i, true) / 65535; y[i] = v.getUint16(o + 2 * (t.n + i), true) / 65535; }
+      o += 4 * t.n; return { ...t, x, y };
+    });
+    const poly = q => q.x.map((a, i) => [Math.min(1, a / J.xmax), (q.y[i] - J.y0) / J.yspan]);
+    const G = T.map(t => PHASES.map(p => poly(t.gates[p])));
+    const inside = (q, x, y) => { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) if ((q[i][1] > y) !== (q[j][1] > y) && x < (q[j][0] - q[i][0]) * (y - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) c = !c; return c; };
+    const share = (t, g) => { const n = g.map(q => { let k = 0; for (let i = 0; i < t.n; i++) if (inside(q, t.x[i], t.y[i])) k++; return k; }), a = n.reduce((p, c) => p + c, 0); return n.map(k => k / a); };
+    const res = T.map((t, i) => [share(t, G[i]), share(t, G[0])]);
+    // colour by local density, as the program paints a pseudocolour plot
+    const ramp = t => { const c = [[0, 0, 190], [0, 110, 255], [0, 205, 220], [40, 205, 70], [235, 225, 30], [250, 130, 10], [215, 10, 10]], f = Math.max(0, Math.min(.9999, t)) * 6, i = f | 0, u = f - i; return 'rgb(' + c[i].map((a, k) => Math.round(a + (c[i + 1][k] - a) * u)) + ')'; };
+    T.forEach(t => {
+      const n = 90, d = new Float32Array(n * n), s = new Float32Array(n * n), at = i => Math.min(n - 1, t.y[i] * n | 0) * n + Math.min(n - 1, t.x[i] * n | 0);
+      for (let i = 0; i < t.n; i++) d[at(i)]++;
+      let mx = 0; for (let y = 2; y < n - 2; y++) for (let x = 2; x < n - 2; x++) { let a = 0; for (let j = -2; j <= 2; j++) for (let k = -2; k <= 2; k++) a += d[(y + j) * n + x + k] * (3 - Math.abs(j)) * (3 - Math.abs(k)); s[y * n + x] = a; if (a > mx) mx = a; }
+      t.c = Array.from({ length: t.n }, (_, i) => ramp(Math.pow(s[at(i)] / mx, .55)));
+    });
+    const cv = $('canvas', fig), g = cv.getContext('2d'), out = $('[data-out="say"]', fig), body = $('tbody', fig);
+    let tube = +(fig.dataset.tube || 0), keep = fig.dataset.keep === '1', S = 0;
+    function draw() {
+      const css = getComputedStyle(fig), ink = css.getPropertyValue('--text'), mut = css.getPropertyValue('--muted'), font = css.getPropertyValue('--font'), dpr = window.devicePixelRatio || 1;
+      const L = 58, R = 10, TOP = 10, BOT = 48, W = S - L - R, H = Math.round(W * .86), X = x => L + x * W, Y = y => TOP + H - y * H;
+      cv.width = S * dpr; cv.height = (H + TOP + BOT) * dpr; cv.style.height = H + TOP + BOT + 'px'; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.fillStyle = '#fff'; g.fillRect(L, TOP, W, H);
+      const t = T[tube]; for (let i = 0; i < t.n; i++) { g.fillStyle = t.c[i]; g.fillRect(X(t.x[i]) - .8, Y(t.y[i]) - .8, 1.7, 1.7); }
+      g.strokeStyle = '#6C6860'; g.lineWidth = 1; g.strokeRect(L + .5, TOP + .5, W - 1, H - 1);
+      g.fillStyle = mut; g.font = '13px ' + font; g.textAlign = 'center';
+      [0, 50000, 100000, 150000].forEach(q => { const x = X(q / J.xmax); g.fillRect(x - .5, TOP + H, 1, 5); g.fillText(q ? q / 1000 + 'K' : '0', Math.min(x, S - 16), TOP + H + 19); });
+      g.textAlign = 'right'; J.ticks.forEach(([q, p]) => { const y = Y((p - J.y0) / J.yspan); g.fillRect(L - 5, y - .5, 5, 1); g.fillText(q >= 1000 ? q / 1000 + 'K' : q, L - 9, y + 4); });
+      g.fillStyle = ink; g.font = '13.5px ' + font; g.textAlign = 'center'; g.fillText('DNA content (PI-A)', L + W / 2, TOP + H + 41);
+      g.save(); g.translate(13, TOP + H / 2); g.rotate(-Math.PI / 2); g.fillText('New DNA (BrdU, FITC-A)', 0, 0); g.restore();
+      const now = keep ? G[0] : G[tube], r = res[tube][keep ? 1 : 0];
+      const line = (q, col, dash) => { g.beginPath(); q.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](X(p[0]), Y(p[1]))); g.closePath(); g.setLineDash(dash || []); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 4; g.stroke(); g.strokeStyle = col; g.lineWidth = 2; g.stroke(); g.setLineDash([]); };
+      now.forEach(q => line(q, '#D40000'));
+      g.font = '600 14px ' + font; now.forEach((q, i) => {
+        const xs = q.map(p => p[0]), ys = q.map(p => p[1]), x = X((Math.min(...xs) + Math.max(...xs)) / 2), y = i === 1 ? Y(Math.max(...ys)) + 20 : Y(Math.min(...ys)) + 19, a = PHASES[i] + ' ' + pct(r[i], 0), w = g.measureText(a).width;
+        g.fillStyle = 'rgba(255,255,255,.88)'; g.fillRect(x - w / 2 - 4, y - 14, w + 8, 19); g.fillStyle = '#14110B'; g.textAlign = 'center'; g.fillText(a, x, y);
+      });
+      cv.setAttribute('aria-label', `${t.label}: ${t.n} single cells, DNA content against BrdU. ${PHASES.map((p, i) => p + ' ' + pct(r[i])).join(', ')}.`);
+    }
+    function say() {
+      const [a, b] = res[tube]; fig.dataset.tube = tube; fig.dataset.keep = keep ? 1 : 0;
+      out.textContent = !tube ? 'The untreated tube. Pick a treated one, then switch the gates.' : keep ? `With the untreated tube’s gates, S phase reads ${pct(b[1])}. With its own, ${pct(a[1])}.` : `S phase is ${pct(a[1])}, against ${pct(res[0][0][1])} in the untreated tube.`;
+      body.innerHTML = T.map((t, i) => `<tr${i === tube ? ' class="is-on"' : ''}><th scope="row">${t.label}</th>${res[i][keep ? 1 : 0].map(q => `<td class="num">${pct(q)}</td>`).join('')}</tr>`).join('');
+      draw();
+    }
+    radios($$('[data-tube-pick]', fig), b => { tube = +b.dataset.tubePick; if (S) say(); });
+    radios($$('[data-gates]', fig), b => { keep = b.dataset.gates === 'first'; if (S) say(); });
+    const size = () => { const w = Math.min(620, Math.floor(cv.parentElement.clientWidth)); if (w && w !== S) { S = w; cv.style.width = w + 'px'; say(); } };
+    new ResizeObserver(size).observe(cv.parentElement); size();
+    if (document.fonts) document.fonts.ready.then(draw);
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+  }
+
+  // ---------- 223 tubes: where G0/G1 and G2/M were found, one row for each day and cell line ----------
+  async function brdu223(fig) {
+    const D = await load('brdu223.json'), host = $('.plot', fig), W = fit(fig, 860), row = 13, m = { l: 14, r: 14, t: 30, b: 46 }, H = m.t + m.b + D.length * row, hi = 2e5, lo = 2.5e4;
+    const sx = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
+    const svg = frame(host, W, H, `DNA content of the G0/G1 and G2/M peaks in ${D.reduce((a, g) => a + g.v.length, 0)} tubes, one row for each day and cell line. Arrow keys read the tubes.`);
+    el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: D.length * row, class: 'p-field' }, svg);
+    [50, 100, 150, 200].forEach(v => { el('line', { x1: sx(v * 1000), x2: sx(v * 1000), y1: H - m.b, y2: H - m.b + 5, class: 'p-tick' }, svg); text(svg, { x: sx(v * 1000), y: H - m.b + 19, class: 'tick', 'text-anchor': v === 200 ? 'end' : 'middle' }, v + 'K'); });
+    text(svg, { x: W / 2, y: H - 4, class: 'p-axis', 'text-anchor': 'middle' }, 'DNA content of the peak (PI-A)');
+    const back = el('g', {}, svg), dots = [], mid = a => a.slice().sort((p, q) => p - q)[a.length >> 1];
+    D.forEach((g, r) => {
+      const y = m.t + row * (r + .5);
+      g.v.forEach((v, i) => {
+        const j = ((i * 5) % 7 - 3) * .9;
+        el('line', { x1: sx(v[0]), x2: sx(Math.min(hi, v[1])), y1: y + j, y2: y + j, class: 'b-pair' }, back); [[v[0], 'p-dot b-g1'], [v[1], 'p-dot b-g2']].forEach(([x, c], k) => { if (x > hi || x < lo) return; el('circle', { cx: sx(x), cy: y + j, r: 2.6, class: c }, svg); dots.push({ x: sx(x), y: y + j, html: () => `<strong>${k ? 'G2/M' : 'G0/G1'} at ${int(x)}</strong><br>${g.line}, ${g.fig}<br>G0/G1 ${v[2]}%, S ${v[3]}%, G2/M ${v[4]}%<br><span>${g.v.length} tubes of this day</span>` }); });
+      });
+    });
+    text(svg, { x: sx(mid(D.flatMap(g => g.v.map(v => v[0])))), y: m.t - 11, class: 'p-gatehead', 'text-anchor': 'middle' }, 'G0/G1'); text(svg, { x: sx(mid(D.flatMap(g => g.v.map(v => v[1])))), y: m.t - 11, class: 'p-gatehead', 'text-anchor': 'middle' }, 'G2/M');
+    reader(svg, dots, W);
+  }
+
+  // ---------- leukemia: every bone marrow sample by its blasts ----------
+  async function leukemia(fig) {
+    const D = await load('leukemia.json'), host = $('.plot', fig), W = fit(fig, 860), H = 250, m = { l: 14, r: 14, t: 34, b: 48 }, x0 = m.l, x1 = W - m.r, y0 = H - m.b;
+    const sx = v => x0 + (Math.log10(v) - Math.log10(.8)) / (2 - Math.log10(.8)) * (x1 - x0);
+    const svg = frame(host, W, H, 'Fifty bone marrow samples by their share of blasts. Healthy 1.0 to 8.9 percent, leukemia 15.7 to 77.2 percent. Arrow keys read the samples.');
+    el('rect', { x: x0, y: m.t, width: x1 - x0, height: y0 - m.t, class: 'p-field' }, svg);
+    [1, 2, 5, 10, 20, 50, 100].forEach(v => { el('line', { x1: sx(v), x2: sx(v), y1: y0, y2: y0 + 5, class: 'p-tick' }, svg); text(svg, { x: Math.min(sx(v), x1 - 8), y: y0 + 19, class: 'tick', 'text-anchor': 'middle' }, v + '%'); });
+    text(svg, { x: W / 2, y: H - 5, class: 'p-axis', 'text-anchor': 'middle' }, 'Blasts, share of the cells (log scale)');
+    const dots = [];
+    [0, 1].forEach(k => {
+      const v = D.filter(d => d[1] === k).sort((a, b) => a[2] - b[2]), y = m.t + (y0 - m.t) * (k ? .72 : .3), put = [], med = v[v.length >> 1][2];
+      v.forEach(d => { const x = sx(d[2]); let q = 0; while (put.some(p => Math.hypot(p[0] - x, p[1] - q) < 10)) q = q <= 0 ? 5 - q : -q; put.push([x, q]); el('circle', { cx: x, cy: y + q, r: 4.6, class: 'p-dot ' + (k ? 'b-leuk' : 'b-well') }, svg); dots.push({ x, y: y + q, html: () => `<strong>${k ? 'Leukemia' : 'Healthy'}, sample ${+d[0]}</strong><br>${d[2].toFixed(1)}% blasts<br><span>${int(d[3])} cells in the gate</span>` }); });
+      el('line', { x1: sx(med), x2: sx(med), y1: y - 26, y2: y + 26, class: 'b-med' }, svg);
+      text(svg, { x: sx(med), y: k ? y + 41 : m.t - 11, class: k ? 'b-in' : 'p-gatehead', 'text-anchor': 'middle' }, `${k ? 'Leukemia' : 'Healthy'}, median ${med.toFixed(1)}%`);
+    });
+    reader(svg, dots, W);
+  }
+
   // ---------- "what it does": rows that show their own picture ----------
   $$('[data-work]').forEach(w => {
     const list = $('.work__rows', w), pane = $('.work__pane', w), rows = $$('button', list), panes = $$('[role="tabpanel"]', w), narrow = window.matchMedia('(max-width: 1024px)'); let used = false;
@@ -412,9 +509,9 @@
     ['pointerenter', 'focusin', 'touchstart'].forEach(e => w.addEventListener(e, ready, { once: true, passive: true }));
   });
 
-  const kinds = { qc, clean, read, agent, donors, tcells };
-  const FILES = { qc: ['qc.json'], clean: ['clean.json'], read: ['read.json'], agent: ['agent.json'], donors: ['donors.json'], tcells: ['tcells.json', 'tcells.bin'] };
-  const WHAT = { qc: ['240 results', 'The table below has the counts.'], clean: ['12 runs', 'The table below has every value.'], read: ['209 files', ''], agent: ['15 gates', 'The table below has every value.'], donors: ['results for each person', ''], tcells: ['24,000 cells', 'Everything else on this page works without them.'] };
+  const kinds = { qc, clean, read, agent, donors, tcells, brdu, brdu223, leukemia };
+  const FILES = { qc: ['qc.json'], clean: ['clean.json'], read: ['read.json'], agent: ['agent.json'], donors: ['donors.json'], tcells: ['tcells.json', 'tcells.bin'], brdu: ['brdu.json', 'brdu.bin'], brdu223: ['brdu223.json'], leukemia: ['leukemia.json'] };
+  const WHAT = { qc: ['240 results', 'The table below has the counts.'], clean: ['12 runs', 'The table below has every value.'], read: ['209 files', ''], agent: ['15 gates', 'The table below has every value.'], donors: ['results for each person', ''], tcells: ['24,000 cells', 'Everything else on this page works without them.'], brdu: ['25,073 cells', 'The other demos work without them.'], brdu223: ['223 tubes', 'The test log has the result.'], leukemia: ['50 samples', 'The test log has the result.'] };
   const figs = $$('[data-plot]'), begun = new Set();
   const start = f => {
     const k = f.dataset.plot, p = $('.plot', f), first = !begun.has(f); begun.add(f); let note = $('.plot__msg', f);
@@ -424,7 +521,7 @@
       console.error(k, err); FILES[k].forEach(forget); begun.delete(f);
       f.classList.remove('is-waiting'); f.classList.add('is-down');
       if (!note) { note = document.createElement('div'); note.className = 'plot__msg'; note.setAttribute('role', 'status'); p.prepend(note); }
-      const here = k === 'read' || k === 'donors' || k === 'tcells' || $('table', f) || document.getElementById('qc-faults');
+      const here = k === 'read' || k === 'donors' || k === 'tcells' || k.startsWith('brdu') || k === 'leukemia' || $('table', f) || document.getElementById('qc-faults');
       note.innerHTML = `<p>${navigator.onLine === false ? 'You are offline, so the' : 'The'} ${WHAT[k][0]} behind this plot did not load. ${here ? WHAT[k][1] : 'The same numbers are on the <a href="scorecard/">Scorecard</a>.'}</p>`;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = 'Load them again'; b.onclick = () => { note.remove(); start(f); }; note.appendChild(b);
     });

@@ -15,9 +15,10 @@
 <link rel="icon" type="image/png" href="../streamflow-icon.png">
 <link rel="preload" href="../fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../streamflow.css?v=0ef6df06">
-<link rel="stylesheet" href="../ref.css?v=b05b78bb">
+<link rel="stylesheet" href="../ref.css?v=4f49cddc">
 <script src="../ref.js?v=b993c34b" defer></script>
 <script src="../streamflow.js?v=77901f9d" defer></script>
+<script src="../plots.js?v=e9c570ac" defer></script>
 <script src="../panel.js?v=ed38472f" defer></script>
 </head>
 <body>
@@ -28,14 +29,14 @@
 <header class="nav" id="nav" data-state="compact">
   <div class="nav__inner">
     <a class="nav__brand" href="../" aria-label="StreamFLOW, start page"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a>
-    <nav class="nav__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/" aria-current="page">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a></nav>
+    <nav class="nav__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/" aria-current="page">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../timeline/">Timeline</a></nav>
     <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet__head"><a class="nav__brand" href="../"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a><button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <nav class="sheet__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/" aria-current="page">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a></nav>
+  <nav class="sheet__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/" aria-current="page">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../timeline/">Timeline</a></nav>
   <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
 </div>
 <!-- /shell:top -->
@@ -44,8 +45,8 @@
 <section class="panel ref-head" aria-labelledby="page-title">
   <div class="wrap">
     <h1 id="page-title" class="h1 ref-head__title">Demos</h1>
-    <p class="ref-head__lead">Five parts of the program to try in the browser, on simulated cells. For real cells, use the plot on the <a href="../">start page</a>.</p>
-    <ul class="meta-row"><li><a href="#demo_gating">Gate</a></li><li><a href="#demo_axis_scales">Axis scales</a></li><li><a href="#demo_compensation">Compensation</a></li><li><a href="#demo_discovery">Clusters</a></li><li><a href="#demo_panel">Panel</a></li></ul>
+    <p class="ref-head__lead">Six parts of the program to try in the browser. The cell cycle demo uses real cells, as does the plot on the <a href="../">start page</a>; the others are simulated.</p>
+    <ul class="meta-row"><li><a href="#demo_gating">Gate</a></li><li><a href="#demo_cycle">Cell cycle</a></li><li><a href="#demo_axis_scales">Axis scales</a></li><li><a href="#demo_compensation">Compensation</a></li><li><a href="#demo_discovery">Clusters</a></li><li><a href="#demo_panel">Panel</a></li></ul>
   </div>
 </section>
 <section id="demo_gating" class="open" aria-labelledby="gating-title"><div class="wrap">
@@ -66,6 +67,23 @@
       </div>
     </div>
   </div>
+</div></section>
+
+<section id="demo_cycle" class="open" aria-labelledby="cycle-title"><div class="wrap">
+  <h2 id="cycle-title" class="h2">Cell cycle gates that follow each tube</h2>
+  <p class="lead2">Real ovarian cancer cells. Those copying their DNA take up BrdU and lie high; the rest lie low, with the DNA of a resting cell or twice that. A drug shifts the whole picture a little, so a gate copied from the untreated tube miscounts. StreamFLOW finds the gates again in every tube.</p>
+  <figure class="cycledemo" data-plot="brdu">
+    <div class="plot"><canvas role="img" aria-label="Single cells of one tube, DNA content against BrdU"></canvas></div>
+    <div>
+      <h3 id="cy-tube">Tube</h3>
+      <div class="seg" role="radiogroup" aria-labelledby="cy-tube"><button type="button" role="radio" aria-checked="true" data-tube-pick="0">Untreated</button><button type="button" role="radio" aria-checked="false" data-tube-pick="1">Olaparib</button><button type="button" role="radio" aria-checked="false" data-tube-pick="2">XL413</button><button type="button" role="radio" aria-checked="false" data-tube-pick="3">AZD</button></div>
+      <h3 id="cy-gates">Gates</h3>
+      <div class="seg" role="radiogroup" aria-labelledby="cy-gates"><button type="button" role="radio" aria-checked="true" data-gates="own">Follow the tube</button><button type="button" role="radio" aria-checked="false" data-gates="first">From the untreated tube</button></div>
+      <p class="cycledemo__say" data-out="say" aria-live="polite"></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Phases in the four tubes"><table class="data"><thead><tr><th scope="col">Tube</th><th scope="col" class="num">G0/G1</th><th scope="col" class="num">S</th><th scope="col" class="num">G2/M</th></tr></thead><tbody></tbody></table></div>
+      <p class="small muted">Shares of the cells inside the three gates. Data: <a href="https://doi.org/10.5061/dryad.sn02v6x89">Yang and Hill</a>, CC0, UWB1.289 cells with BRCA1. Gated by StreamFLOW 0.11.0. <a href="../methods/#cycle-gates">How the gates are found</a>.</p>
+    </div>
+  </figure>
 </div></section>
 
 <section id="demo_axis_scales" class="open" aria-labelledby="axis-title"><div class="wrap">
@@ -181,8 +199,8 @@
 <!-- shell:foot -->
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.10.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
-    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/" aria-current="page">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
+    <p><strong>StreamFLOW</strong> 0.11.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/" aria-current="page">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../timeline/">Timeline</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>
 </footer>

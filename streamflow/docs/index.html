@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="../streamflow-icon.png">
 <link rel="preload" href="../fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../streamflow.css?v=0ef6df06">
-<link rel="stylesheet" href="../ref.css?v=b05b78bb">
+<link rel="stylesheet" href="../ref.css?v=4f49cddc">
 <script src="../ref.js?v=b993c34b" defer></script>
 </head>
 <body>
@@ -26,14 +26,14 @@
 <header class="nav" id="nav" data-state="compact">
   <div class="nav__inner">
     <a class="nav__brand" href="../" aria-label="StreamFLOW, start page"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a>
-    <nav class="nav__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/" aria-current="page">Docs</a></nav>
+    <nav class="nav__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/" aria-current="page">Docs</a><a href="../timeline/">Timeline</a></nav>
     <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet__head"><a class="nav__brand" href="../"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a><button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <nav class="sheet__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/" aria-current="page">Docs</a></nav>
+  <nav class="sheet__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/" aria-current="page">Docs</a><a href="../timeline/">Timeline</a></nav>
   <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
 </div>
 <!-- /shell:top -->
@@ -44,7 +44,7 @@
   <div class="wrap">
     <h1 id="page-title" class="h1 ref-head__title">Docs</h1>
     <p class="ref-head__lead">From installing StreamFLOW to a finished table and figure. How each number is calculated is on <a href="../methods/" style="color:inherit">Methods</a>.</p>
-    <ul class="meta-row"><li>For version 0.10.0</li><li>Updated 27 Dec 2026</li></ul>
+    <ul class="meta-row"><li>For version 0.11.0</li><li>Updated 27 Dec 2026</li></ul>
   </div>
 </section>
 
@@ -78,11 +78,11 @@
       <h2 id="h-install">Install</h2>
       <p>StreamFLOW is free, and nothing else (no Java, no Python, no R) needs to be installed.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Downloads for each system"><table class="data"><thead><tr><th scope="col">Your computer</th><th scope="col">Download</th><th scope="col">Then</th></tr></thead><tbody>
-        <tr><th scope="row">Windows 10 or 11, 64-bit</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.10.0/StreamFLOW-0.10.0-windows-setup.exe">Installer</a></td><td>Double-click it. It installs for your account, without administrator rights.</td></tr>
-        <tr><th scope="row">Windows, without installing</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.10.0/StreamFLOW-0.10.0-win-x64.exe">One program file</a></td><td>Double-click it, from any folder or a USB stick.</td></tr>
-        <tr><th scope="row">macOS 11 or newer, Apple Silicon or Intel</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.10.0/StreamFLOW-0.10.0-mac.dmg">Disk image</a></td><td>Open it and drag StreamFLOW to Applications.</td></tr>
-        <tr><th scope="row">Ubuntu 22.04 or Debian 12, and newer</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.10.0/StreamFLOW-0.10.0-linux-x64.deb">.deb package</a></td><td><code>sudo apt install ./StreamFLOW-0.10.0-linux-x64.deb</code></td></tr>
-        <tr><th scope="row">Other 64-bit Linux, glibc 2.35 or newer</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.10.0/StreamFLOW-0.10.0-linux-x64.tar.gz">.tar.gz archive</a></td><td>Unpack it and run <code>streamflow</code>.</td></tr>
+        <tr><th scope="row">Windows 10 or 11, 64-bit</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.0/StreamFLOW-0.11.0-windows-setup.exe">Installer</a></td><td>Double-click it. It installs for your account, without administrator rights.</td></tr>
+        <tr><th scope="row">Windows, without installing</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.0/StreamFLOW-0.11.0-win-x64.exe">One program file</a></td><td>Double-click it, from any folder or a USB stick.</td></tr>
+        <tr><th scope="row">macOS 11 or newer, Apple Silicon or Intel</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.0/StreamFLOW-0.11.0-mac.dmg">Disk image</a></td><td>Open it and drag StreamFLOW to Applications.</td></tr>
+        <tr><th scope="row">Ubuntu 22.04 or Debian 12, and newer</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.0/StreamFLOW-0.11.0-linux-x64.deb">.deb package</a></td><td><code>sudo apt install ./StreamFLOW-0.11.0-linux-x64.deb</code></td></tr>
+        <tr><th scope="row">Other 64-bit Linux, glibc 2.35 or newer</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.0/StreamFLOW-0.11.0-linux-x64.tar.gz">.tar.gz archive</a></td><td>Unpack it and run <code>streamflow</code>.</td></tr>
       </tbody></table></div>
       <p>The first time, Windows may ask: choose More info, then Run anyway. On a Mac, open it once, then go to System Settings ▸ Privacy &amp; Security and choose Open Anyway. Checksums and older versions are on the <a href="https://github.com/arunviswanathan91/StreamFlow/releases">releases page</a>.</p>
     </section>
@@ -136,9 +136,9 @@
         <li>Lineage markers, such as CD3+, then CD4+ and CD8+ inside it.</li>
       </ol>
       <p>Draw rectangles, ellipses, polygons, intervals and quadrants on a plot, and combine populations with And, Or and Not. Double-click a population at any depth to open it in its own graph window.</p>
-      <p>To put the same gates on other samples, apply them to the samples you choose, then open a few of those samples to check the gates still sit on their populations. Every gating change is one undo step.</p>
+      <p>To put the same gates on other samples, apply them to the samples you choose, or drag a population from the gating tree onto a sample or onto another population. Then open a few of those samples to check the gates still sit on their populations. Every gating change is one undo step.</p>
       <h3>Help with drawing</h3>
-      <p>The magic wand (W) grows a gate around the peak you click. Right-click a plot and open Gate tools for automatic quadrants at the valleys, curly quadrants, one range gate per histogram peak, and gates placed at a percentile that is worked out again for every sample.</p>
+      <p>The magic wand (W) grows a gate around the peak you click. Right-click a plot and open Gate tools for automatic quadrants at the valleys, curly quadrants, one range gate per histogram peak, and gates placed at a percentile that is worked out again for every sample. Single cells, multiplets and debris can be gated from the area and height of one pulse.</p>
       <h3>Check a gate</h3>
       <p>Select the gate and open the Gate review tab on the right. It shows the counting error, how much the result changes if the edge moves a little, and how far each sample is from the others. For each sample it offers a copy moved to fit; nothing changes until you accept. With two sample groups, Robustness tests whether the difference between them survives small changes to the gates.</p>
       <h3>Ask the cells</h3>
@@ -165,7 +165,7 @@
 
     <section id="stats" aria-labelledby="h-stats">
       <h2 id="h-stats">Statistics and figures</h2>
-      <p>Choose populations and statistics (count, frequency of parent or of total, median, mean, geometric mean, robust SD and CV, percentiles) and export the table. Put samples into groups to compare them: two groups with Mann–Whitney or Wilcoxon, three or more with Kruskal–Wallis and Dunn's test. Summary figures (bar, box, dot, paired, stacked composition) carry the test on them.</p>
+      <p>Choose populations and statistics (count, frequency of parent or of total, median, mean, geometric mean, robust SD and CV, percentiles) and export the table. Put samples into groups to compare them: two groups with Mann–Whitney or Wilcoxon, three or more with Kruskal–Wallis and Dunn's test. If you decided on the comparisons beforehand, choose Tukey for every pair or Dunnett for each group against the control. Summary figures (bar, box, violin, dot, paired, stacked composition) carry the test on them.</p>
       <h3>Which question are you asking?</h3>
       <p>Stats Comparison answers six. The last five need sample groups, and the cluster ones need a clustering first. How each works is on <a href="../methods/#groups">Methods</a>.</p>
       <dl class="facts">
@@ -183,7 +183,7 @@
       <ol class="steps">
         <li>Gate clean cells first: cells, single cells, live, and a lineage gate such as CD45+.</li>
         <li>Make a map of that population on the markers of interest: UMAP, densMAP, PaCMAP, LocalMAP, TriMap, PHATE, EmbedSOM or t-SNE.</li>
-        <li>Cluster on the markers, never on the map's coordinates. FlowSOM is the default; PhenoGraph, Leiden, HDBSCAN, X-Shift, FlowGrid, flowPeaks, k-means, e-means and mixture models are there too. For many clusters or many cells, e-means is the quicker choice.</li>
+        <li>Cluster on the markers, never on the map's coordinates. FlowSOM is the default; PhenoGraph, Leiden, HDBSCAN, X-Shift, FlowGrid, flowPeaks, flowMeans, k-means, e-means and mixture models are there too. flowMeans finds the number of clusters by itself. For many clusters or many cells, e-means is the quicker choice.</li>
         <li>Read each cluster's description (marker medians and scores) and colour the map by cluster, marker or gated population.</li>
         <li>Name clusters by rules, such as Treg = CD4+ CD25+ CD127−, with thresholds from FMO controls or valleys.</li>
         <li>Approve the clusters: each becomes a real population in every sample, ready for statistics.</li>
@@ -207,7 +207,7 @@
     <section id="modules" aria-labelledby="h-modules">
       <h2 id="h-modules">Analysis modules</h2>
       <dl class="facts">
-        <dt>Cell Cycle</dt><dd>G1, S and G2/M from a DNA dye, by the Watson or Dean–Jett–Fox model.</dd>
+        <dt>Cell Cycle</dt><dd>G1, S and G2/M from a DNA dye, by the Watson or Dean–Jett–Fox model. With BrdU or EdU, choose the label channel and get the phases as gates that follow each tube.</dd>
         <dt>Proliferation</dt><dd>Division peaks of a dilution dye, with precursor frequency and proliferation indices.</dd>
         <dt>Apoptosis</dt><dd>Annexin V against a viability dye, with quadrants placed at the valleys.</dd>
         <dt>Kinetic</dt><dd>A channel over acquisition time, such as calcium after a stimulus, per sample or averaged per group.</dd>
@@ -218,7 +218,7 @@
         <dt>3D Scatter</dt><dd>Three channels of one population. Drag to turn, scroll to zoom.</dd>
         <dt>Plate</dt><dd>In Layout. Your samples as a 96 or 384-well plate, each well coloured by a result. Wells are read from the file or its name.</dd>
       </dl>
-      <p>Click the name of a screen in the toolbar for everything it can do, each with all of its settings. To describe your samples once, with donor, day, dose or batch, open Samples ▸ About the samples.</p><p>See also <a href="../features/#more">more analyses</a>.</p>
+      <p>Click the name of a screen in the toolbar for everything it can do, each with all of its settings. To describe your samples once, with donor, day, dose or batch, open Samples ▸ About the samples.</p><h3>Barcoded samples and trajectories</h3><p>For samples pooled in one tube, name the barcode channels and which ones each sample carries; every sample becomes a population. For cells that mature, cluster them, name the starting cluster, and get the branching paths with the markers that change along each. How both work is on <a href="../methods/#debarcoding">Methods</a>.</p><p>See also <a href="../features/#more">more analyses</a>.</p>
     </section>
 
     <section id="images" aria-labelledby="h-images"><h2 id="h-images">Look at cell images</h2>
@@ -237,7 +237,7 @@
 
     <section id="save" aria-labelledby="h-save">
       <h2 id="h-save">Save and report</h2>
-      <p>Save the workspace to keep the files' gates, compensation and results together. The Analysis Log records every step, including each agent command, and writes a methods paragraph that cites the papers of the methods actually used. Figures and tables go out one by one or in a batch, as PDF, SVG, PNG, PPTX, CSV, XLSX or FCS, and gates as Gating-ML. FlowJo workspaces can be exported too. Export group does every sample at once: separate files, one joined FCS file, tables or pages of plots. While you have unsaved changes, a copy is kept beside your workspace file.</p>
+      <p>Save the workspace to keep the files' gates, compensation and results together. The Analysis Log records every step, including each agent command, and writes a methods paragraph that cites the papers of the methods actually used. Save it as .html for one page with the methods, the counts and the gating figures. Figures and tables go out one by one or in a batch, as PDF, SVG, PNG, PPTX, CSV, XLSX or FCS, and gates as Gating-ML. FlowJo workspaces can be exported too. Export group does every sample at once: separate files, one joined FCS file, tables or pages of plots. While you have unsaved changes, a copy is kept beside your workspace file.</p>
     </section>
 
     <section id="keys" aria-labelledby="h-keys">
@@ -268,8 +268,8 @@
 <!-- shell:foot -->
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.10.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
-    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/" aria-current="page">Docs</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
+    <p><strong>StreamFLOW</strong> 0.11.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/" aria-current="page">Docs</a><a href="../timeline/">Timeline</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>
 </footer>

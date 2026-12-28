@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="../streamflow-icon.png">
 <link rel="preload" href="../fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../streamflow.css?v=0ef6df06">
-<link rel="stylesheet" href="../ref.css?v=b05b78bb">
+<link rel="stylesheet" href="../ref.css?v=4f49cddc">
 <script src="../ref.js?v=b993c34b" defer></script>
 <script src="../sources.js?v=68db0d3f" defer></script>
 </head>
@@ -27,14 +27,14 @@
 <header class="nav" id="nav" data-state="compact">
   <div class="nav__inner">
     <a class="nav__brand" href="../" aria-label="StreamFLOW, start page"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a>
-    <nav class="nav__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/" aria-current="page">Sources</a><a href="../docs/">Docs</a></nav>
+    <nav class="nav__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/" aria-current="page">Sources</a><a href="../docs/">Docs</a><a href="../timeline/">Timeline</a></nav>
     <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet__head"><a class="nav__brand" href="../"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a><button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <nav class="sheet__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/" aria-current="page">Sources</a><a href="../docs/">Docs</a></nav>
+  <nav class="sheet__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/" aria-current="page">Sources</a><a href="../docs/">Docs</a><a href="../timeline/">Timeline</a></nav>
   <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
 </div>
 <!-- /shell:top -->
@@ -45,7 +45,7 @@
   <div class="wrap">
     <h1 id="page-title" class="h1 ref-head__title">Sources</h1>
     <p class="ref-head__lead">The open work StreamFLOW stands on: code it carries with its notice, methods written from papers, software it is checked against, public data, and every paper by DOI.</p>
-    <ul class="meta-row"><li>Updated 27 Dec 2026</li><li><a href="#papers">84 papers with DOI</a></li><li>GPL code is never copied</li></ul>
+    <ul class="meta-row"><li>Updated 28 Dec 2026</li><li><a href="#papers">93 papers with DOI</a></li><li>GPL code is never copied</li></ul>
   </div>
 </section>
 
@@ -70,7 +70,7 @@
     </table>
   </div>
   <p class="table-note">Licences are given where the project's licence is recorded in StreamFLOW's own notices or source headers; otherwise follow the project link. Code under GPL, LGPL or AGPL licences is read, if at all, only to understand a method, and is never copied.</p>
-  <section id="papers" class="ref-body ref-body--wide" aria-labelledby="h-papers" style="margin-top:clamp(3rem,6vw,4.5rem)"><h2 id="h-papers">The papers, by what they are used for</h2><p>83 have a DOI, each looked up and its title checked. The other two link to their journal. A paper is here because the method, or the test of it, is in the program.</p>
+  <section id="papers" class="ref-body ref-body--wide" aria-labelledby="h-papers" style="margin-top:clamp(3rem,6vw,4.5rem)"><h2 id="h-papers">The papers, by what they are used for</h2><p>93 have a DOI, each looked up and its title checked. The other two link to their journal. A paper is here because the method, or the test of it, is in the program.</p>
 <div class="refcols"><h3>Reading files, scales and standards</h3>
 <ul class="reflist">
 <li><span>Spidlen et al.</span> <a href="https://doi.org/10.1002/cyto.a.20825">Data File Standard for Flow Cytometry, version FCS 3.1</a> <span class="ref-j">Cytometry Part A 2009</span></li>
@@ -140,6 +140,9 @@
 <li><span>Fang and Ho</span> <a href="https://doi.org/10.1093/bioinformatics/btab521">FlowGrid enables fast clustering of very large single-cell RNA-seq data</a> <span class="ref-j">Bioinformatics 2021</span></li>
 <li><span>Sörensen et al.</span> <a href="https://doi.org/10.1002/cyto.a.22626">immunoClust—An automated analysis pipeline for the identification of immunophenotypic signatures in high‐dimensional cytometric datasets</a> <span class="ref-j">Cytometry Part A 2015</span></li>
 <li><span>Monti et al.</span> <a href="https://doi.org/10.1023/a:1023949509487">Consensus Clustering: A Resampling-Based Method for Class Discovery and Visualization of Gene Expression Microarray Data</a> <span class="ref-j">Machine Learning 2003</span></li>
+<li><span>Aghaeepour et al.</span> <a href="https://doi.org/10.1002/cyto.a.21007">Rapid cell population identification in flow cytometry data</a> <span class="ref-j">Cytometry Part A 2011</span></li>
+<li><span>Hartigan and Hartigan</span> <a href="https://doi.org/10.1214/aos/1176346577">The Dip Test of Unimodality</a> <span class="ref-j">The Annals of Statistics 1985</span></li>
+<li><span>Qiu et al.</span> <a href="https://doi.org/10.1038/nbt.1991">Extracting a cellular hierarchy from high-dimensional cytometry data with SPADE</a> <span class="ref-j">Nature Biotechnology 2011</span></li>
 </ul>
 <h3>Naming cells and automatic gating</h3>
 <ul class="reflist">
@@ -149,6 +152,7 @@
 <li><span>Lux et al.</span> <a href="https://doi.org/10.1093/bioinformatics/bty082">flowLearn: fast and precise identification and quality checking of cell populations in flow cytometry</a> <span class="ref-j">Bioinformatics 2018</span></li>
 <li><span>Diggins et al.</span> <a href="https://doi.org/10.1038/nmeth.4149">Characterizing cell subsets using marker enrichment modeling</a> <span class="ref-j">Nature Methods 2017</span></li>
 <li><span>Otsu</span> <a href="https://doi.org/10.1109/tsmc.1979.4310076">A Threshold Selection Method from Gray-Level Histograms</a> <span class="ref-j">IEEE Transactions on Systems, Man, and Cybernetics 1979</span></li>
+<li><span>Zunder et al.</span> <a href="https://doi.org/10.1038/nprot.2015.020">Palladium-based mass tag cell barcoding with a doublet-filtering scheme and single-cell deconvolution algorithm</a> <span class="ref-j">Nature Protocols 2015</span></li>
 </ul>
 <h3>Batch correction</h3>
 <ul class="reflist">
@@ -167,6 +171,8 @@
 <li><span>Benjamini and Hochberg</span> <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing</a> <span class="ref-j">Journal of the Royal Statistical Society Series B: Statistical Methodology 1995</span></li>
 <li><span>Egozcue et al.</span> <a href="https://doi.org/10.1023/a:1023818214614">Isometric Logratio Transformations for Compositional Data Analysis</a> <span class="ref-j">Mathematical Geology 2003</span></li>
 <li><span>Steegen et al.</span> <a href="https://doi.org/10.1177/1745691616658637">Increasing Transparency Through a Multiverse Analysis</a> <span class="ref-j">Perspectives on Psychological Science 2016</span></li>
+<li><span>Kramer</span> <a href="https://doi.org/10.2307/3001469">Extension of Multiple Range Tests to Group Means with Unequal Numbers of Replications</a> <span class="ref-j">Biometrics 1956</span></li>
+<li><span>Dunnett</span> <a href="https://doi.org/10.1080/01621459.1955.10501294">A Multiple Comparison Procedure for Comparing Several Treatments with a Control</a> <span class="ref-j">Journal of the American Statistical Association 1955</span></li>
 </ul>
 <h3>Cell cycle, lineage and time</h3>
 <ul class="reflist">
@@ -174,6 +180,9 @@
 <li><span>Watson et al.</span> <a href="https://doi.org/10.1002/cyto.990080101">A pragmatic approach to the analysis of DNA histograms with a definable G1 peak</a> <span class="ref-j">Cytometry 1987</span></li>
 <li><span>Haghverdi et al.</span> <a href="https://doi.org/10.1038/nmeth.3971">Diffusion pseudotime robustly reconstructs lineage branching</a> <span class="ref-j">Nature Methods 2016</span></li>
 <li><span>Bendall et al.</span> <a href="https://doi.org/10.1126/science.1198704">Single-Cell Mass Cytometry of Differential Immune and Drug Responses Across a Human Hematopoietic Continuum</a> <span class="ref-j">Science 2011</span></li>
+<li><span>Dolbeare et al.</span> <a href="https://doi.org/10.1073/pnas.80.18.5573">Flow cytometric measurement of total DNA content and incorporated bromodeoxyuridine</a> <span class="ref-j">Proceedings of the National Academy of Sciences 1983</span></li>
+<li><span>Wolf et al.</span> <a href="https://doi.org/10.1186/s13059-019-1663-x">PAGA: graph abstraction reconciles clustering with trajectory inference through a topology preserving map of single cells</a> <span class="ref-j">Genome Biology 2019</span></li>
+<li><span>Street et al.</span> <a href="https://doi.org/10.1186/s12864-018-4772-0">Slingshot: cell lineage and pseudotime inference for single-cell transcriptomics</a> <span class="ref-j">BMC Genomics 2018</span></li>
 </ul>
 <h3>Imaging flow cytometry</h3>
 <ul class="reflist">
@@ -214,8 +223,8 @@
 <!-- shell:foot -->
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.10.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
-    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/" aria-current="page">Sources</a><a href="../docs/">Docs</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
+    <p><strong>StreamFLOW</strong> 0.11.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/" aria-current="page">Sources</a><a href="../docs/">Docs</a><a href="../timeline/">Timeline</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>
 </footer>

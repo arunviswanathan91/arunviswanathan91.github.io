@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="../streamflow-icon.png">
 <link rel="preload" href="../fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../streamflow.css?v=0ef6df06">
-<link rel="stylesheet" href="../ref.css?v=b05b78bb">
+<link rel="stylesheet" href="../ref.css?v=4f49cddc">
 <script src="../ref.js?v=b993c34b" defer></script>
 <script src="../charts.js?v=6f42e950" defer></script>
 </head>
@@ -27,14 +27,14 @@
 <header class="nav" id="nav" data-state="compact">
   <div class="nav__inner">
     <a class="nav__brand" href="../" aria-label="StreamFLOW, start page"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a>
-    <nav class="nav__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/" aria-current="page">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a></nav>
+    <nav class="nav__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/" aria-current="page">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../timeline/">Timeline</a></nav>
     <a class="btn btn--light nav__cta" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet__head"><a class="nav__brand" href="../"><img src="../streamflow-icon.png" alt="" width="28" height="28"><span>StreamFLOW</span></a><button class="sheet__close" type="button" aria-label="Close menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <nav class="sheet__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/" aria-current="page">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a></nav>
+  <nav class="sheet__links" aria-label="Site"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/" aria-current="page">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../timeline/">Timeline</a></nav>
   <a class="btn btn--accent btn--block" href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">Download</a>
 </div>
 <!-- /shell:top -->
@@ -46,7 +46,7 @@
     <h1 id="page-title" class="h1 ref-head__title">Methods</h1>
     <p class="ref-head__lead">What StreamFLOW computes, and how. For each method: what it is for, the formula, the defaults, the paper it follows, and the test that holds it to a reference. The numbers those tests produced are on the <a href="../scorecard/" style="color:inherit">Scorecard</a>.</p>
     <ul class="meta-row">
-      <li>Updated 27 Dec 2026, for version 0.10.0</li>
+      <li>Updated 28 Dec 2026, for version 0.11.0</li>
       <li>Read from the source code</li>
       <li>Every default as shipped</li>
     </ul>
@@ -73,7 +73,7 @@
         <li><a href="#annotation">Annotation and automatic gating</a></li>
         <li><a href="#qc">QC over time</a></li>
         <li><a href="#modules">Analysis modules</a></li>
-        <li><a href="#groups">Groups, beyond one number</a></li><li><a href="#instrument">Limits and instruments</a></li><li><a href="#newer">Batches, images and panels</a></li><li><a href="#references">References</a></li>
+        <li><a href="#cycle-gates">Gates found from the file</a></li><li><a href="#groups">Groups, beyond one number</a></li><li><a href="#instrument">Limits and instruments</a></li><li><a href="#newer">Batches, images and panels</a></li><li><a href="#references">References</a></li>
       </ol>
     </div>
   </aside>
@@ -218,6 +218,8 @@
         <li><span>Two groups: Mann–Whitney U, two-sided. Exact when a group has 8 or fewer values and there are no ties; otherwise the normal approximation with tie and continuity corrections.</span></li>
         <li><span>Paired: Wilcoxon signed-rank, zeros dropped. Exact without ties; with ties and 13 or fewer pairs, a deterministic sign-flip permutation; normal approximation above 50 pairs.</span></li>
         <li><span>Three or more groups: Kruskal–Wallis with tie correction, then Dunn's test with Bonferroni correction when p &lt; 0.05.</span></li>
+        <li><span>Comparisons decided on beforehand, after a one-way ANOVA: every pair (Tukey–Kramer), each group against the control (Dunnett), or chosen pairs (Holm–Sidak). All use one common spread, and Tukey and Dunnett give 95% intervals that hold together.</span></li>
+        <li><span>Correlation: Pearson with its interval by Fisher’s z, Spearman, and the least-squares line, between samples or cells.</span></li>
       </ul>
       <dl class="facts">
         <dt>Tested against</dt><dd>SciPy 1.18 with its defaults: p values to a relative 1e-9 (Dunn's test 6e-6)</dd>
@@ -273,6 +275,9 @@
         <dt>PhenoGraph</dt><dd>k 30, minimum cluster size 10, 5 runs. Edge weights match the phenograph package to 1e-6. (Levine et al., Cell 2015)</dd>
         <dt>Leiden</dt><dd>Modularity, resolution 1. Matches leidenalg: quality at least 99.5% of its, ARI ≥ 0.99 on planted partitions, communities always connected. (Traag et al. 2019)</dd>
         <dt>e-means</dt><dd>k-means from small random batches: 10 starts of 5 passes, the one with the lowest loss settled with ordinary passes over all cells. Batch size and step are the ones FAISS uses. (Bessa et al. 2026, <a href="../testlog/#e-means">Test log</a>)</dd>
+        <dt>flowMeans</dt><dd>Counts the density peaks of every marker for an upper limit, runs k-means with that many centres, then merges the two closest clusters again and again by Mahalanobis distance. The number of populations is where two straight lines fit the merging distances best. (Aghaeepour et al. 2011)</dd>
+        <dt>How far apart</dt><dd>Distance between two centres divided by the sum of their spreads along the line that joins them: at 1 the spreads just touch. Hartigan’s dip test looks for two peaks inside one cluster, at a 5% false discovery rate.</dd>
+        <dt>Tree of populations</dt><dd>Each joined to its nearest by marker medians, by the shortest set of links that holds them all, as SPADE and FlowSOM draw their clusters. (Qiu et al. 2011)</dd>
         <dt>Also</dt><dd>k-means++ with 5 starts; HDBSCAN matching scikit-learn 1.9, a Bayesian Gaussian mixture, FlowGrid, flowPeaks and X-Shift</dd>
       </dl>
     </section>
@@ -324,7 +329,7 @@
         <table class="data">
           <thead><tr><th scope="col">Module</th><th scope="col">Model</th><th scope="col">Tested</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Cell cycle</th><td>G1 and G2 Gaussians at μ and 2μ, S phase a rectangle broadened by erf. Watson (G2 σ = 2 × G1 σ) or Dean–Jett–Fox (free G2 σ).</td><td>Our earlier engine on one real channel: phases within 1 point.</td></tr>
+            <tr><th scope="row">Cell cycle</th><td>G1 and G2 Gaussians at μ and 2μ, S phase a rectangle broadened by erf. Watson (G2 σ = 2 × G1 σ) or Dean–Jett–Fox (free G2 σ).</td><td>Our earlier engine on one real channel: phases within 1 point. With BrdU or EdU: <a href="#cycle-gates">gates found from the file</a>.</td></tr>
             <tr><th scope="row">Proliferation</th><td>Equal-σ Gaussians one log₁₀2 apart; precursor frequency Pₘ = Nₘ / 2ᵐ before division and proliferation indices</td><td>Closed-form data: indices within 0.01</td></tr>
             <tr><th scope="row">Apoptosis</th><td>Valleys of Savitzky–Golay-smoothed histograms set the quadrants</td><td>Real Annexin/PI files: quadrants within 0.011 points</td></tr>
             <tr><th scope="row">Classifier</th><td>Standardised markers, then a seeded random forest: 200 trees, Gini, √p features per split. Feature importance is measured on the samples each tree has not seen</td><td>Out-of-bag accuracy within 0.08 of scikit-learn over 20 seeds</td></tr>
@@ -335,6 +340,24 @@
           </tbody>
         </table>
       </div>
+    </section>
+
+    <section id="cycle-gates" aria-labelledby="h-cycle-gates">
+      <h2 id="h-cycle-gates">Gates found from the file</h2>
+      <p>These return ordinary gates. Each sample gets its own, and any edge can be dragged afterwards.</p>
+      <h3>Cell cycle from BrdU or EdU</h3>
+      <ol class="steps">
+        <li>The unlabelled cells show two DNA peaks whose ratio is near 2. Each peak’s spread is read on the side away from S phase.</li>
+        <li>The label’s background is read at both peaks and joined by a line, because it rises with DNA content.</li>
+        <li>Above the line is S phase. Below it lie G0/G1, G2/M and, between them, cells without label.</li>
+        <li>With a mitosis stain, mitotic cells are the 4N cells brighter than any G0/G1 cell. A G0/G1 cell is never in mitosis, so every file holds its own control.</li>
+      </ol>
+      <dl class="facts"><dt>Defaults</dt><dd>G0/G1 and G2/M gates 2.5 spreads to each side; labelled at 3 background spreads; S phase in one part, more if you ask</dd><dt>Paper</dt><dd>Dolbeare et al. 1983</dd><dt>Tested on</dt><dd><a href="../testlog/#brdu-gates">223 public tubes</a></dd></dl>
+      <h3 id="singlets">Single cells, multiplets and debris</h3>
+      <p>The height of a pulse rises with its area. Two cells passing together add up their area but not their height, so they fall below the line that single cells form. The line is fitted through the densest height at each area (Theil–Sen), its width is read above it, where no multiplet falls, and the gate reaches 3 spreads to each side. Debris is the group far smaller than the cells, when there is one.</p>
+      <h3 id="debarcoding">Barcoded samples</h3>
+      <p>Each barcode channel is put on a scale from 0 to 1. A cell’s channels are ranked, and the gap between its lowest stained and highest unstained channel is its separation. The stained set is looked up in the key; a set that belongs to no sample is left out, which removes most doublets.</p>
+      <dl class="facts"><dt>Defaults</dt><dd>Separation at least 0.3; squared Mahalanobis distance from the sample’s centre at most 30</dd><dt>Paper</dt><dd>Zunder et al. 2015</dd><dt>Tested against</dt><dd>A separate NumPy version, <a href="../testlog/#debarcoding">cell by cell</a></dd></dl>
     </section>
 
     <section id="groups" aria-labelledby="h-groups">
@@ -356,6 +379,8 @@
       <p>What sets a population apart, on a scale from −10 to +10: MEM = |median − median of the rest| + IQR of the rest / IQR − 1 (Diggins et al. 2017). Checked against NumPy to 1e-10.</p>
       <h3>Does the difference survive?</h3>
       <p>Robustness repeats the comparison under up to 64 reasonable choices of gate edge and test, and reports how often the result holds (a multiverse analysis, Steegen et al. 2016).</p>
+      <h3 id="paths">Branching trajectories</h3>
+      <p>PAGA compares the links between two clusters in the cells’ neighbour graph with what chance would give, from 0 to 1 (Wolf et al. 2019). From the cluster you name as the start, paths follow the strongest links to every end; links under 0.05 are not followed. Slingshot then fits one smooth curve per path and gives each cell its place on it (Street et al. 2018).</p>
       <h3>GatingTree and pseudotime</h3>
       <p>GatingTree searches marker combinations whose frequency sorts samples into their groups (Ono 2025). Diffusion pseudotime orders cells by their distance from a starting cell along the data (Haghverdi et al. 2016). Both are validated on simulated data with a known answer.</p>
     </section>
@@ -385,15 +410,15 @@
       <h3>Rehearsing a double stain</h3>
       <p>Two of your own single stains are added cell by cell to make the double stain, then dimmed to the brightness of the marker you plan. The plot shows whether the dim population would still separate. In a large panel the true cut-off lies higher, and the screen says by how much.</p>
     </section>
-<section id="references" aria-labelledby="h-refs"><h2 id="h-refs">References</h2><p>All 84 papers, grouped by what they are used for and linked by DOI, are on <a href="../sources/#papers">Sources</a>. The analysis log in the app cites the ones you used.</p></section>
+<section id="references" aria-labelledby="h-refs"><h2 id="h-refs">References</h2><p>All 93 papers, grouped by what they are used for and linked by DOI, are on <a href="../sources/#papers">Sources</a>. The analysis log in the app cites the ones you used.</p></section>
 </div></div>
 </main>
 
 <!-- shell:foot -->
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.10.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
-    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/" aria-current="page">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
+    <p><strong>StreamFLOW</strong> 0.11.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/" aria-current="page">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../timeline/">Timeline</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>
 </footer>

@@ -539,3 +539,41 @@ canvas:focus-visible ~ .keys, .plot:has(canvas:focus-visible) ~ .keys, .plot-wel
 }
 @media (prefers-reduced-motion: reduce) { .files__cell circle, .files__names button { transition: none; } }
 @media (forced-colors: active) { .files__cell circle { fill: CanvasText; } .files.is-picking circle.is-on { fill: Highlight; } }
+
+/* Timeline: versions as a lineage of cells (timeline.js) */
+.tl__body { padding-block: clamp(2rem, 4vw, 3.5rem) var(--section); }
+.tl .chart .plot { min-height: 0; } .tl .chart .plot svg { font-family: var(--font); }
+.tl-key { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin-bottom: 1rem; font-size: var(--fs-label); color: var(--muted); } .ref-body .tl-key { max-width: none; }
+.tl-key li { display: inline-flex; align-items: center; gap: .45rem; }
+.k { width: 14px; height: 14px; border-radius: 50%; border: 1.75px solid var(--control); flex: none; }
+.k--release { background: color-mix(in srgb, var(--chart-accent) 60%, var(--surface)); border-color: var(--chart-accent); } .k--code { background: color-mix(in srgb, var(--chart-accent) 22%, var(--surface)); border-color: var(--chart-accent); }
+.k--next { border-style: dashed; border-color: var(--chart-accent); } .k--design { width: 10px; height: 10px; background: var(--surface-alt); }
+.c-body { stroke-width: 1.75; stroke: var(--chart-accent); fill: var(--surface); }
+.c-body--release { fill: color-mix(in srgb, var(--chart-accent) 45%, var(--surface)); } .c-nuc--release { fill: var(--chart-accent); }
+.c-body--code { fill: color-mix(in srgb, var(--chart-accent) 16%, var(--surface)); } .c-nuc--code { fill: color-mix(in srgb, var(--chart-accent) 55%, var(--surface)); }
+.c-body--never { stroke: var(--control); } .c-nuc { stroke: none; } .c-nuc--never { fill: none; stroke: var(--control); stroke-width: 1.25; }
+.c-body--next { stroke-dasharray: 4 4; } .c-body--design { stroke: var(--control); fill: var(--surface-alt); stroke-width: 1.25; } .c-body--design.is-aside { stroke-dasharray: 2 2.5; fill: var(--surface); }
+.c-link { fill: none; stroke: var(--control); stroke-width: 1.75; } .c-link--next { stroke: var(--chart-accent); stroke-dasharray: 4 4; } .c-link--design { stroke-width: 1; stroke: var(--control); }
+.c-gen { fill: var(--text); font-size: 15px; font-weight: 600; } .c-when, .c-small { fill: var(--muted); font-size: 13px; } .c-name { fill: var(--text); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.c-cell { cursor: pointer; outline: none; } .c-cell[aria-checked="true"] .c-name { font-weight: 600; } .c-cell:hover .c-name, .c-nexta:hover .c-name { text-decoration: underline; text-underline-offset: 3px; }
+.c-gate { fill: none; stroke: #D40000; stroke-width: 2; pointer-events: none; } .c-cell:focus-visible .c-body { stroke: var(--focus); stroke-width: 4; }
+@media (prefers-color-scheme: dark) { .c-gate { stroke: #FF5A52; } }
+.tl-card { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem 2.5rem; border-top: 1px solid var(--divider); margin-top: 1rem; padding: 1.25rem 0 .5rem; min-height: 15rem; align-content: start; }
+.tl-card h3 { margin: 0 0 .15rem; } .tl-card h4 { font-family: var(--font); text-transform: none; letter-spacing: 0; font-size: var(--fs-small); color: var(--text); font-weight: 500; margin: .35rem 0 .5rem; }
+.tl-card p, .tl-card li { font-size: var(--fs-small); } .tl-card p + p { margin-top: .5rem; } .ref-body .tl-card ul { margin: 0; gap: .3rem; }
+.tl-step { grid-column: 1 / -1; display: flex; gap: .5rem; } .chip:disabled { opacity: .45; cursor: default; }
+.tl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; } .tl-two { margin-top: 1.5rem; } .tl-two .chart { margin: 0; min-width: 0; }
+.tl .chart__sub { margin-bottom: 1rem; min-height: 2.6em; }
+.a-line { stroke: var(--chart-accent); stroke-width: 2; } .a-first { fill: var(--chart-accent); } .a-has { fill: var(--chart-accent); } .a-row:hover .cat, .a-row:hover .a-name { text-decoration: underline; text-underline-offset: 3px; }
+.a-name { fill: var(--text); } .t-unknown { fill: transparent; stroke: var(--control); stroke-width: 1; stroke-dasharray: 3 3; }
+.nextgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem clamp(2rem, 5vw, 5rem); } .nextline h3 { margin-top: 1rem; } .nextline dt { font-weight: 500; display: flex; align-items: center; gap: .6rem; } .nextline dt::before { content: ""; width: 14px; height: 14px; border: 1.75px dashed var(--chart-accent); border-radius: 50%; flex: none; } .nextline dd { color: var(--muted); margin: 0 0 .8rem calc(14px + .6rem); font-size: var(--fs-small); }
+.facts dt .muted { display: block; font-weight: 400; color: var(--muted); font-size: var(--fs-label); } .tl .facts { grid-template-columns: minmax(12rem, 16rem) 1fr; }
+@media (max-width: 860px) { .tl-card, .tl-two, .nextgrid { grid-template-columns: minmax(0, 1fr); } .tl-card { min-height: 0; } .tl .facts { grid-template-columns: 1fr; } .lineage .tl-key li:last-child { display: none; } }
+@media (forced-colors: active) { .c-gate { stroke: Highlight; } .c-nuc--release, .bar--accent, .a-first, .a-has { fill: CanvasText; } }
+
+/* cell cycle demo and the plots of the 0.11.0 tests */
+.cycledemo { display: grid; grid-template-columns: minmax(0, 620px) minmax(260px, 1fr); gap: 1.5rem 2.5rem; align-items: start; } .cycledemo > * { min-width: 0; } .cycledemo .plot { min-height: 300px; }
+.cycledemo canvas { display: block; } .cycledemo .seg { flex-wrap: wrap; border-radius: 22px; } .cycledemo h3 { font-size: 1.0625rem; font-weight: 500; margin: 0 0 .5rem; } .cycledemo .seg + h3 { margin-top: 1.5rem; }
+.cycledemo__say { min-height: 3.2em; margin: 1.5rem 0 .75rem; font-weight: 500; } .cycledemo tbody tr.is-on > * { background: var(--surface-alt); font-weight: 600; } .cycledemo table.data th, .cycledemo table.data td { padding: .55rem .7rem; }
+.b-g1, .b-well { fill: #14A595; } .b-g2 { fill: #6C6860; } .b-pair { stroke: #14A595; stroke-width: 1; opacity: .16; } .b-leuk { fill: #D40000; } .b-med { stroke: #14110B; stroke-width: 2; } .b-in { fill: #14110B; font-size: 14px; font-weight: 600; } .chart .plot .p-dot.b-g1, .chart .plot .p-dot.b-g2, .chart .plot .p-dot.b-well, .chart .plot .p-dot.b-leuk { stroke: #fff; stroke-width: .75; opacity: 1; }
+@media (max-width: 1024px) { .cycledemo { grid-template-columns: minmax(0, 1fr); } }
