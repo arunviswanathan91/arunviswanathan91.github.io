@@ -473,7 +473,7 @@
    "0.8.0"
   ],
   [
-   "Classic look",
+   "Windows arranged your way",
    "0.9.0"
   ],
   [
@@ -521,6 +521,31 @@
  ],
  "next": [
   [
+   "In the next version, being tested now",
+   [
+    [
+     "Clusters as one figure",
+     "Map, marker histograms, tree and the share of every sample on one page."
+    ],
+    [
+     "Any plot, any format",
+     "Click a plot, press Ctrl+C, and paste it. PNG, TIFF, WebP, SVG or PDF at the resolution you choose."
+    ],
+    [
+     "Pictures on the layout page",
+     "A copied plot pasted beside your own, moved and sized there."
+    ],
+    [
+     "SamSPECTRAL",
+     "A further clustering method, checked against its authors’ program."
+    ],
+    [
+     "Spread and calibration",
+     "Spread after unmixing measured dye by dye, and beads turned into MEF units."
+    ]
+   ]
+  ],
+  [
    "Knowing cells",
    [
     [
@@ -530,6 +555,10 @@
     [
      "Published gating strategies",
      "Ready panels and gating trees from the literature, to apply to your files."
+    ],
+    [
+     "Suggested panels tested on published ones",
+     "The Panel Builder compared with panels that labs have used and published."
     ],
     [
      "Channels matched by name",
@@ -549,6 +578,10 @@
      "The runs of a CyTOF judged by their own rules."
     ],
     [
+     "Quality control during a run",
+     "Files checked while the cytometer writes them."
+    ],
+    [
      "More correction methods",
      "RUV and NMF beside ComBat and cyCombine."
     ]
@@ -566,8 +599,12 @@
      "Figures and batch reports on request."
     ],
     [
-     "Older FlowJo workspaces",
-     "The .jo files of FlowJo 9."
+     "More file types",
+     "FACSDiva and SpectroFlo experiments, FlowJo 9 workspaces, and h5ad for Python."
+    ],
+    [
+     "Keyboard and screen reader",
+     "Every step without a mouse, and colours that everyone can tell apart."
     ]
    ]
   ],

@@ -72,7 +72,7 @@ if __name__ == "__main__":
 <div class="table-wrap" tabindex="0" role="region" aria-label="Design studies"><table class="data"><thead><tr><th scope="col">Study</th><th scope="col">Outcome</th><th scope="col">What it was</th></tr></thead><tbody>{designs}</tbody></table></div></section>
 
 <section id="next" aria-labelledby="h-next"><h2 id="h-next">What is next</h2>
-<p>These are planned. Which comes first depends on what people ask for: <a href="https://github.com/arunviswanathan91/StreamFlow/issues">tell us on GitHub</a>.</p>
+<p>The first list is built and <a href="../features/#next">being tested</a>. The others are planned, and which comes first depends on what people ask for: <a href="https://github.com/arunviswanathan91/StreamFlow/issues">tell us on GitHub</a>.</p>
 <div class="nextgrid">{nxt}</div></section>
 </div>
 </main>'''

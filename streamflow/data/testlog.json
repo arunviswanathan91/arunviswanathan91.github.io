@@ -1,6 +1,301 @@
 {
  "tests": [
   {
+   "id": "cluster-figure",
+   "date": "2026-12-29",
+   "version": "development version after 0.11.1",
+   "title": "From raw files to a cluster figure in five formats",
+   "kind": "Clustering and export, FCS files",
+   "headline": "21 clusters, 5 of 5 files open at their size",
+   "question": "Can three raw files become one publishable figure inside the program, and do the saved files open elsewhere as they should?",
+   "data": [
+    {
+     "name": "Spasic et al., blood and bone marrow",
+     "url": "https://doi.org/10.6084/m9.figshare.25057739",
+     "what": "three blood donors, 814,168 cells"
+    }
+   ],
+   "against": "The size and resolution asked for, read back with other programs.",
+   "how": "Cells, single cells and live CD45+ cells were gated. 10,000 of them from each donor went on one UMAP with 25 markers and were clustered with Leiden. The figure was saved at 300 dots per inch in each format and opened again.",
+   "table": {
+    "columns": [
+     "File",
+     "Opened again"
+    ],
+    "text": 2,
+    "rows": [
+     [
+      "PNG",
+      "5,050 × 4,883 pixels, 300 dpi"
+     ],
+     [
+      "TIFF",
+      "5,050 × 4,883 pixels, 300 dpi"
+     ],
+     [
+      "WebP",
+      "5,050 × 4,883 pixels, 300 dpi"
+     ],
+     [
+      "SVG",
+      "1,212 × 1,171.8 points, every label still text"
+     ],
+     [
+      "PDF",
+      "1,212 × 1,171.8 points, one page, text can be searched"
+     ]
+    ]
+   },
+   "result": "Map quality: trustworthiness 0.980 and continuity 0.991. The figure shows that some clusters come almost entirely from one donor, which calls for a look at the staining before a biological reading.",
+   "outside": "Whether the 21 clusters are the right number of cell types: no sorted cells are part of this dataset."
+  },
+  {
+   "id": "userm-r",
+   "date": "2026-12-29",
+   "version": "development version after 0.11.1",
+   "title": "Unmixing residuals against the USERM program",
+   "kind": "Spectral, FCS files",
+   "headline": "4 of 4 tubes the same to 14 decimals",
+   "question": "Does the spread measurement in StreamFLOW, built from the published USERM method, give the numbers of its authors’ R program?",
+   "data": [
+    {
+     "name": "Baumann et al., 27-colour healthy lung",
+     "url": "https://doi.org/10.17632/s5v8t53bsw.1",
+     "what": "BV421 and PE-Cy5 single stains"
+    },
+    {
+     "name": "USERM examples",
+     "url": "https://github.com/xiangmingcai/USERM",
+     "what": "BUV395 and BB515 single stains"
+    }
+   ],
+   "against": "The USERM package, run in R on the same tubes.",
+   "how": "The residual model of each tube was worked out by both programs, and every number compared: which cells fall in which bin, and the size of the residuals in each.",
+   "table": {
+    "columns": [
+     "Measured",
+     "Result"
+    ],
+    "text": 1,
+    "rows": [
+     [
+      "Tubes compared",
+      "4"
+     ],
+     [
+      "Cells put in another bin",
+      "0"
+     ],
+     [
+      "Largest difference between two numbers",
+      "1e-14"
+     ],
+     [
+      "Time for a tube, StreamFLOW",
+      "0.01 to 0.03 s"
+     ],
+     [
+      "Time for a tube, R",
+      "10 to 17 s"
+     ]
+    ]
+   },
+   "result": "The two programs give the same model.",
+   "outside": "Whether the model predicts a mixed sample. That is the next entry."
+  },
+  {
+   "id": "userm-width",
+   "date": "2026-12-29",
+   "version": "development version after 0.11.1",
+   "title": "Predicted spread against the spread that is there",
+   "kind": "Spectral, FCS files",
+   "headline": "Holds for bright dyes, not for resting lymphocytes",
+   "question": "USERM predicts how wide a negative population becomes after unmixing. How close is it to the width measured on the cells?",
+   "data": [
+    {
+     "name": "Baumann et al., 27-colour healthy lung",
+     "url": "https://doi.org/10.17632/s5v8t53bsw.1",
+     "what": "27 single stains, the fully stained lung and 6 FMO tubes"
+    }
+   ],
+   "against": "The width measured on the same cells.",
+   "how": "All steps ran through StreamFLOW. For the single stains, the brightest tenth of each tube: 700 pairs of dyes. For the full stain, the lymphocytes among 140,112 cells. A ratio of 1 is a perfect prediction.",
+   "table": {
+    "columns": [
+     "Cells",
+     "Middle ratio, predicted to measured",
+     "Range"
+    ],
+    "text": 1,
+    "rows": [
+     [
+      "Brightest tenth of each single stain, 700 pairs",
+      "0.92",
+      "0.77 to 1.27 for the middle 80%"
+     ],
+     [
+      "Lymphocytes of the fully stained tube, 27 colours",
+      "1.57",
+      "0.02 to 7.65 for all"
+     ]
+    ]
+   },
+   "result": "Where a dye is bright the prediction is close. On dim cells the model leaves the range it was fitted on: for 5 of 27 colours its variance fell below zero. StreamFLOW says so beside the result and reports the measured width.",
+   "outside": "Naming the missing dye of an FMO tube from its widths: the differences were too small for that."
+  },
+  {
+   "id": "samspectral-r",
+   "date": "2026-12-29",
+   "version": "development version after 0.11.1",
+   "title": "SamSPECTRAL against its R package",
+   "kind": "Clustering, FCS files",
+   "headline": "Same communities, graph and eigenvalues",
+   "question": "Does SamSPECTRAL in StreamFLOW do what the Bioconductor package does, also with many markers?",
+   "data": [
+    {
+     "name": "SamSPECTRAL package",
+     "url": "https://doi.org/10.18129/B9.bioc.SamSPECTRAL",
+     "what": "its small example"
+    },
+    {
+     "name": "Spasic et al., blood and bone marrow",
+     "url": "https://doi.org/10.6084/m9.figshare.25057739",
+     "what": "8,000 cells with 5 markers, and 9,000 cells of three donors with 25 markers"
+    }
+   ],
+   "against": "SamSPECTRAL 1.68.0, run in R on the same cells.",
+   "how": "Each step was compared, then the final groups with the adjusted Rand index (1 is the same grouping). The last step starts from random numbers, so R was also compared with itself. With 25 markers, four values of the width sigma were tried.",
+   "table": {
+    "columns": [
+     "Measured",
+     "Result"
+    ],
+    "text": 2,
+    "rows": [
+     [
+      "Package example, StreamFLOW and R",
+      "0.913"
+     ],
+     [
+      "Package example, R and R with other random numbers",
+      "0.908 to 0.999"
+     ],
+     [
+      "8,000 blood cells, StreamFLOW and R",
+      "0.997"
+     ],
+     [
+      "25 markers, sigma 200 (the package’s default)",
+      "81% of cells in no group"
+     ],
+     [
+      "25 markers, sigma 50",
+      "12% in no group"
+     ],
+     [
+      "25 markers, sigma 20",
+      "0.9% in no group, 16 groups"
+     ],
+     [
+      "25 markers, sigma 8",
+      "0% in no group, 13 groups"
+     ]
+    ]
+   },
+   "result": "StreamFLOW differs from R no more than R does from itself. With many markers the default sigma is too large, so sigma is a setting in StreamFLOW; about 20 suits 25 markers.",
+   "outside": "Populations shaped like a long ring: both programs cut them into pieces."
+  },
+  {
+   "id": "flowcal-python",
+   "date": "2026-12-29",
+   "version": "development version after 0.11.1",
+   "title": "Density gate and bead calibration against FlowCal",
+   "kind": "Calibration, FCS files",
+   "headline": "Same cells gated, slope 1.086 and 1.084",
+   "question": "Do the density gate and the calibration to MEF units give what FlowCal gives?",
+   "data": [
+    {
+     "name": "FlowCal examples",
+     "url": "https://github.com/taborlab/FlowCal",
+     "what": "one file of bacteria and the calibration beads"
+    }
+   ],
+   "against": "FlowCal, run in Python on the same files.",
+   "how": "The gate was compared cell by cell on 3,000 cells with two settings. The beads were sorted into their 8 brightness groups by both programs, and the line from brightness to MEF was fitted.",
+   "table": {
+    "columns": [
+     "Measured",
+     "StreamFLOW",
+     "FlowCal"
+    ],
+    "text": 1,
+    "rows": [
+     [
+      "Cells inside the gate, two settings",
+      "the same",
+      "the same"
+     ],
+     [
+      "Bead groups kept",
+      "the same",
+      "the same"
+     ],
+     [
+      "Saturated group left out",
+      "yes",
+      "yes"
+     ],
+     [
+      "Slope of the calibration line",
+      "1.086",
+      "1.084"
+     ]
+    ]
+   },
+   "result": "The gate and the groups are the same. The slopes differ by 0.2%, because the groups start from random numbers in FlowCal.",
+   "outside": "Other bead makers and cytometers."
+  },
+  {
+   "id": "decafs-r",
+   "date": "2026-12-29",
+   "version": "0.11.1",
+   "title": "The test for a sudden change against DeCAFS",
+   "kind": "Quality control, simulated runs",
+   "headline": "The same changes in 476 of 480 runs",
+   "question": "StreamFLOW QC asks the published DeCAFS method whether a change came suddenly. Is it computed as its authors compute it?",
+   "data": [
+    {
+     "name": "Romano et al., DeCAFS",
+     "url": "https://doi.org/10.1080/01621459.2021.1909598",
+     "what": "the method; the runs were simulated"
+    }
+   ],
+   "against": "DeCAFS 3.3.5, run in R on the same runs.",
+   "how": "480 simulated runs of 200 points, with drift, jumps, swings and noise that depends on the point before. The settings both programs estimate were compared, and the places where each saw a jump.",
+   "table": {
+    "columns": [
+     "Measured",
+     "Runs",
+     "Same"
+    ],
+    "text": 1,
+    "rows": [
+     [
+      "Estimated settings, within 1e-7",
+      "480",
+      "480"
+     ],
+     [
+      "Places of the jumps",
+      "480",
+      "476"
+     ]
+    ]
+   },
+   "result": "In the other 4 runs the solution of StreamFLOW has the lower cost, which is what the method looks for.",
+   "outside": "Real runs: they are in the entry on quality control."
+  },
+  {
    "id": "flowmeans-r",
    "date": "2026-12-29",
    "version": "0.11.1",
@@ -62,7 +357,7 @@
     {
      "name": "Spasic et al., blood and bone marrow",
      "url": "https://doi.org/10.6084/m9.figshare.25057739",
-     "what": "9 of the 12 runs that carry the planted faults, CC BY 4.0"
+     "what": "9 of the 12 runs that carry the planted faults"
     },
     {
      "name": "FlowKit 8-colour T cells",
