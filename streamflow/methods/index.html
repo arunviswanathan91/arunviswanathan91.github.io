@@ -46,7 +46,7 @@
     <h1 id="page-title" class="h1 ref-head__title">Methods</h1>
     <p class="ref-head__lead">What StreamFLOW computes, and how. For each method: what it is for, the formula, the defaults, the paper it follows, and the test that holds it to a reference. The numbers those tests produced are on the <a href="../scorecard/" style="color:inherit">Scorecard</a>.</p>
     <ul class="meta-row">
-      <li>Updated 28 Dec 2026, for version 0.11.0</li>
+      <li>Updated 29 Dec 2026, for version 0.11.1</li>
       <li>Read from the source code</li>
       <li>Every default as shipped</li>
     </ul>
@@ -275,7 +275,7 @@
         <dt>PhenoGraph</dt><dd>k 30, minimum cluster size 10, 5 runs. Edge weights match the phenograph package to 1e-6. (Levine et al., Cell 2015)</dd>
         <dt>Leiden</dt><dd>Modularity, resolution 1. Matches leidenalg: quality at least 99.5% of its, ARI ≥ 0.99 on planted partitions, communities always connected. (Traag et al. 2019)</dd>
         <dt>e-means</dt><dd>k-means from small random batches: 10 starts of 5 passes, the one with the lowest loss settled with ordinary passes over all cells. Batch size and step are the ones FAISS uses. (Bessa et al. 2026, <a href="../testlog/#e-means">Test log</a>)</dd>
-        <dt>flowMeans</dt><dd>Counts the density peaks of every marker for an upper limit, runs k-means with that many centres, then merges the two closest clusters again and again by Mahalanobis distance. The number of populations is where two straight lines fit the merging distances best. (Aghaeepour et al. 2011)</dd>
+        <dt>flowMeans</dt><dd>Counts the density peaks of every marker for an upper limit, runs k-means with that many centres, then merges the two closest clusters again and again by Mahalanobis distance. The number of populations is where two straight lines fit the merging distances best. (Aghaeepour et al. 2011) It follows the authors’ R program, Bioconductor flowMeans 1.75.0: from the same starting clusters, the merges and labels are identical on 41 of 41 mixtures of sorted cells. The option <code>OrthagonalResiduals</code> is off, as in the program’s <code>changepointDetection()</code>; <code>flowMeans()</code> in R has it on. On, a line’s error is divided by the size of its intercept, and the right number of cell types came out in 1 of the 41 mixtures; off, in 37. To compare the two programs, set <code>OrthagonalResiduals = FALSE</code> in R. (<a href="../testlog/#flowmeans-r">Test log</a>)</dd>
         <dt>How far apart</dt><dd>Distance between two centres divided by the sum of their spreads along the line that joins them: at 1 the spreads just touch. Hartigan’s dip test looks for two peaks inside one cluster, at a 5% false discovery rate.</dd>
         <dt>Tree of populations</dt><dd>Each joined to its nearest by marker medians, by the shortest set of links that holds them all, as SPADE and FlowSOM draw their clusters. (Qiu et al. 2011)</dd>
         <dt>Also</dt><dd>k-means++ with 5 starts; HDBSCAN matching scikit-learn 1.9, a Bayesian Gaussian mixture, FlowGrid, flowPeaks and X-Shift</dd>
@@ -302,7 +302,7 @@
 
     <section id="qc" aria-labelledby="h-qc">
       <h2 id="h-qc">QC over time</h2>
-      <p>During acquisition, a clog, a bubble, a gain change or a failing laser leaves a stretch of the run where the data are wrong. QC over time finds that stretch and removes it, while leaving slow drift reported rather than removed.</p>
+      <p>During acquisition, a clog, a bubble, a gain change or a failing laser leaves a stretch of the run where the data are wrong. QC over time finds that stretch and removes it, while slow drift is reported and kept.</p>
       <figure class="chart" id="flow-qc">
         <figcaption class="chart__title">How StreamFLOW QC scores a run</figcaption>
         <div class="chart__plot"></div>
@@ -312,12 +312,15 @@
           {"t":"Features per bin","d":"Event rate, levels, population shares, negative spread, stream stability, gain and laser power."},
           {"t":"Baseline","d":"A LOWESS trend over 40% of the run: slow drift belongs to the baseline."},
           {"t":"Find changes","key":true,"d":"Optimal partitioning for short faults; a jump-preserving fit for lasting changes of state."},
-          {"t":"Remove or report","key":true,"tag":"result","d":"Faults beyond the effect sizes are removed; drift is reported, not removed."}]}</script>
+          {"t":"Sudden or gradual","d":"DeCAFS must find a jump of the same detector at the same place, or the lasting change is kept."},
+          {"t":"Remove or report","key":true,"tag":"result","d":"Faults beyond the effect sizes are removed; drift and gradual changes are reported and kept."}]}</script>
       </figure>
       <p>A gain step is detected from physics rather than from shape: a detector's gain multiplies every signal in its channel, which stretches each population's spread by the same factor. It is measured within groups of events fixed in scatter, so a change of composition does not read as a gain change.</p>
+      <p>A lasting change is removed only when it came suddenly. DeCAFS (Romano et al. 2022) describes a signal as slow drift, noise that carries over from one bin to the next, and jumps, and finds the jumps that explain it best. A state whose detector shows no jump at that place came gradually; it is kept and named in the report.</p>
       <dl class="facts">
         <dt>Defaults</dt><dd>200 bins · 8 populations · effect sizes: rate ln 1.25, level 0.15, share ln 1.3 · seed 1</dd>
-        <dt>Method</dt><dd>StreamFLOW's own, not a port</dd>
+        <dt>Method</dt><dd>StreamFLOW's own, not a port; its DeCAFS step is written from the paper</dd>
+        <dt>Tested against</dt><dd>DeCAFS 3.3.5 in R on 480 simulated series: the same settings to 1e-7 in all, the same jumps in 476; in the other four StreamFLOW’s solution has the lower cost</dd>
         <dt>Also available</dt><dd>flowAI (Monaco et al. 2016), flowCut (Meskas et al. 2023), flowClean (Fletez-Brant et al. 2016) and PeacoQC (Emmaneel et al. 2022), written from their papers</dd>
         <dt>Scored</dt><dd>On planted faults and on untouched runs; see the <a href="../scorecard/#qc">Scorecard</a></dd>
       </dl>
@@ -417,7 +420,7 @@
 <!-- shell:foot -->
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
-    <p><strong>StreamFLOW</strong> 0.11.0, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <p><strong>StreamFLOW</strong> 0.11.1, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
     <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/" aria-current="page">Methods</a><a href="../sources/">Sources</a><a href="../docs/">Docs</a><a href="../timeline/">Timeline</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>

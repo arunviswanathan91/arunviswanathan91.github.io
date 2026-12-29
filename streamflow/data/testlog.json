@@ -1,6 +1,141 @@
 {
  "tests": [
   {
+   "id": "flowmeans-r",
+   "date": "2026-12-29",
+   "version": "0.11.1",
+   "title": "flowMeans against the authors’ R program",
+   "kind": "Clustering, FCS files",
+   "headline": "Merges and labels identical in 41 of 41 mixtures",
+   "question": "Does flowMeans in StreamFLOW do what its authors’ program does, and does it find the right number of cell types?",
+   "data": [
+    {
+     "name": "Spectral Flow Cytometry Analysis of Seven Healthy Adults",
+     "url": "https://doi.org/10.5281/zenodo.15723074",
+     "what": "Koenig et al., 56 files, CC BY 4.0"
+    }
+   ],
+   "against": "flowMeans 1.75.0 from Bioconductor, run in R on the same cells.",
+   "how": "42 mixtures of cells sorted into two, three or four types, one donor at a time. To compare the merging alone, StreamFLOW was given the starting clusters of R. The number of types was then counted with the option OrthagonalResiduals off, as StreamFLOW has it, and on, as flowMeans() in R has it.",
+   "table": {
+    "columns": [
+     "Measured",
+     "Mixtures",
+     "Result"
+    ],
+    "text": 1,
+    "rows": [
+     [
+      "Merges and labels the same as in R",
+      "41",
+      "41"
+     ],
+     [
+      "Right number of types, option off, starting clusters of R",
+      "41",
+      "37"
+     ],
+     [
+      "Right number of types, option off, starting clusters of StreamFLOW",
+      "41",
+      "36"
+     ],
+     [
+      "Right number of types, option on, starting clusters of R",
+      "41",
+      "1"
+     ]
+    ]
+   },
+   "result": "From the same starting clusters the two programs do the same. With the option on, a line’s error is divided by the size of its intercept, merging stops early and too many clusters are left. Starting clusters come from random numbers, so they differ between the programs, and the final number can too.",
+   "outside": "One of the 42 mixtures, on which the R program stops with an error. Cell types that lie closer together than sorted blood lineages: on 24 simulated sets of four close types, both programs found all four in 4 sets."
+  },
+  {
+   "id": "qc-gradual",
+   "date": "2026-12-29",
+   "version": "0.11.1",
+   "title": "Quality control that tells a sudden change from a gradual one",
+   "kind": "Quality control, FCS files",
+   "headline": "226 of 240 planted faults handled well, as before",
+   "question": "Does StreamFLOW QC keep more of an untouched run, and still remove planted faults, when a lasting change has to be sudden?",
+   "data": [
+    {
+     "name": "Spasic et al., blood and bone marrow",
+     "url": "https://doi.org/10.6084/m9.figshare.25057739",
+     "what": "9 of the 12 runs that carry the planted faults, CC BY 4.0"
+    },
+    {
+     "name": "FlowKit 8-colour T cells",
+     "url": "https://github.com/whitews/FlowKit",
+     "what": "the other 3 runs"
+    },
+    {
+     "name": "Llavanera et al., sperm capacitation",
+     "url": "https://doi.org/10.5281/zenodo.19234626",
+     "what": "96 files"
+    },
+    {
+     "name": "Koenig et al., seven healthy adults",
+     "url": "https://doi.org/10.5281/zenodo.15723074",
+     "what": "39 files"
+    },
+    {
+     "name": "Elsayed, focal cortical dysplasia",
+     "url": "https://doi.org/10.5281/zenodo.17833095",
+     "what": "5 files"
+    },
+    {
+     "name": "Hill et al., ORC2 and the cell cycle",
+     "url": "https://doi.org/10.5281/zenodo.10499157",
+     "what": "1 file"
+    },
+    {
+     "name": "FlowRepository FR-FCM-ZYNE",
+     "url": "http://flowrepository.org/id/FR-FCM-ZYNE",
+     "what": "16 files"
+    },
+    {
+     "name": "FlowRepository FR-FCM-ZZQ9",
+     "url": "http://flowrepository.org/id/FR-FCM-ZZQ9",
+     "what": "10 files"
+    },
+    {
+     "name": "Reader examples",
+     "url": "https://github.com/eyurtsev/fcsparser",
+     "what": "23 files from fcsparser, fcsexamples, CATALYST, FlowCal and FlowIO"
+    }
+   ],
+   "against": "For the planted faults, the known place of each fault, and version 0.6.0 as “before”. For the untouched files, the same program without the new step.",
+   "how": "240 copies of 12 real runs with a planted fault, cleaned through StreamFLOW; handled well means at least 80% of the fault caught and at most 5% of the good events lost. Then 190 untouched files, cleaned by the same code without compensation; 182 of them can be judged, seven have too few cells and one has channels of unequal length. DeCAFS decides whether a lasting change was sudden.",
+   "table": {
+    "columns": [
+     "Measured",
+     "Before",
+     "0.11.1"
+    ],
+    "text": 1,
+    "rows": [
+     [
+      "Planted faults handled well",
+      "226 of 240",
+      "226 of 240"
+     ],
+     [
+      "Events removed from an untouched file, mean",
+      "3.25%",
+      "2.91%"
+     ],
+     [
+      "Untouched files that lose more than 20%",
+      "7 of 182",
+      "5 of 182"
+     ]
+    ]
+   },
+   "result": "One large gain step more is handled well and one small one less. Of the 182 untouched files, 175 are cleaned as before, six keep more, and one keeps less: a file from an Attune NxT whose cells change partway loses 57% where it lost 38%.",
+   "outside": "Whether the untouched files hold real faults; nobody has marked them by hand. In simulated runs of 100,000 events with several strong swings, up to 39% is still removed (47% before)."
+  },
+  {
    "id": "debarcoding",
    "date": "2026-12-28",
    "version": "0.11.0",
@@ -140,11 +275,11 @@
   },
   {
    "id": "flowmeans-donors",
-   "date": "2026-12-28",
-   "version": "0.11.0",
+   "date": "2026-12-29",
+   "version": "0.11.1",
    "title": "Cell types of seven donors found by clustering",
    "kind": "Clustering, FCS files",
-   "headline": "Four lineages found without being told how many",
+   "headline": "Over 99% of cells in a group of their own lineage",
    "question": "Do clusters found from the markers alone match the cell types the cells were sorted into?",
    "data": [
     {
@@ -154,7 +289,7 @@
     }
    ],
    "against": "The type in each file’s name: one file per cell type and donor.",
-   "how": "15,739 cells, at most 300 from each file, on seven markers. flowMeans chose its own number of clusters; FlowSOM was asked for 12. Each cluster takes the type most of its cells have.",
+   "how": "About 15,700 cells, at most 300 from each file, on seven markers. flowMeans chose its own number of clusters, in five different draws of the cells; FlowSOM was asked for 12, in one draw, with 0.11.0. Each cluster takes the type most of its cells have.",
    "table": {
     "columns": [
      "Method",
@@ -166,9 +301,9 @@
     "rows": [
      [
       "flowMeans",
-      "4, found by itself",
+      "8, 9, 9, 9 and 16, found by itself",
       "4 main lineages",
-      "99.9%"
+      "99.1 to 99.6%"
      ],
      [
       "FlowSOM",
@@ -178,7 +313,7 @@
      ]
     ]
    },
-   "result": "flowMeans stops at the four main lineages and gets them right. The eight types need more clusters than it finds by itself, and FlowSOM separates most of them.",
+   "result": "flowMeans keeps the four main lineages apart and splits some of them further; its number of clusters changes with the cells drawn. FlowSOM with 12 clusters separates most of the eight types. This entry replaces the flowMeans result of 0.11.0 (four clusters, 99.9%): since 0.11.1 the number of clusters is found the way the authors’ program finds it.",
    "outside": "Cells the authors left out of their eight types."
   },
   {

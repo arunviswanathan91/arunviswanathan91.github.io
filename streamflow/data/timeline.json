@@ -346,11 +346,28 @@
     "Rust": 185664
    },
    "tests": 1575,
-   "say": "The version you download today.",
+   "say": "Cell cycle gates for BrdU, and pooled samples told apart.",
    "new": [
     "BrdU and EdU cell cycle gates",
     "Barcoded samples told apart",
     "Branching trajectories"
+   ]
+  },
+  {
+   "id": "0.11.1",
+   "name": "0.11.1",
+   "gen": "rs",
+   "github": "release",
+   "when": "December 2026",
+   "lang": {
+    "Rust": 186462
+   },
+   "tests": 1598,
+   "say": "The version you download today.",
+   "new": [
+    "flowMeans as its authors wrote it",
+    "Quality control keeps gradual changes",
+    "More exact Tukey p values"
    ]
   }
  ],

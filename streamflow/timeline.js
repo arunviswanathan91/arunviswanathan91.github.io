@@ -138,7 +138,7 @@
     return { svg, W, step, x };
   }
   const label = (svg, W, step, x, y) => D.versions.forEach((v, i) => {
-    const want = step > 52 ? true : ['1.0.0', '2.0', '0.1.0', '0.6.0', '0.11.0'].includes(v.id);
+    const want = step > 52 ? true : ['1.0.0', '2.0', '0.1.0', '0.6.0', '0.11.1'].includes(v.id);
     if (want) text(svg, { x: x(i), y, class: 'tick', 'text-anchor': i === D.versions.length - 1 && step <= 52 ? 'end' : 'middle', dx: i === D.versions.length - 1 && step <= 52 ? step / 2 : 0 }, v.id === 'port' ? 'first' : short(v).replace('Java 1', 'Java'));
   });
 
