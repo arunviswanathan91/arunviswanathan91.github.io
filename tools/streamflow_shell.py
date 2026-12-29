@@ -69,6 +69,7 @@ def foot(up, here):
     return f"""<footer class="sitefoot">
   <div class="wrap sitefoot__in">
     <p><strong>StreamFLOW</strong> 0.11.1, for Windows, Mac and Linux. Source on <a href="{REPO}">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <p><strong>For research only,</strong> with de-identified human data. Not for clinical use. <a href="{up}docs/#data">Which data to use</a></p>
     <nav aria-label="Footer">{links(up, here)}{log}<a href="{REPO}/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>

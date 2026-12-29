@@ -54,6 +54,7 @@
       <p class="mono-label">On this page</p>
       <ol>
         <li><a href="#install">Install</a></li>
+        <li><a href="#data">Which data to use</a></li>
         <li><a href="#concepts">How a workspace is organised</a></li>
         <li><a href="#look">Choose a look</a></li>
         <li><a href="#panel">Plan a panel</a></li><li><a href="#open">Open files</a></li>
@@ -81,10 +82,24 @@
         <tr><th scope="row">Windows 10 or 11, 64-bit</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.1/StreamFLOW-0.11.1-windows-setup.exe">Installer</a></td><td>Double-click it. It installs for your account, without administrator rights.</td></tr>
         <tr><th scope="row">Windows, without installing</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.1/StreamFLOW-0.11.1-win-x64.exe">One program file</a></td><td>Double-click it, from any folder or a USB stick.</td></tr>
         <tr><th scope="row">macOS 11 or newer, Apple Silicon or Intel</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.1/StreamFLOW-0.11.1-mac.dmg">Disk image</a></td><td>Open it and drag StreamFLOW to Applications.</td></tr>
-        <tr><th scope="row">Ubuntu 22.04 or Debian 12, and newer</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.1/StreamFLOW-0.11.1-linux-x64.deb">.deb package</a></td><td><code>sudo apt install ./StreamFLOW-0.11.0-linux-x64.deb</code></td></tr>
+        <tr><th scope="row">Ubuntu 22.04 or Debian 12, and newer</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.1/StreamFLOW-0.11.1-linux-x64.deb">.deb package</a></td><td><code>sudo apt install ./StreamFLOW-0.11.1-linux-x64.deb</code></td></tr>
         <tr><th scope="row">Other 64-bit Linux, glibc 2.35 or newer</th><td><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.1/StreamFLOW-0.11.1-linux-x64.tar.gz">.tar.gz archive</a></td><td>Unpack it and run <code>streamflow</code>.</td></tr>
       </tbody></table></div>
       <p>The first time, Windows may ask: choose More info, then Run anyway. On a Mac, open it once, then go to System Settings ▸ Privacy &amp; Security and choose Open Anyway. Checksums and older versions are on the <a href="https://github.com/arunviswanathan91/StreamFlow/releases">releases page</a>.</p>
+    </section>
+
+    <section id="data" aria-labelledby="h-data">
+      <h2 id="h-data">Which data to use</h2>
+      <p>StreamFLOW is made for research data.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Which data to use"><table class="data" style="white-space:normal;min-width:0"><thead><tr><th scope="col">Data</th><th scope="col" style="white-space:normal">Without an agent</th><th scope="col" style="white-space:normal">With an AI agent</th></tr></thead><tbody>
+        <tr><th scope="row">Animals, cell lines, beads</th><td style="white-space:normal">Yes</td><td style="white-space:normal">Yes</td></tr>
+        <tr><th scope="row">Human research data, de-identified</th><td style="white-space:normal">Yes</td><td style="white-space:normal"><strong>Not recommended</strong></td></tr>
+        <tr><th scope="row">Human data that can be traced to a person</th><td style="white-space:normal"><strong>No.</strong> De-identify it first</td><td style="white-space:normal"><strong>No</strong></td></tr>
+        <tr><th scope="row">Clinical data, from the care of patients</th><td style="white-space:normal"><strong>Not recommended</strong></td><td style="white-space:normal"><strong>No</strong></td></tr>
+      </tbody></table></div>
+      <p><strong>Before you open human data,</strong> look for names, birth dates and hospital or sample numbers in three places: the file names, the folder names, and the keywords stored inside each FCS file. Cytometers often write what was typed at the instrument into the file.</p>
+      <p><strong>Why not with an agent?</strong> StreamFLOW keeps your files on your computer. An AI app may send what it reads to its maker: file names, numbers and pictures of plots. De-identified data can sometimes be traced back to a person when it is joined with other information.</p>
+      <p><strong>Not for diagnosis.</strong> StreamFLOW is not a medical device. Do not use its results to diagnose, treat or monitor a person. Your ethics approval and your institution's rules on data come first.</p>
     </section>
 
     <section id="concepts" aria-labelledby="h-concepts">
@@ -227,6 +242,7 @@
     <section id="agent" aria-labelledby="h-agent">
       <h2 id="h-agent">Let an AI agent drive it</h2>
       <p>StreamFLOW has no chat of its own. Instead, an AI app you already use can drive the open StreamFLOW window through the Model Context Protocol (MCP): it gates, compensates and reports through the same commands you use, and you watch each change happen.</p>
+      <p><strong>Human data is not recommended with an agent, even when it is de-identified.</strong> The AI app may send what it reads to its maker. <a href="#data">Which data to use</a>.</p>
       <ol class="steps">
         <li>Open View ▸ Connect an AI agent (F2) and follow the steps for your AI app.</li>
         <li>Choose a mode. Exploratory allows every command. Targeted can gate and save, but not remove work. Reproducible can only apply saved templates and read results. Audit can look and test, but change nothing. In Propose, each change waits for you to accept or refuse it.</li>
@@ -269,6 +285,7 @@
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
     <p><strong>StreamFLOW</strong> 0.11.1, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <p><strong>For research only,</strong> with de-identified human data. Not for clinical use. <a href="../docs/#data">Which data to use</a></p>
     <nav aria-label="Footer"><a href="../features/">Features</a><a href="../demos/">Demos</a><a href="../scorecard/">Scorecard</a><a href="../datasets/">Datasets</a><a href="../methods/">Methods</a><a href="../sources/">Sources</a><a href="../docs/" aria-current="page">Docs</a><a href="../timeline/">Timeline</a><a href="../testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>

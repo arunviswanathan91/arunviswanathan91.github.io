@@ -47,6 +47,7 @@
       <h1 id="hero-title" class="h1">Flow cytometry analysis, from the panel to the report.</h1>
       <p class="first__lead">StreamFLOW is a free program for Windows, Mac and Linux. It plans panels, cleans and compensates runs, gates, finds populations, compares groups and writes up what you did. Its numbers are checked against the tools labs already trust.</p>
       <div class="btn-row"><a class="btn btn--accent" href="docs/#install">Download 0.11.1</a><a class="btn btn--outline" href="scorecard/">See how it was tested</a></div>
+      <p class="small"><strong>For research only.</strong> Use human data only after it is de-identified. Not recommended for clinical data. <a href="docs/#data">Which data to use</a>.</p>
       <p class="small muted"><a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.1/StreamFLOW-0.11.1-windows-setup.exe">Windows</a>, <a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.1/StreamFLOW-0.11.1-mac.dmg">Mac</a> or <a href="https://github.com/arunviswanathan91/StreamFlow/releases/download/v0.11.1/StreamFLOW-0.11.1-linux-x64.deb">Linux</a>. Nothing else to install. <a href="timeline/">Every version since the first</a>.</p>
     </div>
     <figure class="tgate" data-plot="tcells" aria-labelledby="tg-h">
@@ -128,13 +129,14 @@
   <div class="wrap know">
     <h2 id="know-h" class="h2">Good to know before you download</h2>
     <div class="know__list">
+      <details open><summary>Which data may I use?</summary><p>Research data. Human data must be de-identified before you open it. Clinical data is not recommended, and no result should be used to diagnose or treat a person. With an AI agent connected, human data is not recommended at all, even when it is de-identified. <a href="docs/#data">Why, and what to check</a>.</p></details>
       <details open><summary>My computer asks before it opens the program</summary><p>Windows and macOS check new downloads. On Windows, choose More info, then Run anyway. On a Mac, open it once, then go to System Settings ▸ Privacy &amp; Security and choose Open Anyway. To verify your download, compare its SHA-256 with SHA256SUMS.txt on the <a href="https://github.com/arunviswanathan91/StreamFlow/releases/latest">release page</a>.</p></details>
       <details><summary>Does it work on a virtual machine or remote desktop?</summary><p>It needs OpenGL 2.0 or newer, which some virtual machines and remote desktops leave out. If the window does not open, run it on the machine itself.</p></details>
       <details><summary>I am used to a ribbon and separate graph windows. Is there a look for that?</summary><p>Yes. Choose View ▸ Look ▸ Classic. You get tabs with a ribbon, one table of samples with their populations below them, and every graph in its own window. The gates and numbers stay the same, and you can switch back at any time. <a href="features/#looks">See both looks</a>.</p></details>
       <details><summary>Can I bring my FlowJo work, and take it back?</summary><p>It imports FlowJo .wsp workspaces and exports them, and writes GatingML 2.0. Exported workspaces are checked with FlowKit.</p></details>
       <details><summary>What do I need to run it?</summary><p>Windows 10 or 11 (64-bit), macOS 11 or newer (Apple Silicon or Intel), or 64-bit Linux such as Ubuntu 22.04 or Debian 12. It draws with OpenGL 2.0 or newer. Nothing else has to be installed.</p></details>
-      <details><summary>What does it cost, and may I change it?</summary><p>It is free. Version 0.6.0 and earlier are under Apache 2.0. Later versions are under the GNU AGPL 3.0: use it for anything, and if you pass on a changed version, or offer one over a network, share its source under the same licence. The dye spectra are a separate download under CC BY-SA 4.0.</p></details>
-      <details><summary>Do my files leave my computer?</summary><p>No. Everything runs on your machine. If you connect an AI agent, the AI app you chose sees the numbers and pictures it asks StreamFLOW for.</p></details>
+      <details><summary>What does it cost, and may I change it?</summary><p>It is free. Version 0.6.0 and earlier are under Apache 2.0. Later versions are under the GNU AGPL 3.0: you may use and change it, and if you pass on a changed version, or offer one over a network, share its source under the same licence. The dye spectra are a separate download under CC BY-SA 4.0.</p></details>
+      <details><summary>Do my files leave my computer?</summary><p>No. Everything runs on your machine. If you connect an AI agent, the AI app you chose sees the numbers, pictures and file names it asks StreamFLOW for, and may send them to its maker. So human data is not recommended with an agent, even when it is de-identified.</p></details>
     </div>
   </div>
 </section>
@@ -145,6 +147,7 @@
 <footer class="sitefoot">
   <div class="wrap sitefoot__in">
     <p><strong>StreamFLOW</strong> 0.11.1, for Windows, Mac and Linux. Source on <a href="https://github.com/arunviswanathan91/StreamFlow">GitHub</a>. Version 0.6.0 and earlier: Apache 2.0. Later versions: GNU AGPL 3.0.</p>
+    <p><strong>For research only,</strong> with de-identified human data. Not for clinical use. <a href="docs/#data">Which data to use</a></p>
     <nav aria-label="Footer"><a href="features/">Features</a><a href="demos/">Demos</a><a href="scorecard/">Scorecard</a><a href="datasets/">Datasets</a><a href="methods/">Methods</a><a href="sources/">Sources</a><a href="docs/">Docs</a><a href="timeline/">Timeline</a><a href="testlog/">Test log</a><a href="https://github.com/arunviswanathan91/StreamFlow/issues">Report a problem</a></nav>
     <p class="sitefoot__c">© 2026 Arun Geetha Viswanathan</p>
   </div>
